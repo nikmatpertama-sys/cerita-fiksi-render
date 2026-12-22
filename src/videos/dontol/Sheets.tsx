@@ -64,6 +64,7 @@ export const DontolSheets: React.FC = () => {
         ["menunjuk", (p) => bodyFront(p, c.o, { mode: "stand", expr: "stern", pose: "point", seed: c.seed })],
         ["dekap", (p) => bodyFront(p, c.o, { mode: "stand", expr: "relief", pose: "dekap", seed: c.seed })],
       ];
+      g.fillStyle = "#8a6a4a"; g.fillRect(130 + 2 * 223 - 62, 862, 124, 16); g.fillRect(130 + 2 * 223 - 52, 878, 12, 52); g.fillRect(130 + 2 * 223 + 40, 878, 12, 52);
       poses.forEach(([t, fn], i) => {
         const x = 130 + i * 223;
         drawChar(g, x, 935, 0.34, fn); label(g, x, 978, t, 25);
