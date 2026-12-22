@@ -1,0 +1,66 @@
+import React, { useEffect, useRef } from "react";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { Pen, bodyFront, bodySide, ANTON_CAST, Expr } from "./toon";
+
+// Tahap 2 sheets: frame = characterIndex*2 + (0 turnaround | 1 expressions+poses). 1600x1000.
+const W = 1600, H = 1000;
+const drawChar = (g: CanvasRenderingContext2D, cx: number, baseY: number, scale: number, fn: (p: Pen) => void, mirror = false) => {
+  g.save(); g.translate(cx, baseY); g.scale(mirror ? -scale : scale, scale); g.translate(-300, -975);
+  fn(new Pen(g)); g.restore();
+};
+const label = (g: CanvasRenderingContext2D, x: number, y: number, t: string, size = 30, bold = false) => {
+  g.fillStyle = "#241726"; g.font = `${bold ? "700 " : ""}${size}px sans-serif`; g.textAlign = "center"; g.fillText(t, x, y);
+};
+export const AntonSheets: React.FC = () => {
+  const f = useCurrentFrame();
+  const ref = useRef<HTMLCanvasElement>(null);
+  const ci = Math.min(4, Math.floor(f / 2)), sheet = f % 2;
+  useEffect(() => {
+    const g = ref.current?.getContext("2d"); if (!g) return;
+    const c = ANTON_CAST[ci];
+    g.fillStyle = "#f3ead8"; g.fillRect(0, 0, W, H);
+    g.fillStyle = "#e7dcc4"; g.fillRect(0, H - 130, W, 130);
+    label(g, W / 2, 64, `${c.name} — ${sheet === 0 ? "turnaround + proporsi" : "ekspresi + pose"}`, 42, true);
+    if (sheet === 0) {
+      const views: [string, (p: Pen) => void, boolean][] = [
+        ["profil kiri", (p) => bodySide(p, c.o, { mode: "stand", expr: "neutral", seed: c.seed }), true],
+        ["3/4 kiri", (p) => bodyFront(p, c.o, { mode: "stand", expr: "neutral", facing: -1, seed: c.seed }), false],
+        ["depan", (p) => bodyFront(p, c.o, { mode: "stand", expr: "neutral", facing: 0, seed: c.seed }), false],
+        ["3/4 kanan", (p) => bodyFront(p, c.o, { mode: "stand", expr: "neutral", facing: 1, seed: c.seed }), false],
+        ["profil kanan", (p) => bodySide(p, c.o, { mode: "stand", expr: "neutral", seed: c.seed }), false],
+        ["belakang 3/4", (p) => bodyFront(p, c.o, { mode: "stand", expr: "neutral", facing: 1, back: true, seed: c.seed }), false],
+        ["belakang", (p) => bodyFront(p, c.o, { mode: "stand", expr: "neutral", facing: 0, back: true, seed: c.seed }), false],
+      ];
+      views.forEach(([t, fn, mir], i) => {
+        const x = 130 + i * 223;
+        g.save(); if (t.startsWith("3/4") || t.startsWith("belakang 3/4")) { g.translate(x, 0); g.scale(0.82, 1); g.translate(-x, 0); } drawChar(g, x, 880, 0.72, fn, mir); g.restore(); label(g, x, 945, t, 27);
+      });
+      // proportion ruler: 3.5 head-heights
+      g.strokeStyle = "#8c3b4a"; g.lineWidth = 3;
+      const top = 880 - 0.72 * 975 + 0.72 * 60;
+      g.beginPath(); g.moveTo(1535, top); g.lineTo(1535, 880); g.stroke();
+      label(g, 1470, 140, "3,5 HH", 26, true);
+    } else {
+      const exprs: [string, Expr][] = [["netral", "smile"], ["senyum", "smile"], ["sedih", "nervous"], ["khawatir", "shock"], ["marah", "stern"], ["terharu", "relief"], ["tertawa", "laugh"]];
+      exprs.forEach(([t, e], i) => {
+        const x = 130 + i * 223;
+        drawChar(g, x, 560, 0.46, (p) => bodyFront(p, c.o, { mode: "stand", expr: e, seed: c.seed }));
+        label(g, x, 615, t, 27);
+      });
+      const poses: [string, (p: Pen) => void][] = [
+        ["berdiri", (p) => bodyFront(p, c.o, { mode: "stand", expr: "neutral", seed: c.seed })],
+        ["jalan", (p) => bodySide(p, c.o, { mode: "march", phase: 0.18, expr: "smile", seed: c.seed })],
+        ["duduk", (p) => bodySide(p, c.o, { mode: "swing", pose: 0, expr: "neutral", seed: c.seed })],
+        ["jongkok", (p) => bodySide(p, c.o, { mode: "push", pose: 0.7, expr: "nervous", seed: c.seed })],
+        ["telapak terbuka", (p) => bodyFront(p, c.o, { mode: "stand", expr: "smile", pose: "open", seed: c.seed })],
+        ["menunjuk", (p) => bodyFront(p, c.o, { mode: "stand", expr: "stern", pose: "point", seed: c.seed })],
+        ["dekap", (p) => bodyFront(p, c.o, { mode: "stand", expr: "relief", pose: "dekap", seed: c.seed })],
+      ];
+      poses.forEach(([t, fn], i) => {
+        const x = 130 + i * 223;
+        drawChar(g, x, 935, 0.34, fn); label(g, x, 978, t, 25);
+      });
+    }
+  }, [f, ci, sheet]);
+  return <AbsoluteFill style={{ background: "#f3ead8" }}><canvas ref={ref} width={W} height={H} style={{ width: W, height: H }} /></AbsoluteFill>;
+};

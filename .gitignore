@@ -1,0 +1,14 @@
+node_modules/
+out/
+*.mp4
+.remotion/
+
+# Hasil decode aset .b64 (scripts/decode-assets.sh) — binary tidak di-commit
+public/bridge/kenney/
+episodes/*/decoded/
+
+# Secret tidak pernah masuk repo render
+.env
+.env.*
+*.key
+*.pem

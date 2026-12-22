@@ -1,0 +1,157 @@
+name: Fiksi render (stills / preview / full)
+
+# Template workflow skill fiksi. Salin file ini ke repo render sebagai
+# .github/workflows/render.yml dan folder references/github-render/scripts/
+# ke scripts/ di root repo render. Manual trigger only: workflow ini tidak
+# pernah jalan sendiri dari push. Repo render tidak butuh secret apa pun;
+# jangan tambahkan secret/token/API key ke repo ini.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "stills = still per frame, preview = klip range pendek, render = full chunk + merge final"
+        type: choice
+        options: [stills, preview, render]
+        default: render
+      episode:
+        description: "Nama episode (folder episodes/<episode>/ di repo)"
+        type: string
+        required: true
+      composition:
+        description: "ID komposisi Remotion episode (mis. EpisodeShort)"
+        type: string
+        required: true
+      total_frames:
+        description: "Total frame komposisi (mode render)"
+        type: number
+        default: 3306
+      chunk_frames:
+        description: "Frame per chunk (matrix 20 job; chunk di luar range dilewati)"
+        type: number
+        default: 225
+      still_frames:
+        description: "Mode stills: daftar frame dipisah koma, mis. 0,150,300,450"
+        type: string
+        default: "0"
+      preview_start:
+        description: "Mode preview: frame awal klip"
+        type: number
+        default: 0
+      preview_frames:
+        description: "Mode preview: jumlah frame klip"
+        type: number
+        default: 90
+
+permissions:
+  contents: read
+
+jobs:
+  work:
+    name: ${{ inputs.mode }} job ${{ matrix.job }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    env:
+      MODE: ${{ inputs.mode }}
+      EPISODE: ${{ inputs.episode }}
+      COMPOSITION: ${{ inputs.composition }}
+      TOTAL_FRAMES: ${{ inputs.total_frames }}
+      CHUNK_FRAMES: ${{ inputs.chunk_frames }}
+      STILL_FRAMES: ${{ inputs.still_frames }}
+      PREVIEW_START: ${{ inputs.preview_start }}
+      PREVIEW_FRAMES: ${{ inputs.preview_frames }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install ffmpeg, Xvfb and Mesa llvmpipe
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg xvfb \
+            libgl1-mesa-dri libegl1-mesa libglx-mesa0 libgbm1 \
+            libnss3 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 \
+            libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libpango-1.0-0 libcairo2 libasound2t64
+
+      - run: npm ci
+
+      - name: Decode binary assets (if packed as .b64)
+        run: bash scripts/decode-assets.sh "$EPISODE"
+
+      - name: Run ${{ inputs.mode }} job ${{ matrix.job }}
+        run: |
+          case "$MODE" in
+            stills)  bash scripts/render-still.sh "${{ matrix.job }}" ;;
+            preview) START_FRAME="$PREVIEW_START" TOTAL_FRAMES="$PREVIEW_FRAMES" \
+                       bash scripts/render-chunk.sh "${{ matrix.job }}" preview ;;
+            render)  bash scripts/render-chunk.sh "${{ matrix.job }}" chunk ;;
+            *) echo "unknown mode: $MODE" >&2; exit 1 ;;
+          esac
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.mode }}-${{ matrix.job }}
+          path: |
+            out/chunk-*.mp4
+            out/preview-*.mp4
+            out/still-*.png
+          if-no-files-found: ignore
+          retention-days: 7
+
+  merge:
+    name: Merge (${{ inputs.mode }})
+    if: inputs.mode != 'stills'
+    needs: work
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      MODE: ${{ inputs.mode }}
+      EPISODE: ${{ inputs.episode }}
+      TOTAL_FRAMES: ${{ inputs.total_frames }}
+      PREVIEW_FRAMES: ${{ inputs.preview_frames }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg and subtitle font
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-core
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ inputs.mode }}-*
+          merge-multiple: true
+          path: out/chunks
+
+      - name: Verify every chunk frame count before merging
+        run: bash scripts/verify-chunks.sh
+
+      - name: Decode binary assets (if packed as .b64)
+        if: inputs.mode == 'render'
+        run: bash scripts/decode-assets.sh "$EPISODE"
+
+      - name: Merge preview clip
+        if: inputs.mode == 'preview'
+        run: bash scripts/merge-preview.sh
+
+      - name: Merge final (concat + subtitle + watermark + VO/SFX mux)
+        if: inputs.mode == 'render'
+        run: bash scripts/merge-final.sh "$EPISODE"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.episode }}-${{ inputs.mode }}-merged
+          path: |
+            out/${{ inputs.episode }}-final.mp4
+            out/${{ inputs.episode }}-preview.mp4
+          if-no-files-found: error
+          retention-days: 30

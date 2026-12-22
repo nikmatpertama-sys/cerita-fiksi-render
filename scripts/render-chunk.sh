@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Render satu chunk frame komposisi Remotion (Chromium headless + llvmpipe).
+# Usage: bash scripts/render-chunk.sh <job_index> [prefix]
+# Env wajib: COMPOSITION, TOTAL_FRAMES. Env opsional: CHUNK_FRAMES (225),
+# START_FRAME (0; dipakai mode preview), EPISODE (label saja).
+# Output: out/<prefix>-NN.mp4, diverifikasi ffprobe jumlah frame-nya persis.
+# Job yang range-nya di luar TOTAL_FRAMES keluar 0 tanpa output (matrix tetap).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+JOB="${1:?usage: render-chunk.sh <job_index> [prefix]}"
+PREFIX="${2:-chunk}"
+COMPOSITION="${COMPOSITION:?COMPOSITION env required (Remotion composition id)}"
+TOTAL_FRAMES="${TOTAL_FRAMES:?TOTAL_FRAMES env required}"
+CHUNK_FRAMES="${CHUNK_FRAMES:-225}"
+START_FRAME="${START_FRAME:-0}"
+
+REL_START=$((JOB * CHUNK_FRAMES))
+if [ "$REL_START" -ge "$TOTAL_FRAMES" ]; then
+  echo "job $JOB starts at relative frame $REL_START >= total $TOTAL_FRAMES, nothing to render"
+  exit 0
+fi
+REL_END=$((REL_START + CHUNK_FRAMES - 1))
+[ "$REL_END" -ge "$TOTAL_FRAMES" ] && REL_END=$((TOTAL_FRAMES - 1))
+START=$((START_FRAME + REL_START))
+END=$((START_FRAME + REL_END))
+WANT=$((END - START + 1))
+
+mkdir -p out/.tmp
+export TMPDIR="$PWD/out/.tmp" LEMO_ANGLE=gl
+OUT="$(printf 'out/%s-%02d.mp4' "$PREFIX" "$JOB")"
+
+count_frames() {
+  ffprobe -v error -select_streams v:0 -count_frames \
+    -show_entries stream=nb_read_frames -of csv=p=0 "$1" 2>/dev/null || echo 0
+}
+
+for try in 1 2 3; do
+  echo "$PREFIX job $JOB frames $START-$END (want $WANT) try $try"
+  xvfb-run -a npx remotion render src/index.ts "$COMPOSITION" "$OUT" \
+    --codec h264 --crf 16 --frames="$START-$END" --concurrency 1 \
+    --chromium-flags='{"disable-dev-shm-usage":true}' || true
+  GOT="$(count_frames "$OUT")"
+  echo "$PREFIX job $JOB rendered frames=$GOT want=$WANT"
+  [ "$GOT" = "$WANT" ] && exit 0
+done
+
+echo "CHUNK_FAIL $PREFIX job $JOB: expected $WANT frames" >&2
+exit 1
