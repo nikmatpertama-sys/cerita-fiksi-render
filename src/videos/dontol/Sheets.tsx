@@ -49,7 +49,7 @@ export const DontolSheets: React.FC = () => {
       g.beginPath(); g.moveTo(1535, top); g.lineTo(1535, 880); g.stroke();
       label(g, 1470, 140, "3,5 HH", 26, true);
     } else {
-      const exprs: [string, Expr][] = [["netral", "neutral"], ["senyum", "smile"], ["sedih", "pained"], ["khawatir", "shock"], ["marah", "stern"], ["terharu", "relief"], ["tertawa", "laugh"]];
+      const exprs: [string, Expr][] = [["netral", "neutral"], ["senyum", "smile"], ["sedih", "sad"], ["khawatir", "worried"], ["marah", "angry"], ["terharu", "relief"], ["tertawa", "laugh"]];
       exprs.forEach(([t, e], i) => {
         const x = 130 + i * 223;
         drawChar(g, x, 560, 0.46, (p) => bodyFront(p, c.o, { mode: "stand", expr: e, seed: c.seed }));
