@@ -85,8 +85,8 @@ export const PAK_DARMAN: Outfit = { jacket:"#5a6b7a", pants:"#3d4440", boots:"#2
 export const BU_YATI: Outfit = { jacket:"#2f7a7a", pants:"#2c4a4a", boots:"#24302c", hat:"hijab", cap:"#bfe3dd", hair:"#241a12", skin:"#c99067", lower:"skirt", lowerCol:"#2c4a4a", lowerCol2:"#bfe3dd", idCard:"#f2f0e6" };
 export const PAK_SLAMET: Outfit = { jacket:"#6b7a3a", pants:"#4a4a36", boots:"#2e2c20", hat:"cap", cap:"#8a6a3a", hair:"#4a4038", skin:"#8a5a38", lower:"long", lowerCol:"#4a4a36", moustache:"#4a4038", idCard:"#d9dde0" };
 export const BU_RINA: Outfit = { jacket:"#3f6fb5", pants:"#2e4460", boots:"#20242c", hat:"hijab", cap:"#2e5aa8", hair:"#17120e", skin:"#f0c8a8", lower:"skirt", lowerCol:"#2e4460", lowerCol2:"#9ac2e8", idCard:"#f2f0e6" };
-export const PAK_DODI: Outfit = { jacket:"#7ab5d9", pants:"#3a4a5e", boots:"#26262c", hat:"hair", hair:"#17120e", skin:"#d9a06b", lower:"long", lowerCol:"#3a4a5e", mole:true, idCard:"#f2f0e6" };
-export const PAK_DEDI: Outfit = { jacket:"#2e5a8a", pants:"#2c3a4a", boots:"#1d1b22", hat:"hair", hair:"#241a12", skin:"#b57a4e", lower:"long", lowerCol:"#2c3a4a", beard:"#241a12", build:"stout", idCard:"#d9dde0" };
+export const PAK_DODI: Outfit = { jacket:"#5aa87a", pants:"#3a4a5e", boots:"#26262c", hat:"hair", hair:"#17120e", skin:"#d9a06b", lower:"long", lowerCol:"#3a4a5e", mole:true, idCard:"#f2f0e6" };
+export const PAK_DEDI: Outfit = { jacket:"#205a5a", pants:"#2c3a4a", boots:"#1d1b22", hat:"hair", hair:"#241a12", skin:"#b57a4e", lower:"long", lowerCol:"#2c3a4a", beard:"#241a12", build:"stout", idCard:"#d9dde0" };
 export const ANTON_CAST = [
   { name:"Dontol", o:DONTOL, seed:41 },
   { name:"Raka", o:RAKA, seed:17 },
@@ -352,14 +352,14 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
     const baseEyes: EyeK[] = ["dot", "small", "happy", "dot", "small", "lid"];
     const kind = eyeKind(expr === "neutral" ? baseEyes[Math.floor(rnd(seed, 42) * 6)] : F.eye[(facing ? side === facing : side > 0) ? 1 : 0], lid);
     eye(p, kind, x, ey, u, side, look, skin);
-    const [dI0, dO0] = F.brow, dI = dI0 + (rnd(seed, 43) - 0.5) * 6, dO = dO0 + (rnd(seed, 44) - 0.5) * 6, by = ey - (brim ? 17 : 20) * u;
+    const [dI0, dO0] = F.brow, dI = dI0 + (rnd(seed, 43) - 0.5) * 6, dO = dO0 + (rnd(seed, 44) - 0.5) * 6, by = ey - (brim ? 12 : 14) * u;
     if (kind === "shock" || kind === "shockHalf") p.arc(x, by - 6 * u, 9 * u, 3 * u, 200, 340, 4 * u);
     else taper(p, [x - side * (7 + 3 * rnd(seed, 33)) * u, by + dI * u], [x + side * (7 + 3 * rnd(seed, 33)) * u, by + dO * u], (3.5 + 3 * rnd(seed, 34)) * u, 2.5 * u);
   }
   const mx = cx + 8 * u * facing, my = cy + 20 * u;
   mouth(p, expr === "neutral" ? (["dash", "smirk", "smile"] as MouthK[])[Math.floor(rnd(seed, 36) * 3)] : F.mouth, mx, my, u, 0.9 + 0.5 * rnd(seed, 35));
   if (expr === "sad" || expr === "angry") for (const side of [-1, 1]) {
-    const x = fx + side * ex, by2 = ey - 24 * u;
+    const x = fx + side * ex, by2 = ey - 15 * u;
     if (expr === "sad") taper(p, [x - side * 10 * u, by2 + 7 * u], [x + side * 10 * u, by2 - 5 * u], 7 * u, 3 * u);
     else taper(p, [x - side * 10 * u, by2 - 6 * u], [x + side * 10 * u, by2 + 8 * u], 7 * u, 3 * u);
   }
