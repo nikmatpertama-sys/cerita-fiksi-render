@@ -349,7 +349,7 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
   const ex = ((F.eye[0] === "shock" ? 12 : 11.5 + 3 * rnd(seed, 31))) * u, ey = cy + (rnd(seed, 32) - 0.5) * 4 * u;
   for (const side of [-1, 1]) {
     const x = fx + side * ex;
-    const baseEyes: EyeK[] = ["lid", "dot", "small", "slit", "lid", "dot"];
+    const baseEyes: EyeK[] = ["dot", "small", "happy", "dot", "small", "lid"];
     const kind = eyeKind(expr === "neutral" ? baseEyes[Math.floor(rnd(seed, 42) * 6)] : F.eye[(facing ? side === facing : side > 0) ? 1 : 0], lid);
     eye(p, kind, x, ey, u, side, look, skin);
     const [dI0, dO0] = F.brow, dI = dI0 + (rnd(seed, 43) - 0.5) * 6, dO = dO0 + (rnd(seed, 44) - 0.5) * 6, by = ey - (brim ? 17 : 20) * u;
@@ -357,7 +357,12 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
     else taper(p, [x - side * (7 + 3 * rnd(seed, 33)) * u, by + dI * u], [x + side * (7 + 3 * rnd(seed, 33)) * u, by + dO * u], (3.5 + 3 * rnd(seed, 34)) * u, 2.5 * u);
   }
   const mx = cx + 8 * u * facing, my = cy + 20 * u;
-  mouth(p, F.mouth, mx, my, u, 0.8 + 0.45 * rnd(seed, 35));
+  mouth(p, expr === "neutral" ? (["dash", "smirk", "smile"] as MouthK[])[Math.floor(rnd(seed, 36) * 3)] : F.mouth, mx, my, u, 0.9 + 0.5 * rnd(seed, 35));
+  if (expr === "sad" || expr === "angry") for (const side of [-1, 1]) {
+    const x = fx + side * ex, by2 = ey - 24 * u;
+    if (expr === "sad") taper(p, [x - side * 10 * u, by2 + 7 * u], [x + side * 10 * u, by2 - 5 * u], 7 * u, 3 * u);
+    else taper(p, [x - side * 10 * u, by2 - 6 * u], [x + side * 10 * u, by2 + 8 * u], 7 * u, 3 * u);
+  }
   if (moustache) for (const s of [-1, 1])
     taper(p, [mx + s * 1.5 * u, cy + 12.5 * u], [mx + s * (stout ? 19 : 15) * u, cy + (stout ? 10.5 : 15) * u], stout ? 5.5 * u : 4.5 * u, 1.6 * u, moustache);
   if (expr === "nervous") p.ell(cx + 40 * u * (facing || 1), cy - 22 * u, 3 * u, 5 * u, "#9fd4ff", 2 * u);
