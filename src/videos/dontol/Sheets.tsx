@@ -18,8 +18,16 @@ export const DontolSheets: React.FC = () => {
   useEffect(() => {
     const g = ref.current?.getContext("2d"); if (!g) return;
     const c = ANTON_CAST[ci];
-    g.fillStyle = "#f3ead8"; g.fillRect(0, 0, W, H);
-    g.fillStyle = "#e7dcc4"; g.fillRect(0, H - 130, W, 130);
+    const grad = g.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, "#b8d0ec"); grad.addColorStop(0.55, "#e9e2cc"); grad.addColorStop(1, "#e7dcc4");
+    g.fillStyle = grad; g.fillRect(0, 0, W, H);
+    g.fillStyle = "rgba(90,110,140,0.10)";
+    for (let i = 0; i < 260; i++) { const x = (i * 173) % W, y = (i * 291) % H; g.beginPath(); g.ellipse(x, y, 14 + (i % 5) * 5, 3 + (i % 3), 0.4, 0, 7); g.fill(); }
+    g.fillStyle = "#dcc9a4"; g.fillRect(0, H - 130, W, 130);
+    g.fillStyle = "rgba(60,50,90,0.35)";
+    const shadow = (x: number, y: number, w: number) => { g.beginPath(); g.ellipse(x + 14, y, w, 13, 0, 0, 7); g.fill(); };
+    if (sheet === 0) { for (let i = 0; i < 7; i++) shadow(130 + i * 223, 886, 78); }
+    else { for (let i = 0; i < 7; i++) { shadow(130 + i * 223, 566, 52); shadow(130 + i * 223, 941, 42); } }
     label(g, W / 2, 64, `${c.name} — ${sheet === 0 ? "turnaround + proporsi" : "ekspresi + pose"}`, 42, true);
     if (sheet === 0) {
       const views: [string, (p: Pen) => void, boolean][] = [
@@ -41,7 +49,7 @@ export const DontolSheets: React.FC = () => {
       g.beginPath(); g.moveTo(1535, top); g.lineTo(1535, 880); g.stroke();
       label(g, 1470, 140, "3,5 HH", 26, true);
     } else {
-      const exprs: [string, Expr][] = [["netral", "smile"], ["senyum", "smile"], ["sedih", "nervous"], ["khawatir", "shock"], ["marah", "stern"], ["terharu", "relief"], ["tertawa", "laugh"]];
+      const exprs: [string, Expr][] = [["netral", "neutral"], ["senyum", "smile"], ["sedih", "pained"], ["khawatir", "shock"], ["marah", "stern"], ["terharu", "relief"], ["tertawa", "laugh"]];
       exprs.forEach(([t, e], i) => {
         const x = 130 + i * 223;
         drawChar(g, x, 560, 0.46, (p) => bodyFront(p, c.o, { mode: "stand", expr: e, seed: c.seed }));
