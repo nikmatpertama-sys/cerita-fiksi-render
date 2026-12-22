@@ -262,7 +262,7 @@ const DEF_LIGHT = rad(-120);
 
 // ---------------- faces ----------------
 export type Expr = "neutral" | "stern" | "grin" | "laugh" | "whistle" | "nervous" | "shock" | "relief" | "relief_open" | "dazed"
-  | "pained" | "smile" | "smile_closed" | "lick";
+  | "pained" | "smile" | "smile_closed" | "lick" | "sad" | "worried" | "angry";
 type EyeK = "dot" | "small" | "lid" | "slit" | "happy" | "dash" | "squeeze" | "shock" | "shockHalf" | "spiral";
 type MouthK = "dash" | "frown" | "smirk" | "smile" | "smileWide" | "grin" | "laugh" | "o" | "O" | "wave" | "teeth" | "lick";
 /** eyes [back, front], brows [inner, outer] offsets in u (+ = down), mouth kind */
@@ -281,6 +281,9 @@ const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: Mou
   smile: { eye: ["dot", "dot"], brow: [0, -1], mouth: "smirk" },
   smile_closed: { eye: ["happy", "happy"], brow: [0, -1], mouth: "smile" },
   lick: { eye: ["dot", "dot"], brow: [0, -1], mouth: "lick" },
+  sad: { eye: ["lid", "lid"], brow: [-5, 3], mouth: "frown" },
+  worried: { eye: ["small", "small"], brow: [-6, 2], mouth: "wave" },
+  angry: { eye: ["slit", "slit"], brow: [7, -4], mouth: "teeth" },
 };
 const halfLid = (k: EyeK): EyeK => (k === "dot" || k === "small" ? "lid" : k === "lid" ? "slit" : k === "shock" ? "shockHalf" : k);
 const eyeKind = (k: EyeK, lid: number): EyeK =>
@@ -341,19 +344,19 @@ const mouth = (p: Pen, kind: MouthK, mx: number, my: number, u: number, k = 1) =
 /** face v2 (front / 3-4). u = 1 % of the head path width W. Eyes 26u apart on the centre line, brows 20u up, mouth 20u
  *  down, everything slid toward the facing side. No blush, no catchlights. */
 const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing: number, look: number, lid: number, brim: boolean,
-  skin: string, moustache?: string, stout = false) => {
+  skin: string, moustache?: string, stout = false, seed = 1) => {
   const u = W / 100, F = FACE[expr], fx = cx + 7 * u * facing;
-  const ex = (F.eye[0] === "shock" ? 12 : 13) * u, ey = cy;
+  const ex = ((F.eye[0] === "shock" ? 12 : 11.5 + 3 * rnd(seed, 31))) * u, ey = cy + (rnd(seed, 32) - 0.5) * 4 * u;
   for (const side of [-1, 1]) {
     const x = fx + side * ex;
     const kind = eyeKind(F.eye[(facing ? side === facing : side > 0) ? 1 : 0], lid);
     eye(p, kind, x, ey, u, side, look, skin);
     const [dI, dO] = F.brow, by = ey - (brim ? 17 : 20) * u;
     if (kind === "shock" || kind === "shockHalf") p.arc(x, by - 6 * u, 9 * u, 3 * u, 200, 340, 4 * u);
-    else taper(p, [x - side * 8.5 * u, by + dI * u], [x + side * 8.5 * u, by + dO * u], 5 * u, 2.5 * u);
+    else taper(p, [x - side * (7 + 3 * rnd(seed, 33)) * u, by + dI * u], [x + side * (7 + 3 * rnd(seed, 33)) * u, by + dO * u], (3.5 + 3 * rnd(seed, 34)) * u, 2.5 * u);
   }
   const mx = cx + 8 * u * facing, my = cy + 20 * u;
-  mouth(p, F.mouth, mx, my, u);
+  mouth(p, F.mouth, mx, my, u, 0.8 + 0.45 * rnd(seed, 35));
   if (moustache) for (const s of [-1, 1])
     taper(p, [mx + s * 1.5 * u, cy + 12.5 * u], [mx + s * (stout ? 19 : 15) * u, cy + (stout ? 10.5 : 15) * u], stout ? 5.5 * u : 4.5 * u, 1.6 * u, moustache);
   if (expr === "nervous") p.ell(cx + 40 * u * (facing || 1), cy - 22 * u, 3 * u, 5 * u, "#9fd4ff", 2 * u);
@@ -684,7 +687,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     if (o.hat !== "peci") { const bp = blobPts(300, hc, { ...H, a: H.a * 1.01, b: H.b * 1.01 }); p.shadedFill(bp, bc, mul(bc, SH_CLOTH), light, H.a); p.inkRing(bp, ow, thick); hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
       if (o.hat === "hair") { const u3 = W / 100; for (const dx of [-24, 0, 24]) p.arc(300 + dx * u3, hc + 6 * u3, 20 * u3, 34 * u3, 200, 340, 2.2 * u3, "#4a3826"); } }
   } else {
-    faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
+    faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", seed);
     const u2 = W / 100, fx2 = 300 + 7 * u2 * facing;
     if (o.beard) { p.arc(fx2, hc + 26 * u2, 26 * u2, 20 * u2, 15, 165, 7 * u2, o.beard); p.arc(fx2, hc + 30 * u2, 20 * u2, 15 * u2, 20, 160, 5 * u2, o.beard); }
     if (o.glasses) { for (const sd of [-1, 1]) p.ell(fx2 + sd * 13 * u2, hc, 11.5 * u2, 10 * u2, null, 2.6 * u2); p.stroke([[fx2 - 2 * u2, hc - 2 * u2], [fx2 + 2 * u2, hc - 2 * u2]], 2.4 * u2); }
