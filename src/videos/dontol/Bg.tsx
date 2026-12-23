@@ -583,13 +583,13 @@ const Inner: React.FC<{ idx: number }> = ({ idx }) => {
     scene.background = new THREE.Color(night ? "#1e2a4a" : golden ? "#f7c98a" : "#b8d0ec");
     scene.fog = new THREE.Fog(night ? "#1e2a4a" : golden ? "#f2c49a" : "#b8d0ec", 26, 90);
     const hemi = new THREE.HemisphereLight(night ? "#8aa4d4" : "#cfe6ff", night ? "#3a3560" : "#9a8468", night ? 0.85 : 1.45);
-    const sun = new THREE.DirectionalLight(golden ? "#ffb36b" : night ? "#ffd9a0" : "#fff0d6", night ? 1.6 : golden ? 3.6 : 2.2);
+    const sun = new THREE.DirectionalLight(golden ? "#ffb36b" : night ? "#ffd9a0" : "#fff0d6", night ? 1.6 : golden ? 3.2 : 1.8);
     sun.position.set(golden ? -9 : 7, night ? 8 : 10, 7);
     sun.castShadow = true;
     sun.shadow.mapSize.set(4096, 4096);
     sun.shadow.camera.left = -11; sun.shadow.camera.right = 11;
     sun.shadow.camera.top = 11; sun.shadow.camera.bottom = -11;
-    sun.shadow.camera.far = 45; sun.shadow.bias = -0.0004;
+    sun.shadow.camera.far = 45; sun.shadow.bias = -0.0004; sun.shadow.radius = 9;
     r.add(hemi, sun, sun.target);
     SETS[idx](r);
     return r;
