@@ -247,7 +247,7 @@ const GAJI = ["Darman 900rb ✓", "Yati 900rb ✓", "Slamet 750rb ✓", "Rina 90
 
 // ---------- 8 lokasi ----------
 const setRapat = (r: G) => {
-  room(r, "#f2dcae", "#9a8468");
+  room(r, "#f7cf92", "#9a8468");
   window_(r, -3.4, 2.1, -4.38, 2.6, 1.7); window_(r, 0.4, 2.1, -4.38, 2.6, 1.7);
   clock(r, 4.6, 2.7, -4.36, 8, 5);
   paper(r, "JADWAL", ["Senin  Rapat", "Selasa Cek daftar", "Rabu   Pantry", "Kamis  Klien bayar", "Jumat  Gaji petugas"], 0.95, 3.75, 1.7, -4.34, -0.06);
@@ -305,7 +305,7 @@ const setPantry = (r: G) => {
   mug(r, 0.05, 1.02, 1.95);
 };
 const setMeja = (r: G) => {
-  room(r, "#f2dcae", "#9a8468");
+  room(r, "#f7cf92", "#9a8468");
   window_(r, -2.6, 2.15, -4.38, 3.4, 1.75, "#a8d4f0");
   clock(r, 3.2, 2.55, -4.36, 3, 0);
   paper(r, "JADWAL GAJI", ["Jumat 15.00 siapkan", "6 amplop petugas", "17.00 ambil + tanda", "tangan daftar gaji"], 0.95, 1.55, 1.9, -4.34, -0.06);
@@ -464,7 +464,7 @@ const setKontrakan = (r: G) => {
   ]);
 };
 const setDapur = (r: G) => {
-  room(r, "#f2dcae", "#9c7c5c");
+  room(r, "#f7cf92", "#9c7c5c");
   window_(r, -3.2, 2.15, -4.38, 2.8, 1.7, "#a8d4f0");
   window_(r, 3.6, 2.15, -4.38, 2.2, 1.6, "#a8d4f0");
   door(r, 5.9, -0.8, -Math.PI / 2, "#7a8c62");
@@ -607,7 +607,7 @@ const Inner: React.FC<{ idx: number }> = ({ idx }) => {
   }, [camera, scene]);
   const cam = camera as THREE.PerspectiveCamera;
   const wide = idx === 4 || idx === 7;
-  cam.position.set(wide ? 0.9 : 0.4, wide ? 2.6 : 1.85, wide ? 8.9 : 5.7);
+  cam.position.set(wide ? 0.9 : 0.4, wide ? 2.6 : 1.85, wide ? 8.9 : 5.5);
   cam.lookAt(0, wide ? 1.45 : 1.12, -0.6);
   cam.fov = 42; cam.updateProjectionMatrix();
   fx.lens.focus = cam.position.distanceTo(new THREE.Vector3(0, 1.2, 0));
