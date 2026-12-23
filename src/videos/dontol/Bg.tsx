@@ -36,7 +36,7 @@ const sph = (p: THREE.Object3D, r: number, x: number, y: number, z: number, c: s
 };
 const blob = (p: THREE.Object3D, x: number, y: number, z: number, w: number, d = w * 0.55) => {
   const m = new THREE.Mesh(new THREE.CircleGeometry(0.5, 24),
-    new THREE.MeshBasicMaterial({ color: "#3a3560", transparent: true, opacity: 0.45, depthWrite: false }));
+    new THREE.MeshBasicMaterial({ color: "#4a4038", transparent: true, opacity: 0.3, depthWrite: false }));
   m.rotation.x = -Math.PI / 2; m.position.set(x, y + 0.012, z); m.scale.set(w, d, 1); m.layers.set(NOINK); p.add(m);
 };
 const textTex = (title: string, lines: string[], bg = "#fdfaf0", fg = "#2a2438", accent = "#b03a2e") => {
@@ -144,7 +144,7 @@ const mug = (p: THREE.Object3D, x: number, y: number, z: number, c = "#c0392b") 
   blob(p, x, y, z, 0.2);
   return grp;
 };
-const chair = (p: THREE.Object3D, x: number, z: number, ry: number, c = "#3a5a8c", y = 0) => {
+const chair = (p: THREE.Object3D, x: number, z: number, ry: number, c = "#5a6f8c", y = 0) => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.y = ry; p.add(grp);
   box(grp, 0.52, 0.07, 0.5, 0, 0.47, 0, c);
   box(grp, 0.52, 0.62, 0.07, 0, 0.82, -0.24, c);
@@ -163,7 +163,7 @@ const table = (p: THREE.Object3D, w: number, d: number, x: number, z: number, c 
 };
 const plant = (p: THREE.Object3D, x: number, z: number, s = 1, y = 0) => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.scale.setScalar(s); p.add(grp);
-  cyl(grp, 0.24, 0.17, 0.36, 0, 0.18, 0, "#b05a3a", 16);
+  cyl(grp, 0.24, 0.17, 0.36, 0, 0.18, 0, "#a8725a", 16);
   cyl(grp, 0.26, 0.26, 0.07, 0, 0.38, 0, "#c06a44", 16);
   for (let i = 0; i < 7; i++) {
     const a = i / 7 * Math.PI * 2;
@@ -253,8 +253,8 @@ const setRapat = (r: G) => {
   door(r, 5.9, -1.5, -Math.PI / 2);
   lampHang(r, -1.6, -0.6); lampHang(r, 1.8, -0.6);
   table(r, 4.6, 1.7, 0, -0.5, "#8a5f3d");
-  chair(r, -2.15, 0.75, Math.PI); chair(r, 0.85, 0.75, Math.PI, "#7a4a5e"); chair(r, 1.7, -1.85, 0, "#3a7a6b");
-  chair(r, -3.2, -1.85, 0); chair(r, 3.4, 0.75, Math.PI, "#7a4a5e");
+  chair(r, -2.15, 0.75, Math.PI); chair(r, 0.85, 0.75, Math.PI, "#8a6a72"); chair(r, 1.7, -1.85, 0, "#5a7a72");
+  chair(r, -3.2, -1.85, 0); chair(r, 3.4, 0.75, Math.PI, "#8a6a72");
   paper(r, "DAFTAR GAJI", GAJI, 0.62, -1.45, 0.82, -0.35, -Math.PI / 2 + 0.18, 0.15);
   paper(r, "DAFTAR HADIR", ["Senin–Sabtu", "Darman 6 hari", "Yati   6 hari", "Slamet 5 hari", "Dodi   4 hari", "Dedi   6 hari"], 0.55, -0.55, 0.82, -0.75, -Math.PI / 2 + 0.18, -0.2);
   pencil(r, -1.0, 0.79, 0.05);
@@ -290,12 +290,12 @@ const setPantry = (r: G) => {
   cyl(r, 0.2, 0.24, 0.85, -3.7, 0.43, -3.9, "#e8e2d4", 16); // dispenser
   cyl(r, 0.17, 0.14, 0.42, -3.7, 1.08, -3.9, "#7ab4d4", 16);
   table(r, 2.6, 1.3, -0.6, 0.4, "#a8724a");
-  chair(r, -2.2, 1.45, Math.PI); chair(r, 1.0, 1.45, Math.PI, "#7a4a5e"); chair(r, -0.6, -0.65, 0, "#3a7a6b");
+  chair(r, -2.2, 1.45, Math.PI); chair(r, 1.0, 1.45, Math.PI, "#8a6a72"); chair(r, -0.6, -0.65, 0, "#5a7a72");
   phone(r, "Putri", ["Kak, uang buku", "kuliah sudah masuk.", "Makasih ya.", "Gaji Kakak dibagi", "buat kami, Kakak", "sendiri selalu terakhir."], -1.15, 1.05, 0.55, 0.25);
   mug(r, 0.15, 0.78, 0.15); mug(r, -0.2, 0.78, 0.85, "#2e6b9a");
   cyl(r, 0.3, 0.34, 0.08, -1.9, 0.82, 0.2, "#e8c45a", 20); // piring
   sph(r, 0.16, -1.9, 0.9, 0.2, "#e2703a", 0.7);
-  lampHang(r, -0.6, 0.4); lampHang(r, 3.2, -1.6, 3.7, "#b05a3a");
+  lampHang(r, -0.6, 0.4); lampHang(r, 3.2, -1.6, 3.7, "#a8725a");
   plant(r, 5.2, -3.5, 1.2); plant(r, -5.3, 2.8, 0.95);
   addChars(r, [
     { i: 0, x: -1.5, z: 1.25, y: 0, mode: "stand", expr: "shock", facing: 1 },
@@ -307,7 +307,7 @@ const setMeja = (r: G) => {
   room(r, "#f2dcae", "#a88a70");
   window_(r, -2.6, 2.15, -4.38, 3.4, 1.75, "#a8d4f0");
   clock(r, 3.2, 2.85, -4.36, 3, 0);
-  paper(r, "JADWAL GAJI", ["Jumat 15.00 siapkan", "6 amplop petugas", "17.00 ambil + tanda", "tangan daftar gaji"], 0.95, 4.95, 2.05, -4.34, -0.06);
+  paper(r, "JADWAL GAJI", ["Jumat 15.00 siapkan", "6 amplop petugas", "17.00 ambil + tanda", "tangan daftar gaji"], 0.95, 1.55, 1.9, -4.34, -0.06);
   door(r, 5.9, 0.8, -Math.PI / 2);
   shelf(r, -5.55, -1.2, Math.PI / 2, 2.6, 2.4, "#6b7a8c");
   shelf(r, 5.55, -2.6, -Math.PI / 2, 2.0, 2.2, "#8a5f3d");
@@ -322,8 +322,8 @@ const setMeja = (r: G) => {
   }
   sph(desk, 0.045, 1.2, 0.62, 0.79, "#2a2438"); // kunci laci
   blob(r, -0.4, 0, 0.2, 3.8, 1.9);
-  chair(r, -1.15, 1.55, Math.PI, "#3a5a8c");
-  chair(r, 2.9, 1.3, Math.PI + 0.4, "#7a4a5e");
+  chair(r, -1.15, 1.55, Math.PI, "#5a6f8c");
+  chair(r, 2.9, 1.3, Math.PI + 0.4, "#8a6a72");
   paper(r, "DAFTAR GAJI", GAJI, 0.66, -1.55, 0.84, 0.05, -Math.PI / 2 + 0.18, 0.12);
   money(r, -0.35, 0.81, 0.45, 9, 0.15);
   envelope(r, "Pak Dodi", 0.75, 0.81, -0.25, 0.18);
@@ -336,7 +336,7 @@ const setMeja = (r: G) => {
   const hs = box(r, 0.44, 0.07, 0.12, -2.0, 1.0, -0.35, "#3a3a48"); hs.rotation.z = 0.06;
   box(r, 0.55, 0.05, 0.42, 0.35, 0.83, -0.45, "#2e6b9a", -0.25); // buku harian
   mug(r, -2.15, 0.81, 0.45, "#3a8c5a");
-  lampHang(r, -0.4, 0.2); lampHang(r, 3.4, -1.8, 3.7, "#b05a3a");
+  lampHang(r, -0.4, 0.2); lampHang(r, 3.4, -1.8, 3.7, "#a8725a");
   plant(r, -5.2, 3.0, 1.1); plant(r, 5.35, -3.7, 1.1);
   addChars(r, [
     { i: 0, x: -0.4, z: 1.35, y: 0, mode: "stand", expr: "worried", facing: 1 },
@@ -356,7 +356,7 @@ const setRuangSinta = (r: G) => {
   for (const sx of [-1.15, 1.15]) for (let i = 0; i < 3; i++) box(desk, 0.82, 0.16, 0.04, sx, 0.16 + i * 0.23, 0.69, "#5e4a7a");
   blob(r, 0.6, 0, -1.3, 3.6, 1.8);
   chair(r, 0.6, -2.55, 0, "#5e4a7a");
-  chair(r, -1.45, 0.15, Math.PI, "#7a4a5e"); chair(r, 1.9, 0.15, Math.PI, "#3a7a6b");
+  chair(r, -1.45, 0.15, Math.PI, "#8a6a72"); chair(r, 1.9, 0.15, Math.PI, "#5a7a72");
   envelope(r, "Pak Darman", 0.1, 0.84, -1.15, 0.15, false);
   money(r, 1.05, 0.84, -1.3, 7, -0.2);
   paper(r, "DAFTAR GAJI", GAJI, 0.62, -0.85, 0.86, -1.45, -Math.PI / 2 + 0.18, -0.15);
@@ -377,13 +377,13 @@ const setHalaman = (r: G) => {
   box(r, 26, 0.1, 5, 0, -0.04, 8.5, "#6aab4f", 0, grassHD());
   // gedung kantor
   box(r, 15, 6.4, 1.2, 0, 3.2, -5.6, "#f0e0c0", 0, brick());
-  box(r, 15.6, 0.5, 1.7, 0, 6.55, -5.6, "#b05a3a", 0, roofHD("#b05a3a"));
+  box(r, 15.6, 0.5, 1.7, 0, 6.55, -5.6, "#a8725a", 0, roofHD("#a8725a"));
   box(r, 15.6, 0.45, 1.7, 0, 0.22, -5.6, "#8a7a66");
   for (let i = 0; i < 5; i++) window_(r, -5.6 + i * 2.8, 4.3, -4.95, 1.7, 1.9, "#ffd9a0");
   for (const x of [-5.6, -2.8, 2.8, 5.6]) window_(r, x, 1.9, -4.95, 1.7, 1.9, "#ffe6bb");
   door(r, 0, -4.95, 0, "#2e6b7a");
   box(r, 3.2, 0.18, 1.6, 0, 2.85, -4.5, "#2e6b7a"); // kanopi
-  sign(r, "KANTOR", "Jasa Kebersihan", 3.4, 0, 5.55, -4.92);
+  sign(r, "KANTOR", "Jasa Kebersihan", 3.4, 0, 5.15, -4.92);
   // pagar + gerbang
   for (let x = -9; x <= 9; x += 0.75) { if (Math.abs(x) < 1.6) continue; cyl(r, 0.035, 0.035, 1.15, x, 0.58, 7.6, "#3a5a6b", 8); }
   const rail = cyl(r, 0.04, 0.04, 18, 0, 1.12, 7.6, "#3a5a6b", 8); rail.rotation.z = Math.PI / 2;
@@ -442,7 +442,7 @@ const setKontrakan = (r: G) => {
   cyl(r, 0.3, 0.36, 0.08, 4.5, 0.04, -2.6, "#3a3a48", 18);
   cyl(r, 0.035, 0.035, 1.25, 4.5, 0.68, -2.6, "#5a5a6a", 10);
   const fan = cyl(r, 0.42, 0.42, 0.1, 4.5, 1.45, -2.6, "#9ac2e8", 24); fan.rotation.x = Math.PI / 2;
-  sph(r, 0.12, 4.5, 1.45, -2.52, "#3a5a8c");
+  sph(r, 0.12, 4.5, 1.45, -2.52, "#5a6f8c");
   for (let i = 0; i < 3; i++) { const bl = box(r, 0.16, 0.62, 0.03, 4.5, 1.45, -2.53, "#cfe3f2"); bl.rotation.z = i * Math.PI * 2 / 3; }
   // meja kecil + gelas penyangga HP video call
   table(r, 1.9, 1.0, 0.2, 0.9, "#8a5f3d", 0.55);
@@ -466,7 +466,7 @@ const setDapur = (r: G) => {
   room(r, "#f2dcae", "#9c7c5c");
   window_(r, -3.2, 2.15, -4.38, 2.8, 1.7, "#a8d4f0");
   window_(r, 3.6, 2.15, -4.38, 2.2, 1.6, "#a8d4f0");
-  door(r, 5.9, -0.8, -Math.PI / 2, "#6b8c4a");
+  door(r, 5.9, -0.8, -Math.PI / 2, "#7a8c62");
   clock(r, 0.6, 2.9, -4.36, 4, 0);
   // kompor + panci + rak piring
   box(r, 1.5, 0.85, 0.8, -4.6, 0.43, -3.85, "#5a6b7a");
@@ -475,13 +475,13 @@ const setDapur = (r: G) => {
   cyl(r, 0.26, 0.26, 0.05, -4.95, 1.27, -3.85, "#9ab4c4", 20);
   cyl(r, 0.22, 0.22, 0.05, -4.2, 0.89, -3.85, "#2a2a34", 20);
   sph(r, 0.2, -4.2, 1.02, -3.85, "#3a3a48", 0.75);
-  shelf(r, 5.55, -2.8, -Math.PI / 2, 1.4, 1.6, "#8a5f3d");
+  
   for (let i = 0; i < 4; i++) cyl(r, 0.19, 0.13, 0.05, -1.2 + i * 0.55, 2.62, -4.25, ["#e8f0f2", "#f2d8a0", "#cfe3dd", "#f2c8c8"][i], 18);
   box(r, 2.6, 0.07, 0.4, -0.35, 2.52, -4.25, "#8a5f3d");
   // meja kayu keluarga
   table(r, 3.6, 1.6, 0, 0.5, "#a8724a", 0.78);
-  chair(r, -2.0, 1.75, Math.PI, "#6b8c4a"); chair(r, 0.8, 1.85, Math.PI, "#b05a3a"); chair(r, 2.2, 1.75, Math.PI, "#3a7a6b");
-  chair(r, -0.7, -0.75, 0, "#7a4a5e"); chair(r, 1.0, -0.75, 0, "#3a5a8c");
+  chair(r, -2.0, 1.75, Math.PI, "#7a8c62"); chair(r, 0.8, 1.85, Math.PI, "#a8725a"); chair(r, 2.2, 1.75, Math.PI, "#5a7a72");
+  chair(r, -0.7, -0.75, 0, "#8a6a72"); chair(r, 1.0, -0.75, 0, "#5a6f8c");
   envelope(r, "Ibu", -0.55, 0.79, 0.35, 0.15, false);
   envelope(r, "Putri", 0.25, 0.79, 0.75, -0.2, false);
   envelope(r, "Bagas", 0.95, 0.79, 0.3, 0.35, false);
@@ -490,7 +490,7 @@ const setDapur = (r: G) => {
   mug(r, 1.65, 0.78, 0.85, "#3a8c5a"); mug(r, -1.7, 0.78, 0.25, "#c0392b");
   cyl(r, 0.34, 0.38, 0.09, 1.55, 0.83, 0.1, "#e8c45a", 20);
   sph(r, 0.17, 1.45, 0.92, 0.05, "#e2703a", 0.75); sph(r, 0.15, 1.68, 0.92, 0.18, "#f2c230", 0.75);
-  lampHang(r, 0, 0.5, 3.7, "#b05a3a");
+  lampHang(r, 0, 0.5, 3.7, "#a8725a");
   plant(r, -5.3, 2.7, 1.1); plant(r, 5.2, 3.0, 0.95);
   addChars(r, [
     { i: 5, x: -0.7, z: -0.95, y: 0, mode: "stand", expr: "smile", facing: 1 },
@@ -514,7 +514,7 @@ const setWarung = (r: G) => {
   for (const sx of [-5.2, 5.2]) cyl(r, 0.09, 0.11, 3.5, sx, 1.75, 2.9, "#7a4f33", 10);
   sign(r, "WARUNG MARNI", "Gula · Kopi · Beras", 2.9, 0.9, 2.78, -4.02);
   window_(r, -3.6, 2.0, -4.02, 1.9, 1.4, "#ffd9a0");
-  door(r, 3.9, -4.05, 0, "#6b8c4a");
+  door(r, 3.9, -4.05, 0, "#7a8c62");
   // rak barang belakang
   shelf(r, -2.2, -3.75, 0, 3.2, 2.3, "#8a5f3d");
   const jarCols = ["#e8c45a", "#c0392b", "#3a8c5a", "#e2703a", "#7ab4d4", "#f2ead8"];
@@ -562,7 +562,7 @@ const setWarung = (r: G) => {
   for (let x = -9; x <= 9; x += 0.55) { if (Math.abs(x) < 2.2) continue; cyl(r, 0.04, 0.045, 1.05, x, 0.53, 7.4, "#c8a85e", 8); }
   const frail = cyl(r, 0.035, 0.035, 18, 0, 0.92, 7.4, "#a8873f", 8); frail.rotation.z = Math.PI / 2;
   plant(r, -4.9, 3.2, 1.15); plant(r, 4.9, 3.4, 1.0);
-  lampHang(r, -2.4, 0.6, 3.75, "#b05a3a");
+  lampHang(r, -2.4, 0.6, 3.75, "#a8725a");
   addChars(r, [
     { i: 0, x: -3.05, z: 0.55, s: 0.78, expr: "worried", facing: 1 },
     { i: 5, x: 2.95, z: 0.15, expr: "stern", facing: -1, pose: "point" },
@@ -606,7 +606,7 @@ const Inner: React.FC<{ idx: number }> = ({ idx }) => {
   }, [camera, scene]);
   const cam = camera as THREE.PerspectiveCamera;
   const wide = idx === 4 || idx === 7;
-  cam.position.set(wide ? 0.9 : 0.4, wide ? 2.4 : 1.8, wide ? 8.2 : 5.0);
+  cam.position.set(wide ? 0.9 : 0.4, wide ? 2.6 : 1.95, wide ? 8.9 : 5.7);
   cam.lookAt(0, wide ? 1.3 : 1.15, -0.6);
   cam.fov = wide ? 44 : 46; cam.updateProjectionMatrix();
   fx.lens.focus = cam.position.distanceTo(new THREE.Vector3(0, 1.2, 0));
