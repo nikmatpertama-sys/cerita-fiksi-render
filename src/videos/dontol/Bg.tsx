@@ -200,7 +200,7 @@ const room = (p: G, wall: string, floor: string, w = 12, d = 9, h = 3.15, tex?: 
   box(p, 0.18, h, d, w / 2, h / 2, 0, wall);
   box(p, w, 0.22, 0.06, 0, 0.11, -d / 2 + 0.12, "#8a7a66");
   box(p, w, 0.16, 0.24, 0, h - 0.08, -d / 2 + 0.1, "#e8dcc2");
-  const ceil = box(p, w, 0.14, d, 0, h + 0.07, 0, "#ffe3b8"); ceil.castShadow = false; // plafon
+  const ceil = box(p, w, 0.14, d, 0, h + 0.07, 0, "#ffd9a0"); ceil.castShadow = false; // plafon
 };
 const shelf = (p: THREE.Object3D, x: number, z: number, ry: number, w = 1.8, h = 2.1, c = "#8a5f3d") => {
   const grp = new THREE.Group(); grp.position.set(x, 0, z); grp.rotation.y = ry; p.add(grp);
@@ -246,7 +246,7 @@ const GAJI = ["Darman 900rb ✓", "Yati 900rb ✓", "Slamet 750rb ✓", "Rina 90
 
 // ---------- 8 lokasi ----------
 const setRapat = (r: G) => {
-  room(r, "#f2dcae", "#a88a70");
+  room(r, "#f2dcae", "#9a8468");
   window_(r, -3.4, 2.1, -4.38, 2.6, 1.7); window_(r, 0.4, 2.1, -4.38, 2.6, 1.7);
   clock(r, 4.6, 2.7, -4.36, 8, 5);
   paper(r, "JADWAL", ["Senin  Rapat", "Selasa Cek daftar", "Rabu   Pantry", "Kamis  Klien bayar", "Jumat  Gaji petugas"], 0.95, 3.75, 1.7, -4.34, -0.06);
@@ -304,7 +304,7 @@ const setPantry = (r: G) => {
   mug(r, 0.05, 1.02, 1.95);
 };
 const setMeja = (r: G) => {
-  room(r, "#f2dcae", "#a88a70");
+  room(r, "#f2dcae", "#9a8468");
   window_(r, -2.6, 2.15, -4.38, 3.4, 1.75, "#a8d4f0");
   clock(r, 3.2, 2.55, -4.36, 3, 0);
   paper(r, "JADWAL GAJI", ["Jumat 15.00 siapkan", "6 amplop petugas", "17.00 ambil + tanda", "tangan daftar gaji"], 0.95, 1.55, 1.9, -4.34, -0.06);
@@ -606,7 +606,7 @@ const Inner: React.FC<{ idx: number }> = ({ idx }) => {
   }, [camera, scene]);
   const cam = camera as THREE.PerspectiveCamera;
   const wide = idx === 4 || idx === 7;
-  cam.position.set(wide ? 0.9 : 0.4, wide ? 2.6 : 1.85, wide ? 8.9 : 5.9);
+  cam.position.set(wide ? 0.9 : 0.4, wide ? 2.6 : 1.85, wide ? 8.9 : 5.3);
   cam.lookAt(0, wide ? 1.45 : 1.12, -0.6);
   cam.fov = 42; cam.updateProjectionMatrix();
   fx.lens.focus = cam.position.distanceTo(new THREE.Vector3(0, 1.2, 0));
