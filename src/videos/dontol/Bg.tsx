@@ -607,8 +607,8 @@ const Inner: React.FC<{ idx: number }> = ({ idx }) => {
   }, [camera, scene]);
   const cam = camera as THREE.PerspectiveCamera;
   const wide = idx === 4 || idx === 7;
-  cam.position.set(wide ? 0.9 : 0.4, wide ? 2.6 : 1.85, wide ? 8.9 : 5.5);
-  cam.lookAt(0, wide ? 1.45 : 1.12, -0.6);
+  cam.position.set(wide ? 1.4 : 1.1, wide ? 2.6 : 1.85, wide ? 8.9 : 5.5);
+  cam.lookAt(-0.2, wide ? 1.45 : 1.12, -0.6);
   cam.fov = 42; cam.updateProjectionMatrix();
   fx.lens.focus = cam.position.distanceTo(new THREE.Vector3(0, 1.2, 0));
   fx.lens.cInf = 5;
