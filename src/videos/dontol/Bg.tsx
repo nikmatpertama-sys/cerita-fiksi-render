@@ -215,7 +215,7 @@ const shelf = (p: THREE.Object3D, x: number, z: number, ry: number, w = 1.8, h =
   blob(p, x, 0, z, w * 1.05, 0.7);
   return grp;
 };
-const lampHang = (p: THREE.Object3D, x: number, z: number, yTop = 3.7, c = "#2e6b7a") => {
+const lampHang = (p: THREE.Object3D, x: number, z: number, yTop = 3.15, c = "#2e6b7a") => {
   cyl(p, 0.015, 0.015, 0.7, x, yTop - 0.35, z, "#2a2438", 6);
   const shade = mesh(p, new THREE.ConeGeometry(0.34, 0.3, 20, 1, true), M(c), x, yTop - 0.82, z);
   shade.material = lam("bgshade" + c, () => ({ color: c, side: THREE.DoubleSide }));
@@ -346,7 +346,7 @@ const setMeja = (r: G) => {
 const setRuangSinta = (r: G) => {
   room(r, "#e8d8e8", "#a89074");
   window_(r, 2.4, 2.15, -4.38, 3.6, 1.8, "#ffc98a");
-  clock(r, -4.4, 2.55, -4.36, 4, 55);
+  clock(r, -5.0, 2.55, -4.36, 4, 55);
   shelf(r, -5.55, -0.8, Math.PI / 2, 2.8, 2.5, "#5e4a7a");
   door(r, 5.9, 1.8, -Math.PI / 2, "#5e4a7a");
   const desk = new THREE.Group(); desk.position.set(0.6, 0, -1.3); r.add(desk);
@@ -383,7 +383,7 @@ const setHalaman = (r: G) => {
   for (const x of [-5.6, -2.8, 2.8, 5.6]) window_(r, x, 1.9, -4.95, 1.7, 1.9, "#ffe6bb");
   door(r, 0, -4.95, 0, "#2e6b7a");
   box(r, 3.2, 0.18, 1.6, 0, 2.85, -4.5, "#2e6b7a"); // kanopi
-  sign(r, "KANTOR", "JASA KEBERSIHAN", 3.4, 0, 5.15, -4.92);
+  sign(r, "KANTOR", "JASA KEBERSIHAN", 3.4, 0, 5.15, -4.78);
   // pagar + gerbang
   for (let x = -9; x <= 9; x += 0.75) { if (Math.abs(x) < 1.6) continue; cyl(r, 0.035, 0.035, 1.15, x, 0.58, 7.6, "#3a5a6b", 8); }
   const rail = cyl(r, 0.04, 0.04, 18, 0, 1.12, 7.6, "#3a5a6b", 8); rail.rotation.z = Math.PI / 2;
