@@ -233,7 +233,7 @@ const addChars = (root: G, specs: CharSpec[]) => {
     const a = new Actor(root);
     a.r = pool.req(`bg${sp.i}|${sp.mode}|${sp.expr}|${sp.facing}|${sp.pose}`, 720, 1200, 1.2,
       (pen: Pen) => bodyFront(pen, c.o, { mode: sp.mode ?? "stand", expr: sp.expr ?? "neutral", facing: sp.facing ?? 0, pose: sp.pose, seed: c.seed }));
-    const s = sp.s ?? 1.18;
+    const s = sp.s ?? 1.3;
     a.mesh.position.set(sp.x, sp.y ?? 0, sp.z);
     a.mesh.scale.set(sp.mirror ? -s : s, s, s);
     a.mesh.visible = true;
