@@ -36,7 +36,7 @@ const sph = (p: THREE.Object3D, r: number, x: number, y: number, z: number, c: s
 };
 const blob = (p: THREE.Object3D, x: number, y: number, z: number, w: number, d = w * 0.55) => {
   const m = new THREE.Mesh(new THREE.CircleGeometry(0.5, 24),
-    new THREE.MeshBasicMaterial({ color: "#4a4038", transparent: true, opacity: 0.3, depthWrite: false }));
+    new THREE.MeshBasicMaterial({ color: "#33291f", transparent: true, opacity: 0.55, depthWrite: false }));
   m.rotation.x = -Math.PI / 2; m.position.set(x, y + 0.012, z); m.scale.set(w, d, 1); m.layers.set(NOINK); p.add(m);
 };
 const textTex = (title: string, lines: string[], bg = "#fdfaf0", fg = "#2a2438", accent = "#b03a2e") => {
@@ -66,7 +66,7 @@ const sign = (p: THREE.Object3D, title: string, sub: string, w: number, x: numbe
   g.fillStyle = "#fdfaf0"; g.fillRect(0, 0, 1024, 348);
   g.strokeStyle = "#b03a2e"; g.lineWidth = 14; g.strokeRect(16, 16, 992, 316);
   g.fillStyle = "#b03a2e"; g.font = "700 120px sans-serif"; g.textAlign = "center"; g.fillText(title, 512, 150);
-  g.fillStyle = "#2a2438"; g.font = "700 72px sans-serif"; g.fillText(sub, 512, 268);
+  g.fillStyle = "#2a2438"; g.font = `700 ${sub.length > 14 ? 58 : 72}px sans-serif`; g.fillText(sub, 512, 268);
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   const face = new THREE.Mesh(new THREE.PlaneGeometry(w, w * 0.34), new THREE.MeshBasicMaterial({ map: t }));
   face.position.z = 0.025; face.layers.set(NOINK); grp.add(face);
@@ -236,7 +236,7 @@ const addChars = (root: G, specs: CharSpec[]) => {
     a.mesh.position.set(sp.x, sp.y ?? 0, sp.z);
     a.mesh.scale.set(sp.mirror ? -s : s, s, s);
     a.mesh.visible = true;
-    blob(root, sp.x, sp.y ?? 0, sp.z, 0.75 * s / 0.82);
+    blob(root, sp.x, sp.y ?? 0, sp.z + 0.05, 1.05 * s / 0.82);
     return a;
   });
   pool.flush();
@@ -607,7 +607,7 @@ const Inner: React.FC<{ idx: number }> = ({ idx }) => {
   const cam = camera as THREE.PerspectiveCamera;
   const wide = idx === 4 || idx === 7;
   cam.position.set(wide ? 0.9 : 0.4, wide ? 2.6 : 1.95, wide ? 8.9 : 5.7);
-  cam.lookAt(0, wide ? 1.3 : 1.15, -0.6);
+  cam.lookAt(0, wide ? 1.45 : 1.3, -0.6);
   cam.fov = wide ? 44 : 46; cam.updateProjectionMatrix();
   fx.lens.focus = cam.position.distanceTo(new THREE.Vector3(0, 1.2, 0));
   fx.lens.cInf = 7;
