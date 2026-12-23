@@ -296,7 +296,7 @@ const setPantry = (r: G) => {
   mug(r, 0.15, 0.78, 0.15); mug(r, -0.2, 0.78, 0.85, "#2e6b9a");
   cyl(r, 0.3, 0.34, 0.08, -1.9, 0.82, 0.2, "#e8c45a", 20); // piring
   sph(r, 0.16, -1.9, 0.9, 0.2, "#e2703a", 0.7);
-  lampHang(r, -0.6, 0.4); lampHang(r, 3.2, -1.6, 3.7, "#a8725a");
+  lampHang(r, -1.9, 0.4); lampHang(r, 3.2, -1.6, 3.7, "#a8725a");
   plant(r, 5.2, -3.5, 1.2); plant(r, -5.3, 2.8, 0.95);
   addChars(r, [
     { i: 0, x: -1.5, z: 1.25, y: 0, mode: "stand", expr: "shock", facing: 1 },
@@ -337,7 +337,7 @@ const setMeja = (r: G) => {
   const hs = box(r, 0.44, 0.07, 0.12, -2.0, 1.0, -0.35, "#3a3a48"); hs.rotation.z = 0.06;
   box(r, 0.55, 0.05, 0.42, 0.35, 0.83, -0.45, "#2e6b9a", -0.25); // buku harian
   mug(r, -2.15, 0.81, 0.45, "#3a8c5a");
-  lampHang(r, -0.4, 0.2); lampHang(r, 3.4, -1.8, 3.7, "#a8725a");
+  lampHang(r, -1.9, 0.2); lampHang(r, 3.4, -1.8, 3.7, "#a8725a");
   plant(r, -5.2, 3.0, 1.1); plant(r, 5.35, -3.7, 1.1);
   addChars(r, [
     { i: 0, x: -0.4, z: 1.35, y: 0, mode: "stand", expr: "worried", facing: 1 },
@@ -491,7 +491,7 @@ const setDapur = (r: G) => {
   mug(r, 1.65, 0.78, 0.85, "#3a8c5a"); mug(r, -1.7, 0.78, 0.25, "#c0392b");
   cyl(r, 0.34, 0.38, 0.09, 1.55, 0.83, 0.1, "#e8c45a", 20);
   sph(r, 0.17, 1.45, 0.92, 0.05, "#e2703a", 0.75); sph(r, 0.15, 1.68, 0.92, 0.18, "#f2c230", 0.75);
-  lampHang(r, 0, 0.5, 3.7, "#a8725a");
+  lampHang(r, -1.8, 0.5, 3.15, "#a8725a");
   plant(r, -5.3, 2.7, 1.1); plant(r, 5.2, 3.0, 0.95);
   addChars(r, [
     { i: 5, x: -0.7, z: -0.95, y: 0, mode: "stand", expr: "smile", facing: 1 },
