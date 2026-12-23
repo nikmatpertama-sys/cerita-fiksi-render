@@ -222,6 +222,7 @@ const lampHang = (p: THREE.Object3D, x: number, z: number, yTop = 3.15, c = "#2e
   const bulb = sph(p, 0.09, x, yTop - 0.95, z, "#ffe9b0");
   bulb.material = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.8, 1.1) });
   bulb.layers.set(NOINK);
+  const pt = new THREE.PointLight("#ffd9a0", 14, 9, 1.8); pt.position.set(x, yTop - 1.0, z); p.add(pt);
 };
 
 type CharSpec = { i: number; x: number; z: number; y?: number; s?: number; mode?: "stand" | "sit"; expr?: Expr; facing?: -1 | 0 | 1; pose?: "point" | "dekap" | "open"; mirror?: boolean };
