@@ -222,7 +222,7 @@ const lampHang = (p: THREE.Object3D, x: number, z: number, yTop = 3.15, c = "#2e
   const bulb = sph(p, 0.09, x, yTop - 0.95, z, "#ffe9b0");
   bulb.material = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.8, 1.1) });
   bulb.layers.set(NOINK);
-  const pt = new THREE.PointLight("#ffd9a0", 14, 9, 1.8); pt.position.set(x, yTop - 1.0, z); p.add(pt);
+  const pt = new THREE.PointLight("#ffd9a0", 32, 10, 1.6); pt.position.set(x, yTop - 1.0, z); p.add(pt);
 };
 
 type CharSpec = { i: number; x: number; z: number; y?: number; s?: number; mode?: "stand" | "sit"; expr?: Expr; facing?: -1 | 0 | 1; pose?: "point" | "dekap" | "open"; mirror?: boolean };
@@ -583,7 +583,7 @@ const Inner: React.FC<{ idx: number }> = ({ idx }) => {
     scene.background = new THREE.Color(night ? "#1e2a4a" : golden ? "#f7c98a" : "#b8d0ec");
     scene.fog = new THREE.Fog(night ? "#1e2a4a" : golden ? "#f2c49a" : "#b8d0ec", 26, 90);
     const hemi = new THREE.HemisphereLight(night ? "#8aa4d4" : "#cfe6ff", night ? "#3a3560" : "#9a8468", night ? 0.85 : 1.45);
-    const sun = new THREE.DirectionalLight(golden ? "#ffb36b" : night ? "#ffd9a0" : "#fff0d6", night ? 1.6 : golden ? 2.9 : 2.2);
+    const sun = new THREE.DirectionalLight(golden ? "#ffb36b" : night ? "#ffd9a0" : "#fff0d6", night ? 1.6 : golden ? 3.6 : 2.2);
     sun.position.set(golden ? -9 : 7, night ? 8 : 10, 7);
     sun.castShadow = true;
     sun.shadow.mapSize.set(4096, 4096);
