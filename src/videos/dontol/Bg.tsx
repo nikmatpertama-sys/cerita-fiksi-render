@@ -60,7 +60,7 @@ const paper = (p: THREE.Object3D, title: string, lines: string[], w: number, x: 
 };
 const sign = (p: THREE.Object3D, title: string, sub: string, w: number, x: number, y: number, z: number) => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); p.add(grp);
-  box(grp, w, w * 0.34, 0.07, 0, 0, -0.02, "#fdfaf0");
+  box(grp, w * 0.98, w * 0.33, 0.05, 0, 0, -0.03, "#fdfaf0");
   const cv = document.createElement("canvas"); cv.width = 1024; cv.height = 348;
   const g = cv.getContext("2d")!;
   g.fillStyle = "#fdfaf0"; g.fillRect(0, 0, 1024, 348);
@@ -306,7 +306,7 @@ const setPantry = (r: G) => {
 const setMeja = (r: G) => {
   room(r, "#f2dcae", "#a88a70");
   window_(r, -2.6, 2.15, -4.38, 3.4, 1.75, "#a8d4f0");
-  clock(r, 3.2, 2.85, -4.36, 3, 0);
+  clock(r, 3.2, 2.55, -4.36, 3, 0);
   paper(r, "JADWAL GAJI", ["Jumat 15.00 siapkan", "6 amplop petugas", "17.00 ambil + tanda", "tangan daftar gaji"], 0.95, 1.55, 1.9, -4.34, -0.06);
   door(r, 5.9, 0.8, -Math.PI / 2);
   shelf(r, -5.55, -1.2, Math.PI / 2, 2.6, 2.4, "#6b7a8c");
@@ -346,7 +346,7 @@ const setMeja = (r: G) => {
 const setRuangSinta = (r: G) => {
   room(r, "#e8d8e8", "#a89074");
   window_(r, 2.4, 2.15, -4.38, 3.6, 1.8, "#ffc98a");
-  clock(r, -4.4, 2.85, -4.36, 4, 55);
+  clock(r, -4.4, 2.55, -4.36, 4, 55);
   shelf(r, -5.55, -0.8, Math.PI / 2, 2.8, 2.5, "#5e4a7a");
   door(r, 5.9, 1.8, -Math.PI / 2, "#5e4a7a");
   const desk = new THREE.Group(); desk.position.set(0.6, 0, -1.3); r.add(desk);
@@ -467,7 +467,7 @@ const setDapur = (r: G) => {
   window_(r, -3.2, 2.15, -4.38, 2.8, 1.7, "#a8d4f0");
   window_(r, 3.6, 2.15, -4.38, 2.2, 1.6, "#a8d4f0");
   door(r, 5.9, -0.8, -Math.PI / 2, "#7a8c62");
-  clock(r, 0.6, 2.9, -4.36, 4, 0);
+  clock(r, 0.6, 2.55, -4.36, 4, 0);
   // kompor + panci + rak piring
   box(r, 1.5, 0.85, 0.8, -4.6, 0.43, -3.85, "#5a6b7a");
   cyl(r, 0.3, 0.3, 0.05, -4.95, 0.89, -3.85, "#2a2a34", 20);
