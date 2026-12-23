@@ -360,7 +360,7 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
   mouth(p, expr === "neutral" ? (["dash", "smirk", "smile"] as MouthK[])[Math.floor(rnd(seed, 36) * 3)] : F.mouth, mx, my, u, 0.9 + 0.5 * rnd(seed, 35));
   if (expr === "sad" || expr === "angry") for (const side of [-1, 1]) {
     const x = fx + side * ex, by2 = ey - 15 * u;
-    if (expr === "sad") taper(p, [x - side * 10 * u, by2 - 8 * u], [x + side * 10 * u, by2 + 6 * u], 7 * u, 3 * u);
+    if (expr === "sad") taper(p, [x - side * 11 * u, by2 - 13 * u], [x + side * 11 * u, by2 + 9 * u], 8 * u, 3 * u);
     else taper(p, [x - side * 10 * u, by2 + 9 * u], [x + side * 10 * u, by2 - 7 * u], 7 * u, 3 * u);
   }
   if (moustache) for (const s of [-1, 1])
@@ -658,7 +658,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   }
   // in front of the body: hands holding props
   for (const a of arms) if (a.front) {
-    drawArm(a); if (opts.pose === "open") { p.ell(a.pts[2][0], a.pts[2][1], 8 * u, 10 * u, skin, 2.4 * u); for (const dx of [-6,-2,2,6]) p.stroke([[a.pts[2][0]+dx*u, a.pts[2][1]-8*u],[a.pts[2][0]+dx*1.4*u, a.pts[2][1]-17*u]], 2.6*u); } else if (opts.pose) p.dot(a.pts[2][0], a.pts[2][1], 7 * u);
+    drawArm(a); if (opts.pose === "open") { p.ell(a.pts[2][0], a.pts[2][1], 13 * u, 16 * u, skin, 2.6 * u); for (const dx of [-9,-3,3,9]) p.stroke([[a.pts[2][0]+dx*u, a.pts[2][1]-13*u],[a.pts[2][0]+dx*1.5*u, a.pts[2][1]-27*u]], 3.4*u); } else if (opts.pose) p.dot(a.pts[2][0], a.pts[2][1], 7 * u);
     const [hx, hy] = a.pts[2];
     if (prop === "icecream") {
       p.poly([[hx - 8 * u, hy - 12 * u], [hx + 8 * u, hy - 12 * u], [hx, hy + 7 * u]], "#e0a35a", 1.8 * u);
