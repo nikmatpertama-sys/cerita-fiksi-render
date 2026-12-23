@@ -246,7 +246,7 @@ const GAJI = ["Darman 900rb ✓", "Yati 900rb ✓", "Slamet 750rb ✓", "Rina 90
 
 // ---------- 8 lokasi ----------
 const setRapat = (r: G) => {
-  room(r, "#f0e4c8", "#b9906a");
+  room(r, "#f2dcae", "#a88a70");
   window_(r, -3.4, 2.1, -4.38, 2.6, 1.7); window_(r, 0.4, 2.1, -4.38, 2.6, 1.7);
   clock(r, 4.6, 2.7, -4.36, 8, 5);
   paper(r, "JADWAL", ["Senin  Rapat", "Selasa Cek daftar", "Rabu   Pantry", "Kamis  Klien bayar", "Jumat  Gaji petugas"], 0.95, 3.75, 1.7, -4.34, -0.06);
@@ -304,10 +304,10 @@ const setPantry = (r: G) => {
   mug(r, 0.05, 1.02, 1.95);
 };
 const setMeja = (r: G) => {
-  room(r, "#f0e0c0", "#b9906a");
+  room(r, "#f2dcae", "#a88a70");
   window_(r, -2.6, 2.15, -4.38, 3.4, 1.75, "#a8d4f0");
   clock(r, 3.2, 2.85, -4.36, 3, 0);
-  paper(r, "JADWAL GAJI", ["Jumat 15.00 siapkan", "6 amplop petugas", "17.00 ambil + tanda", "tangan daftar gaji"], 0.95, 3.85, 1.85, -4.34, -0.06);
+  paper(r, "JADWAL GAJI", ["Jumat 15.00 siapkan", "6 amplop petugas", "17.00 ambil + tanda", "tangan daftar gaji"], 0.95, 4.95, 2.05, -4.34, -0.06);
   door(r, 5.9, 0.8, -Math.PI / 2);
   shelf(r, -5.55, -1.2, Math.PI / 2, 2.6, 2.4, "#6b7a8c");
   shelf(r, 5.55, -2.6, -Math.PI / 2, 2.0, 2.2, "#8a5f3d");
@@ -337,14 +337,14 @@ const setMeja = (r: G) => {
   box(r, 0.55, 0.05, 0.42, 0.35, 0.83, -0.45, "#2e6b9a", -0.25); // buku harian
   mug(r, -2.15, 0.81, 0.45, "#3a8c5a");
   lampHang(r, -0.4, 0.2); lampHang(r, 3.4, -1.8, 3.7, "#b05a3a");
-  plant(r, -5.2, 3.0, 1.1); plant(r, 4.9, -3.7, 1.25);
+  plant(r, -5.2, 3.0, 1.1); plant(r, 5.35, -3.7, 1.1);
   addChars(r, [
     { i: 0, x: -0.4, z: 1.35, y: 0, mode: "stand", expr: "worried", facing: 1 },
     { i: 2, x: 2.75, z: -0.5, expr: "neutral", facing: -1, pose: "open" },
   ]);
 };
 const setRuangSinta = (r: G) => {
-  room(r, "#e8d8e8", "#b89a7a");
+  room(r, "#e8d8e8", "#a89074");
   window_(r, 2.4, 2.15, -4.38, 3.6, 1.8, "#ffc98a");
   clock(r, -4.4, 2.85, -4.36, 4, 55);
   shelf(r, -5.55, -0.8, Math.PI / 2, 2.8, 2.5, "#5e4a7a");
@@ -463,7 +463,7 @@ const setKontrakan = (r: G) => {
   ]);
 };
 const setDapur = (r: G) => {
-  room(r, "#f2e2c0", "#a87e58");
+  room(r, "#f2dcae", "#9c7c5c");
   window_(r, -3.2, 2.15, -4.38, 2.8, 1.7, "#a8d4f0");
   window_(r, 3.6, 2.15, -4.38, 2.2, 1.6, "#a8d4f0");
   door(r, 5.9, -0.8, -Math.PI / 2, "#6b8c4a");
@@ -508,7 +508,7 @@ const setWarung = (r: G) => {
   box(r, 0.25, 3.4, 7, -5.5, 1.7, -0.8, "#ecd8ae", 0, planksHD());
   box(r, 0.25, 3.4, 7, 5.5, 1.7, -0.8, "#ecd8ae", 0, planksHD());
   // atap seng miring + tiang
-  const roof = box(r, 12.4, 0.14, 8.6, 0, 3.55, -0.6, "#a85a4a", 0, roofHD("#a85a4a", true));
+  const roof = box(r, 12.4, 0.14, 7.6, 0, 3.8, -1.1, "#a85a4a", 0, roofHD("#a85a4a", true));
   roof.rotation.x = 0.1;
   for (const px of [-5.4, 5.4]) { cyl(r, 0.09, 0.11, 3.3, px, 1.65, 2.9, "#7a5a40", 10); blob(r, px, 0, 2.9, 0.5); }
   for (const sx of [-5.2, 5.2]) cyl(r, 0.09, 0.11, 3.5, sx, 1.75, 2.9, "#7a4f33", 10);
@@ -581,7 +581,7 @@ const Inner: React.FC<{ idx: number }> = ({ idx }) => {
     const golden = GOLDEN.has(idx), night = NIGHT.has(idx);
     scene.background = new THREE.Color(night ? "#1e2a4a" : golden ? "#f7c98a" : "#b8d0ec");
     scene.fog = new THREE.Fog(night ? "#1e2a4a" : golden ? "#f2c49a" : "#b8d0ec", 26, 90);
-    const hemi = new THREE.HemisphereLight(night ? "#8aa4d4" : "#cfe6ff", night ? "#3a3560" : "#6c5c8c", night ? 0.85 : 1.15);
+    const hemi = new THREE.HemisphereLight(night ? "#8aa4d4" : "#cfe6ff", night ? "#3a3560" : "#9a8468", night ? 0.85 : 1.15);
     const sun = new THREE.DirectionalLight(golden ? "#ffb36b" : night ? "#ffd9a0" : "#fff0d6", night ? 1.6 : golden ? 3.3 : 2.7);
     sun.position.set(golden ? -9 : 7, night ? 8 : 10, 7);
     sun.castShadow = true;
@@ -606,7 +606,7 @@ const Inner: React.FC<{ idx: number }> = ({ idx }) => {
   }, [camera, scene]);
   const cam = camera as THREE.PerspectiveCamera;
   const wide = idx === 4 || idx === 7;
-  cam.position.set(wide ? 0.9 : 0.4, wide ? 2.5 : 1.85, wide ? 8.8 : 5.5);
+  cam.position.set(wide ? 0.9 : 0.4, wide ? 2.4 : 1.8, wide ? 8.2 : 5.0);
   cam.lookAt(0, wide ? 1.3 : 1.15, -0.6);
   cam.fov = wide ? 44 : 46; cam.updateProjectionMatrix();
   fx.lens.focus = cam.position.distanceTo(new THREE.Vector3(0, 1.2, 0));
