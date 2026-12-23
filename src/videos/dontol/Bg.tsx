@@ -600,7 +600,7 @@ const Inner: React.FC<{ idx: number }> = ({ idx }) => {
     mip.setSize = (w: number, h: number) => setSize(Math.round((720 * w) / Math.max(h, 1)), 720);
     return {
       ink: new InkPass(scene, camera as THREE.PerspectiveCamera),
-      lens: new LensBlur({ maxCoC: 24, nearScale: 1.2 }),
+      lens: new LensBlur({ maxCoC: 38, nearScale: 1.6 }),
       bloom, tone: new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL }),
       grade: new GradeEffect(GRADES.day, GRADE_STRENGTH.day),
     };
