@@ -360,8 +360,8 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
   mouth(p, expr === "neutral" ? (["dash", "smirk", "smile"] as MouthK[])[Math.floor(rnd(seed, 36) * 3)] : F.mouth, mx, my, u, 0.9 + 0.5 * rnd(seed, 35));
   if (expr === "sad" || expr === "angry") for (const side of [-1, 1]) {
     const x = fx + side * ex, by2 = ey - 15 * u;
-    if (expr === "sad") taper(p, [x - side * 10 * u, by2 + 7 * u], [x + side * 10 * u, by2 - 5 * u], 7 * u, 3 * u);
-    else taper(p, [x - side * 10 * u, by2 - 6 * u], [x + side * 10 * u, by2 + 8 * u], 7 * u, 3 * u);
+    if (expr === "sad") taper(p, [x - side * 10 * u, by2 - 8 * u], [x + side * 10 * u, by2 + 6 * u], 7 * u, 3 * u);
+    else taper(p, [x - side * 10 * u, by2 + 9 * u], [x + side * 10 * u, by2 - 7 * u], 7 * u, 3 * u);
   }
   if (moustache) for (const s of [-1, 1])
     taper(p, [mx + s * 1.5 * u, cy + 12.5 * u], [mx + s * (stout ? 19 : 15) * u, cy + (stout ? 10.5 : 15) * u], stout ? 5.5 * u : 4.5 * u, 1.6 * u, moustache);
@@ -558,7 +558,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const A = tilt + sway;
   p.rot = A ? [rad(A), 300, hipY] : null;
   const dress = !!o.dress && mode !== "sit" && mode !== "fall";
-  const T: Blob = { a: ((Bd.tw / 2) * W) / 1.06, b: 0.5 * (torsoBot - (chin - 0.25 * HH)), nTop: 2.2, nBot: 2.6, egg: o.build === "stout" ? 0.17 : 0.12,
+  const T: Blob = { a: ((Bd.tw / 2) * W) / 1.06 * (0.88 + 0.28 * rnd(seed, 45)), b: 0.5 * (torsoBot - (chin - 0.25 * HH)), nTop: 2.2, nBot: 2.6, egg: o.build === "stout" ? 0.17 : 0.12,
     asym: 0.04 * facing, rot: 0, noise: 0.006, seed: seed + 7 };
   const tcx = 300 + 3 * u * facing, tcy = torsoBot - T.b, tp = blobPts(tcx, tcy, T);
   const sh = (side: number): P2 => [tcx + side * 0.85 * T.a, chin + 0.12 * HH];
