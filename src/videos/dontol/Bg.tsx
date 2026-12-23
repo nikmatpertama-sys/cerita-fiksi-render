@@ -467,7 +467,7 @@ const setDapur = (r: G) => {
   window_(r, -3.2, 2.15, -4.38, 2.8, 1.7, "#a8d4f0");
   window_(r, 3.6, 2.15, -4.38, 2.2, 1.6, "#a8d4f0");
   door(r, 5.9, -0.8, -Math.PI / 2, "#7a8c62");
-  clock(r, 0.6, 2.55, -4.36, 4, 0);
+  clock(r, 1.9, 2.55, -4.36, 4, 0);
   // kompor + panci + rak piring
   box(r, 1.5, 0.85, 0.8, -4.6, 0.43, -3.85, "#5a6b7a");
   cyl(r, 0.3, 0.3, 0.05, -4.95, 0.89, -3.85, "#2a2a34", 20);
@@ -607,7 +607,7 @@ const Inner: React.FC<{ idx: number }> = ({ idx }) => {
   const cam = camera as THREE.PerspectiveCamera;
   const wide = idx === 4 || idx === 7;
   cam.position.set(wide ? 0.9 : 0.4, wide ? 2.6 : 1.85, wide ? 8.9 : 5.9);
-  cam.lookAt(0, wide ? 1.45 : 1.3, -0.6);
+  cam.lookAt(0, wide ? 1.45 : 1.12, -0.6);
   cam.fov = 42; cam.updateProjectionMatrix();
   fx.lens.focus = cam.position.distanceTo(new THREE.Vector3(0, 1.2, 0));
   fx.lens.cInf = 5;
