@@ -200,7 +200,7 @@ const room = (p: G, wall: string, floor: string, w = 12, d = 9, h = 3.7, tex?: T
   box(p, 0.18, h, d, w / 2, h / 2, 0, wall);
   box(p, w, 0.22, 0.06, 0, 0.11, -d / 2 + 0.12, "#8a7a66");
   box(p, w, 0.16, 0.24, 0, h - 0.08, -d / 2 + 0.1, "#e8dcc2");
-  const ceil = box(p, w, 0.14, d, 0, h + 0.07, 0, "#f4ead6"); ceil.castShadow = false; // plafon
+  const ceil = box(p, w, 0.14, d, 0, h + 0.07, 0, "#ffe3b8"); ceil.castShadow = false; // plafon
 };
 const shelf = (p: THREE.Object3D, x: number, z: number, ry: number, w = 1.8, h = 2.1, c = "#8a5f3d") => {
   const grp = new THREE.Group(); grp.position.set(x, 0, z); grp.rotation.y = ry; p.add(grp);
@@ -581,8 +581,8 @@ const Inner: React.FC<{ idx: number }> = ({ idx }) => {
     const golden = GOLDEN.has(idx), night = NIGHT.has(idx);
     scene.background = new THREE.Color(night ? "#1e2a4a" : golden ? "#f7c98a" : "#b8d0ec");
     scene.fog = new THREE.Fog(night ? "#1e2a4a" : golden ? "#f2c49a" : "#b8d0ec", 26, 90);
-    const hemi = new THREE.HemisphereLight(night ? "#8aa4d4" : "#cfe6ff", night ? "#3a3560" : "#9a8468", night ? 0.85 : 1.15);
-    const sun = new THREE.DirectionalLight(golden ? "#ffb36b" : night ? "#ffd9a0" : "#fff0d6", night ? 1.6 : golden ? 3.3 : 2.7);
+    const hemi = new THREE.HemisphereLight(night ? "#8aa4d4" : "#cfe6ff", night ? "#3a3560" : "#9a8468", night ? 0.85 : 1.45);
+    const sun = new THREE.DirectionalLight(golden ? "#ffb36b" : night ? "#ffd9a0" : "#fff0d6", night ? 1.6 : golden ? 2.9 : 2.2);
     sun.position.set(golden ? -9 : 7, night ? 8 : 10, 7);
     sun.castShadow = true;
     sun.shadow.mapSize.set(4096, 4096);
@@ -610,7 +610,7 @@ const Inner: React.FC<{ idx: number }> = ({ idx }) => {
   cam.lookAt(0, wide ? 1.45 : 1.3, -0.6);
   cam.fov = wide ? 44 : 46; cam.updateProjectionMatrix();
   fx.lens.focus = cam.position.distanceTo(new THREE.Vector3(0, 1.2, 0));
-  fx.lens.cInf = 7;
+  fx.lens.cInf = 5;
   gradeFor(fx.grade, GOLDEN.has(idx) ? "golden" : "day");
   noInkFallback(root);
   return (
