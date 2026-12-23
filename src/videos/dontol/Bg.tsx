@@ -583,7 +583,7 @@ const Inner: React.FC<{ idx: number }> = ({ idx }) => {
     scene.background = new THREE.Color(night ? "#1e2a4a" : golden ? "#f7c98a" : "#b8d0ec");
     scene.fog = new THREE.Fog(night ? "#1e2a4a" : golden ? "#f2c49a" : "#b8d0ec", 26, 90);
     const hemi = new THREE.HemisphereLight(night ? "#8aa4d4" : "#cfe6ff", night ? "#3a3560" : "#9a8468", night ? 0.85 : 1.45);
-    const sun = new THREE.DirectionalLight(golden ? "#ffb36b" : night ? "#ffd9a0" : "#fff0d6", night ? 1.6 : golden ? 3.2 : 1.8);
+    const sun = new THREE.DirectionalLight(golden ? "#ff9a3d" : night ? "#ffd9a0" : "#fff0d6", night ? 1.6 : golden ? 3.2 : 1.8);
     sun.position.set(golden ? -9 : 7, night ? 8 : 10, 7);
     sun.castShadow = true;
     sun.shadow.mapSize.set(4096, 4096);
@@ -595,7 +595,7 @@ const Inner: React.FC<{ idx: number }> = ({ idx }) => {
     return r;
   }, [idx, scene]);
   const fx = useMemo(() => {
-    const bloom = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.5, luminanceThreshold: 1.0, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 });
+    const bloom = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.85, luminanceThreshold: 0.85, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 });
     const mip = bloom.mipmapBlurPass; const setSize = mip.setSize.bind(mip);
     mip.setSize = (w: number, h: number) => setSize(Math.round((720 * w) / Math.max(h, 1)), 720);
     return {
