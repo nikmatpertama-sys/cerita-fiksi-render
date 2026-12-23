@@ -69,7 +69,7 @@ const sign = (p: THREE.Object3D, title: string, sub: string, w: number, x: numbe
   g.fillStyle = "#2a2438"; g.font = `700 ${sub.length > 14 ? 58 : 72}px sans-serif`; g.fillText(sub, 512, 268);
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   const face = new THREE.Mesh(new THREE.PlaneGeometry(w, w * 0.34), new THREE.MeshBasicMaterial({ map: t }));
-  face.position.z = 0.025; face.layers.set(NOINK); grp.add(face);
+  face.position.z = 0.045; face.layers.set(NOINK); grp.add(face);
   return grp;
 };
 const envelope = (p: THREE.Object3D, name: string, x: number, y: number, z: number, ry = 0, sealed = true) => {
@@ -193,7 +193,7 @@ const door = (p: THREE.Object3D, x: number, z: number, ry: number, c = "#7a4f33"
   sph(grp, 0.05, 0.36, 1.05, 0.12, "#e8c45a");
   return grp;
 };
-const room = (p: G, wall: string, floor: string, w = 12, d = 9, h = 3.7, tex?: THREE.Texture) => {
+const room = (p: G, wall: string, floor: string, w = 12, d = 9, h = 3.15, tex?: THREE.Texture) => {
   const fl = box(p, w, 0.12, d, 0, -0.06, 0, floor, 0, tex ?? planksHD()); fl.castShadow = false;
   box(p, w, h, 0.18, 0, h / 2, -d / 2, wall);
   box(p, 0.18, h, d, -w / 2, h / 2, 0, wall);
@@ -606,7 +606,7 @@ const Inner: React.FC<{ idx: number }> = ({ idx }) => {
   }, [camera, scene]);
   const cam = camera as THREE.PerspectiveCamera;
   const wide = idx === 4 || idx === 7;
-  cam.position.set(wide ? 0.9 : 0.4, wide ? 2.6 : 1.95, wide ? 8.9 : 5.7);
+  cam.position.set(wide ? 0.9 : 0.4, wide ? 2.6 : 1.75, wide ? 8.9 : 5.5);
   cam.lookAt(0, wide ? 1.45 : 1.3, -0.6);
   cam.fov = wide ? 44 : 46; cam.updateProjectionMatrix();
   fx.lens.focus = cam.position.distanceTo(new THREE.Vector3(0, 1.2, 0));
