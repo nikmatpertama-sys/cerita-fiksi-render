@@ -19,13 +19,16 @@ FRAME="${FRAMES[$JOB]//[[:space:]]/}"
 
 mkdir -p out/.tmp
 export TMPDIR="$PWD/out/.tmp" LEMO_ANGLE=gl
+# Remotion bundled headless shell fails WebGL context; use Playwright shell when present
+BROWSER_EXECUTABLE="${BROWSER_EXECUTABLE:-$(ls "$HOME"/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell 2>/dev/null | head -1)}"
+BROWSER_FLAG=(); [ -n "$BROWSER_EXECUTABLE" ] && BROWSER_FLAG=(--browser-executable="$BROWSER_EXECUTABLE")
 OUT="out/still-$(printf '%06d' "$FRAME").png"
 
 for try in 1 2 3; do
   echo "still frame $FRAME try $try"
   xvfb-run -a npx remotion still src/index.ts "$COMPOSITION" "$OUT" \
     --frame="$FRAME" --concurrency 1 \
-    --chromium-flags='{"disable-dev-shm-usage":true}' || true
+    "${BROWSER_FLAG[@]}" --chromium-flags='{"disable-dev-shm-usage":true}' || true
   [ -s "$OUT" ] && { echo "still ok: $OUT"; exit 0; }
 done
 

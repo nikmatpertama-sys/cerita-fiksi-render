@@ -28,6 +28,9 @@ WANT=$((END - START + 1))
 
 mkdir -p out/.tmp
 export TMPDIR="$PWD/out/.tmp" LEMO_ANGLE=gl
+# Remotion bundled headless shell fails WebGL context; use Playwright shell when present
+BROWSER_EXECUTABLE="${BROWSER_EXECUTABLE:-$(ls "$HOME"/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell 2>/dev/null | head -1)}"
+BROWSER_FLAG=(); [ -n "$BROWSER_EXECUTABLE" ] && BROWSER_FLAG=(--browser-executable="$BROWSER_EXECUTABLE")
 OUT="$(printf 'out/%s-%02d.mp4' "$PREFIX" "$JOB")"
 
 count_frames() {
@@ -39,7 +42,7 @@ for try in 1 2 3; do
   echo "$PREFIX job $JOB frames $START-$END (want $WANT) try $try"
   xvfb-run -a npx remotion render src/index.ts "$COMPOSITION" "$OUT" \
     --codec h264 --crf 16 --frames="$START-$END" --concurrency 1 \
-    --chromium-flags='{"disable-dev-shm-usage":true}' || true
+    "${BROWSER_FLAG[@]}" --chromium-flags='{"disable-dev-shm-usage":true}' || true
   GOT="$(count_frames "$OUT")"
   echo "$PREFIX job $JOB rendered frames=$GOT want=$WANT"
   [ "$GOT" = "$WANT" ] && exit 0

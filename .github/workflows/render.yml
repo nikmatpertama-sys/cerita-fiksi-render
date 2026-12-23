@@ -84,6 +84,9 @@ jobs:
 
       - run: npm ci
 
+      - name: Install Playwright headless shell (Remotion bundled shell fails WebGL)
+        run: npx -y playwright install chromium-headless-shell
+
       - name: Decode binary assets (if packed as .b64)
         run: bash scripts/decode-assets.sh "$EPISODE"
 
