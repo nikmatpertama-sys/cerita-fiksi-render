@@ -66,7 +66,7 @@ const sign = (p: THREE.Object3D, title: string, sub: string, w: number, x: numbe
   g.fillStyle = "#fdfaf0"; g.fillRect(0, 0, 1024, 348);
   g.strokeStyle = "#b03a2e"; g.lineWidth = 14; g.strokeRect(16, 16, 992, 316);
   g.fillStyle = "#b03a2e"; g.font = "700 120px sans-serif"; g.textAlign = "center"; g.fillText(title, 512, 150);
-  g.fillStyle = "#2a2438"; g.font = `700 ${sub.length > 14 ? 58 : 72}px sans-serif`; g.fillText(sub, 512, 268);
+  g.fillStyle = "#2a2438"; g.font = "700 64px sans-serif"; g.fillText(sub, 512, 268);
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   const face = new THREE.Mesh(new THREE.PlaneGeometry(w, w * 0.34), new THREE.MeshBasicMaterial({ map: t }));
   face.position.z = 0.045; face.layers.set(NOINK); grp.add(face);
@@ -608,7 +608,7 @@ const Inner: React.FC<{ idx: number }> = ({ idx }) => {
   const wide = idx === 4 || idx === 7;
   cam.position.set(wide ? 0.9 : 0.4, wide ? 2.6 : 1.75, wide ? 8.9 : 5.5);
   cam.lookAt(0, wide ? 1.45 : 1.3, -0.6);
-  cam.fov = wide ? 44 : 46; cam.updateProjectionMatrix();
+  cam.fov = wide ? 42 : 40; cam.updateProjectionMatrix();
   fx.lens.focus = cam.position.distanceTo(new THREE.Vector3(0, 1.2, 0));
   fx.lens.cInf = 5;
   gradeFor(fx.grade, GOLDEN.has(idx) ? "golden" : "day");
