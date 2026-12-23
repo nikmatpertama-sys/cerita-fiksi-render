@@ -41,7 +41,7 @@ export const DontolSheets: React.FC = () => {
       ];
       views.forEach(([t, fn, mir], i) => {
         const x = 130 + i * 223;
-        g.save(); if (t.startsWith("3/4") || t.startsWith("belakang 3/4")) { g.translate(x, 0); g.scale(0.82, 1); g.translate(-x, 0); } drawChar(g, x, 880, 0.72, fn, mir); g.restore(); label(g, x, 945, t, 27);
+        g.save(); if (t.startsWith("3/4") || t.startsWith("belakang 3/4")) { g.translate(x, 0); g.scale(0.68, 1); g.translate(-x, 0); } drawChar(g, x, 880, 0.72, fn, mir); g.restore(); label(g, x, 945, t, 27);
       });
       // proportion ruler: 3.5 head-heights
       g.strokeStyle = "#8c3b4a"; g.lineWidth = 3;
@@ -59,7 +59,7 @@ export const DontolSheets: React.FC = () => {
         ["berdiri", (p) => bodyFront(p, c.o, { mode: "stand", expr: "neutral", seed: c.seed })],
         ["jalan", (p) => bodySide(p, c.o, { mode: "march", phase: 0.18, expr: "smile", seed: c.seed })],
         ["duduk", (p) => bodySide(p, c.o, { mode: "swing", pose: 0, expr: "neutral", seed: c.seed })],
-        ["jongkok", (p) => bodySide(p, c.o, { mode: "push", pose: 0.7, expr: "nervous", seed: c.seed })],
+        ["jongkok", (p) => bodyFront(p, c.o, { mode: "sit", expr: "worried", seed: c.seed })],
         ["telapak terbuka", (p) => bodyFront(p, c.o, { mode: "stand", expr: "smile", pose: "open", seed: c.seed })],
         ["menunjuk", (p) => bodyFront(p, c.o, { mode: "stand", expr: "stern", pose: "point", seed: c.seed })],
         ["dekap", (p) => bodyFront(p, c.o, { mode: "stand", expr: "relief", pose: "dekap", seed: c.seed })],
