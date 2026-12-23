@@ -36,7 +36,7 @@ const sph = (p: THREE.Object3D, r: number, x: number, y: number, z: number, c: s
 };
 const blob = (p: THREE.Object3D, x: number, y: number, z: number, w: number, d = w * 0.55) => {
   const m = new THREE.Mesh(new THREE.CircleGeometry(0.5, 24),
-    new THREE.MeshBasicMaterial({ color: "#3a3560", transparent: true, opacity: 0.32, depthWrite: false }));
+    new THREE.MeshBasicMaterial({ color: "#3a3560", transparent: true, opacity: 0.45, depthWrite: false }));
   m.rotation.x = -Math.PI / 2; m.position.set(x, y + 0.012, z); m.scale.set(w, d, 1); m.layers.set(NOINK); p.add(m);
 };
 const textTex = (title: string, lines: string[], bg = "#fdfaf0", fg = "#2a2438", accent = "#b03a2e") => {
@@ -246,10 +246,10 @@ const GAJI = ["Darman 900rb ✓", "Yati 900rb ✓", "Slamet 750rb ✓", "Rina 90
 
 // ---------- 8 lokasi ----------
 const setRapat = (r: G) => {
-  room(r, "#f0e4c8", "#c9a876");
+  room(r, "#f0e4c8", "#b9906a");
   window_(r, -3.4, 2.1, -4.38, 2.6, 1.7); window_(r, 0.4, 2.1, -4.38, 2.6, 1.7);
   clock(r, 4.6, 2.7, -4.36, 8, 5);
-  paper(r, "JADWAL", ["Senin  Rapat", "Selasa Cek daftar", "Rabu   Pantry", "Kamis  Klien bayar", "Jumat  Gaji petugas"], 0.95, 4.55, 1.55, -4.34, -0.06);
+  paper(r, "JADWAL", ["Senin  Rapat", "Selasa Cek daftar", "Rabu   Pantry", "Kamis  Klien bayar", "Jumat  Gaji petugas"], 0.95, 3.75, 1.7, -4.34, -0.06);
   door(r, 5.9, -1.5, -Math.PI / 2);
   lampHang(r, -1.6, -0.6); lampHang(r, 1.8, -0.6);
   table(r, 4.6, 1.7, 0, -0.5, "#8a5f3d");
@@ -304,7 +304,7 @@ const setPantry = (r: G) => {
   mug(r, 0.05, 1.02, 1.95);
 };
 const setMeja = (r: G) => {
-  room(r, "#f0e0c0", "#c9a876");
+  room(r, "#f0e0c0", "#b9906a");
   window_(r, -2.6, 2.15, -4.38, 3.4, 1.75, "#a8d4f0");
   clock(r, 3.2, 2.85, -4.36, 3, 0);
   paper(r, "JADWAL GAJI", ["Jumat 15.00 siapkan", "6 amplop petugas", "17.00 ambil + tanda", "tangan daftar gaji"], 0.95, 4.7, 1.7, -4.34, -0.06);
@@ -463,7 +463,7 @@ const setKontrakan = (r: G) => {
   ]);
 };
 const setDapur = (r: G) => {
-  room(r, "#f2e2c0", "#b08a5e");
+  room(r, "#f2e2c0", "#a87e58");
   window_(r, -3.2, 2.15, -4.38, 2.8, 1.7, "#a8d4f0");
   window_(r, 3.6, 2.15, -4.38, 2.2, 1.6, "#a8d4f0");
   door(r, 5.9, -0.8, -Math.PI / 2, "#6b8c4a");
@@ -508,8 +508,9 @@ const setWarung = (r: G) => {
   box(r, 0.25, 3.4, 7, -5.5, 1.7, -0.8, "#ecd8ae", 0, planksHD());
   box(r, 0.25, 3.4, 7, 5.5, 1.7, -0.8, "#ecd8ae", 0, planksHD());
   // atap seng miring + tiang
-  const roof = box(r, 12.4, 0.14, 8.6, 0, 3.85, -0.6, "#a85a4a", 0, roofHD("#a85a4a", true));
+  const roof = box(r, 12.4, 0.14, 8.6, 0, 3.55, -0.6, "#a85a4a", 0, roofHD("#a85a4a", true));
   roof.rotation.x = 0.1;
+  for (const px of [-5.4, 5.4]) { cyl(r, 0.09, 0.11, 3.3, px, 1.65, 2.9, "#7a5a40", 10); blob(r, px, 0, 2.9, 0.5); }
   for (const sx of [-5.2, 5.2]) cyl(r, 0.09, 0.11, 3.5, sx, 1.75, 2.9, "#7a4f33", 10);
   sign(r, "WARUNG MARNI", "Gula · Kopi · Beras", 2.9, 0.9, 2.78, -4.02);
   window_(r, -3.6, 2.0, -4.02, 1.9, 1.4, "#ffd9a0");
@@ -581,7 +582,7 @@ const Inner: React.FC<{ idx: number }> = ({ idx }) => {
     scene.background = new THREE.Color(night ? "#1e2a4a" : golden ? "#f7c98a" : "#b8d0ec");
     scene.fog = new THREE.Fog(night ? "#1e2a4a" : golden ? "#f2c49a" : "#b8d0ec", 26, 90);
     const hemi = new THREE.HemisphereLight(night ? "#8aa4d4" : "#cfe6ff", night ? "#3a3560" : "#6c5c8c", night ? 0.85 : 1.15);
-    const sun = new THREE.DirectionalLight(golden ? "#ffb36b" : night ? "#ffd9a0" : "#fff0d6", night ? 1.6 : 2.7);
+    const sun = new THREE.DirectionalLight(golden ? "#ffb36b" : night ? "#ffd9a0" : "#fff0d6", night ? 1.6 : golden ? 3.3 : 2.7);
     sun.position.set(golden ? -9 : 7, night ? 8 : 10, 7);
     sun.castShadow = true;
     sun.shadow.mapSize.set(4096, 4096);
@@ -605,9 +606,9 @@ const Inner: React.FC<{ idx: number }> = ({ idx }) => {
   }, [camera, scene]);
   const cam = camera as THREE.PerspectiveCamera;
   const wide = idx === 4 || idx === 7;
-  cam.position.set(wide ? 0.9 : 0.5, wide ? 2.7 : 2.05, wide ? 9.4 : 6.6);
+  cam.position.set(wide ? 0.9 : 0.4, wide ? 2.5 : 1.85, wide ? 8.8 : 5.5);
   cam.lookAt(0, wide ? 1.3 : 1.15, -0.6);
-  cam.fov = wide ? 44 : 42; cam.updateProjectionMatrix();
+  cam.fov = wide ? 44 : 46; cam.updateProjectionMatrix();
   fx.lens.focus = cam.position.distanceTo(new THREE.Vector3(0, 1.2, 0));
   fx.lens.cInf = 7;
   gradeFor(fx.grade, GOLDEN.has(idx) ? "golden" : "day");
