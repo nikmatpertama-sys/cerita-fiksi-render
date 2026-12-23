@@ -581,7 +581,7 @@ const Inner: React.FC<{ idx: number }> = ({ idx }) => {
     const r = new THREE.Group();
     const golden = GOLDEN.has(idx), night = NIGHT.has(idx);
     scene.background = new THREE.Color(night ? "#1e2a4a" : golden ? "#f7c98a" : "#b8d0ec");
-    scene.fog = new THREE.Fog(night ? "#1e2a4a" : golden ? "#f2c49a" : "#b8d0ec", 26, 90);
+    scene.fog = new THREE.Fog(night ? "#1e2a4a" : golden ? "#f2c49a" : "#b8d0ec", 13, 48);
     const hemi = new THREE.HemisphereLight(night ? "#8aa4d4" : "#cfe6ff", night ? "#3a3560" : "#9a8468", night ? 0.85 : 1.45);
     const sun = new THREE.DirectionalLight(golden ? "#ff9a3d" : night ? "#ffd9a0" : "#fff0d6", night ? 1.6 : golden ? 3.2 : 1.8);
     sun.position.set(golden ? -9 : 7, night ? 8 : 10, 7);
