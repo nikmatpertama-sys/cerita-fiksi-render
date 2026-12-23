@@ -50,7 +50,7 @@ const textTex = (title: string, lines: string[], bg = "#fdfaf0", fg = "#2a2438",
   lines.forEach((l, i) => g.fillText(l, 36, 175 + i * 62));
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 };
-const paper = (p: THREE.Object3D, title: string, lines: string[], w: number, x: number, y: number, z: number, rx = -Math.PI / 2 + 0.12, ry = 0) => {
+const paper = (p: THREE.Object3D, title: string, lines: string[], w: number, x: number, y: number, z: number, rx = -Math.PI / 2 + 0.05, ry = 0) => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.set(rx, ry, 0); p.add(grp);
   const h = w * 1.25;
   mesh(grp, new THREE.BoxGeometry(w, h, 0.012), M("#f2ead8"), 0, 0, -0.008);
@@ -255,11 +255,11 @@ const setRapat = (r: G) => {
   table(r, 4.6, 1.7, 0, -0.5, "#8a5f3d");
   chair(r, -2.15, 0.75, Math.PI); chair(r, 0.85, 0.75, Math.PI, "#8a6a72"); chair(r, 1.7, -1.85, 0, "#5a7a72");
   chair(r, -3.2, -1.85, 0); chair(r, 3.4, 0.75, Math.PI, "#8a6a72");
-  paper(r, "DAFTAR GAJI", GAJI, 0.62, -1.45, 0.82, -0.35, -Math.PI / 2 + 0.18, 0.15);
-  paper(r, "DAFTAR HADIR", ["Senin–Sabtu", "Darman 6 hari", "Yati   6 hari", "Slamet 5 hari", "Dodi   4 hari", "Dedi   6 hari"], 0.55, -0.55, 0.82, -0.75, -Math.PI / 2 + 0.18, -0.2);
+  paper(r, "DAFTAR GAJI", GAJI, 0.62, -1.45, 0.82, -0.35, -Math.PI / 2 + 0.05, 0.15);
+  paper(r, "DAFTAR HADIR", ["Senin–Sabtu", "Darman 6 hari", "Yati   6 hari", "Slamet 5 hari", "Dodi   4 hari", "Dedi   6 hari"], 0.55, -0.55, 0.82, -0.75, -Math.PI / 2 + 0.05, -0.2);
   pencil(r, -1.0, 0.79, 0.05);
   box(r, 0.55, 0.05, 0.4, 1.75, 0.81, -1.15, "#7a2436", 0.3); // map laporan Raka
-  paper(r, "LAPORAN", ["Format rapi,", "isi: kosong"], 0.42, 1.75, 0.85, -1.15, -Math.PI / 2 + 0.18, 0.3);
+  paper(r, "LAPORAN", ["Format rapi,", "isi: kosong"], 0.42, 1.75, 0.85, -1.15, -Math.PI / 2 + 0.05, 0.3);
   mug(r, 1.95, 0.78, -0.15, "#2e6b9a"); mug(r, -2.5, 0.78, -0.9, "#3a8c5a");
   plant(r, -5.2, -3.6, 1.25); plant(r, 5.2, 2.6, 1.0);
   shelf(r, -5.55, 0.6, Math.PI / 2, 2.2, 2.2);
@@ -324,7 +324,7 @@ const setMeja = (r: G) => {
   blob(r, -0.4, 0, 0.2, 3.8, 1.9);
   chair(r, -1.15, 1.55, Math.PI, "#5a6f8c");
   chair(r, 2.9, 1.3, Math.PI + 0.4, "#8a6a72");
-  paper(r, "DAFTAR GAJI", GAJI, 0.66, -1.55, 0.84, 0.05, -Math.PI / 2 + 0.18, 0.12);
+  paper(r, "DAFTAR GAJI", GAJI, 0.66, -1.55, 0.84, 0.05, -Math.PI / 2 + 0.05, 0.12);
   money(r, -0.35, 0.81, 0.45, 9, 0.15);
   envelope(r, "Pak Dodi", 0.75, 0.81, -0.25, 0.18);
   envelope(r, "Pak Dedi", 0.8, 0.85, 0.18, -0.12);
@@ -359,12 +359,12 @@ const setRuangSinta = (r: G) => {
   chair(r, -1.45, 0.15, Math.PI, "#8a6a72"); chair(r, 1.9, 0.15, Math.PI, "#5a7a72");
   envelope(r, "Pak Darman", 0.1, 0.84, -1.15, 0.15, false);
   money(r, 1.05, 0.84, -1.3, 7, -0.2);
-  paper(r, "DAFTAR GAJI", GAJI, 0.62, -0.85, 0.86, -1.45, -Math.PI / 2 + 0.18, -0.15);
+  paper(r, "DAFTAR GAJI", GAJI, 0.62, -0.85, 0.86, -1.45, -Math.PI / 2 + 0.05, -0.15);
   pencil(r, 0.55, 0.84, -0.85, 0.9);
   mug(r, 2.0, 0.83, -1.7, "#7a4a9a");
   plant(r, -4.9, -3.6, 1.35); plant(r, 5.1, -3.6, 1.1);
   lampHang(r, 0.6, -1.2, 3.7, "#5e4a7a");
-  sign(r, "KANTOR", "Jasa Kebersihan", 1.9, -3.6, 2.35, -4.34);
+  sign(r, "KANTOR", "JASA KEBERSIHAN", 1.9, -3.6, 2.35, -4.34);
   addChars(r, [
     { i: 2, x: 0.6, z: -2.75, y: 0, mode: "stand", expr: "stern", facing: 0 },
     { i: 0, x: -0.7, z: 0.35, expr: "worried", facing: 1 },
@@ -383,7 +383,7 @@ const setHalaman = (r: G) => {
   for (const x of [-5.6, -2.8, 2.8, 5.6]) window_(r, x, 1.9, -4.95, 1.7, 1.9, "#ffe6bb");
   door(r, 0, -4.95, 0, "#2e6b7a");
   box(r, 3.2, 0.18, 1.6, 0, 2.85, -4.5, "#2e6b7a"); // kanopi
-  sign(r, "KANTOR", "Jasa Kebersihan", 3.4, 0, 5.15, -4.92);
+  sign(r, "KANTOR", "JASA KEBERSIHAN", 3.4, 0, 5.15, -4.92);
   // pagar + gerbang
   for (let x = -9; x <= 9; x += 0.75) { if (Math.abs(x) < 1.6) continue; cyl(r, 0.035, 0.035, 1.15, x, 0.58, 7.6, "#3a5a6b", 8); }
   const rail = cyl(r, 0.04, 0.04, 18, 0, 1.12, 7.6, "#3a5a6b", 8); rail.rotation.z = Math.PI / 2;
@@ -410,7 +410,7 @@ const setHalaman = (r: G) => {
   blob(r, -6.6, 0, 4.3, 1.9, 0.8);
   // meja kecil penyerahan + daftar gaji
   table(r, 1.7, 0.95, 2.6, 0.9, "#8a5f3d", 0.82);
-  paper(r, "DAFTAR GAJI", GAJI, 0.6, 2.45, 0.87, 0.9, -Math.PI / 2 + 0.18, 0.1);
+  paper(r, "DAFTAR GAJI", GAJI, 0.6, 2.45, 0.87, 0.9, -Math.PI / 2 + 0.05, 0.1);
   pencil(r, 3.15, 0.84, 1.15, 0.7);
   envelope(r, "Pak Darman", 0.9, 0.95, 1.6, 0.2);
   addChars(r, [
@@ -451,7 +451,7 @@ const setKontrakan = (r: G) => {
   envelope(r, "Ibu", 0.85, 0.56, 0.7, 0.2, false);
   envelope(r, "Putri", 0.9, 0.56, 1.15, -0.15, false);
   envelope(r, "Bagas", 0.35, 0.56, 1.3, 0.4, false);
-  paper(r, "DAFTAR", ["Ibu   Rp500.000", "Putri Rp300.000", "Bagas Rp200.000"], 0.5, -0.65, 0.6, 1.2, -Math.PI / 2 + 0.18, -0.3);
+  paper(r, "DAFTAR", ["Ibu   Rp500.000", "Putri Rp300.000", "Bagas Rp200.000"], 0.5, -0.65, 0.6, 1.2, -Math.PI / 2 + 0.05, -0.3);
   money(r, -0.55, 0.56, 0.55, 5, 0.3);
   box(r, 0.42, 0.07, 0.3, 1.25, 0.59, 0.35, "#4a2c1a", 0.4); // dompet
   pencil(r, 0.55, 0.56, 0.95, 1.3);
@@ -485,7 +485,7 @@ const setDapur = (r: G) => {
   envelope(r, "Ibu", -0.55, 0.79, 0.35, 0.15, false);
   envelope(r, "Putri", 0.25, 0.79, 0.75, -0.2, false);
   envelope(r, "Bagas", 0.95, 0.79, 0.3, 0.35, false);
-  paper(r, "DAFTAR", ["Ibu   Rp500.000", "+ Dimas Rp200.000", "Putri Rp300.000", "Bagas Rp200.000", "✓ ✓ ✓"], 0.55, -1.35, 0.83, 0.75, -Math.PI / 2 + 0.18, -0.25);
+  paper(r, "DAFTAR", ["Ibu   Rp500.000", "+ Dimas Rp200.000", "Putri Rp300.000", "Bagas Rp200.000", "✓ ✓ ✓"], 0.55, -1.35, 0.83, 0.75, -Math.PI / 2 + 0.05, -0.25);
   pencil(r, -0.15, 0.79, 0.15, 1.0);
   mug(r, 1.65, 0.78, 0.85, "#3a8c5a"); mug(r, -1.7, 0.78, 0.25, "#c0392b");
   cyl(r, 0.34, 0.38, 0.09, 1.55, 0.83, 0.1, "#e8c45a", 20);
@@ -531,7 +531,7 @@ const setWarung = (r: G) => {
   box(counter, 1.1, 0.3, 0.05, -0.9, 0.72, 0.5, "#7a4f33"); // laci
   box(counter, 0.34, 0.04, 0.05, -0.9, 0.72, 0.54, "#e8c45a");
   blob(r, 0, 0, 0.6, 5.4, 1.5);
-  paper(r, "CATATAN", ["Bu Tini", "gula 1 kg + kopi", "250 gram Rp15.000", "bayar Rp20.000", "kembali Rp5.000"], 0.6, -0.75, 1.12, 0.55, -Math.PI / 2 + 0.18, 0.15);
+  paper(r, "CATATAN", ["Bu Tini", "gula 1 kg + kopi", "250 gram Rp15.000", "bayar Rp20.000", "kembali Rp5.000"], 0.6, -0.75, 1.12, 0.55, -Math.PI / 2 + 0.05, 0.15);
   pencil(r, -0.25, 1.08, 0.85, 0.8);
   // kantong gula + kopi, timbangan, toples permen
   const sack = (x: number, z: number, c: string, s = 1) => {
@@ -606,9 +606,9 @@ const Inner: React.FC<{ idx: number }> = ({ idx }) => {
   }, [camera, scene]);
   const cam = camera as THREE.PerspectiveCamera;
   const wide = idx === 4 || idx === 7;
-  cam.position.set(wide ? 0.9 : 0.4, wide ? 2.6 : 1.75, wide ? 8.9 : 5.5);
+  cam.position.set(wide ? 0.9 : 0.4, wide ? 2.6 : 1.85, wide ? 8.9 : 5.9);
   cam.lookAt(0, wide ? 1.45 : 1.3, -0.6);
-  cam.fov = wide ? 42 : 40; cam.updateProjectionMatrix();
+  cam.fov = 42; cam.updateProjectionMatrix();
   fx.lens.focus = cam.position.distanceTo(new THREE.Vector3(0, 1.2, 0));
   fx.lens.cInf = 5;
   gradeFor(fx.grade, GOLDEN.has(idx) ? "golden" : "day");
