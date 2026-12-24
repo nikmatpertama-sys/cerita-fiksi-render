@@ -1142,7 +1142,7 @@ export const d2Table = (p: THREE.Object3D, w: number, d: number, x: number, z: n
   // apron kayu depan/belakang (Gate3-v8 temuan 4): betis figur duduk di
   // belakang meja tidak lagi terbaca kaki hantu lurus menembus bidang meja;
   // torso + sandaran kursi yang terbaca = duduk. Meja kecil apron lebih pendek.
-  const apronH = Math.min(0.36, h * 0.46);
+  const apronH = Math.min(0.16, h * 0.22);
   for (const sz of [-1, 1]) d2Box(grp, w - 0.18, apronH, 0.045, 0, h - 0.1 - apronH / 2, sz * (d / 2 - 0.1), "#7a4f33", 0, rep(planksHD(), Math.max(0.4, w / 2), 0.22));
   for (const sx of [-1, 1]) for (const sz of [-1, 1])
     d2Box(grp, 0.09, h - 0.08, 0.09, sx * (w / 2 - 0.12), (h - 0.08) / 2, sz * (d / 2 - 0.12), "#6b452a");
@@ -1153,8 +1153,8 @@ export const d2Bench = (p: THREE.Object3D, x: number, z: number, ry = 0, w = 1.9
   const grp = new THREE.Group(); grp.position.set(x, 0, z); grp.rotation.y = ry; grp.name = "bangku"; p.add(grp);
   d2Box(grp, w, 0.09, 0.48, 0, seatH, 0, "#8a5f3d", 0, rep(planksHD(), w / 2, 0.3));
   d2Box(grp, w, 0.42, 0.07, 0, seatH + 0.33, -0.22, "#7a4f33", 0, rep(planksHD(), w / 2, 0.25));
-  for (const sx of [-1, 1]) d2Box(grp, 0.1, seatH + 0.01, 0.42, sx * (w / 2 - 0.14), (seatH + 0.01) / 2, 0, "#6b452a");
-  d2Box(grp, w - 0.2, 0.04, 0.13, 0, 0.045, 0.34, "#7a4f33"); // pijakan sangat rendah: telapak duduk napak tanah terbaca di depannya (Gate3-v9)
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) d2Box(grp, 0.09, seatH + 0.01, 0.09, sx * (w / 2 - 0.14), (seatH + 0.01) / 2, sz * 0.17, "#6b452a"); // v16: 4 kaki tiang, betis+sepatu duduk terlihat di antara kaki bangku
+  d2Box(grp, w - 0.28, 0.05, 0.06, 0, 0.16, -0.17, "#7a4f33"); // palang belakang saja, tidak menutup sepatu
   d2Blob(p, x, 0, z, w * 1.05, 0.7);
   return grp;
 };
@@ -1204,8 +1204,8 @@ export const d2ScreenTex = (mode: "380" | "810") => d2Canvas(1280, 800, (g) => {
   g.fillStyle = "#fdfaf0"; g.fillRect(0, 0, 1280, 800);
   g.strokeStyle = "#2a2438"; g.lineWidth = 10; g.strokeRect(12, 12, 1256, 776);
   g.textAlign = "center"; g.fillStyle = "#2a2438";
-  fitFont(g, "Agen Sukamaju", 1050, 84); g.fillText("Agen Sukamaju", 640, 104);
-  g.font = "600 50px sans-serif"; g.fillText("September-November", 640, 172);
+  fitFont(g, "Agen Sukamaju", 1100, 98); g.fillText("Agen Sukamaju", 640, 112);
+  g.font = "700 62px sans-serif"; g.fillText("September-November", 640, 188);
   const base = 730, scale = 0.52; // 850 paket = y288, 750 = y340, 430 = y506, 380 = y532
   const yOf = (v: number) => base - v * scale;
   const bx = 300, bw = 360, bcx = bx + bw / 2;
@@ -1214,8 +1214,8 @@ export const d2ScreenTex = (mode: "380" | "810") => d2Canvas(1280, 800, (g) => {
   const segLabel = (code: string, val: string, yTop: number, yBot: number) => {
     const cy = (yTop + yBot) / 2; // dua baris simetris di tengah segmen, jarak 68
     g.fillStyle = "#ffffff";
-    fitFont(g, code, bw - 36, 54); g.fillText(code, bcx, cy - 14);
-    fitFont(g, val, bw - 36, 54); g.fillText(val, bcx, cy + 54);
+    fitFont(g, code, bw - 24, 66); g.fillText(code, bcx, cy - 16);
+    fitFont(g, val, bw - 24, 72); g.fillText(val, bcx, cy + 62);
   };
   if (mode === "380") {
     g.fillStyle = "#3a8c5a"; g.fillRect(bx, yOf(380), bw, 380 * scale);
@@ -1228,26 +1228,26 @@ export const d2ScreenTex = (mode: "380" | "810") => d2Canvas(1280, 800, (g) => {
     g.fillStyle = "#3a8c5a"; g.fillRect(bx2, yOf(380), bw2, 380 * scale);
     const seg2 = (code: string, val: string, cx: number, yTop: number) => {
       const cy = (yTop + base) / 2; g.fillStyle = "#ffffff";
-      fitFont(g, code, bw2 - 30, 50); g.fillText(code, cx, cy - 12);
-      fitFont(g, val, bw2 - 30, 50); g.fillText(val, cx, cy + 52);
+      fitFont(g, code, bw2 - 18, 60); g.fillText(code, cx, cy - 14);
+      fitFont(g, val, bw2 - 18, 66); g.fillText(val, cx, cy + 60);
     };
     seg2("AGN-SKM-01", "430 paket", bx1 + bw2 / 2, yOf(430));
     seg2("AGN-SKM-02", "380 paket", bx2 + bw2 / 2, yOf(380));
-    g.fillStyle = "#2a2438"; g.font = "700 72px sans-serif";
+    g.fillStyle = "#2a2438"; g.font = "700 88px sans-serif";
     g.fillText("total 810 paket", 525, yOf(560)); // total di atas dua batang
     g.strokeStyle = "#2a2438"; g.lineWidth = 5; g.beginPath();
     g.moveTo(bx1 + bw2 / 2, yOf(430) - 18); g.lineTo(bx1 + bw2 / 2, yOf(545));
     g.lineTo(bx2 + bw2 / 2, yOf(545)); g.lineTo(bx2 + bw2 / 2, yOf(380) - 18); g.stroke(); // kurung penjumlahan
   }
   // garis batas: putus-putus berhenti sebelum kotak label; kotak utuh di atas garis
-  const ly = yOf(750), boxX = 700, boxW = 460, boxH = 64, boxY = ly - boxH - 10;
+  const ly = yOf(750), boxX = 680, boxW = 500, boxH = 78, boxY = ly - boxH - 12;
   g.strokeStyle = "#b03a2e"; g.lineWidth = 8; g.setLineDash([26, 18]);
   g.beginPath(); g.moveTo(140, ly); g.lineTo(boxX - 14, ly); g.stroke();
   g.beginPath(); g.moveTo(boxX + boxW + 6, ly); g.lineTo(1200, ly); g.stroke(); g.setLineDash([]);
   g.fillStyle = "#fdfaf0"; g.fillRect(boxX, boxY, boxW, boxH);
   g.strokeStyle = "#b03a2e"; g.lineWidth = 4; g.strokeRect(boxX, boxY, boxW, boxH);
-  g.fillStyle = "#b03a2e"; fitFont(g, "batas sewa 750 paket", boxW - 36, 46);
-  g.fillText("batas sewa 750 paket", boxX + boxW / 2, boxY + boxH / 2 + 17);
+  g.fillStyle = "#b03a2e"; fitFont(g, "batas sewa 750 paket", boxW - 28, 58);
+  g.fillText("batas sewa 750 paket", boxX + boxW / 2, boxY + boxH / 2 + 21);
   g.strokeStyle = "#2a2438"; g.lineWidth = 6; g.beginPath(); g.moveTo(140, base); g.lineTo(1140, base); g.stroke();
 });
 export const d2Screen = (p: THREE.Object3D, mode: "380" | "810" | "blank", x: number, y: number, z: number, w = 3.0) => {
@@ -1263,25 +1263,25 @@ export const d2LaptopTex = (lines: string[]) => d2Canvas(1024, 640, (g) => {
   g.fillStyle = "#eef4fb"; g.fillRect(0, 0, 1024, 640);
   g.fillStyle = "#2e6b9a"; g.fillRect(0, 0, 1024, 96);
   g.fillStyle = "#ffffff"; g.textAlign = "left";
-  fitFont(g, "Agen Sukamaju - Data Pengiriman", 950, 58); g.fillText("Agen Sukamaju - Data Pengiriman", 36, 68);
+  fitFont(g, "Data Pengiriman Agen", 950, 72); g.fillText("Data Pengiriman Agen", 36, 72);
   lines.forEach((l, i) => {
     const yy = 205 + i * 215;
     g.fillStyle = i % 2 ? "#dcebf7" : "#ffffff"; g.fillRect(24, yy - 82, 976, 192);
     g.strokeStyle = "#9ab8d4"; g.lineWidth = 4; g.strokeRect(24, yy - 82, 976, 192);
     const parts = l.split("|");
-    g.fillStyle = "#2a2438"; fitFont(g, parts[0], 930, 84); g.fillText(parts[0], 48, yy);
-    if (parts[1]) { g.fillStyle = "#b03a2e"; fitFont(g, parts[1], 930, 88); g.fillText(parts[1], 48, yy + 92); }
+    g.fillStyle = "#2a2438"; fitFont(g, parts[0], 930, 104); g.fillText(parts[0], 48, yy);
+    if (parts[1]) { g.fillStyle = "#b03a2e"; fitFont(g, parts[1], 930, 104); g.fillText(parts[1], 48, yy + 98); }
   });
 });
 export const d2Laptop = (p: THREE.Object3D, x: number, y: number, z: number, ry: number, lidAngle: number, lines: string[] | null, name = "laptop") => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.y = ry; grp.name = name; p.add(grp);
-  d2Box(grp, 0.38, 0.025, 0.26, 0, 0.013, 0, "#3a3f4a"); // alas ukuran wajar
+  d2Box(grp, 0.38, 0.04, 0.26, 0, 0.02, 0, "#3a3f4a"); d2Box(grp, 0.385, 0.012, 0.265, 0, 0.006, 0, "#596274"); // v16 alas bervolume + tepi terang
   d2Box(grp, 0.32, 0.008, 0.17, 0, 0.028, -0.02, "#2a2e38"); // keyboard
   for (let r = 0; r < 3; r++) for (let i = 0; i < 8; i++)
     d2Box(grp, 0.026, 0.006, 0.026, -0.105 + i * 0.03, 0.033, -0.07 + r * 0.045, "#5a6274");
   d2Box(grp, 0.1, 0.006, 0.06, 0, 0.027, 0.07, "#4a5164"); // trackpad
   const hinge = new THREE.Group(); hinge.position.set(0, 0.025, -0.125); hinge.rotation.x = Math.PI / 2 - lidAngle; hinge.name = "tutup-laptop"; grp.add(hinge); // 0=tutup, 1,85=terbuka
-  d2Box(hinge, 0.38, 0.26, 0.02, 0, 0.13, -0.01, "#3a3f4a");
+  d2Box(hinge, 0.38, 0.26, 0.034, 0, 0.13, -0.017, "#3a3f4a"); d2Cyl(hinge, 0.045, 0.045, 0.012, 0, 0.14, -0.038, "#c9d4dc", 20).rotation.x = Math.PI / 2; // logo tutup: laptop tertutup terbaca bervolume
   if (lines) d2Face(hinge, 0.345, 0.225, d2LaptopTex(lines), 0, 0.13, 0.002);
   else d2Box(hinge, 0.345, 0.225, 0.005, 0, 0.13, 0.002, "#1d2738");
   d2Blob(p, x, y, z, 0.42, 0.3);
@@ -1294,9 +1294,9 @@ export const d2BookTex = (title: string, lines: string[]) => d2Canvas(640, 800, 
   g.strokeStyle = "#b8a888"; g.lineWidth = 4;
   for (let i = 0; i < 9; i++) { g.beginPath(); g.moveTo(48, 250 + i * 62); g.lineTo(592, 250 + i * 62); g.stroke(); }
   g.fillStyle = "#2a2438"; g.textAlign = "left";
-  title.split("\n").forEach((l, i) => { fitFont(g, l, 545, 86); g.fillText(l, 48, 122 + i * 92); });
+  title.split("\n").forEach((l, i) => { fitFont(g, l, 560, 100); g.fillText(l, 40, 128 + i * 104); });
   g.fillStyle = "#b03a2e";
-  lines.forEach((l, i) => { fitFont(g, l, 545, 80); g.fillText(l, 48, 345 + i * 98); });
+  lines.forEach((l, i) => { fitFont(g, l, 560, 94); g.fillText(l, 40, 360 + i * 108); });
 });
 export const d2Book = (p: THREE.Object3D, x: number, y: number, z: number, ry: number, openAngle: number,
   o: { w?: number; cover?: string; title?: string; lines?: string[]; name?: string; leftTitle?: string; leftLines?: string[]; tilt?: number } = {}) => {
@@ -1395,7 +1395,7 @@ export const d2Pen = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0
 };
 export const d2Pencil = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0.6) => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.y = ry; grp.name = "pensil-pendek"; p.add(grp);
-  const b = d2Cyl(grp, 0.007, 0.007, 0.09, 0, 0.014, 0, "#f2c230", 10); b.rotation.z = Math.PI / 2; // pensil pendek ramping total 0,10 m
+  const b = d2Cyl(grp, 0.011, 0.011, 0.115, 0, 0.016, 0, "#f2c230", 10); b.rotation.z = Math.PI / 2; d2Cyl(grp, 0.012, 0.012, 0.025, -0.068, 0.016, 0, "#e86a8a", 10).rotation.z = Math.PI / 2; // v16 pensil kuning tebal + penghapus pink terbaca di meja kecil
   const tip = d2Mesh(grp, new THREE.ConeGeometry(0.008, 0.022, 10), d2Mat("#e8cfa4"), 0.052, 0.01, 0); tip.rotation.z = -Math.PI / 2;
   const lead = d2Mesh(grp, new THREE.ConeGeometry(0.0035, 0.012, 8), d2Mat("#2a2438"), 0.066, 0.01, 0); lead.rotation.z = -Math.PI / 2; // ujung di x +0,072
   return grp;
@@ -1411,7 +1411,7 @@ export const d2Phone = (p: THREE.Object3D, x: number, y: number, z: number, ry: 
     lines.forEach((l, i) => {
       const yy = 252 + i * 148;
       g.fillStyle = i === 0 ? "#d8ecd2" : "#ffffff"; g.beginPath(); g.roundRect(24, yy - 92, 464, 128, 22); g.fill();
-      g.fillStyle = "#2a2438"; fitFont(g, l, 372, 72); g.fillText(l, 44, yy); // Gate3-v14: margin kanan bubble utuh
+      g.fillStyle = "#2a2438"; fitFont(g, l, 400, 86); g.fillText(l, 40, yy); // Gate3-v14: margin kanan bubble utuh
     });
     g.fillStyle = "#ffffff"; g.beginPath(); g.roundRect(24, 918, 464, 84, 40); g.fill();
     g.strokeStyle = "#9ab8a4"; g.lineWidth = 4; g.beginPath(); g.roundRect(24, 918, 464, 84, 40); g.stroke();
@@ -1426,7 +1426,7 @@ export const d2Phone = (p: THREE.Object3D, x: number, y: number, z: number, ry: 
  *  kamera dari kartu), jadi genggaman/press tertutup itemnya sendiri.
  *  Dot kulit bertepi ink ini dipasang DI permukaan item, segaris ray kamera
  *  dengan ujung lengan kartu (handTo), sehingga kontak terbaca. */
-export const d2HandDot = (p: THREE.Object3D, x: number, y: number, z: number, skin: string, ry = 0, r = 0.019) => { // Gate3-v13: genggaman kecil di tepi item, tidak menutup teks
+export const d2HandDot = (p: THREE.Object3D, x: number, y: number, z: number, skin: string, ry = 0, r = 0.026) => { // Gate3-v13: genggaman kecil di tepi item, tidak menutup teks
   // Gate3-v12: tangan menggenggam proporsional tangan kartu (dia ~0,048 m):
   // rim ink di belakang, telapak kulit menonjol, 3 jari melintasi muka
   // genggaman + ibu jari di sisi. Dulu bola kecil terpisah dari lengan.
@@ -1541,11 +1541,11 @@ export const d2Sack = (p: THREE.Object3D, x: number, y: number, z: number, s = 1
   const tex = d2Canvas(512, 256, (g) => {
     g.fillStyle = c; g.fillRect(0, 0, 512, 256);
     g.strokeStyle = "#b03a2e"; g.lineWidth = 10; g.strokeRect(26, 26, 460, 204);
-    g.fillStyle = "#b03a2e"; g.font = "700 84px sans-serif"; g.textAlign = "center";
-    g.fillText(name.includes("beras") ? "BERAS" : "PADI", 256, 125);
+    g.fillStyle = "#b03a2e"; g.font = "700 118px sans-serif"; g.textAlign = "center";
+    g.fillText(name.includes("beras") ? "BERAS" : "PADI", 256, 140);
     g.font = "700 52px sans-serif"; g.fillText(name.includes("beras") ? "5 kg" : "panen", 256, 198);
   });
-  const stamp = d2Face(grp, 0.44, 0.22, tex, 0, 0.36, 0.265); stamp.rotation.x = -0.06;
+  const stamp = d2Face(grp, 0.56, 0.28, tex, 0, 0.36, 0.27); stamp.rotation.x = -0.06;
   d2Blob(p, x, y, z, 0.85 * s);
   return grp;
 };
@@ -1662,10 +1662,10 @@ export const d2LabelStack = (p: THREE.Object3D, x: number, y: number, z: number)
   const tex = d2Canvas(512, 320, (g) => {
     g.fillStyle = "#fdfaf0"; g.fillRect(0, 0, 512, 320);
     g.strokeStyle = "#b03a2e"; g.lineWidth = 10; g.strokeRect(12, 12, 488, 296);
-    g.fillStyle = "#b03a2e"; g.font = "700 72px sans-serif"; g.textAlign = "center"; g.fillText("LABEL", 256, 150);
-    g.fillStyle = "#2a2438"; g.font = "600 46px sans-serif"; g.fillText("AGN-SKM-02", 256, 240);
+    g.fillStyle = "#b03a2e"; g.font = "700 96px sans-serif"; g.textAlign = "center"; g.fillText("LABEL", 256, 158);
+    g.fillStyle = "#2a2438"; g.font = "700 62px sans-serif"; g.fillText("AGN-SKM-02", 256, 252);
   });
-  const upright = d2Face(grp, 0.26, 0.17, tex, 0, 0.155, -0.11); upright.rotation.x = -0.18; // label tegak terbaca di wide, bukan buku (Gate3-v9)
+  d2Box(grp, 0.34, 0.24, 0.015, 0, 0.17, -0.13, "#fdfaf0"); const upright = d2Face(grp, 0.33, 0.23, tex, 0, 0.17, -0.12); upright.rotation.x = -0.12; // label tegak terbaca di wide, bukan buku (Gate3-v9)
   d2Blob(p, x, y, z, 0.45, 0.32);
   return grp;
 };
