@@ -1381,13 +1381,13 @@ export const d2HeldBook = (p: THREE.Object3D, x: number, y: number, z: number,
       d2Face(pg, w - 0.014, h - 0.014, d2BookTex(title, lines), 0, 0, 0.008, 0.86);
     };
     page(-1, o.title ?? "Catatan", o.lines ?? []);
-    page(1, o.rightTitle ?? "", o.rightLines ?? o.lines ?? []);
+    page(1, o.rightTitle ?? "", o.rightLines ?? []); // Gate3-v14: halaman kanan bergaris kosong bila tak diberi isi, bukan duplikat kiri
     d2Box(grp, 0.016, h, 0.03, 0, 0, -0.004, cover); // punggung tengah
   }
   return grp;
 };
-export const d2Pen = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0.6, c = "#2a3a8c", name = "pulpen") => {
-  const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.y = ry; grp.name = name; p.add(grp);
+export const d2Pen = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0.6, c = "#2a3a8c", name = "pulpen", s = 1) => {
+  const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.y = ry; grp.scale.setScalar(s); grp.name = name; p.add(grp);
   const b = d2Cyl(grp, 0.0075, 0.0075, 0.11, 0, 0.014, 0, c, 10); b.rotation.z = Math.PI / 2; // Gate3-v13: pulpen ramping dia 0,015 m di tangan kartu, bukan bongkahan menutup teks
   const tip = d2Mesh(grp, new THREE.ConeGeometry(0.0075, 0.03, 10), d2Mat("#f2e3b3"), 0.068, 0.014, 0); tip.rotation.z = -Math.PI / 2; // ujung di x +0,083
   d2Box(grp, 0.04, 0.006, 0.012, -0.035, 0.024, 0, "#e8c45a"); // klip
@@ -1411,11 +1411,11 @@ export const d2Phone = (p: THREE.Object3D, x: number, y: number, z: number, ry: 
     lines.forEach((l, i) => {
       const yy = 252 + i * 148;
       g.fillStyle = i === 0 ? "#d8ecd2" : "#ffffff"; g.beginPath(); g.roundRect(24, yy - 92, 464, 128, 22); g.fill();
-      g.fillStyle = "#2a2438"; fitFont(g, l, 428, 82); g.fillText(l, 48, yy);
+      g.fillStyle = "#2a2438"; fitFont(g, l, 372, 72); g.fillText(l, 44, yy); // Gate3-v14: margin kanan bubble utuh
     });
     g.fillStyle = "#ffffff"; g.beginPath(); g.roundRect(24, 918, 464, 84, 40); g.fill();
     g.strokeStyle = "#9ab8a4"; g.lineWidth = 4; g.beginPath(); g.roundRect(24, 918, 464, 84, 40); g.stroke();
-    g.fillStyle = "#5a6a72"; fitFont(g, "Ketik pesan...", 400, 58, 600); g.fillText("Ketik pesan...", 52, 976);
+    g.fillStyle = "#5a6a72"; fitFont(g, "Ketik pesan...", 330, 54, 600); g.fillText("Ketik pesan...", 52, 976);
   });
   d2Face(grp, 0.08, 0.17, tex, 0, 0, 0.007);
   return grp;
@@ -1718,6 +1718,18 @@ export const d2ClothesPackage = (p: THREE.Object3D, x: number, y: number, z: num
   d2Box(grp, 0.11, 0.09, 0.26, -0.2, 0.36, 0, "#4a9ad4"); // lengan terlipat kiri
   d2Box(grp, 0.11, 0.09, 0.26, 0.2, 0.36, 0, "#4a9ad4"); // lengan terlipat kanan
   d2Box(grp, 0.42, 0.035, 0.05, 0, 0.4, 0.15, "#ffffff"); // garis dada putih
+  // Gate3-v14: muka baju anak terlipat (kaos biru, kerah putih, lengan lipat)
+  // di sisi depan paket belum ditutup, terbaca di wide agen.
+  const teeTex = d2Canvas(512, 320, (g) => {
+    g.fillStyle = "#4a9ad4"; g.fillRect(0, 0, 512, 320);
+    g.fillStyle = "#f2c8d8"; g.fillRect(0, 252, 512, 68);
+    g.strokeStyle = "#2e6b9a"; g.lineWidth = 10;
+    g.beginPath(); g.moveTo(70, 0); g.lineTo(70, 252); g.moveTo(442, 0); g.lineTo(442, 252); g.stroke();
+    g.fillStyle = "#ffffff"; g.beginPath(); g.arc(256, 6, 74, 0, Math.PI); g.fill();
+    g.strokeStyle = "#2e6b9a"; g.beginPath(); g.arc(256, 6, 74, 0, Math.PI); g.stroke();
+    g.fillStyle = "#ffffff"; g.fillRect(70, 150, 372, 26);
+  });
+  d2Face(grp, 0.4, 0.25, teeTex, 0, 0.38, 0.165);
   d2Blob(p, x, y, z, 0.72, 0.58);
   return grp;
 };
