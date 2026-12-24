@@ -107,10 +107,19 @@ export const DONTOL2_CAST: CastEntry[] = [
 ];
 /** extra kelompok generik: tanpa identitas individu, konstruksi CAS sama */
 export const EXTRA2 = (v = 0): Outfit => {
-  const coats = ["#5a6f8c", "#8a6a72", "#5a7a72", "#7a7a8c", "#6b7a5a", "#8c7a5a"];
   const skins = ["#d9a06b", "#c99067", "#e8b98a", "#b57a4e"];
+  // Gate3-v9 kontinuitas: extra KANTOR (v<20) blazer polos + hijab krem/olive;
+  // extra DESA/agen (v>=20) baju motif warna kampung + hijab biru-abu/ungu —
+  // tidak ada lagi warga hijab biru-abu yang sama tampil di kantor dan agen.
+  if (v >= 20) {
+    const w = v - 20, coats = ["#a85a6b", "#5a7a9a", "#7a9a4a", "#b47a3a"];
+    return w % 2
+      ? { jacket: coats[w % 4], pants:"#4a3a2c", boots:"#2a2a34", hat:"hijab", cap:["#9ab4c4","#8a7ab4","#c48a9a"][w % 3], skin: skins[w % 4], lower:"skirt", lowerCol:"#6b4a5a", lowerCol2:"#e8dcc2", lowerPattern:"dots" }
+      : { jacket: coats[w % 4], pants:"#3a3428", boots:"#26262c", hat:"hair", hairStyle:"buzz", hair:["#17120e","#2b1c14"][w % 2], skin: skins[w % 4], lower:"threequarter", lowerCol:"#3a3428" };
+  }
+  const coats = ["#5a6f8c", "#8a6a72", "#5a7a72", "#7a7a8c", "#6b7a5a", "#8c7a5a"];
   return v % 2
-    ? { jacket: coats[v % 6], pants:"#3b3f52", boots:"#2a2a34", hat:"hijab", cap:["#9ab4c4","#c4b49a","#a4c4b4"][v % 3], skin: skins[v % 4], lower:"skirt", lowerCol:"#3b3f52", lowerCol2:"#9aa4b4" }
+    ? { jacket: coats[v % 6], pants:"#3b3f52", boots:"#2a2a34", hat:"hijab", cap:["#e3d3ae","#b9c4a4","#d8c8b8"][v % 3], skin: skins[v % 4], lower:"skirt", lowerCol:"#3b3f52", lowerCol2:"#9aa4b4" }
     : { jacket: coats[v % 6], pants:"#33363f", boots:"#26262c", hat:"hair", hairStyle:"short", hair:["#17120e","#2b1c14","#3a2c1e"][v % 3], skin: skins[v % 4], lower:"long", lowerCol:"#33363f" };
 };
 export const EXTRA2_KID = (v = 0): Outfit => ({ ...EXTRA2(v), build:"kid", lower:"shorts", lowerCol:"#3b5b9a", hat:"hair", hairStyle:"short", hair:"#17120e" });
@@ -186,6 +195,18 @@ export class Pen {
     const gr = g.createLinearGradient(ax, ay, bx, by);
     gr.addColorStop(0, base); gr.addColorStop(flat, base); gr.addColorStop(1, shadow);
     this.path(pts, true); g.fillStyle = gr; g.fill();
+    // Gate3-v9 sapuan kuas hand-painted di pakaian: pita nada miring halus
+    // terklip bentuk, deterministik dari centroid (bukan flat solid).
+    const seedB = Math.abs(Math.sin(cx * 12.9898 + cy * 78.233)) * 100;
+    this.clip(pts, () => {
+      for (let i = 0; i < 9; i++) {
+        const t = (i + 0.5) / 9, px = cx + (t - 0.5) * (hi - lo) * 0.9, py = cy + ((seedB + i * 37) % 41 - 20);
+        const [qx, qy] = this.P(px, py);
+        g.strokeStyle = i % 2 ? "rgba(255,250,238,0.10)" : "rgba(24,18,36,0.10)";
+        g.lineWidth = 7 + (i % 3) * 3; g.lineCap = "round";
+        g.beginPath(); g.moveTo(qx - 34, qy + 12); g.quadraticCurveTo(qx, qy - 4, qx + 38, qy - 14); g.stroke();
+      }
+    });
   }
   /** thick-thin ink ring: w(θ) = w0 (1 + k cos(θ − thick)), θ from the contour centroid (canvas angles) */
   inkRing(pts: P2[], w0: number, thick: number, k = 0.45, col = INK) {
@@ -283,7 +304,7 @@ const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: Mou
   grin: { eye: ["happy", "happy"], brow: [-3, -3], mouth: "grin" },
   laugh: { eye: ["squeeze", "squeeze"], brow: [-4, -4], mouth: "laugh" },
   whistle: { eye: ["dash", "dash"], brow: [-2, -4], mouth: "o" },
-  nervous: { eye: ["small", "small"], brow: [-3, 2], mouth: "wave" },
+  nervous: { eye: ["small", "small"], brow: [-8, -4], mouth: "wave" }, // Gate3-v9: alis NAIK dua-duanya + mata kecil melirik + keringat (beda dari sad)
   shock: { eye: ["shock", "shock"], brow: [-7, -6], mouth: "O" },
   relief: { eye: ["happy", "happy"], brow: [-2, 1], mouth: "smileWide" },
   relief_open: { eye: ["happy", "happy"], brow: [-2, 1], mouth: "grin" },
@@ -292,8 +313,8 @@ const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: Mou
   smile: { eye: ["dot", "dot"], brow: [-2, -2], mouth: "smile" },
   smile_closed: { eye: ["happy", "happy"], brow: [0, -1], mouth: "smile" },
   lick: { eye: ["dot", "dot"], brow: [0, -1], mouth: "lick" },
-  sad: { eye: ["lid", "lid"], brow: [-6, 4], mouth: "frown" },
-  touched: { eye: ["happy", "happy"], brow: [-6, 2], mouth: "smileSmall" },
+  sad: { eye: ["lid", "lid"], brow: [-9, 6], mouth: "frown" }, // Gate3-v9: alis dalam naik tajam, luar turun, mata sayu + air mata
+  touched: { eye: ["happy", "happy"], brow: [-9, 3], mouth: "smileSmall" }, // Gate3-v9: mata pejam lengkung + air mata haru (beda dari smile mata titik)
   pensive: { eye: ["slit", "slit"], brow: [4, 4], mouth: "dash" },
   angry: { eye: ["slit", "slit"], brow: [5, -3], mouth: "teeth" },
 };
@@ -306,10 +327,10 @@ const eye = (p: Pen, kind: EyeK, x: number, ey: number, u: number, side: number,
   const lx = x + look * 3 * u, lw = 3.8 * u;
   switch (kind) {
     case "dot": p.ell(lx, ey, 3.8 * u, 5.5 * u, INK, 0); break;
-    case "small": p.ell(lx, ey, 3 * u, 4.4 * u, INK, 0); break;
+    case "small": p.ell(lx, ey, 2.6 * u, 3.6 * u, INK, 0); p.arc(x, ey - 7 * u, 8 * u, 4 * u, 200, 340, 2.6 * u); break; // kelopak atas terangkat: mata nervous membelalak kecil
     case "lid": p.ell(lx, ey - u, 7 * u, 6 * u, INK, 0, 0, 180); p.stroke([[x - 9 * u, ey - u], [x + 9 * u, ey - u]], lw); break;
     case "slit": p.ell(lx, ey, 7 * u, 2.6 * u, INK, 0, 0, 180); p.stroke([[x - 9 * u, ey], [x + 9 * u, ey]], lw); break;
-    case "happy": p.arc(x, ey + 3 * u, 8 * u, 6 * u, 200, 340, lw); break;
+    case "happy": p.arc(x, ey + 3.5 * u, 9 * u, 7 * u, 195, 345, lw * 1.15); break;
     case "dash": p.stroke([[x - 8.5 * u, ey], [x + 8.5 * u, ey]], lw); break;
     case "squeeze": p.stroke([[x + 6 * u * side, ey - 5 * u], [x - 6 * u * side, ey], [x + 6 * u * side, ey + 5 * u]], lw); break;
     case "shock": case "shockHalf":
@@ -336,9 +357,9 @@ const mouth = (p: Pen, kind: MouthK, mx: number, my: number, u: number, k = 1) =
   const mw = 4 * u;
   switch (kind) {
     case "dash": p.stroke([[mx - 7.5 * u * k, my + 1.5 * u], [mx + 7.5 * u * k, my + 1.5 * u]], mw); break;
-    case "frown": p.arc(mx, my + 3 * u, 6.5 * u * k, 3.5 * u, 200, 340, mw); break;
+    case "frown": p.arc(mx, my + 4 * u, 9 * u * k, 5 * u, 195, 345, mw * 1.15); break;
     case "frownSmall": p.arc(mx, my + 2.5 * u, 4.5 * u * k, 2.6 * u, 205, 335, mw); break;
-    case "smileSmall": p.arc(mx, my - 2.5 * u, 5.5 * u * k, 3.2 * u, 25, 155, mw); break;
+    case "smileSmall": p.arc(mx, my - 3 * u, 7.5 * u * k, 4.4 * u, 20, 160, mw); break;
     case "smirk": p.arc(mx + u, my - 3 * u, 7 * u * k, 4 * u, 10, 150, mw); break;
     case "smile": p.arc(mx, my - 3 * u, 8 * u * k, 4.5 * u, 20, 160, mw); break;
     case "smileWide": p.arc(mx, my - 4 * u, 11 * u * k, 6 * u, 15, 165, mw); break;
@@ -346,7 +367,7 @@ const mouth = (p: Pen, kind: MouthK, mx: number, my: number, u: number, k = 1) =
     case "laugh": dmouth(p, mx, my, 16 * u * k, 11 * u, u, true); break;
     case "o": p.ell(mx + 4 * u, my, 3.5 * u, 4 * u, MOUTH, 2.8 * u); break;
     case "O": p.ell(mx, my + 2 * u, 9 * u * k, 11 * u, MOUTH, 3.2 * u); break;
-    case "wave": { const s: P2[] = []; for (let i = 0; i <= 12; i++) s.push([mx - 9 * u * k + i * 1.5 * u * k, my + 1.5 * u * Math.sin(i * 1.3)]); p.stroke(s, 3 * u); break; }
+    case "wave": { const s: P2[] = []; for (let i = 0; i <= 12; i++) s.push([mx - 11 * u * k + i * 1.83 * u * k, my + 2.6 * u * Math.sin(i * 1.3)]); p.stroke(s, 3.6 * u); break; }
     case "teeth":
       p.poly([[mx - 12 * u * k, my - 4 * u], [mx + 12 * u * k, my - 4 * u], [mx + 11 * u * k, my + 4 * u], [mx - 11 * u * k, my + 4 * u]], WHITE, 3 * u);
       for (const j of [-1, 0, 1]) p.stroke([[mx + j * 6 * u * k, my - 4 * u], [mx + j * 6 * u * k, my + 4 * u]], 1.5 * u);
@@ -371,6 +392,22 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
   }
   const mx = cx + 8 * u * facing, my = cy + 20 * u;
   mouth(p, F.mouth, mx, my, u, 1.15);
+  // Gate3-v9 penanda ekspresi terbaca di wide: sad = air mata mengalir dua
+  // pipi; touched = satu air mata haru + senyum; nervous = tetes keringat
+  // di pelipis. Smile polos tidak punya penanda ini.
+  if (expr === "sad" || expr === "touched") {
+    const sides = expr === "sad" ? [-1, 1] : [1];
+    for (const sd of sides) {
+      const tx = fx + sd * (ex + 2 * u), ty = ey + 9 * u;
+      p.stroke([[tx, ty], [tx + sd * 1.5 * u, ty + 13 * u]], 3 * u, "#7ab4d4");
+      p.ell(tx + sd * 1.5 * u, ty + 16 * u, 3.4 * u, 4.6 * u, "#a8d4ec", 1.8 * u);
+    }
+  }
+  if (expr === "nervous") {
+    const tx = fx + ex + 17 * u, ty = ey - 16 * u;
+    p.poly([[tx, ty - 9 * u], [tx + 5 * u, ty + 3 * u], [tx - 5 * u, ty + 3 * u]], "#a8d4ec", 1.8 * u);
+    p.ell(tx, ty + 4 * u, 5 * u, 4 * u, "#a8d4ec", 1.8 * u);
+  }
   if (moustache) for (const s of [-1, 1])
     taper(p, [mx + s * 1.5 * u, cy + 10 * u], [mx + s * (stout ? 17 : 14) * u, cy + (stout ? 8 : 12) * u], stout ? 3.6 * u : 3.2 * u, 1.2 * u, moustache);
 };
@@ -534,30 +571,36 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
   // body bob 5 % (march) / 3 % (stroll) of the height, lowest at contact (phase 0 and 0.5)
   const bob = mode === "march" ? 0.025 * tall * Math.cos(2 * two * phase) : mode === "stroll" ? 0.015 * tall * Math.cos(2 * two * phase) : 0;
-  const torsoBot = mode === "sit" ? sole - 0.98 * HH : mode === "crouch" ? sole - 0.56 * HH : sole - Bd.legs * HH + bob;
+  const torsoBot = mode === "sit" ? sole - 0.98 * HH : mode === "crouch" ? sole - 0.74 * HH : sole - Bd.legs * HH + bob; // jongkok: torso tegak di atas tumit, bukan duduk di tanah (Gate3-v9)
   const chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
   const thick = thickAngle(light), ow = 5 * u;
   const legCol = mix(o.pants, INK, 0.55), armCol = mix(o.jacket, INK, 0.5), footCol = o.boots;
   const legW = 7.6 * u, footW = 8.5 * u;
   // ---- legs + feet (not rotated) ----
   p.rot = null;
-  if (mode === "crouch") { // jongkok: pinggul dekat tumit, lutut keluar, kaki menempel sole
+  if (mode === "crouch") { // jongkok beneran (Gate3-v9): pinggul rendah dekat
+    // tumit, paha naik ke lutut TINGGI+LEBAR di luar torso, betis turun tegak
+    // ke telapak rata menapak sole + bayangan kontak di bawah kaki.
+    p.ell(300, sole - 2 * u, 92 * u, 9 * u, "rgba(30,24,48,0.30)", 0);
     for (const side of [-1, 1]) {
-      const h: P2 = [300 + side * 14 * u, hipY], k: P2 = [300 + side * 64 * u, hipY + 0.02 * HH], f: P2 = [300 + side * 56 * u, sole - 6 * u];
-      p.stroke(curve(h, k, f), legW, legCol);
-      footStroke(p, [f[0] - side * 4 * u, f[1]], [f[0] + side * 14 * u, f[1]], footW, footCol);
+      const h: P2 = [300 + side * 16 * u, hipY], k: P2 = [300 + side * 84 * u, hipY - 0.3 * HH], f: P2 = [300 + side * 72 * u, sole - 6 * u];
+      p.stroke([h, k], legW * 1.7, legCol); // paha tebal naik ke lutut
+      p.stroke([k, f], legW * 1.25, legCol); // betis tegak lutut -> telapak
+      p.dot(k[0], k[1], 8 * u, legCol); // lutut menonjol terbaca
+      footStroke(p, [f[0] - side * 6 * u, f[1]], [f[0] + side * 18 * u, f[1]], footW * 1.15, footCol);
     }
   } else if (mode === "sit") {
+    p.ell(300, sole - 2 * u, 104 * u, 9 * u, "rgba(30,24,48,0.30)", 0); // bayangan kontak: kaki napak, tidak menggantung (Gate3-v9)
     // Gate3-v6 temuan 5: lutut lama (46u, di dalam lebar torso) tertutup
     // torso/rok/meja sehingga figur duduk terbaca BERDIRI dengan kaki stick
     // lurus. Duduk terbaca = paha mendatar setinggi dudukan kursi ke lutut
     // LEBAR di luar torso (86u), betis tegak dari lutut ke telapak rata.
     for (const side of [-1, 1]) {
       const h: P2 = [300 + side * 16 * u, hipY], k: P2 = [300 + side * 86 * u, hipY + 0.04 * HH], f: P2 = [300 + side * 86 * u, sole - 6 * u];
-      p.stroke([h, k], legW * 1.5, legCol); // paha mendatar tebal di atas dudukan
-      p.stroke([k, f], legW, legCol); // betis tegak lutut -> lantai
-      p.dot(k[0], k[1], 6.5 * u, legCol); // lutut terbaca di sudut paha-betis
-      footStroke(p, [f[0] - side * 4 * u, f[1]], [f[0] + side * 16 * u, f[1]], footW, footCol);
+      p.stroke([h, k], legW * 1.6, legCol); // paha mendatar tebal di atas dudukan
+      p.stroke([k, f], legW * 1.3, legCol); // betis tegak lutut -> lantai, tebal terbaca
+      p.dot(k[0], k[1], 7.5 * u, legCol); // lutut terbaca di sudut paha-betis
+      footStroke(p, [f[0] - side * 6 * u, f[1]], [f[0] + side * 19 * u, f[1]], footW * 1.2, footCol); // telapak rata panjang menapak
     }
   } else if (mode === "fall") {
     const legs: [P2, P2, P2][] = [
@@ -604,7 +647,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const rifle = !!o.rifle && (mode === "march" || mode === "stand" || mode === "stroll");
   type Arm = { pts: [P2, P2, P2]; front: boolean };
   const arms: Arm[] = [];
-  if (mode === "crouch") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.45 * T.a), sh(side)[1] + 0.5 * HH], [tcx + side * 1.35 * T.a, sole - 0.18 * HH]], front: true });
+  if (mode === "crouch") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.5 * T.a), sh(side)[1] + 0.42 * HH], [300 + side * 84 * u, hipY - 0.3 * HH]], front: true }); // tangan bertumpu di lutut jongkok
   else if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 8 * u), sh(side)[1] + 0.42 * HH], [tcx + side * 0.72 * T.a, torsoBot + 0.34 * HH]], front: true });
   else if (mode === "fall") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 12 * u), sh(side)[1] - 0.25 * HH], [tcx + side * (1.3 * T.a + 24 * u), sh(side)[1] - 0.68 * HH]], front: false });
   else {
@@ -696,7 +739,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     if (o.lower === "sarung" || o.lower === "skirt") {
       // duduk: hem rok/sarung berhenti di atas lutut (0,70 HH di atas sole)
       // dan melebar menutupi paha, lutut+betis muncul di bawahnya (temuan 5)
-      const hemY = mode === "sit" ? sole - 0.70 * HH : mode === "crouch" ? sole - 0.24 * HH : sole - 0.42 * HH, topY = torsoBot - 0.16 * HH;
+      const hemY = mode === "sit" ? sole - 0.70 * HH : mode === "crouch" ? sole - 0.52 * HH : sole - 0.42 * HH, topY = torsoBot - 0.16 * HH; // jongkok: hem di atas lutut, kaki terlipat terbaca
       const hw = mode === "sit" ? 1.5 : 1.12; const pts: P2[] = [[tcx - 0.92 * T.a, topY], [tcx + 0.92 * T.a, topY], [tcx + hw * T.a, hemY], [tcx - hw * T.a, hemY]];
       p.gradFill(pts, lc, mul(lc, SH_CLOTH), light);
       p.clip(pts, () => {

@@ -718,3 +718,57 @@ export const chainHD = () => ctex("chainHD", 256, 1024, (g) => {
   }
 });
 
+
+/** Gate3-v9: plaster dinding/fasad hand-painted — gradasi vertikal painterly
+ *  (atas lebih terang, bawah hangat), sapuan kuas horizontal, blotch besar
+ *  memecah bidang krem rata (GATE3-v8 textures 5,5 / colour day 6,5). */
+export const plasterHD = (base: string) => ctex("plaster" + base, 1024, 1024, (g, r) => {
+  const S = 1024, c = new THREE.Color(base);
+  const top = "#" + c.clone().offsetHSL(0, -0.02, 0.055).getHexString();
+  const bot = "#" + c.clone().offsetHSL(0.012, 0.03, -0.045).getHexString();
+  const gr = g.createLinearGradient(0, 0, 0, S);
+  gr.addColorStop(0, top); gr.addColorStop(0.55, base); gr.addColorStop(1, bot);
+  g.fillStyle = gr; g.fillRect(0, 0, S, S);
+  for (let i = 0; i < 26; i++) { // blotch besar: variasi nada bidang, seamless wrap
+    const x = U(r, 0, S), y = U(r, 0, S), rad = U(r, 90, 260), light = r() > 0.45;
+    wrap2(S, S, x, y, rad * 1.6, (xx, yy) => blotch(g, xx, yy, rad, 1.6,
+      light ? "255,248,228" : "150,118,80", light ? U(r, 0.05, 0.11) : U(r, 0.04, 0.09)));
+  }
+  g.lineCap = "round";
+  for (let i = 0; i < 150; i++) { // sapuan kuas horizontal pendek
+    const x = U(r, 0, S), y = U(r, 0, S), len = U(r, 60, 240), light = r() > 0.5;
+    wrapX(S, x, len, (xx) => {
+      g.strokeStyle = light ? "rgba(255,250,235,0.10)" : "rgba(140,110,74,0.09)";
+      g.lineWidth = U(r, 5, 13);
+      g.beginPath(); g.moveTo(xx, y);
+      g.quadraticCurveTo(xx + len / 2, y + U(r, -7, 7), xx + len, y + U(r, -5, 5)); g.stroke();
+    });
+  }
+  for (let i = 0; i < 900; i++) { // speckle halus
+    g.fillStyle = r() > 0.5 ? "rgba(255,252,240,0.10)" : "rgba(120,94,62,0.10)";
+    g.fillRect(U(r, 0, S), U(r, 0, S), U(r, 1.5, 4), U(r, 1.5, 3));
+  }
+});
+
+/** Gate3-v9: daun hand-painted untuk kanopi pohon/semak — gumpalan nada
+ *  hijau + sapuan daun, menggantikan bola hijau solid flat-blob. */
+export const leafHD = () => ctex("leafHD", 1024, 1024, (g, r) => {
+  const S = 1024;
+  g.fillStyle = "#4c8f3e"; g.fillRect(0, 0, S, S);
+  const cols = ["#5da244", "#3f7f34", "#6cb54e", "#478a38", "#7cc25a", "#356e2c"];
+  for (let i = 0; i < 240; i++) {
+    const x = U(r, 0, S), y = U(r, 0, S), rad = U(r, 34, 96);
+    wrap2(S, S, x, y, rad * 1.3, (xx, yy) => {
+      g.fillStyle = pick(r, cols); g.globalAlpha = U(r, 0.35, 0.7);
+      g.beginPath(); g.ellipse(xx, yy, rad, rad * U(r, 0.55, 0.8), U(r, 0, 3), 0, TAU); g.fill();
+      g.globalAlpha = 1;
+    });
+  }
+  g.lineCap = "round";
+  for (let i = 0; i < 900; i++) { // sapuan daun kecil terang/gelap
+    const x = U(r, 0, S), y = U(r, 0, S), a = U(r, 0, TAU), len = U(r, 14, 34);
+    g.strokeStyle = r() > 0.45 ? "rgba(150,214,110,0.5)" : "rgba(34,84,30,0.5)";
+    g.lineWidth = U(r, 3, 6);
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len * 0.6); g.stroke();
+  }
+});

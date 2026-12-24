@@ -4,7 +4,7 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { D0 } from "./story";
-import { brick, rng, ctex, rep, facadeHD, roofHD, stoneHD, grassHD, cobbleHD, planksHD, beamHD } from "./paint";
+import { brick, rng, ctex, rep, facadeHD, roofHD, stoneHD, grassHD, cobbleHD, planksHD, beamHD, plasterHD, leafHD } from "./paint";
 import { twoTone } from "./shade";
 import { NOINK } from "./ink";
 
@@ -926,7 +926,11 @@ export const buildPond = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): Pon
 type G2 = THREE.Group;
 export const d2Mat = (c: string, tex?: THREE.Texture) => lam("d2" + c + (tex ? tex.uuid : ""), () => {
   if (tex) { tex.wrapS = tex.wrapT = THREE.RepeatWrapping; }
-  return { color: c, ...(tex ? { map: tex } : {}) };
+  // Gate3-v9: tekstur HD sudah berwarna; mengalikannya dengan warna solid
+  // penuh membuat paving/atap/meja kuning-cokelat rata (GATE3-v8). Tint
+  // dilonggarkan 72% ke putih: hue item tetap, gradasi painterly terbaca.
+  const col = tex ? "#" + new THREE.Color(c).lerp(new THREE.Color("#ffffff"), 0.72).getHexString() : c;
+  return { color: col, ...(tex ? { map: tex } : {}) };
 });
 /** teks muat lebar: kecilkan font sampai muat (tidak kepotong kanan) */
 const fitFont = (g: CanvasRenderingContext2D, text: string, maxW: number, px: number, weight = 700) => {
@@ -944,8 +948,8 @@ export const d2Box = (p: THREE.Object3D, w: number, h: number, d: number, x: num
 };
 export const d2Cyl = (p: THREE.Object3D, r0: number, r1: number, h: number, x: number, y: number, z: number, c: string, seg = 18) =>
   d2Mesh(p, new THREE.CylinderGeometry(r0, r1, h, seg), d2Mat(c), x, y, z);
-export const d2Sph = (p: THREE.Object3D, r: number, x: number, y: number, z: number, c: string, sy = 1) => {
-  const m = d2Mesh(p, new THREE.SphereGeometry(r, 20, 14), d2Mat(c), x, y, z); m.scale.y = sy; return m;
+export const d2Sph = (p: THREE.Object3D, r: number, x: number, y: number, z: number, c: string, sy = 1, tex?: THREE.Texture) => {
+  const m = d2Mesh(p, new THREE.SphereGeometry(r, 20, 14), d2Mat(c, tex), x, y, z); m.scale.y = sy; return m;
 };
 /** bayangan kontak di permukaan penopang (grounding) */
 export const d2Blob = (p: THREE.Object3D, x: number, y: number, z: number, w: number, d = w * 0.55) => {
@@ -975,10 +979,20 @@ export const d2RugTex = (base: string, accent: string) => d2Canvas(1024, 640, (g
   g.lineWidth = 8; g.strokeRect(78, 78, 868, 484);
   g.fillStyle = accent;
   for (let ry = 0; ry < 3; ry++) for (let rx = 0; rx < 6; rx++) {
-    const cx = 150 + rx * 145, cy = 150 + ry * 170;
-    g.beginPath(); g.moveTo(cx, cy - 52); g.lineTo(cx + 62, cy); g.lineTo(cx, cy + 52); g.lineTo(cx - 62, cy); g.closePath();
-    g.globalAlpha = 0.5; g.fill(); g.globalAlpha = 1;
-    g.beginPath(); g.arc(cx, cy, 13, 0, 7); g.fill();
+    // Gate3-v9: ukuran/geser/alpha tiap belah ketupat bervariasi (hand-woven,
+    // bukan repetisi mekanis persis sama)
+    const jx = ((rx * 37 + ry * 53) % 17) - 8, jy = ((rx * 29 + ry * 41) % 13) - 6;
+    const sc = 0.82 + ((rx * 7 + ry * 11) % 5) * 0.09;
+    const cx = 150 + rx * 145 + jx, cy = 150 + ry * 170 + jy;
+    g.beginPath(); g.moveTo(cx, cy - 52 * sc); g.lineTo(cx + 62 * sc, cy); g.lineTo(cx, cy + 52 * sc); g.lineTo(cx - 62 * sc, cy); g.closePath();
+    g.globalAlpha = 0.34 + ((rx + ry * 2) % 4) * 0.09; g.fill(); g.globalAlpha = 1;
+    g.beginPath(); g.arc(cx, cy, 10 + ((rx * 3 + ry) % 4) * 2, 0, 7); g.fill();
+  }
+  for (let i = 0; i < 22; i++) { // blotch aus memecah bidang karpet
+    const x = (i * 197) % 1024, y = (i * 311) % 640, rad = 60 + (i % 5) * 34;
+    const gr = g.createRadialGradient(x, y, 0, x, y, rad);
+    gr.addColorStop(0, i % 2 ? "rgba(255,246,220,0.10)" : "rgba(40,30,20,0.10)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = gr; g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
   }
   for (let i = 0; i < 900; i++) { g.fillStyle = i % 2 ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.05)"; g.fillRect((i * 173) % 1024, (i * 271) % 640, 7, 3); }
 });
@@ -1033,9 +1047,9 @@ export const d2LightPool = (p: THREE.Object3D, x: number, y: number, z: number, 
 export const d2Room = (p: G2, wall: string, floor: string, w = 12, d = 9, h = 3.15, floorTex?: THREE.Texture, accent = "#7a8c62") => {
   const fl = d2Box(p, w, 0.12, d, 0, -0.06, 0, floor, 0, floorTex ?? rep(planksHD(), w / 2, d / 2)); fl.castShadow = false;
   const shadeC = (c: string, k: number) => "#" + new THREE.Color(c).multiplyScalar(k).getHexString();
-  const back = d2Box(p, w, h, 0.18, 0, h / 2, -d / 2, wall); back.castShadow = false;
+  const back = d2Box(p, w, h, 0.18, 0, h / 2, -d / 2, "#ffffff", 0, rep(plasterHD(wall), w / 3.2, h / 3.2)); back.castShadow = false; // dinding plaster painterly gradasi (Gate3-v9)
   for (const sx of [-1, 1]) {
-    const side = d2Box(p, 0.18, h, d, sx * w / 2, h / 2, 0, shadeC(wall, 0.78)); side.castShadow = false;
+    const side = d2Box(p, 0.18, h, d, sx * w / 2, h / 2, 0, "#ffffff", 0, rep(plasterHD(shadeC(wall, 0.82)), d / 3.2, h / 3.2)); side.castShadow = false;
     // dinding samping terbaca sebagai bidang kedalaman: wainscot, rel, pilaster sudut + tengah
     d2Box(p, 0.1, 1.05, d, sx * (w / 2 - 0.14), 0.52, 0, shadeC(accent, 0.85));
     d2Box(p, 0.12, 0.1, d, sx * (w / 2 - 0.14), 1.1, 0, "#e8dcc2");
@@ -1050,7 +1064,7 @@ export const d2Room = (p: G2, wall: string, floor: string, w = 12, d = 9, h = 3.
   for (const px of [-w / 2 + 0.35, -w / 4, w / 4, w / 2 - 0.35]) d2Box(p, 0.3, h, 0.24, px, h / 2, -d / 2 + 0.15, shadeC(wall, 0.8)); // pilaster sudut + ritme belakang
   d2Box(p, w, 0.22, 0.06, 0, 0.11, -d / 2 + 0.16, "#8a7a66");
   d2Box(p, w, 0.16, 0.24, 0, h - 0.08, -d / 2 + 0.1, "#e8dcc2");
-  const ceil = d2Box(p, w, 0.14, d, 0, h + 0.07, 0, "#f2e4c8"); ceil.castShadow = false;
+  const ceil = d2Box(p, w, 0.14, d, 0, h + 0.07, 0, "#ffffff", 0, rep(plasterHD("#f2e4c8"), w / 3.2, d / 3.2)); ceil.castShadow = false;
   // balok plafon menempel dinding ke dinding + header depan (tidak melayang)
   for (const bz of [-d / 3, 0, d / 3]) { const bm = d2Box(p, w, 0.2, 0.22, 0, h - 0.1, bz, "#a8724a", 0, rep(beamHD(), w / 3, 0.35)); bm.castShadow = false; }
   const hdr = d2Box(p, w, 0.24, 0.22, 0, h - 0.12, d / 2 - 0.4, "#a8724a", 0, beamHD()); hdr.castShadow = false;
@@ -1075,7 +1089,7 @@ export const d2Window = (p: THREE.Object3D, x: number, y: number, z: number, w: 
   const frameC = kind === "night" ? "#3a4258" : "#d8cbb0", frameC2 = kind === "night" ? "#4a546e" : "#f2ead8";
   d2Box(grp, w + 0.24, h + 0.24, 0.22, 0, 0, -0.08, frameC);
   d2Box(grp, w + 0.1, h + 0.1, 0.1, 0, 0, 0.0, frameC2);
-  const gl = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex }));
+  const gl = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, color: kind === "golden" ? new THREE.Color(1.3, 1.12, 0.92) : new THREE.Color(1, 1, 1) })); // pane senja HDR: bloom sumber terlihat
   gl.position.z = 0.04; gl.layers.set(NOINK); grp.add(gl);
   d2Box(grp, 0.07, h, 0.07, 0, 0, 0.06, frameC2);
   d2Box(grp, w, 0.07, 0.07, 0, 0, 0.06, frameC2);
@@ -1105,7 +1119,7 @@ export const d2LampHang = (p: THREE.Object3D, x: number, z: number, yTop = 3.15,
     lam("d2shade" + c, () => ({ color: c, side: THREE.DoubleSide })), x, yTop - drop - 0.11, z);
   shadeM.castShadow = false;
   const bulb = d2Sph(grp, 0.06, x, yTop - drop - 0.21, z, "#ffe9b0");
-  bulb.material = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.8, 1.1) });
+  bulb.material = new THREE.MeshBasicMaterial({ color: new THREE.Color(3.0, 2.35, 1.35) }); // HDR > threshold bloom 1,0 (Gate3-v9)
   bulb.layers.set(NOINK); bulb.castShadow = false;
   if (withLight) { const pt = new THREE.PointLight("#ffd9a0", 26, 11, 1.7); pt.position.set(x, yTop - drop - 0.26, z); grp.add(pt); }
   return grp;
@@ -1140,7 +1154,7 @@ export const d2Bench = (p: THREE.Object3D, x: number, z: number, ry = 0, w = 1.9
   d2Box(grp, w, 0.09, 0.48, 0, seatH, 0, "#8a5f3d", 0, rep(planksHD(), w / 2, 0.3));
   d2Box(grp, w, 0.42, 0.07, 0, seatH + 0.33, -0.22, "#7a4f33", 0, rep(planksHD(), w / 2, 0.25));
   for (const sx of [-1, 1]) d2Box(grp, 0.1, seatH + 0.01, 0.42, sx * (w / 2 - 0.14), (seatH + 0.01) / 2, 0, "#6b452a");
-  d2Box(grp, w - 0.2, 0.05, 0.16, 0, 0.1, 0.3, "#7a4f33"); // pijakan kaki rendah di depan bangku
+  d2Box(grp, w - 0.2, 0.04, 0.13, 0, 0.045, 0.34, "#7a4f33"); // pijakan sangat rendah: telapak duduk napak tanah terbaca di depannya (Gate3-v9)
   d2Blob(p, x, 0, z, w * 1.05, 0.7);
   return grp;
 };
@@ -1150,7 +1164,7 @@ export const d2Plant = (p: THREE.Object3D, x: number, z: number, s = 1, y = 0) =
   d2Cyl(grp, 0.26, 0.26, 0.07, 0, 0.38, 0, "#c06a44", 16);
   for (let i = 0; i < 9; i++) {
     const a = i / 9 * Math.PI * 2, tilt = 0.55 + (i % 3) * 0.22;
-    const leaf = d2Sph(grp, 0.3, Math.cos(a) * 0.26, 0.78 + (i % 3) * 0.12, Math.sin(a) * 0.26, i % 2 ? "#3f8f3c" : "#62ae4c", 1.55);
+    const leaf = d2Sph(grp, 0.3, Math.cos(a) * 0.26, 0.78 + (i % 3) * 0.12, Math.sin(a) * 0.26, i % 2 ? "#3f8f3c" : "#62ae4c", 1.55, leafHD());
     leaf.scale.x = 0.34; leaf.scale.z = 0.5;
     leaf.rotation.set(Math.sin(a) * tilt, 0, -Math.cos(a) * tilt);
     const stem = d2Cyl(grp, 0.014, 0.02, 0.5, Math.cos(a) * 0.13, 0.55, Math.sin(a) * 0.13, "#2e6b34", 6);
@@ -1170,7 +1184,14 @@ export const d2Tree = (p: THREE.Object3D, x: number, z: number, s = 1) => {
     [-0.55, 3.7, -0.3, 0.72, "#69b545"], [0.6, 3.75, 0.3, 0.7, "#3f8f3c"], [0, 2.65, 0.55, 0.66, "#55a243"],
     [-1.25, 3.3, -0.35, 0.58, "#4c9a37"], [1.3, 3.35, 0.3, 0.56, "#62ae4c"],
   ];
-  for (const [lx, ly, lz, lr, lc] of lobes) { const m = d2Sph(grp, lr, lx, ly, lz, lc, 0.82); m.scale.x = 1.12; }
+  for (const [lx, ly, lz, lr, lc] of lobes) { const m = d2Sph(grp, lr, lx, ly, lz, lc, 0.82, leafHD()); m.scale.x = 1.12; }
+  // gumpalan daun kecil di permukaan kanopi: siluet tidak blob mulus (Gate3-v9)
+  for (let i = 0; i < 14; i++) {
+    const a = i / 14 * Math.PI * 2, rr2 = 0.95 + (i % 3) * 0.28;
+    const m = d2Sph(grp, 0.3 + (i % 4) * 0.07, Math.cos(a) * rr2, 3.05 + (i % 5) * 0.24, Math.sin(a) * rr2 * 0.7,
+      i % 2 ? "#69b545" : "#478a38", 0.8, leafHD());
+    m.scale.x = 1.15;
+  }
   d2Blob(p, x, 0, z, 2.6 * s);
   return grp;
 };
@@ -1348,9 +1369,9 @@ export const d2HeldBook = (p: THREE.Object3D, x: number, y: number, z: number,
 };
 export const d2Pen = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0.6, c = "#2a3a8c", name = "pulpen") => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.y = ry; grp.name = name; p.add(grp);
-  const b = d2Cyl(grp, 0.011, 0.011, 0.11, 0, 0.012, 0, c, 10); b.rotation.z = Math.PI / 2; // badan 0,11 m, total pulpen 0,14 m
-  const tip = d2Mesh(grp, new THREE.ConeGeometry(0.011, 0.03, 10), d2Mat("#f2e3b3"), 0.068, 0.012, 0); tip.rotation.z = -Math.PI / 2; // ujung di x +0,083
-  d2Box(grp, 0.04, 0.008, 0.016, -0.035, 0.024, 0, "#e8c45a"); // klip
+  const b = d2Cyl(grp, 0.0135, 0.0135, 0.11, 0, 0.014, 0, c, 10); b.rotation.z = Math.PI / 2; // badan 0,11 m, total pulpen 0,14 m, diameter terbaca wide (Gate3-v9)
+  const tip = d2Mesh(grp, new THREE.ConeGeometry(0.0135, 0.03, 10), d2Mat("#f2e3b3"), 0.068, 0.014, 0); tip.rotation.z = -Math.PI / 2; // ujung di x +0,083
+  d2Box(grp, 0.045, 0.01, 0.02, -0.035, 0.028, 0, "#e8c45a"); // klip
   return grp;
 };
 export const d2Pencil = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0.6) => {
@@ -1385,7 +1406,7 @@ export const d2Phone = (p: THREE.Object3D, x: number, y: number, z: number, ry: 
 export const d2House = (p: THREE.Object3D, x: number, z: number, o: { wall?: string; roof?: string; doorAngle?: number; winPane?: string } = {}) => {
   const grp = new THREE.Group(); grp.position.set(x, 0, z); grp.name = "rumah"; p.add(grp);
   const wall = o.wall ?? "#f2dfba";
-  d2Box(grp, 9, 3.3, 0.3, 0, 1.65, 0, wall); // fasad
+  d2Box(grp, 9, 3.3, 0.3, 0, 1.65, 0, "#ffffff", 0, rep(plasterHD(wall), 2.8, 1.05)); // fasad plaster painterly gradasi (Gate3-v9)
   d2Box(grp, 9, 0.5, 0.34, 0, 0.72, 0.02, "#c9a87a"); // band bawah fasad
   d2Box(grp, 9.4, 0.4, 0.6, 0, 0.2, 0.1, "#8a7a66"); // plinth
   const roof = d2Box(grp, 10, 0.16, 3.4, 0, 3.85, 0.7, o.roof ?? "#a85a4a", 0, roofHD(o.roof ?? "#a85a4a"));
@@ -1446,6 +1467,16 @@ export const d2Ground = (p: THREE.Object3D, kind: "kampung" | "halaman") => {
   const g3 = d2Box(p, 30, 0.1, 6, 0, -0.04, -8, "#6aab4f", 0, rep(grassHD(), 8, 1.6)); g3.castShadow = false;
   // jalur tanah tengah memecah bidang cobble + lapisan foreground
   const path = d2Box(p, 2.2, 0.024, 13, 0.4, -0.002, 0.5, "#c2a87e", 0, rep(stoneHD(), 0.6, 3.2)); path.castShadow = false;
+  // Gate3-v9: petak tanah/rumput tidak beraturan di atas paving memecah
+  // repetisi cobble + lapisan nilai foreground-tengah (depth)
+  const patches: [number, number, number, number, string][] = [
+    [-3.4, 1.8, 2.6, 1.5, "#8fae56"], [3.6, 0.6, 2.2, 1.3, "#a8b06a"], [-2.2, -2.6, 1.9, 1.1, "#b49a72"],
+    [2.8, -3.1, 2.4, 1.2, "#93a95c"], [-4.6, -0.8, 1.7, 2.2, "#9db464"], [4.9, 2.4, 1.8, 1.4, "#bfa87c"],
+  ];
+  for (const [px, pz, pw, pd, pc] of patches) {
+    const m = d2Sph(p, 0.5, px, -0.015, pz, pc, 0.05, grassHD());
+    m.scale.x = pw; m.scale.z = pd; m.castShadow = false;
+  }
 };
 
 // ---- meja makan: piring+sendok per orang, nasi+lauk tengah ----
@@ -1535,28 +1566,28 @@ export const d2PackageShelf = (p: THREE.Object3D, x: number, z: number, ry: numb
 };
 export const d2LabelStack = (p: THREE.Object3D, x: number, y: number, z: number) => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.name = "tumpukan-label"; p.add(grp);
-  for (let i = 0; i < 7; i++) d2Box(grp, 0.24, 0.006, 0.16, (i % 3 - 1) * 0.02, 0.006 + i * 0.008, (i % 2) * 0.018, i % 2 ? "#f2e8d8" : "#fdfaf0", (i % 3 - 1) * 0.16);
+  for (let i = 0; i < 7; i++) d2Box(grp, 0.27, 0.007, 0.18, (i % 3 - 1) * 0.02, 0.006 + i * 0.008, (i % 2) * 0.018, i % 2 ? "#f2e8d8" : "#fdfaf0", (i % 3 - 1) * 0.16);
   const tex = d2Canvas(512, 320, (g) => {
     g.fillStyle = "#fdfaf0"; g.fillRect(0, 0, 512, 320);
     g.strokeStyle = "#b03a2e"; g.lineWidth = 10; g.strokeRect(12, 12, 488, 296);
     g.fillStyle = "#b03a2e"; g.font = "700 72px sans-serif"; g.textAlign = "center"; g.fillText("LABEL", 256, 150);
     g.fillStyle = "#2a2438"; g.font = "600 46px sans-serif"; g.fillText("AGN-SKM-02", 256, 240);
   });
-  const top = d2Face(grp, 0.23, 0.15, tex, 0, 0.075, 0.01); top.rotation.x = -Math.PI / 2 + 0.35;
-  const upright = d2Face(grp, 0.23, 0.15, tex, 0, 0.14, -0.1); upright.rotation.x = -0.18; // label tegak terbaca, bukan buku
+  const top = d2Face(grp, 0.26, 0.17, tex, 0, 0.08, 0.01); top.rotation.x = -Math.PI / 2 + 0.35;
+  const upright = d2Face(grp, 0.26, 0.17, tex, 0, 0.155, -0.11); upright.rotation.x = -0.18; // label tegak terbaca di wide, bukan buku (Gate3-v9)
   d2Blob(p, x, y, z, 0.45, 0.32);
   return grp;
 };
 export const d2SingleLabel = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0, rx = 0) => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.set(rx, ry, 0); grp.name = "label"; p.add(grp);
-  d2Box(grp, 0.22, 0.012, 0.15, 0, 0, 0, "#fdfaf0");
+  d2Box(grp, 0.25, 0.014, 0.17, 0, 0, 0, "#fdfaf0");
   const tex = d2Canvas(512, 320, (g) => {
     g.fillStyle = "#fdfaf0"; g.fillRect(0, 0, 512, 320);
     g.strokeStyle = "#b03a2e"; g.lineWidth = 10; g.strokeRect(12, 12, 488, 296);
     g.fillStyle = "#b03a2e"; g.font = "700 64px sans-serif"; g.textAlign = "center"; g.fillText("SUKAMAJU", 256, 130);
     g.fillStyle = "#2a2438"; g.font = "600 46px sans-serif"; g.fillText("AGN-SKM-02", 256, 225);
   });
-  const face = d2Face(grp, 0.21, 0.14, tex, 0, 0.009, 0); face.rotation.x = -Math.PI / 2;
+  const face = d2Face(grp, 0.24, 0.16, tex, 0, 0.01, 0); face.rotation.x = -Math.PI / 2;
   return grp;
 };
 export const d2TariffBoard = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0) => {

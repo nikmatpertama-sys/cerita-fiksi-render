@@ -24,7 +24,7 @@ export type StillDef = {
   id: number; scene: string; light: LightCond;
   cam: V3; look: V3; fov: number;
 };
-/** frame 0..69 = still Gate 3 v8 (fix Gate3-v7 FAIL temuan 1-7, characters
+/** frame 0..75 = still Gate 3 v9 (fix GATE3-v8 FAIL 8 item; 70-75 bukti urutan close kontak baru). Riwayat v8: characters
  *  6->>=7, skor lain dipertahankan): handTo proyeksi exact (yaw billboard
  *  dihitung, clamp lengan wajar) + staging tokoh dekat itemnya, pulpen/pensil
  *  ukuran nyata, lightPatch meja dihapus (badan bawah transparan), apron meja
@@ -43,7 +43,7 @@ export const STILLS: StillDef[] = [
   { id: 2, scene: "halaman-flashback", light: "golden", cam: [0, 1.8, 4.7], look: [0, 0.95, -1.2], fov: 48 },
   { id: 3, scene: "meja-makan", light: "interiorLamp", cam: [0.1, 1.58, 2.9], look: [0, 1.0, -1.0], fov: 44 },
   { id: 4, scene: "meja-nadia", light: "interiorDay", cam: [0.95, 1.74, 3.65], look: [-0.45, 1.05, -1.3], fov: 47 },
-  { id: 5, scene: "agen-sore", light: "interiorSenja", cam: [0.2, 1.8, 4.15], look: [0.1, 1.08, -1.7], fov: 48 },
+  { id: 5, scene: "agen-sore", light: "interiorSenja", cam: [0.2, 1.85, 4.65], look: [0.1, 1.05, -1.7], fov: 50 },
   { id: 6, scene: "teras-malam", light: "night", cam: [0.55, 1.5, 0.4], look: [0.55, 0.98, -2.5], fov: 44 },
   { id: 7, scene: "buku-ambil", light: "interiorDay", cam: [1.25, 1.7, 1.1], look: [0.88, 0.92, -1.1], fov: 42 },
   { id: 8, scene: "buku-pakai", light: "interiorDay", cam: [1.25, 1.7, 1.1], look: [0.88, 0.92, -1.1], fov: 42 },
@@ -89,8 +89,8 @@ export const STILLS: StillDef[] = [
   { id: 48, scene: "pulpen-sari-ketuk", light: "interiorDay", cam: [-1.5, 1.52, 0.8], look: [-2.2, 0.92, -0.95], fov: 42 },
   { id: 49, scene: "laptop-raka-buka", light: "interiorDay", cam: [-0.4, 1.6, 1.2], look: [-1.15, 1.02, -1.1], fov: 42 },
   { id: 50, scene: "karung-hitung", light: "golden", cam: [-0.15, 1.55, 3.1], look: [-0.35, 0.85, -0.9], fov: 44 },
-  { id: 51, scene: "agen-geser", light: "interiorSenja", cam: [0.3, 1.78, 3.35], look: [0.1, 1.1, -1.7], fov: 47 },
-  { id: 52, scene: "buku-agen-close", light: "interiorSenja", cam: [0.25, 1.85, 0.95], look: [0.25, 0.95, -1.25], fov: 46 },
+  { id: 51, scene: "agen-geser", light: "interiorSenja", cam: [0.25, 1.82, 4.3], look: [0.1, 1.05, -1.7], fov: 49 },
+  { id: 52, scene: "buku-agen-close", light: "interiorSenja", cam: [0.12, 1.9, 1.4], look: [0.12, 1.0, -1.25], fov: 48 },
   { id: 53, scene: "layar-380-close", light: "interiorDay", cam: [-0.1, 1.85, 0.6], look: [-0.2, 1.78, -3.8], fov: 42 },
   { id: 54, scene: "ekspresi-DontolKid", light: "interiorDay", cam: [0, 1.35, 3.55], look: [0, 0.78, -1.25], fov: 46 },
   { id: 55, scene: "pose-DontolKid", light: "golden", cam: [0, 1.4, 4.1], look: [0, 0.72, -1.5], fov: 46 },
@@ -106,8 +106,15 @@ export const STILLS: StillDef[] = [
   { id: 65, scene: "saku-sesudah", light: "interiorDay", cam: [0.85, 1.55, 0.85], look: [0.15, 1.02, -1.15], fov: 42 },
   { id: 66, scene: "sari-pulpen-ambil", light: "interiorDay", cam: [-1.5, 1.52, 0.8], look: [-2.2, 0.92, -0.95], fov: 42 },
   { id: 67, scene: "sari-pulpen-parkir", light: "interiorDay", cam: [-1.5, 1.52, 0.8], look: [-2.2, 0.92, -0.95], fov: 42 },
-  { id: 68, scene: "catatan-halaman-02", light: "interiorLamp", cam: [0.95, 1.62, 0.55], look: [0.55, 0.9, -1.05], fov: 42 },
-  { id: 69, scene: "buku-agen-halaman-01", light: "interiorSenja", cam: [0.25, 1.85, 0.95], look: [0.25, 0.95, -1.25], fov: 46 },
+  { id: 68, scene: "catatan-halaman-02", light: "interiorLamp", cam: [1.18, 1.68, 0.9], look: [0.88, 0.9, -1.08], fov: 46 },
+  { id: 69, scene: "buku-agen-halaman-01", light: "interiorSenja", cam: [0.12, 1.9, 1.4], look: [0.12, 1.0, -1.25], fov: 48 },
+  // Gate3-v9 bukti urutan close kontak (GATE3-v8 fix 5): total 70 -> 76 frame
+  { id: 70, scene: "teras-sebelum", light: "golden", cam: [0.95, 1.5, 1.7], look: [0.55, 0.78, -1.3], fov: 44 },
+  { id: 71, scene: "serah-kontak", light: "golden", cam: [0.38, 1.42, 1.15], look: [0.35, 0.8, -1.35], fov: 46 },
+  { id: 72, scene: "label-tempel-kontak", light: "interiorSenja", cam: [0.2, 1.68, 1.55], look: [0.1, 1.05, -1.25], fov: 46 },
+  { id: 73, scene: "raka-pulpen-layar", light: "interiorDay", cam: [-0.55, 1.82, 1.0], look: [-0.9, 1.5, -2.9], fov: 44 },
+  { id: 74, scene: "nadia-pulpen-laptop", light: "interiorDay", cam: [0.08, 1.58, 0.8], look: [-0.6, 1.0, -1.18], fov: 46 },
+  { id: 75, scene: "sari-ketuk-kontak", light: "interiorDay", cam: [-1.3, 1.48, 0.45], look: [-2.18, 0.9, -0.98], fov: 44 },
 ]
 export const TOTAL = STILLS.length;
 export const stillAt = (f: number): StillDef => STILLS[Math.min(TOTAL - 1, Math.max(0, Math.floor(f)))];

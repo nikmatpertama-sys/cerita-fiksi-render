@@ -24,7 +24,8 @@ const makeBloom = () => {
   const b = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.5, luminanceThreshold: 1.0, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 });
   const mip = b.mipmapBlurPass;
   const setSize = mip.setSize.bind(mip);
-  mip.setSize = (w: number, h: number) => setSize(Math.round((720 * w) / Math.max(h, 1)), 720);
+  // registry landscape: mip chain mulai 640x360 (setengah frame), e-fold glow +-11,3 px_L
+  mip.setSize = (w: number, h: number) => setSize(Math.min(640, Math.round(w / 2)), Math.min(360, Math.round(h / 2)));
   return b;
 };
 
@@ -61,7 +62,14 @@ const Inner: React.FC = () => {
   cam.getWorldDirection(fwd);
   fpt.copy(target);
   fx.lens.focus = Math.max(0.3, fpt.sub(cam.position).dot(fwd));
-  fx.lens.cInf = 2.6; // landscape MS cInf registry (skill Tahap 3a)
+  // DOF per jenis shot, nilai CAS 1080x1920 (shader menskalakan x720/1920):
+  // v8 cInf 2,6 = 0,98 px_L untuk semua shot = DOF nyaris tidak ada (GATE3-v8).
+  // Registry: CU 12-14 (4,5-5,3 px_L), MS 10-12 (3,8-4,5), menengah-jauh 7
+  // (2,6), golden wide 5 (1,9). Fokus = titik look (mata/item scene kunci).
+  const sc = stillAt(f).scene;
+  fx.lens.cInf = /close|buku-|laptop-|catatan-|label-|ponsel|serah|pensil|saku|pulpen|layar|ketuk|tempel|teras-sebelum/.test(sc) ? 13
+    : /ekspresi|pose-|skala|referensi/.test(sc) ? 7
+    : stillAt(f).light === "golden" || stillAt(f).light === "day" ? 5 : 11;
   gradeFor(fx.grade, PRESETS[stillAt(f).light].grade);
   fx.grain.seed = f;
   return (

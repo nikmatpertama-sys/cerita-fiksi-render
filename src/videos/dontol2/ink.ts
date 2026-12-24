@@ -49,8 +49,8 @@ export type InkOptions = {
 const DEF: Required<InkOptions> = {
   // round 2 (reviewer: "world outlines ~1.5x thicker, pure black on every silhouette"): widths x1.5 (creases follow
   // via creaseScale), pure near-black, far opacity 0.75 -> 0.95; fog tint of the ink 0.6 -> 0.3 (compMat fogInk)
-  color: "#2a1830", strength: 0.94,
-  widthNear: 5.1, widthFar: 3.3, distNear: 6, distFar: 90, creaseScale: 0.52, // crease lembut: garis putus-putus dinding hilang, siluet tetap
+  color: "#030303", strength: 0.95, // CAS exact (Gate3-v9: prop kecil pulpen/label terbaca di wide)
+  widthNear: 5.1, widthFar: 3.3, distNear: 6, distFar: 90, creaseScale: 0.8, // CAS x0,8 registry landscape (v8 0,52 = crease prop kecil hilang)
   depthLo: 0.01, depthHi: 0.03, angleLo: 48, angleHi: 68, concaveGain: 0.7, // depth jumps from 1 %; creases from 35 deg (roof eaves)
   farOpacity: 0.95, fadeNear: 150, fadeFar: 450,
 };
