@@ -19,7 +19,7 @@ import {
   d2Box, d2Cyl, d2Sph, d2Canvas, d2Face, d2Room, d2Window, d2Door, d2LampHang,
   d2Chair, d2Table, d2Bench, d2Plant, d2Tree, d2Screen, d2Laptop, d2Book, d2HeldBook, d2Pen, d2Pencil,
   d2Phone, d2House, d2Fence, d2Sack, d2Ground, d2PlateSet, d2FoodCenter, d2TeaGlass,
-  d2Package, d2PackageShelf, d2LabelStack, d2SingleLabel, d2TariffBoard, d2ClothesPackage, d2HandDot, d2ContactArm,
+  d2Package, d2PackageShelf, d2LabelStack, d2SingleLabel, d2TariffBoard, d2ClothesPackage, d2HandDot,
   d2ShelfBooks, d2Helmet, d2Motor, d2WallDecor, d2LightPool,
 } from "./build";
 import { LIGHTS, LOOK } from "./lights";
@@ -105,7 +105,7 @@ export const PRESETS: Record<LightCond, Preset> = {
 };
 
 const LAPTOP_NADIA = [
-  "AGN-SKM-01|Sep-2 November: 430 paket",
+  "AGN-SKM-01|September-2 November: 430 paket",
   "AGN-SKM-02|3-30 November: 380 paket",
 ];
 const PHONE_LINES = ["Raka:", "Tim, agen kampung", "siap ditutup Jumat ini.", "Dontol, data terakhir", "wilayahmu dibereskan."];
@@ -155,7 +155,7 @@ const labelPlaque = (r: G, text: string, x: number, z: number) => {
  *  di bawah dagu (wajah tidak ketutup). centerH = tinggi pusat buku (satuan desain). */
 const holdBook = (r: G, sp: CharSpec, centerH: number, title: string, lines: string[], open = true,
   rightTitle?: string, rightLines?: string[]) => {
-  const half = open ? 86 : 46, bot = centerH - 30; // tangan menggenggam tepi samping buku, bukan titik sudut bawah (Gate3-v12 frame 46)
+  const half = open ? 98 : 58, bot = centerH - 62; // Gate3-v13: tangan di sudut bawah luar buku, teks halaman bebas
   sp.handL = [-half, bot]; sp.handR = [half, bot];
   const [bx, by, bz] = HW(sp, [0, centerH]);
   const bk = d2HeldBook(r, bx, by, bz, { ...BOOK_SMALL, title, lines, open, rightTitle, rightLines });
@@ -165,7 +165,7 @@ const holdBook = (r: G, sp: CharSpec, centerH: number, title: string, lines: str
 };
 /** satu tangan memegang buku kecil tertutup/terbuka di sisi badan */
 const holdBookOne = (r: G, sp: CharSpec, side: -1 | 1, centerH: number, title: string, lines: string[]) => {
-  const hd: [number, number] = [side * 122, centerH - 26]; // genggam tepi samping sampul
+  const hd: [number, number] = [side * 128, centerH - 58]; // Gate3-v13: genggam sudut bawah sampul, angka/teks bebas
   if (side < 0) sp.handL = hd; else sp.handR = hd;
   const [bx, by, bz] = HW(sp, [side * 95, centerH]);
   const bk = d2HeldBook(r, bx, by, bz, { ...BOOK_SMALL, title, lines, open: false });
@@ -206,39 +206,16 @@ const handDotAt = (r: G, who: string, at: [number, number, number], ry = 0) =>
   d2HandDot(r, at[0], at[1], at[2], SKIN[who] ?? "#c99067", ry);
 const SLEEVE: Record<string, string> = { Dontol: "#1f7a6d", DontolKid: "#1f7a6d", Nadia: "#7b5ac9", BuSari: "#24365e",
   Dimas: "#e2703a", Raka: "#7a2436", PakDarma: "#6b4a2c", BuLastri: "#7a3b4f", "extra:22": "#7a9a4a", "extra:21": "#5a7a9a", "extra:23": "#b47a3a" };
-/** Gate3-v12 redesign sistemik lengan kontak: bahu kartu -> SIKU TEKUK
- *  terlihat (IK 3D, siku keluar-bawah + ke kamera) -> forearm setebal
- *  lengan kartu -> tangan berjari menggenggam titik kontak. Lengan kartu
- *  sisi itu disembunyikan (hideArm) supaya tidak ada batang ganda.
- *  Dulu: satu silinder lurus siku-kartu->item jauh = batang ungu/sosis. */
+/** Gate3-v13 pendekatan beda (characters mentok 6 empat putaran):
+ *  TIDAK ada geometri lengan 3D baru. Kontak dibaca dari lengan KARTU
+ *  sendiri (rig dua segmen bahu-siku-tangan di bidang kartu, siku tekuk
+ *  paksa di toon.handArm): target tangan kartu dipasang segaris ray
+ *  kamera ke titik kontak item, item di bidang yang sama dengan kartu.
+ *  Lengan 3D v12 (silinder ungu/sosis, warna beda baju) dihapus total. */
 const contactArm = (r: G, sp: CharSpec, side: -1 | 1, at: [number, number, number]) => {
-  if (side < 0) sp.hideArmL = true; else sp.hideArmR = true;
-  const cam = handCamPos();
-  const kid = sp.who.includes("Kid") || sp.who.startsWith("extraKid");
-  const shoulderH = kid ? 340 : sp.mode === "sit" ? 471 : sp.mode === "crouch" ? 334 : 493;
-  const S0 = HW(sp, [side * 80, shoulderH]);
-  const toCam = (pt: [number, number, number], k: number): [number, number, number] => {
-    const d = [cam[0] - pt[0], cam[1] - pt[1], cam[2] - pt[2]], l = Math.hypot(...d) || 1;
-    return [pt[0] + (d[0] / l) * k, pt[1] + (d[1] / l) * k, pt[2] + (d[2] / l) * k];
-  };
-  const S = toCam(S0, 0.09); // bahu di muka kartu, lengan atas terlihat di sisi torso
-  const H = at;
-  const dx = H[0] - S[0], dy = H[1] - S[1], dz = H[2] - S[2], d = Math.hypot(dx, dy, dz) || 1;
-  const sc = scaleOf(sp.who), L1 = 0.3 * sc, L2 = 0.29 * sc;
-  const a = d >= L1 + L2 ? d * 0.46 : (L1 * L1 - L2 * L2 + d * d) / (2 * d);
-  const h = d >= L1 + L2 ? 0.13 * sc : Math.sqrt(Math.max((0.07 * sc) ** 2, L1 * L1 - a * a));
-  // arah tekuk: keluar badan (sumbu kanan kartu x side) + turun, tegak lurus S->H
-  const yaw = handYaw(sp.x, sp.z);
-  let px = Math.cos(yaw) * side, py = -0.85, pz = -Math.sin(yaw) * side;
-  const dot = (px * dx + py * dy + pz * dz) / d;
-  px -= (dx / d) * dot; py -= (dy / d) * dot; pz -= (dz / d) * dot;
-  const pl = Math.hypot(px, py, pz) || 1;
-  const E: [number, number, number] = [
-    S[0] + (dx / d) * a + (px / pl) * h,
-    Math.max(0.32, S[1] + (dy / d) * a + (py / pl) * h),
-    S[2] + (dz / d) * a + (pz / pl) * h,
-  ];
-  return d2ContactArm(r, S, toCam(E, 0.05), H, SLEEVE[sp.who] ?? "#5a6f8c", SKIN[sp.who] ?? "#c99067", cam);
+  const hd = handTo(handCamPos(), sp, at);
+  if (side < 0) sp.handL = hd; else sp.handR = hd;
+  handDotAt(r, sp.who, at, handYaw(sp.x, sp.z)); // genggaman kecil di permukaan item, segaris ujung lengan kartu
 };
 /** dot genggaman segaris ray kamera dengan ujung lengan kartu: proyeksi
  *  persis menutup dot kartu (tidak belah warna seperti ponsel/buku 46). */
@@ -253,11 +230,11 @@ const spoonAt = (r: G, at: [number, number, number]) => {
   // Gate3-v8 temuan 5: sendok lama terbaca garis diagonal tipis. Kini gagang
   // tebal hampir mendatar lewat tangan, mangkuk besar berisi nasi turun di
   // kiri-bawah tangan ke atas piring (tangan di atas tepi kanan piring).
-  const grp = new THREE.Group(); grp.position.set(at[0], at[1], at[2]); grp.rotation.z = 0.16; grp.name = "sendok-di-tangan"; r.add(grp);
-  const hd = d2Cyl(grp, 0.014, 0.014, 0.19, 0.015, 0.01, 0, "#c9d4dc", 8);
-  hd.rotation.z = Math.PI / 2 - 0.18; // gagang mendatar melintasi titik tangan (0,0)
-  const bowl = d2Sph(grp, 0.052, -0.095, -0.045, 0, "#c9d4dc", 0.38); bowl.scale.x = 0.78;
-  d2Sph(grp, 0.04, -0.095, -0.028, 0, "#fdfaf0", 0.55); // nasi di mangkuk sendok terbaca
+  const grp = new THREE.Group(); grp.position.set(at[0], at[1], at[2]); grp.rotation.z = -0.38; grp.name = "sendok-di-tangan"; r.add(grp);
+  const hd = d2Cyl(grp, 0.009, 0.009, 0.17, 0.02, 0.01, 0, "#c9d4dc", 8);
+  hd.rotation.z = Math.PI / 2 - 0.1; // gagang miring turun dari tangan ke mangkuk (Gate3-v13: bukan stick mendatar)
+  const bowl = d2Sph(grp, 0.058, -0.085, -0.02, 0, "#c9d4dc", 0.36); bowl.scale.x = 0.8; // mangkuk sendok besar terbaca
+  d2Sph(grp, 0.044, -0.085, -0.002, 0, "#fdfaf0", 0.55); // nasi di mangkuk sendok terbaca
   return grp;
 };
 /** ponsel di tangan: tepi bawah ponsel nempel titik tangan */
@@ -282,12 +259,12 @@ const pocketAt = (r: G, sp: CharSpec, hd: [number, number], item: "buku" | "pons
   }
   if (item !== "kosong") { const pen = d2Pen(grp, 0.042, item === "buku-dalam" ? 0.008 : 0.02, 0.01, 0, "#2a3a8c", "pulpen-dontol");
   pen.rotation.z = Math.PI / 2 - 0.08; pen.scale.setScalar(0.82); } // klip pulpen terjepit di saku
-  // Gate3-v12: saku dada wajar 0,095x0,085 SEWARNA kemeja (sedikit lebih
-  // gelap), jahitan tipis sewarna gelap — bukan kotak hijau besar kaku.
-  d2Box(grp, 0.095, 0.085, 0.012, 0, -0.028, 0.02, "#1e7568");
-  d2Box(grp, 0.095, 0.016, 0.014, 0, 0.016, 0.021, "#1a665b"); // bibir saku
-  for (const sx of [-0.043, 0.043]) d2Box(grp, 0.004, 0.072, 0.004, sx, -0.028, 0.027, "#15544b");
-  d2Box(grp, 0.086, 0.004, 0.004, 0, -0.066, 0.027, "#15544b");
+  // Gate3-v13: kotak saku DIHAPUS. Buku/ponsel menyembul dari GARIS bibir
+  // saku saja (sewarna kemeja lebih gelap, seukuran saku dada 0,095 m) +
+  // dua jahitan samping pendek; badan saku = kain kemeja kartu sendiri.
+  d2Box(grp, 0.095, 0.014, 0.01, 0, 0.012, 0.02, "#1a665b"); // bibir saku
+  for (const sx of [-0.046, 0.046]) d2Box(grp, 0.004, 0.055, 0.004, sx, -0.02, 0.018, "#15544b"); // jahitan samping
+  d2Box(grp, 0.09, 0.004, 0.004, 0, -0.048, 0.018, "#15544b"); // jahitan bawah tipis
   return grp;
 };
 /** bercak cahaya jendela di lantai/meja: arah cahaya interior terbaca */
@@ -354,7 +331,7 @@ const rapatShell = (r: G, screen: "380" | "810" | "blank") => {
   d2Plant(r, 3.0, 1.15, 1.2);
   d2LampHang(r, -1.82, 1.7, 3.15, "#2e6b7a", false); // kap lampu fg sudut atas kiri
   d2Table(r, 4.2, 1.1, 0, -0.7, "#8a5f3d");
-  d2Chair(r, -2.45, -1.18, 0, "#7a2436"); // kursi Bu Sari di ujung meja, sebidang duduknya (temuan 4)
+  d2Chair(r, -2.42, -0.7, Math.PI / 2, "#7a2436"); // Gate3-v13: kursi kepala meja, sandaran di ujung kiri meja
   for (const cx of [-1.35, -0.45, 0.45, 1.35]) d2Chair(r, cx, -1.55, 0);
 };
 const setRapat = (r: G, cam: V3, mode: "senin" | "rabu") => {
@@ -363,11 +340,11 @@ const setRapat = (r: G, cam: V3, mode: "senin" | "rabu") => {
     // Beat 1 (temuan 7): Raka BERDIRI di samping kursi kosongnya, laptop
     // terbuka di meja tepat di depan kursi itu, pulpen menunjuk grafik 380.
     d2Laptop(r, -1.35, 0.78, -0.85, 0, 1.85, ["AGN-SKM-02|September-November: 380 paket"], "laptop-raka");
-    const raka: CharSpec = { who: "Raka", x: -1.78, z: -2.3, expr: "grin", facing: 1 };
+    const raka: CharSpec = { who: "Raka", x: -1.35, z: -2.02, expr: "grin", facing: 1 }; // Gate3-v13: berdiri tepat di belakang kursi kosongnya, laptop di depan kursi itu
     raka.handR = [195, 605]; // pulpen tangan kanan terangkat menunjuk batang 380 di layar
     penAt(r, HW(raka, raka.handR), "#b03a2e", "pulpen-raka", 0.55, -0.03);
     raka.handL = [-85, 400];
-    const sari: CharSpec = { who: "BuSari", x: -2.45, z: -1.1, mode: "sit", expr: "neutral", facing: 1 };
+    const sari: CharSpec = { who: "BuSari", x: -2.38, z: -0.7, mode: "sit", expr: "neutral", facing: 1 };
     d2Pen(r, -1.85, 0.8, -0.45, 0.35, "#d92b2b", "pulpen-bu-sari"); // sejak awal tergeletak di sudut meja depannya, merah terbaca
     sari.handR = handTo(cam, sari, [-1.85, 0.82, -0.45]); // tangan kontak pulpen parkir itu
     sari.handL = [-70, 345];
@@ -393,7 +370,7 @@ const setRapat = (r: G, cam: V3, mode: "senin" | "rabu") => {
     const raka: CharSpec = { who: "Raka", x: -1.35, z: -1.45, mode: "sit", expr: "shock", facing: 1, handL: [-70, 350], handR: [95, 385] };
     penAt(r, HW(raka, raka.handR!), "#b03a2e", "pulpen-raka", -0.55, 0); // pulpen tetap tergenggam di tangan duduk
     d2Pen(r, -1.85, 0.8, -0.45, 0.35, "#d92b2b", "pulpen-bu-sari");
-    const sariRabu: CharSpec = { who: "BuSari", x: -2.45, z: -1.1, mode: "sit", expr: "neutral", facing: 1 };
+    const sariRabu: CharSpec = { who: "BuSari", x: -2.38, z: -0.7, mode: "sit", expr: "neutral", facing: 1 };
     sariRabu.handR = handTo(cam, sariRabu, [-1.85, 0.82, -0.45]); sariRabu.handL = [-70, 345];
     chars(r, cam, "interiorDay", [
       sariRabu,
@@ -454,7 +431,7 @@ const setHalaman = (r: G, cam: V3) => {
   darma.handL = [-90, 300];
   chars(r, cam, "golden", [
     kid, darma,
-    { who: "BuLastri", x: 2.55, z: -2.24, mode: "sit", expr: "smile", facing: -1 },
+    { who: "BuLastri", x: 2.55, z: -2.49, mode: "sit", expr: "smile", facing: -1 },
     ...anakPagar(),
   ]);
 };
@@ -537,14 +514,14 @@ const setMejaNadia = (r: G, cam: V3) => {
   // Gate3-v11: ujung pulpen di MARGIN KANAN baris 380 (teks bebas tertutup),
   // badan pulpen turun-kanan, tangan KANAN + lengan kontak siku->genggam
   // menyambung di atas meja (dulu dot+pulpen melayang menutupi 430/380).
-  nadia.handR = penTipHand(cam, nadia, [-0.86, 0.9, -1.13], 2.54, 0.02);
-  contactArm(r, nadia, 1, penTipAt(r, [-0.86, 0.9, -1.13], "#e8a13a", "pulpen-nadia", 2.54, 0.02));
+  nadia.handR = penTipHand(cam, nadia, [-0.83, 0.9, -1.13], 2.2, 0.02);
+  contactArm(r, nadia, 1, penTipAt(r, [-0.83, 0.9, -1.13], "#e8a13a", "pulpen-nadia", 2.2, 0.02));
   nadia.handL = [-120, 350];
   const dontol: CharSpec = { who: "Dontol", x: 0.62, z: -1.15, expr: "nervous", facing: -1, headTilt: 4 };
   holdBookOne(r, dontol, -1, 448, "Catatan", ["AGN-SKM-01?"]);
-  dontol.handR = [128, 476];
+  dontol.handR = [148, 432]; // Gate3-v13: tangan di sudut bawah ponsel, teks pesan bebas
   { const [phx, phy, phz] = HW(dontol, dontol.handR), yaw = handYaw(dontol.x, dontol.z);
-    phoneAt(r, [phx - Math.cos(yaw) * 0.046, phy - 0.045, phz + Math.sin(yaw) * 0.046], yaw);
+    phoneAt(r, [phx - Math.cos(yaw) * 0.05, phy + 0.005, phz + Math.sin(yaw) * 0.05], yaw);
     handDotAligned(r, dontol, dontol.handR); }
   chars(r, cam, "interiorDay", [
     nadia, dontol,
@@ -563,9 +540,9 @@ const agenShell = (r: G) => {
     g.fillText("AGEN SUKAMAJU", 512, 165);
   });
   // papan MENONJOL di depan tiang panel (Gate3-v5: huruf G/M tertutup tiang)
-  d2Box(r, 2.9, 0.72, 0.08, -0.6, 2.78, -3.7, "#7a4f33");
-  d2Face(r, 2.8, 0.68, signTex, -0.6, 2.78, -3.65);
-  for (const hx of [-1.7, 0.5]) d2Cyl(r, 0.02, 0.02, 0.42, hx, 3.32, -3.7, "#2a2438", 6); // gantungan papan
+  d2Box(r, 2.9, 0.72, 0.08, -0.6, 2.38, -3.7, "#7a4f33"); // Gate3-v13: papan turun (proyeksi atas IN frame 52/69)
+  d2Face(r, 2.8, 0.68, signTex, -0.6, 2.38, -3.65);
+  for (const hx of [-1.7, 0.5]) d2Cyl(r, 0.02, 0.02, 0.45, hx, 2.95, -3.7, "#2a2438", 6); // gantungan papan
   d2LampHang(r, -2.25, -0.9, 3.15, "#a8725a", true); // lampu di kiri: tidak menutup huruf N papan AGEN SUKAMAJU (frame 5/51)
   d2LightPool(r, -0.4, 0.93, -1.28, 0.72); // pool di dalam counter, tidak melintasi badan (ghosting 52/69)
   d2WallDecor(r, 1.95, 2.15, -3.9, "#b03a2e"); // SATU jam + SATU kalender di agen
@@ -582,6 +559,12 @@ const agenShell = (r: G) => {
   d2Box(r, 4.4, 0.86, 0.07, -0.2, 0.43, -0.8, "#7a4f33");
   d2Box(r, 4.4, 0.16, 0.09, -0.2, 0.72, -0.8, "#2e7a6d");
   for (let i = 0; i < 6; i++) d2Box(r, 0.08, 0.62, 0.09, -2.1 + i * 0.76, 0.38, -0.8, "#8a5f3d");
+  // Gate3-v13 depth counter: bibir atas menonjol + bayangan bawah bibir +
+  // panel samping kembali + keset antre di lantai (bukan bidang frontal polos)
+  d2Box(r, 4.55, 0.07, 0.16, -0.2, 0.9, -0.74, "#6b452a");
+  d2Box(r, 4.4, 0.09, 0.05, -0.2, 0.83, -0.78, "#4a3426");
+  d2Box(r, 0.08, 0.86, 1.05, 2.02, 0.43, -1.3, "#7a4f33");
+  d2Box(r, 3.6, 0.015, 0.85, -0.2, 0.008, -0.18, "#2e7a6d"); // keset antre
   lightPatch(r, -2.6, 0.01, 0.7, 3.0, 1.5, 0.4); // senja di lantai agen, bukan bidang transparan di counter
   d2Plant(r, -4.5, 1.9, 0.95);
   d2Package(r, -2.85, 0, 1.05, 0.3, 1.05, "SUKAMAJU", 1); // paket foreground kiri masuk frame
@@ -602,7 +585,7 @@ const setAgen = (r: G, cam: V3) => {
   // tertutup badan foreground): label kiri bebas, paket baju di celah
   // beras-pemilik, buku agen terbuka di tengah, laptop di ujung kanan bebas.
   d2LabelStack(r, -2.62, 0.92, -1.18); // tumpukan label dekat rak, kiri warga beras
-  d2ClothesPackage(r, -0.72, 0.92, -1.02, 0.08); // paket baju di celah, pemilik di kanannya
+  d2ClothesPackage(r, -0.38, 0.92, -0.92, 0.08); // Gate3-v13: paket baju tepat di depan pemiliknya di tepi counter
   d2Book(r, 0.42, 0.98, -1.34, -0.06, 2.72, { ...BOOK_AGEN, title: "Agen Sukamaju\nAGN-SKM-01", lines: ["total 430 paket"], tilt: 0.34 }); // buku agen terbuka tengah meja, halaman bebas torso Dontol
   d2Package(r, -2.0, 0.92, -1.62, 0.12, 0.8, "SUKAMAJU", 3); // tumpukan paket belakang kiri
   d2Package(r, -1.98, 1.18, -1.6, -0.1, 0.65, "PAKET", 0);
@@ -614,19 +597,19 @@ const setAgen = (r: G, cam: V3) => {
   const [sx, sy, sz] = HW(wargaBeras, [0, 405]);
   d2Sack(r, sx, sy - 0.22, sz + 0.1, 0.52, "#e8dcc2", "karung-beras-warga"); // karung terangkat, label BERAS terbaca
   const wargaBaju: CharSpec = { who: "extra:22", x: -0.38, z: -0.5, expr: "smile", facing: -1 }; // sejajar paketnya: lengan dua sisi pendek, tidak diagonal melintasi badan (frame 5)
-  wargaBaju.handL = handTo(cam, wargaBaju, [-0.92, 1.08, -0.98]); // tangan kiri di sisi paket bajunya di celah
-  wargaBaju.handR = handTo(cam, wargaBaju, [-0.5, 1.08, -0.98]);
-  handDotAt(r, "extra:22", [-0.94, 1.06, -0.8]); handDotAt(r, "extra:22", [-0.5, 1.06, -0.8]); // tangan di muka paket
-  const wargaTarif: CharSpec = { who: "extra:23", x: 2.85, z: -0.6, expr: "neutral", facing: 1 }; // kanan papan tarif, tidak menutup teksnya (Gate3-v10)
-  wargaTarif.handR = [175, 575]; // menunjuk papan tarif di belakang kanan, teks papan bebas
+  wargaBaju.handL = handTo(cam, wargaBaju, [-0.62, 1.08, -0.9]); // dua tangan di sisi paket bajunya
+  wargaBaju.handR = handTo(cam, wargaBaju, [-0.14, 1.08, -0.9]);
+  handDotAt(r, "extra:22", [-0.64, 1.06, -0.72]); handDotAt(r, "extra:22", [-0.12, 1.06, -0.72]); // tangan di muka paket
+  const wargaTarif: CharSpec = { who: "extra:23", x: 2.5, z: -0.6, expr: "neutral", facing: 1 }; // Gate3-v13: rapat di samping papan tarif
+  wargaTarif.handR = [205, 600]; // lengan kartu menunjuk papan tarif, teks papan bebas
   wargaTarif.handL = [-85, 380];
-  const nadia: CharSpec = { who: "Nadia", x: 1.3, z: -0.52, expr: "smile", facing: -1 };
+  const nadia: CharSpec = { who: "Nadia", x: 1.58, z: -0.52, expr: "smile", facing: -1 }; // Gate3-v13: rapat ke laptopnya, lengan kartu pendek
   nadia.handL = handTo(cam, nadia, [1.86, 0.96, -1.02]); // tangan di keyboard laptop ujung meja
   nadia.handR = handTo(cam, nadia, [2.1, 0.96, -1.02]);
   contactArm(r, nadia, -1, [1.86, 0.97, -1.0]); contactArm(r, nadia, 1, [2.1, 0.97, -1.0]);
   const dontol: CharSpec = { who: "Dontol", x: 0.78, z: -0.48, expr: "pensive", facing: -1, headTilt: 5 }; // celah buku-laptop, laptop Nadia utuh terlihat di kanannya (frame 5)
   holdBookOne(r, dontol, -1, 448, "Catatan", ["430 + 380"]);
-  dontol.handR = [-109, 467]; // ujung pulpen kontak halaman buku kecilnya
+  dontol.handR = [28, 478]; // Gate3-v13: tangan kanan di tepi kanan buku kecilnya, tidak melintasi badan
   penAt(r, HW(dontol, dontol.handR), "#2a3a8c", "pulpen-dontol", -0.95);
   chars(r, cam, "interiorSenja", [dimas, wargaBeras, wargaBaju, wargaTarif, nadia, dontol]);
 };
@@ -642,13 +625,13 @@ const setTeras = (r: G, cam: V3, antar = false) => {
   d2LampHang(r, 0.55, -2.05, 2.75, "#a8725a", true, 0.85); // lampu teras masuk frame di atas mereka: sumber cahaya malam TERLIHAT (temuan 5, bulb px 640,89)
   d2LightPool(r, 0.55, 0.02, -2.35, 1.6);
   d2Fence(r, -8.5, -2.7, 1.9); d2Fence(r, 2.7, 8.5, 1.9);
-  const dontol: CharSpec = { who: "Dontol", x: 0.42, z: -2.3, mode: "sit", expr: "pensive", facing: 1, headTilt: 8 }; // kartu di depan muka bangku: paha-betis-telapak terbaca, bukan kaki horizontal di atas bangku (25)
+  const dontol: CharSpec = { who: "Dontol", x: 0.42, z: -2.56, mode: "sit", expr: "pensive", facing: 1, headTilt: 8 }; // Gate3-v13: pantat kontak dudukan bangku, paha mendatar, betis tegak, telapak lantai
   holdBook(r, dontol, 425, "Catatan", ["besok bicara..."], true, "besok", ["bicara..."]);
   if (!antar) {
     d2TeaGlass(r, -0.32, 0.56, -2.38); // teh terparkir di meja kecil samping Dontol
     chars(r, cam, "night", [
       dontol,
-      { who: "BuLastri", x: 1.32, z: -2.3, mode: "sit", expr: "touched", facing: -1 }, // di depan muka bangku, rok+kaki terbaca (6)
+      { who: "BuLastri", x: 1.32, z: -2.56, mode: "sit", expr: "touched", facing: -1 }, // Gate3-v13: duduk di atas dudukan bangku, rok menjuntai di muka bangku, betis+telapak di lantai
     ]);
   } else {
     const lastri: CharSpec = { who: "BuLastri", x: 1.65, z: -1.7, expr: "smile", facing: -1, handL: [-95, 435], handR: [-35, 420] };
@@ -691,15 +674,15 @@ const setLaptopStep = (r: G, cam: V3, step: 0 | 1 | 2) => {
     nadia.handR = [-35, 345];
     d2Pen(r, -0.62, 0.8, -0.7, 0.8, "#e8a13a", "pulpen-nadia");
   } else if (step === 1) { // pakai: ujung pulpen tepat di baris AGN-SKM-02 di layar (bukan sticky note)
-    nadia.handR = penTipHand(cam, nadia, [-0.86, 0.9, -1.13], 2.54, 0.02); // ujung di margin kanan baris 380, teks bebas
-    contactArm(r, nadia, 1, penTipAt(r, [-0.86, 0.9, -1.13], "#e8a13a", "pulpen-nadia", 2.54, 0.02));
+    nadia.handR = penTipHand(cam, nadia, [-0.83, 0.9, -1.13], 2.2, 0.02); // ujung di margin kanan baris 380, teks bebas
+    contactArm(r, nadia, 1, penTipAt(r, [-0.83, 0.9, -1.13], "#e8a13a", "pulpen-nadia", 2.2, 0.02));
     nadia.handL = [-120, 350];
   } else { // parkir: laptop tetap terbuka, pulpen kembali di meja, tangan di keyboard
     d2Pen(r, -0.62, 0.8, -0.7, 0.8, "#e8a13a", "pulpen-nadia");
     nadia.handL = [-120, 350];
     nadia.handR = [-30, 345];
   }
-  const dontol: CharSpec = { who: "Dontol", x: step === 2 ? 0.85 : 0.42, z: -1.2, expr: "pensive", facing: -1, headTilt: 5,
+  const dontol: CharSpec = { who: "Dontol", x: step === 2 ? 0.55 : 0.18, z: -1.2, expr: "pensive", facing: -1, headTilt: 5, // Gate3-v13: utuh di dalam frame 10-12
     ...(step === 2 ? { side: true, sideMode: "march" as const, phase: 0.22 } : {}) };
   if (step !== 2) holdBook(r, dontol, 448, "Catatan", ["430 + 380"]);
   chars(r, cam, "interiorDay", [nadia, dontol]);
@@ -715,7 +698,7 @@ const setCatatanStep = (r: G, cam: V3, step: 0 | 1 | 2 | 3) => {
   const dimas: CharSpec = { who: "Dimas", x: 0.42, z: -1.45, mode: "sit", expr: step === 1 || step === 3 ? "smile" : "neutral", facing: 1 };
   if (step === 0) d2Book(r, 0.9, 0.78, -1.14, 0.1, 0.05, { ...BOOK_AGEN, title: "Agen Sukamaju", lines: [] }); // di antara dua piring, tidak menimpa
   else if (step === 1) d2Book(r, 0.9, 0.86, -1.14, 0.1, 2.72, { // halaman DEPAN dulu: kode lama 01 (still 14), stand miring menghadap kamera: teks terbaca frame penuh (Gate3-v11)
-    ...BOOK_AGEN, title: "Agen Sukamaju\nAGN-SKM-01", lines: ["Sep-2 November", "total 430 paket"], tilt: 0.5,
+    ...BOOK_AGEN, title: "Agen Sukamaju\nAGN-SKM-01", lines: ["September-2 November", "total 430 paket"], tilt: 0.5,
   });
   else if (step === 3) d2Book(r, 0.9, 0.86, -1.14, 0.1, 2.72, { // still 68: halaman kode baru 02 + catatan pindah UTUH terbaca
     ...BOOK_AGEN, title: "Agen Sukamaju\nAGN-SKM-02",
@@ -749,11 +732,11 @@ const setLabelStep = (r: G, cam: V3, step: 0 | 1 | 2) => {
   // tertempel + pemilik MENGANGKAT paketnya + karung beras sudah BERGESER ke
   // sisi rak dengan tangan Dimas menepuknya. Dimas rapat counter, lengan
   // wajar (tidak ada lengan melintasi badan pemilik paket).
-  d2LabelStack(r, -1.58, 0.92, -1.28); // tumpukan kiri, label terangkat tidak menimpa kartu LABEL
+  d2LabelStack(r, -1.92, 0.92, -1.28); // Gate3-v13: tumpukan jauh kiri, label terangkat tidak menimpa kartu LABEL
   const dimas: CharSpec = { who: "Dimas", x: step === 0 ? -1.05 : step === 1 ? -0.05 : -1.85, z: step === 1 ? -1.5 : -1.7, expr: step === 2 ? "smile" : "neutral", facing: 1 }; // step1 kepala Dimas bebas pemilik (Gate3-v11 frame 17)
   const owner: CharSpec = { who: "extra:22", x: step === 2 ? 0.95 : step === 1 ? 1.24 : 0.55, z: -0.5, expr: "smile", facing: -1 }; // pemilik DI SAMPING paket step1: paket+label utuh terlihat
   if (step === 0) { // ambil label dari tumpukan
-    d2Sack(r, -2.05, 0.92, -1.08, 0.45, "#e8dcc2", "karung-beras-warga"); // beras masih di counter depan, bebas tumpukan label
+    d2Sack(r, -2.2, 0.92, -1.5, 0.45, "#e8dcc2", "karung-beras-warga"); // beras belakang tumpukan label
     d2ClothesPackage(r, 0.55, 0.92, -1.05, 0.08);
     dimas.handL = handTo(cam, dimas, [-1.16, 1.16, -1.18]); // tangan menggenggam label terangkat di kanan tumpukan
     const [lx, ly, lz] = HW(dimas, dimas.handL);
@@ -830,7 +813,7 @@ const setSerahBuku = (r: G, cam: V3) => {
   darma.handL = [-95, 290];
   chars(r, cam, "golden", [
     darma, kid,
-    { who: "BuLastri", x: 1.7, z: -2.24, mode: "sit", expr: "smile", facing: -1 },
+    { who: "BuLastri", x: 1.7, z: -2.49, mode: "sit", expr: "smile", facing: -1 },
     ...anakPagar(),
   ]);
 };
@@ -839,11 +822,11 @@ const setPonsel = (r: G, cam: V3, close = false) => {
   d2Laptop(r, -1.0, 0.78, -1.0, 0, 1.85, LAPTOP_NADIA, "laptop-nadia");
   const dontol: CharSpec = { who: "Dontol", x: 0.42, z: -1.15, expr: "shock", facing: -1 };
   holdBookOne(r, dontol, -1, 448, "Catatan", ["430 + 380"]);
-  dontol.handR = [128, 476]; // tangan menggenggam tepi kanan ponsel setinggi tengah-bawah
+  dontol.handR = [148, 432]; // Gate3-v13: tangan sudut bawah ponsel, seluruh teks Raka terbaca
   const [phx, phy, phz] = HW(dontol, dontol.handR);
   const yaw = handYaw(dontol.x, dontol.z);
-  // pusat ponsel di kiri-atas titik genggam: tepi kanan ponsel tepat di tangan
-  phoneAt(r, [phx - Math.cos(yaw) * 0.046, phy - 0.045, phz + Math.sin(yaw) * 0.046], yaw);
+  // pusat ponsel di kiri-atas titik genggam: sudut bawah-kanan ponsel di tangan
+  phoneAt(r, [phx - Math.cos(yaw) * 0.05, phy + 0.005, phz + Math.sin(yaw) * 0.05], yaw);
   handDotAligned(r, dontol, dontol.handR); // jari menggenggam tepi ponsel, segaris ujung lengan
   d2Pen(r, -0.62, 0.8, -0.7, 0.8, "#e8a13a", "pulpen-nadia"); // pulpen parkir, kontinuitas
   const nadia: CharSpec = { who: "Nadia", x: -0.5, z: -1.5, mode: "sit", expr: "neutral", facing: 1, tilt: close ? 7 : 5, handR: [130, 385], handL: [-110, 350] }; // condong ikut membaca dari samping
@@ -859,7 +842,7 @@ const setTepukBahu = (r: G, cam: V3) => {
   penAt(r, HW(raka, raka.handL), "#b03a2e", "pulpen-raka", -0.55, 0);
   const dontol: CharSpec = { who: "Dontol", x: 1.78, z: -1.68, expr: "touched", facing: -1 };
   holdBook(r, dontol, 448, "Catatan", ["810 paket"]);
-  const sariTepuk: CharSpec = { who: "BuSari", x: -2.45, z: -1.1, mode: "sit", expr: "smile", facing: 1 };
+  const sariTepuk: CharSpec = { who: "BuSari", x: -2.38, z: -0.7, mode: "sit", expr: "smile", facing: 1 };
   sariTepuk.handR = handTo(cam, sariTepuk, [-1.85, 0.82, -0.45]); sariTepuk.handL = [-70, 345];
   d2Pen(r, -1.85, 0.8, -0.45, 0.35, "#d92b2b", "pulpen-bu-sari");
   chars(r, cam, "interiorDay", [
@@ -925,7 +908,7 @@ const setPresentasiSebulan = (r: G, cam: V3) => {
   d2Laptop(r, 0.3, 0.78, -0.85, 0, 1.85, LAPTOP_NADIA, "laptop-nadia");
   const dontol: CharSpec = { who: "Dontol", x: 2.02, z: -2.55, expr: "smile", facing: 0 }; // ujung kanan bebas extra, jauh dari batang 430/380 layar: Dontol utuh + angka utuh (Gate3-v11 frame 44, proyeksi kepala x955-1037)
   holdBook(r, dontol, 448, "Catatan", ["sebulan kemudian"]);
-  const sariSebulan: CharSpec = { who: "BuSari", x: -2.45, z: -1.1, mode: "sit", expr: "smile", facing: 1 };
+  const sariSebulan: CharSpec = { who: "BuSari", x: -2.38, z: -0.7, mode: "sit", expr: "smile", facing: 1 };
   sariSebulan.handR = handTo(cam, sariSebulan, [-1.85, 0.82, -0.45]); sariSebulan.handL = [-70, 345];
   chars(r, cam, "interiorDay", [
     sariSebulan,
@@ -939,7 +922,7 @@ const setPresentasiSebulan = (r: G, cam: V3) => {
 const setKeluarRuangan = (r: G, cam: V3) => {
   rapatShell(r, "blank");
   const dontol: CharSpec = { who: "Dontol", x: 0.55, z: -0.9, expr: "smile", facing: 1, side: true, sideMode: "march", phase: 0.22 };
-  pocketAt(r, { who: "Dontol", x: 0.55, z: -0.9 }, [58, 440], "buku"); // buku+pulpen masuk saku dada sambil keluar
+  pocketAt(r, { who: "Dontol", x: 0.55, z: -0.9 }, [30, 440], "buku"); // Gate3-v13: saku di dada tampak samping, bukan kotak di sisi badan
   const raka: CharSpec = { who: "Raka", x: -0.02, z: -0.95, expr: "smile", facing: 1 };
   raka.handR = [200, 525]; // tepuk bahu Dontol sambil berjalan keluar (y~1,19 m)
   const nadia: CharSpec = { who: "Nadia", x: 1.55, z: -1.05, expr: "smile", facing: -1, handL: [-95, 390] };
@@ -948,7 +931,7 @@ const setKeluarRuangan = (r: G, cam: V3) => {
   lap.rotation.z = 1.35;
   chars(r, cam, "interiorDay", [
     raka, dontol, nadia,
-    { who: "BuSari", x: -2.45, z: -1.1, mode: "sit", expr: "smile", facing: 1, handL: [-70, 345], handR: [85, 360] },
+    { who: "BuSari", x: -2.38, z: -0.7, mode: "sit", expr: "smile", facing: 1, handL: [-70, 345], handR: [85, 360] },
     { who: "extra:3", x: -1.6, z: -1.7, expr: "neutral", facing: 1, side: true, sideMode: "march", phase: 0.6 },
   ]);
 };
@@ -973,13 +956,13 @@ const setLayarClose = (mode: "380" | "810") => (r: G, cam: V3) => {
 };
 const setPulpenSari = (r: G, cam: V3) => {
   rapatShell(r, "380");
-  const sari: CharSpec = { who: "BuSari", x: -2.45, z: -1.1, mode: "sit", expr: "neutral", facing: 1 };
+  const sari: CharSpec = { who: "BuSari", x: -2.38, z: -0.7, mode: "sit", expr: "neutral", facing: 1 };
   sari.handR = penTipHand(cam, sari, [-1.82, 0.79, -0.48], -1.05); // ujung pulpen merah menyentuh permukaan meja foreground (ketuk terbaca)
   contactArm(r, sari, 1, penTipAt(r, [-1.82, 0.79, -0.48], "#d92b2b", "pulpen-bu-sari", -1.05)); // lengan menyambung siku->genggam
   sari.handL = [-70, 345];
   chars(r, cam, "interiorDay", [
     sari,
-    { who: "extra:0", x: -0.45, z: -1.48, mode: "sit", expr: "nervous", facing: 1 },
+    { who: "extra:0", x: -1.0, z: -1.48, mode: "sit", expr: "nervous", facing: 1 },
   ]);
 };
 const setLaptopRakaBuka = (r: G, cam: V3) => {
@@ -1004,7 +987,7 @@ const setKarungHitung = (r: G, cam: V3) => {
   darma.handL = [-90, 300];
   chars(r, cam, "golden", [
     kid, darma,
-    { who: "BuLastri", x: 2.55, z: -2.24, mode: "sit", expr: "smile", facing: -1 },
+    { who: "BuLastri", x: 2.55, z: -2.49, mode: "sit", expr: "smile", facing: -1 },
     ...anakPagar(),
   ]);
 };
@@ -1029,13 +1012,13 @@ const setAgenGeser = (r: G, cam: V3) => {
   d2SingleLabel(r, px, py - 0.06, pz + 0.3, 0, 1.42); // label tertempel di muka paket di tangan warga
   handDotAt(r, "extra:22", [px - 0.26, py - 0.06, pz + 0.3]); // jari menggenggam tepi luar paket
   handDotAt(r, "extra:22", [px + 0.26, py - 0.06, pz + 0.3]);
-  const nadia: CharSpec = { who: "Nadia", x: 1.62, z: -0.45, expr: "smile", facing: -1 };
+  const nadia: CharSpec = { who: "Nadia", x: 1.88, z: -0.45, expr: "smile", facing: -1 }; // rapat ke laptop ujung counter
   nadia.handL = handTo(cam, nadia, [2.16, 0.96, -0.98]);
   nadia.handR = handTo(cam, nadia, [2.4, 0.96, -0.98]);
   contactArm(r, nadia, -1, [2.16, 0.97, -0.96]); contactArm(r, nadia, 1, [2.4, 0.97, -0.96]); // dua lengan bahu-siku-tangan ke keyboard, laptop bertumpu counter
   const dontol: CharSpec = { who: "Dontol", x: 0.98, z: -0.4, expr: "pensive", facing: -1, headTilt: 5 }; // celah buku-laptop, tidak menutup keduanya
   holdBookOne(r, dontol, -1, 448, "Catatan", ["430 + 380"]);
-  dontol.handR = [-109, 467]; // ujung pulpen kontak halaman buku kecilnya
+  dontol.handR = [28, 478]; // Gate3-v13: tangan kanan di tepi kanan buku kecilnya, tidak melintasi badan
   penAt(r, HW(dontol, dontol.handR), "#2a3a8c", "pulpen-dontol", -0.95);
   const penanyaPulang: CharSpec = { who: "extra:23", x: 2.92, z: -0.28, expr: "neutral", facing: 1, mode: "stroll", phase: 0.22 };
   penanyaPulang.handL = [-85, 380]; penanyaPulang.handR = [85, 390]; // pulang tanpa paket, papan tarif bebas di belakangnya
@@ -1053,14 +1036,14 @@ const setBukuAgenClose = (page: "01" | "02") => (r: G, cam: V3) => {
   // buku agen di STAND MIRING menghadap kamera: halaman terbaca penuh
   // (temuan 3: dulu rata counter foreshortened tidak terbaca)
   d2Book(r, 0.38, 1.0, -1.22, -0.06, 2.72, page === "01"
-    ? { ...BOOK_AGEN, title: "Agen Sukamaju\nAGN-SKM-01", lines: ["Sep-2 November", "total 430 paket"], tilt: 0.42 }
+    ? { ...BOOK_AGEN, title: "Agen Sukamaju\nAGN-SKM-01", lines: ["September-2 November", "total 430 paket"], tilt: 0.42 }
     : { ...BOOK_AGEN, title: "Agen Sukamaju\nAGN-SKM-02",
         lines: ["Pindah ke sebelah", "balai desa, 3 November", "3-30 November", "total 380 paket"], tilt: 0.42 });
   const nadia: CharSpec = { who: "Nadia", x: 0.98, z: -0.42, expr: "smile", facing: -1 }; // sisi pelanggan counter, kaki+lantai terbaca (Gate3-v10: dulu kaki menembus panel counter)
   nadia.handL = handTo(cam, nadia, [0.68, 1.16, -1.28]); // ujung jari di sudut kanan atas halaman
   contactArm(r, nadia, -1, [0.68, 1.16, -1.24]); // lengan menyambung ke jari pembalik halaman
   nadia.handR = handTo(cam, nadia, [0.92, 0.96, -0.95]); // tangan lain di tepi counter dekat buku
-  const dontol: CharSpec = { who: "Dontol", x: -1.28, z: -0.48, expr: "pensive", facing: 1, headTilt: 5 }; // sisi pelanggan, kiri laptop, kaki terbaca
+  const dontol: CharSpec = { who: "Dontol", x: -1.02, z: -0.48, expr: "pensive", facing: 1, headTilt: 5 }; // Gate3-v13: utuh di frame 52/69
   holdBook(r, dontol, 448, "Catatan", ["AGN-SKM-01", "430 paket"], true, "AGN-SKM-02", ["380 paket"]); // buku kecil terbuka di samping Nadia
   dontol.handR = [26, 467]; // ujung pulpen kontak halaman kanan buku kecilnya, lengan wajar
   penAt(r, HW(dontol, dontol.handR), "#2a3a8c", "pulpen-dontol", -0.95);
@@ -1108,7 +1091,7 @@ const setPose = (who: string) => (r: G, cam: V3) => {
   chars(r, cam, "golden", [
     { who, x: xs[0], z: -1.5, expr: "neutral" },
     { who, x: xs[1], z: -1.5, expr: "smile", side: true, sideMode: "march", phase: 0.22 },
-    { who, x: xs[2], z: -1.56, mode: "sit", expr: "smile" }, // di depan muka bangku: lutut-betis-telapak terbaca
+    { who, x: xs[2], z: -1.82, mode: "sit", expr: "smile" }, // Gate3-v13: duduk di atas dudukan bangku pose
     { who, x: xs[3], z: -1.5, mode: "crouch", expr: "pensive", headTilt: 6 }, // jongkok dalam, tangan ke lutut
     { who, x: xs[4], z: -1.5, expr: "neutral", facing: 1, pose: "dekap" },
     pointer,
@@ -1164,7 +1147,8 @@ const setReferensiDay = (r: G, cam: V3) => {
   for (const [hx, hz, hr, hc] of [[-11, -15, 6.5, "#5d9a4e"], [10.5, -16, 7.5, "#6aab54"], [0, -20, 9, "#7ab648"]] as const) {
     const hill = d2Sph(r, hr, hx, -hr * 0.62, hz, hc, 0.62); hill.castShadow = false; // bukit latar
   }
-  d2House(r, -4.2, -8.5, { winPane: "#cfeaf8", wall: "#f7e3b8", roof: "#b85a44" });
+  d2House(r, -3.4, -7.0, { winPane: "#cfeaf8", wall: "#f7e3b8", roof: "#b85a44" }); // Gate3-v13: rumah day lebih dekat, fasad+shutter terbaca
+  d2House(r, 5.8, -9.5, { winPane: "#cfeaf8", wall: "#e8d8b8", roof: "#a85a4a" }); // rumah lapis belakang kanan
   d2Tree(r, -7.6, -3.2, 1.0); d2Tree(r, 7.8, -2.8, 0.88);
   d2Tree(r, -5.6, -5.6, 0.92); d2Tree(r, 5.9, -5.9, 0.85); d2Tree(r, -5.3, 0.9, 1.12); // pohon bingkai fg kiri
   d2Plant(r, 4.95, 0.75, 1.35); // semak fg kanan
@@ -1193,12 +1177,12 @@ const setSaku = (item: "buku" | "ponsel") => (r: G, cam: V3) => {
   nadiaShell(r);
   const dontol: CharSpec = { who: "Dontol", x: 0.35, z: -1.15, expr: "neutral", facing: -1 };
   if (item === "buku") {
-    dontol.handR = [58, 505]; // tangan menekan tepi atas buku+pulpen masuk saku dada
+    dontol.handR = [94, 492]; // Gate3-v13: tangan menekan sudut atas buku masuk saku, judul bebas
     dontol.handL = [-95, 430];
     pocketAt(r, dontol, [58, 440], "buku");
   } else {
     holdBookOne(r, dontol, -1, 448, "Catatan", ["430 + 380"]); // buku tetap tergenggam di tangan kiri
-    dontol.handR = [58, 500]; // tangan menekan ponsel masuk saku dada
+    dontol.handR = [94, 488]; // tangan menekan sudut ponsel masuk saku, layar bebas
     pocketAt(r, dontol, [58, 440], "ponsel");
   }
   const nadia: CharSpec = { who: "Nadia", x: -0.85, z: -1.5, mode: "sit", expr: "smile", facing: 1, handL: [-120, 350], handR: [-30, 345] };
@@ -1231,7 +1215,7 @@ const setPensilTulis = (r: G, cam: V3) => {
   chars(r, cam, "golden", [
     kid,
     { who: "PakDarma", x: -0.35, z: -2.6, expr: "smile", facing: 1, handR: [110, 400], handL: [-90, 300] },
-    { who: "BuLastri", x: 1.7, z: -2.24, mode: "sit", expr: "smile", facing: -1 },
+    { who: "BuLastri", x: 1.7, z: -2.49, mode: "sit", expr: "smile", facing: -1 },
   ]);
 };
 
@@ -1241,7 +1225,7 @@ const setRakaTutupLaptop = (r: G, cam: V3, step: 0 | 1 | 2) => {
   rapatShell(r, "380");
   const lid = step === 0 ? 1.85 : step === 1 ? 0.72 : 0.03; // terbuka -> separuh tutup -> tertutup rata
   d2Laptop(r, -1.35, 0.78, -0.85, 0, lid, ["AGN-SKM-02|September-November: 380 paket"], "laptop-raka");
-  const raka: CharSpec = { who: "Raka", x: -1.52, z: -1.2, expr: step === 2 ? "grin" : "neutral", facing: 1 };
+  const raka: CharSpec = { who: "Raka", x: -1.42, z: -1.02, expr: step === 2 ? "grin" : "neutral", facing: 1 }; // Gate3-v13: rapat ke laptop, lengan kartu mencapai tutupnya
   // tangan kontak tepi atas tutup laptop di tiap langkah (temuan 6: dulu lid bergerak sendiri)
   if (step === 0) raka.handR = handTo(cam, raka, [-1.22, 1.06, -1.02]);
   else if (step === 1) raka.handR = handTo(cam, raka, [-1.22, 0.98, -0.78]);
@@ -1279,7 +1263,7 @@ const setSakuUrutan = (r: G, cam: V3, step: 0 | 1 | 2) => {
     pocketAt(r, dontol, [58, 440], "buku", { tilt: 0.42, lift: 0.055 });
     handDotAligned(r, dontol, [72, 528]); // genggaman segaris lengan di tepi buku masuk saku
   } else { // di dalam: tepi buku + klip pulpen menyembul di dada, tangan lepas, berjalan pergi
-    pocketAt(r, dontol, [58, 440], "buku-dalam");
+    pocketAt(r, dontol, [30, 440], "buku-dalam"); // tampak samping: garis saku di dada
   }
   const nadiaU: CharSpec = { who: "Nadia", x: -0.85, z: -1.5, mode: "sit", expr: step === 1 ? "shock" : "smile", facing: 1, handL: [-120, 350], handR: [-30, 345] };
   if (step === 1) nadiaU.handR = handTo(cam, nadiaU, [-0.05, 1.02, -1.2]); // menunjuk buku yang sedang dimasukkan
@@ -1288,14 +1272,14 @@ const setSakuUrutan = (r: G, cam: V3, step: 0 | 1 | 2) => {
 /** pulpen Bu Sari: diambil dari meja (0) -> ketuk (still pulpen-sari-ketuk) -> parkir kembali (1) */
 const setSariPulpenStep = (r: G, cam: V3, step: 0 | 1) => {
   rapatShell(r, "380");
-  const sari: CharSpec = { who: "BuSari", x: -2.45, z: -1.1, mode: "sit", expr: "neutral", facing: 1 };
+  const sari: CharSpec = { who: "BuSari", x: -2.38, z: -0.7, mode: "sit", expr: "neutral", facing: 1 };
   d2Pen(r, -1.85, 0.8, -0.45, 0.35, "#d92b2b", "pulpen-bu-sari"); // pulpen merah foreground meja, terlihat di 66/67 (Gate3-v11)
   if (step === 0) { sari.handR = handTo(cam, sari, [-1.85, 0.83, -0.45]); contactArm(r, sari, 1, [-1.85, 0.84, -0.43]); } // ambil: lengan+genggam badan pulpen
   else { sari.handR = handTo(cam, sari, [-1.66, 0.8, -0.42]); contactArm(r, sari, 1, [-1.66, 0.81, -0.4]); } // parkir: pulpen di meja, tangan rata lepas di sampingnya
   sari.handL = [-70, 345];
   chars(r, cam, "interiorDay", [
     sari,
-    { who: "extra:0", x: -0.45, z: -1.48, mode: "sit", expr: "nervous", facing: 1 },
+    { who: "extra:0", x: -1.0, z: -1.48, mode: "sit", expr: "nervous", facing: 1 },
   ]);
 };
 
@@ -1314,7 +1298,7 @@ const setTerasSebelum = (r: G, cam: V3) => {
   darma.handR = handTo(cam, darma, [1.45, 0.64, -0.3]); // tangan meraih buku di meja kecil, belum terangkat
   darma.handL = [-90, 300];
   chars(r, cam, "golden", [kid, darma,
-    { who: "BuLastri", x: 2.55, z: -2.24, mode: "sit", expr: "smile", facing: -1 }, ...anakPagar()]);
+    { who: "BuLastri", x: 2.55, z: -2.49, mode: "sit", expr: "smile", facing: -1 }, ...anakPagar()]);
 };
 const setSerahKontak = (r: G, cam: V3) => {
   halamanShell(r);
@@ -1332,7 +1316,7 @@ const setSerahKontak = (r: G, cam: V3) => {
   darma.handR = handTo(cam, darma, [bx - 0.04, by + 0.13, bz]); // kontak tangan pemberi di tepi atas sampul
   darma.handL = [-95, 290];
   chars(r, cam, "golden", [darma, kid,
-    { who: "BuLastri", x: 1.7, z: -2.24, mode: "sit", expr: "smile", facing: -1 }]);
+    { who: "BuLastri", x: 1.7, z: -2.49, mode: "sit", expr: "smile", facing: -1 }]);
 };
 const setLabelTempelKontak = (r: G, cam: V3) => {
   agenShell(r);
@@ -1340,14 +1324,14 @@ const setLabelTempelKontak = (r: G, cam: V3) => {
   d2Sack(r, -2.15, 0.92, -1.25, 0.45, "#e8dcc2", "karung-beras-warga");
   d2ClothesPackage(r, 0.48, 0.92, -1.05, 0.08);
   d2SingleLabel(r, 0.48, 1.04, -0.8, 0, 1.42); // label SUKAMAJU utuh di muka paket, bebas torso pemilik (Gate3-v11 frame 72)
-  d2Laptop(r, 1.62, 0.92, -1.08, 0, 1.85, LAPTOP_NADIA, "laptop-nadia");
-  d2Book(r, 0.92, 0.98, -1.4, -0.06, 2.72, { ...BOOK_AGEN, title: "Agen Sukamaju\nAGN-SKM-01", lines: ["total 430 paket"], tilt: 0.34 });
+  d2Laptop(r, 1.98, 0.92, -1.08, 0, 1.85, LAPTOP_NADIA, "laptop-nadia"); // Gate3-v13: laptop bebas badan warga
+  d2Book(r, -0.62, 0.98, -1.4, -0.06, 2.72, { ...BOOK_AGEN, title: "Agen Sukamaju\nAGN-SKM-01", lines: ["total 430 paket"], tilt: 0.34 }); // buku bebas paket/warga
   const dimas: CharSpec = { who: "Dimas", x: -0.1, z: -1.72, expr: "smile", facing: 1 }; // kepala bebas pemilik, tangan sampai label tanpa clamp
   dimas.handR = handTo(cam, dimas, [0.35, 1.14, -0.8]); // telapak menekan sudut atas label, teks SUKAMAJU bebas
   dimas.handL = [-90, 440];
   contactArm(r, dimas, 1, [0.35, 1.14, -0.78]); // lengan oranye setebal kartu siku->label
   handDotAt(r, "extra:22", [0.73, 1.04, -0.8]); // jari pemilik menggenggam tepi kanan paket, label utuh bebas badan
-  const owner: CharSpec = { who: "extra:22", x: 1.18, z: -0.5, expr: "smile", facing: -1 }; // di samping paket: torso tidak menutup label SUKAMAJU
+  const owner: CharSpec = { who: "extra:22", x: 1.22, z: -0.5, expr: "smile", facing: -1 }; // di samping paket: torso tidak menutup label/laptop
   owner.handL = handTo(cam, owner, [0.73, 1.08, -1.0]);
   owner.handR = [88, 392];
   chars(r, cam, "interiorSenja", [dimas, owner]);
@@ -1365,8 +1349,8 @@ const setNadiaPulpenLaptop = (r: G, cam: V3) => {
   nadiaShell(r);
   d2Laptop(r, -1.0, 0.78, -1.0, 0, 1.85, LAPTOP_NADIA, "laptop-nadia");
   const nadia: CharSpec = { who: "Nadia", x: -0.82, z: -1.5, mode: "sit", expr: "shock", facing: -1 };
-  nadia.handR = penTipHand(cam, nadia, [-0.86, 0.9, -1.13], 2.54, 0.02); // ujung di margin kanan baris 380, teks bebas
-  contactArm(r, nadia, 1, penTipAt(r, [-0.86, 0.9, -1.13], "#e8a13a", "pulpen-nadia", 2.54, 0.02)); // frame 74: lengan menyambung siku->genggam
+  nadia.handR = penTipHand(cam, nadia, [-0.83, 0.9, -1.13], 2.2, 0.02); // ujung di margin kanan baris 380, teks bebas
+  contactArm(r, nadia, 1, penTipAt(r, [-0.83, 0.9, -1.13], "#e8a13a", "pulpen-nadia", 2.2, 0.02)); // frame 74: lengan menyambung siku->genggam
   nadia.handL = [-120, 350];
   const dontol: CharSpec = { who: "Dontol", x: 0.45, z: -1.15, expr: "nervous", facing: -1, headTilt: 4 };
   holdBookOne(r, dontol, -1, 448, "Catatan", ["AGN-SKM-01?"]);
@@ -1374,7 +1358,7 @@ const setNadiaPulpenLaptop = (r: G, cam: V3) => {
 };
 const setSariKetukKontak = (r: G, cam: V3) => {
   rapatShell(r, "380");
-  const sari: CharSpec = { who: "BuSari", x: -2.45, z: -1.1, mode: "sit", expr: "stern", facing: 1 };
+  const sari: CharSpec = { who: "BuSari", x: -2.38, z: -0.7, mode: "sit", expr: "stern", facing: 1 };
   sari.handR = penTipHand(cam, sari, [-1.82, 0.79, -0.48], -1.05); // ujung pulpen merah menyentuh permukaan meja foreground
   contactArm(r, sari, 1, penTipAt(r, [-1.82, 0.79, -0.48], "#d92b2b", "pulpen-bu-sari", -1.05)); // frame 75: lengan+genggam+ujung kontak tegas
   sari.handL = [-70, 345];
