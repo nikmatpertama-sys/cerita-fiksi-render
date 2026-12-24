@@ -556,6 +556,9 @@ export type FrontOpts = {
   /** target tangan ink-dot [dx, tinggi di atas sole] satuan desain: item di dunia
    *  dipasang tepat di titik ini (kontak ambil/pakai terbaca) */
   handR?: [number, number]; handL?: [number, number];
+  /** lengan kartu disembunyikan: segmen 3D bahu-siku-tangan menggantikannya
+   *  (Gate3-v12: dua lengan sejajar kartu+3D terbaca batang ganda) */
+  hideArmR?: boolean; hideArmL?: boolean;
 };
 
 const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
@@ -574,38 +577,15 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const torsoBot = mode === "sit" ? sole - 0.98 * HH : mode === "crouch" ? sole - 0.36 * HH : sole - Bd.legs * HH + bob; // jongkok RENDAH (Gate3-v10): pinggul dekat tumit, kepala ~80% tinggi berdiri; v9 0,74 terbaca kaki mengangkang tegak
   const chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
   const thick = thickAngle(light), ow = 5 * u;
-  const legCol = mix(o.pants, INK, mode === "sit" || mode === "crouch" ? 0.3 : 0.55), armCol = mix(o.jacket, INK, 0.5), footCol = o.boots;
+  const legCol = mix(o.pants, INK, mode === "sit" || mode === "crouch" ? 0.18 : 0.45), armCol = mix(o.jacket, INK, 0.16), footCol = o.boots; // Gate3-v12: sleeve digelapkan 50% = batang hitam/ungu tak terbaca warna baju
   const legW = 7.6 * u, footW = 8.5 * u;
   // ---- legs + feet (not rotated) ----
   p.rot = null;
-  if (mode === "crouch") { // jongkok RENDAH (Gate3-v11): pinggul dekat tumit
-    // (hipY 0,48 HH di atas sole), lutut TINGGI (0,94 HH) + LEBAR jauh di
-    // luar torso, paha naik curam, betis turun hampir tegak ke telapak rata
-    // di bawah lutut. Paha/betis beda arah tegas, bukan segitiga lurus v10.
-    p.ell(300, sole - 2 * u, 112 * u, 9 * u, "rgba(30,24,48,0.30)", 0);
-    for (const side of [-1, 1]) {
-      const h: P2 = [300 + side * 16 * u, hipY], k: P2 = [300 + side * 104 * u, sole - 0.94 * HH], f: P2 = [300 + side * 92 * u, sole - 6 * u];
-      p.stroke([h, k], legW * 2.3, legCol); // paha sangat tebal naik curam ke lutut
-      p.stroke([k, f], legW * 1.6, legCol); // betis tegak lutut -> telapak
-      p.dot(k[0], k[1], 11 * u, INK); p.dot(k[0], k[1], 7.5 * u, legCol); // lutut bertepi ink menonjol
-      footStroke(p, [f[0] - side * 8 * u, f[1]], [f[0] + side * 24 * u, f[1]], footW * 1.35, footCol); // telapak rata panjang
-    }
-  } else if (mode === "sit") {
-    p.ell(300, sole - 2 * u, 104 * u, 9 * u, "rgba(30,24,48,0.30)", 0); // bayangan kontak: kaki napak, tidak menggantung (Gate3-v9)
-    // Gate3-v6 temuan 5: lutut lama (46u, di dalam lebar torso) tertutup
-    // torso/rok/meja sehingga figur duduk terbaca BERDIRI dengan kaki stick
-    // lurus. Duduk terbaca = paha mendatar setinggi dudukan kursi ke lutut
-    // LEBAR di luar torso (86u), betis tegak dari lutut ke telapak rata.
-    for (const side of [-1, 1]) {
-      // Gate3-v11: lutut LEBAR di luar torso/rok (108u), betis tebal tegak
-      // di luar hem, telapak panjang: duduk pose-sheet terbaca berkaki,
-      // bukan dua dot di tepi bangku (v10).
-      const h: P2 = [300 + side * 16 * u, hipY], k: P2 = [300 + side * 108 * u, hipY + 0.05 * HH], f: P2 = [300 + side * 108 * u, sole - 6 * u];
-      p.stroke([h, k], legW * 2.0, legCol); // paha mendatar sangat tebal di atas dudukan
-      p.stroke([k, f], legW * 1.7, legCol); // betis tegak lutut -> lantai, tebal terbaca
-      p.dot(k[0], k[1], 9 * u, INK); p.dot(k[0], k[1], 6 * u, legCol); // lutut bertepi ink
-      footStroke(p, [f[0] - side * 8 * u, f[1]], [f[0] + side * 24 * u, f[1]], footW * 1.35, footCol); // telapak rata panjang menapak
-    }
+  if (mode === "crouch" || mode === "sit") {
+    // kaki duduk/jongkok digambar SETELAH torso (lihat drawSeatLegs di bawah):
+    // dulu sebelum torso+rok, lutut 104u=245 satuan (campur satuan u vs desain)
+    // = kaki split selebar kartu tertutup tetangga/bangku (Gate3-v11 temuan 9-13).
+    p.ell(300, sole - 2 * u, 96 * u, 9 * u, "rgba(30,24,48,0.30)", 0); // bayangan kontak telapak napak
   } else if (mode === "fall") {
     const legs: [P2, P2, P2][] = [
       [[300 - 15 * u, hipY], [300 - 46 * u, hipY + 0.5 * HH], [300 - 70 * u, hipY + 0.72 * HH]],
@@ -651,8 +631,8 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const rifle = !!o.rifle && (mode === "march" || mode === "stand" || mode === "stroll");
   type Arm = { pts: [P2, P2, P2]; front: boolean };
   const arms: Arm[] = [];
-  if (mode === "crouch") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.6 * T.a), sh(side)[1] + 0.46 * HH], [300 + side * 104 * u, sole - 0.94 * HH]], front: true }); // tangan bertumpu tepat di lutut tinggi jongkok
-  else if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.3 * T.a + 8 * u), sh(side)[1] + 0.4 * HH], [300 + side * 104 * u, hipY + 0.02 * HH]], front: true }); // tangan di lutut duduk, bukan dot jatuh di bawah bangku/meja (Gate3-v11)
+  if (mode === "crouch") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * 1.45 * T.a, sh(side)[1] + 0.52 * HH], [300 + side * 86, sole - 0.8 * HH]], front: true }); // tangan bertumpu di lutut jongkok (86 satuan desain, bukan 104u)
+  else if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * 1.32 * T.a, sh(side)[1] + 0.44 * HH], [300 + side * 80, hipY + 42]], front: true }); // tangan di lutut duduk
   else if (mode === "fall") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 12 * u), sh(side)[1] - 0.25 * HH], [tcx + side * (1.3 * T.a + 24 * u), sh(side)[1] - 0.68 * HH]], front: false });
   else {
     arms.push({ pts: prop === "shako" ? hang(-1, 0) : hang(-1, -sw), front: false });
@@ -670,24 +650,50 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       const E = lerp2([tcx + 1.1 * T.a + 10 * u, S[1] - 0.15 * HH], [tcx + 1.2 * T.a + 10 * u, S[1] + 0.3 * HH], k);
       const Hd = lerp2([tcx + 1.15 * T.a + 14 * u, S[1] - 0.55 * HH], [tcx + 1.45 * T.a + 22 * u, S[1] + 0.35 * HH], k);
       arms.push({ pts: [S, E, Hd], front: true });
-    } else if (opts.pose === "point") { const S = sh(1); arms.push({ pts: [S, [tcx + 1.75 * T.a, S[1] - 0.02 * HH], [tcx + 2.65 * T.a, S[1] - 0.06 * HH]], front: true }); }
+    } else if (opts.pose === "point") { const S = sh(1); arms.push({ pts: [S, [tcx + 1.72 * T.a, S[1] + 0.16 * HH], [tcx + 2.6 * T.a, S[1] - 0.04 * HH]], front: true }); } // siku tekuk turun, forearm naik menunjuk
     else if (opts.pose === "dekap") { const S = sh(1); arms.push({ pts: [S, [tcx + 1.42 * T.a, S[1] + 0.62 * HH], [tcx - 0.68 * T.a, S[1] + 0.42 * HH]], front: true }); arms[0] = { pts: [sh(-1), [tcx - 1.42 * T.a, sh(-1)[1] + 0.52 * HH], [tcx + 0.68 * T.a, sh(-1)[1] + 0.78 * HH]], front: true }; }
     else if (opts.pose === "hold") { const S = sh(1); arms.push({ pts: [S, [tcx + 1.05 * T.a, S[1] + 0.52 * HH], [tcx + 0.34 * T.a, S[1] + 0.78 * HH]], front: true }); arms[0] = { pts: [sh(-1), [tcx - 1.05 * T.a, sh(-1)[1] + 0.52 * HH], [tcx - 0.34 * T.a, sh(-1)[1] + 0.78 * HH]], front: true }; }
     else if (opts.pose === "open") { const S = sh(1); arms.push({ pts: [S, [tcx + 1.3 * T.a, S[1] + 0.3 * HH], [tcx + 1.55 * T.a, S[1] + 0.55 * HH]], front: true }); }
     else arms.push({ pts: hang(1, sw), front: false });
   }
-  // target tangan eksplisit menang atas pose: lengan selalu tergambar ke item
+  // target tangan eksplisit menang atas pose: lengan selalu tergambar ke item.
+  // Gate3-v12 IK siku: segmen atas 0,55HH + bawah 0,50HH, siku SELALU tekuk
+  // keluar-bawah terlihat (dulu curve() menghaluskan siku + target jauh =
+  // batang diagonal lurus tanpa siku di semua frame kontak).
   const handArm = (side: number, hd: [number, number]): Arm => {
     const S = sh(side), H: P2 = [300 + hd[0], sole - hd[1]];
-    // siku dibatasi keluar badan (Gate3-v8): target jauh tidak lagi membuat
-    // lengan diagonal raksasa melintasi badan, siku tetap di sisi torso
-    const ex = tcx + side * Math.min(1.85 * T.a, Math.max(1.3 * T.a, Math.abs(H[0] - tcx) * 0.62));
-    const ey = H[1] < S[1] ? S[1] + 0.3 * HH : Math.max(S[1] + 0.42 * HH, (S[1] + H[1]) / 2 + 0.16 * HH);
-    return { pts: [S, [ex, ey], H], front: true };
+    const dx = H[0] - S[0], dy = H[1] - S[1], d = Math.hypot(dx, dy) || 1;
+    const L1 = 0.55 * HH, L2 = 0.5 * HH;
+    const a = Math.min(L1, Math.max(-L1, (L1 * L1 - L2 * L2 + d * d) / (2 * d)));
+    const h = d >= L1 + L2 ? 34 : Math.sqrt(Math.max(20 * 20, L1 * L1 - a * a));
+    // arah tekuk: tegak lurus bahu->tangan, dipilih keluar badan + ke bawah
+    let px = -dy / d, py = dx / d;
+    if (px * side < 0.25) { px = -px; py = -py; }
+    if (py < -0.35) { px = side * 0.85; py = 0.53; }
+    const E: P2 = [Math.max(34, Math.min(566, S[0] + (dx / d) * a + px * h)),
+                   Math.max(chin - 0.1 * HH, Math.min(sole - 30, S[1] + (dy / d) * a + py * h))];
+    return { pts: [S, E, H], front: true };
   };
   if (opts.handL) arms[0] = handArm(-1, opts.handL);
   if (opts.handR) arms[1] = handArm(1, opts.handR);
-  const drawArm = (a: Arm) => { const c = curve(a.pts[0], a.pts[1], a.pts[2]); p.stroke(c, 13 * u, INK); p.stroke(c, 9 * u, armCol); p.dot(a.pts[2][0], a.pts[2][1], 9 * u); p.dot(a.pts[2][0], a.pts[2][1], 4.2 * u, skin); };
+  if (opts.hideArmL) arms[0] = { pts: [sh(-1), sh(-1), sh(-1)], front: false };
+  if (opts.hideArmR) arms[1] = { pts: [sh(1), sh(1), sh(1)], front: false };
+  // lengan dua segmen tegas: atas tebal sleeve, siku berdot, bawah menipis,
+  // pergelangan kulit, tangan proporsional menggenggam (ink + kulit + garis jari)
+  const drawArm = (a: Arm) => {
+    const [S, E, H] = a.pts;
+    if (Math.hypot(H[0] - S[0], H[1] - S[1]) < 4) return; // lengan disembunyikan (kontak 3D)
+    p.stroke([S, E], 14.5 * u, INK); p.stroke([S, E], 10 * u, armCol);
+    p.dot(E[0], E[1], 7.6 * u, INK); p.dot(E[0], E[1], 5.2 * u, armCol); // siku terlihat
+    const W: P2 = [E[0] + (H[0] - E[0]) * 0.82, E[1] + (H[1] - E[1]) * 0.82];
+    p.stroke([E, W], 12.5 * u, INK); p.stroke([E, W], 8.4 * u, armCol);
+    p.stroke([W, H], 11 * u, INK); p.stroke([W, H], 7.2 * u, skin); // pergelangan kulit
+    p.dot(H[0], H[1], 10.2 * u, INK); p.dot(H[0], H[1], 6.9 * u, skin); // tangan menggenggam
+    const fx = H[0] - W[0], fy = H[1] - W[1], fl = Math.hypot(fx, fy) || 1;
+    for (const t of [-0.38, 0.05]) // garis jari melintasi genggaman
+      p.stroke([[H[0] - (fy / fl) * 5.4 * u + (fx / fl) * t * 12 * u, H[1] + (fx / fl) * 5.4 * u + (fy / fl) * t * 12 * u],
+                [H[0] + (fy / fl) * 5.4 * u + (fx / fl) * t * 12 * u, H[1] - (fx / fl) * 5.4 * u + (fy / fl) * t * 12 * u]], 1.9 * u);
+  };
   // behind the body: rifle, sword, arms
   if (rifle) {
     p.band([R0, R1], "#7a4b2a", 5 * u, 1.5 * u, "round");
@@ -737,14 +743,35 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     if (o.sash) { const s = facing || 1; p.poly([[tcx + s * 0.55 * T.a, torsoBot - 0.3 * HH], [tcx + s * 0.75 * T.a, torsoBot + 0.05 * HH], [tcx + s * 0.45 * T.a, torsoBot + 0.02 * HH]], o.sash, 1.6 * u); }
     p.inkRing(tp, ow, thick);
   }
+  // kaki duduk/jongkok DI DEPAN torso, DI BELAKANG rok/sarung (rok menutup
+  // paha, betis+telapak muncul di bawah hem): paha mendatar/naik ke lutut
+  // 80-86 satuan, betis tegak ke telapak rata di lantai. Gate3-v12.
+  if (mode === "sit" || mode === "crouch") {
+    const keepRot = p.rot; p.rot = null;
+    const shinCol = o.lower === "skirt" || o.lower === "sarung" || o.lower === "shorts" ? skin : legCol;
+    for (const side of [-1, 1]) {
+      const hip: P2 = [300 + side * 34, hipY + 12];
+      const knee: P2 = mode === "sit" ? [300 + side * 80, hipY + 42] : [300 + side * 86, sole - 0.8 * HH];
+      const ank: P2 = [300 + side * (mode === "sit" ? 82 : 70), sole - 16];
+      p.stroke([hip, knee], legW * 1.9, INK); p.stroke([hip, knee], legW * 1.55, legCol); // paha tebal
+      p.dot(knee[0], knee[1], 9.5 * u, INK); p.dot(knee[0], knee[1], 6.4 * u, legCol); // lutut
+      p.stroke([knee, ank], legW * 1.55, INK); p.stroke([knee, ank], legW * 1.22, shinCol); // betis tegak
+      footStroke(p, [ank[0] - side * 10, sole - 9], [ank[0] + side * 32, sole - 9], footW * 1.3, footCol); // telapak rata menapak
+    }
+    p.rot = keepRot;
+  }
   // lower garment (fiksi): hem over upper legs, stick legs below
   if (o.lower && mode !== "fall" && !dress) {
     const lc = o.lowerCol ?? o.pants, lc2 = o.lowerCol2 ?? shade(lc, 0.75);
     if (o.lower === "sarung" || o.lower === "skirt") {
       // duduk: hem rok/sarung berhenti di atas lutut (0,70 HH di atas sole)
       // dan melebar menutupi paha, lutut+betis muncul di bawahnya (temuan 5)
-      const hemY = mode === "sit" ? sole - 0.86 * HH : mode === "crouch" ? sole - 0.34 * HH : sole - 0.42 * HH, topY = torsoBot - 0.16 * HH; // duduk: hem di atas betis, lutut+betis di luar rok (Gate3-v11, dulu meja/bangku menembus rok + kaki hilang); jongkok: hem di pinggul dekat tumit
-      const hw = mode === "sit" ? 1.08 : 1.12; const pts: P2[] = [[tcx - 0.92 * T.a, topY], [tcx + 0.92 * T.a, topY], [tcx + hw * T.a, hemY], [tcx - hw * T.a, hemY]];
+      // Gate3-v12: rok duduk/jongkok MENJUNTAI menutup paha (dulu hem-top
+      // 62/39 satuan = strip tembus bangku). Duduk hem di bawah lutut
+      // (betis kulit+telapak di bawahnya), jongkok hem dekat tumit.
+      const hemY = mode === "sit" ? sole - 0.5 * HH : mode === "crouch" ? sole - 0.16 * HH : sole - 0.42 * HH;
+      const topY = mode === "sit" ? torsoBot - 0.34 * HH : mode === "crouch" ? torsoBot - 0.52 * HH : torsoBot - 0.16 * HH;
+      const hw = mode === "sit" ? 1.3 : mode === "crouch" ? 1.36 : 1.12; const pts: P2[] = [[tcx - 0.92 * T.a, topY], [tcx + 0.92 * T.a, topY], [tcx + hw * T.a, hemY], [tcx - hw * T.a, hemY]];
       p.gradFill(pts, lc, mul(lc, SH_CLOTH), light);
       p.clip(pts, () => {
         const pat = o.lowerPattern ?? "stripe";
@@ -756,7 +783,8 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       });
       p.poly(pts, null, ow * 0.9);
     } else if (o.lower === "shorts" || o.lower === "threequarter") {
-      const hemY = o.lower === "shorts" ? torsoBot + (mode === "crouch" ? 0.08 : 0.34) * HH : sole - 0.34 * HH, topY = torsoBot - 0.16 * HH; // jongkok: celana pendek berhenti di paha, lutut tinggi bebas
+      const hemY = o.lower === "shorts" ? (mode === "sit" ? sole - 0.78 * HH : mode === "crouch" ? sole - 0.7 * HH : torsoBot + 0.34 * HH)
+        : mode === "sit" ? sole - 0.42 * HH : sole - 0.34 * HH, topY = torsoBot - 0.16 * HH; // celana pendek berhenti di atas lutut duduk/jongkok
       for (const side of [-1, 1]) {
         const pts: P2[] = [[tcx + side * 0.06 * T.a, topY], [tcx + side * 0.94 * T.a, topY], [tcx + side * 0.98 * T.a, hemY], [tcx + side * 0.12 * T.a, hemY]];
         p.gradFill(pts, lc, mul(lc, SH_CLOTH), light); p.poly(pts, null, ow * 0.85);
@@ -766,7 +794,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   }
   // in front of the body: hands holding props
   for (const a of arms) if (a.front) {
-    drawArm(a); if (opts.pose) { p.dot(a.pts[2][0], a.pts[2][1], 10 * u); p.dot(a.pts[2][0], a.pts[2][1], 4.6 * u, skin);
+    drawArm(a); if (opts.pose) {
       if (opts.pose === "point" && a.pts[2][0] > 300) p.stroke([[a.pts[2][0] + 6 * u, a.pts[2][1] - 2 * u], [a.pts[2][0] + 24 * u, a.pts[2][1] - 4 * u]], 4.5 * u); }
     const [hx, hy] = a.pts[2];
     if (prop === "icecream") {
@@ -890,7 +918,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   const T: Blob = { a: (o.build === "stout" ? 0.36 : 0.31) * W, b: 0.5 * (torsoBot - (chin - 0.25 * HH)), nTop: 2.2, nBot: 2.5, egg: 0.1, asym: 0.06,
     rot: 0, noise: 0.006, seed: seed + 7 };
   const tcx = 300 + 2 * u, tcy = torsoBot - T.b, tp = blobPts(tcx, tcy, T);
-  const armCol = mix(o.jacket, INK, 0.5), farArm = mix(o.jacket, INK, 0.68);
+  const armCol = mix(o.jacket, INK, 0.16), farArm = mix(o.jacket, INK, 0.42);
   const S: P2 = [tcx + 0.05 * T.a, chin + 0.14 * HH], aLen = 0.95 * HH;
   const swingArm = (ang: number): [P2, P2, P2] => {
     const e: P2 = [S[0] + Math.sin(ang) * aLen * 0.5, S[1] + Math.cos(ang) * aLen * 0.5], a2 = ang + rad(16) * Math.sign(ang || 1);
@@ -913,7 +941,15 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     far = [S, [(S[0] + hN[0]) / 2 - 4 * u, (S[1] + hN[1]) / 2 - 0.02 * HH], [hN[0] - 6 * u, hN[1] - 0.08 * HH]];
   } else if (rifle) { near = [S, [S[0] - 4 * u, S[1] + 0.42 * HH], B0]; far = mode === "march" ? swingArm(rad(30) * nearFwd) : swingArm(0); }
   else { near = swingArm(rad(-30) * nearFwd); far = mode === "march" ? swingArm(rad(30) * nearFwd) : null; }
-  if (far) { p.stroke(curve(far[0], far[1], far[2]), 7 * u, farArm); p.dot(far[2][0], far[2][1], 8 * u); }
+  const drawSideArm = (a: [P2, P2, P2], col: string) => {
+    p.stroke([a[0], a[1]], 13.5 * u, INK); p.stroke([a[0], a[1]], 9.4 * u, col);
+    p.dot(a[1][0], a[1][1], 7.2 * u, INK); p.dot(a[1][0], a[1][1], 4.9 * u, col);
+    const W: P2 = [a[1][0] + (a[2][0] - a[1][0]) * 0.82, a[1][1] + (a[2][1] - a[1][1]) * 0.82];
+    p.stroke([a[1], W], 11.5 * u, INK); p.stroke([a[1], W], 7.8 * u, col);
+    p.stroke([W, a[2]], 10 * u, INK); p.stroke([W, a[2]], 6.6 * u, skin);
+    p.dot(a[2][0], a[2][1], 9.6 * u, INK); p.dot(a[2][0], a[2][1], 6.4 * u, skin);
+  };
+  if (far) drawSideArm(far, farArm);
   p.gradFill(tp, o.jacket, mul(o.jacket, SH_CLOTH), light);
   p.clip(tp, () => {
     if (o.belt) p.band([[tcx - 0.65 * T.a, chin - 0.05 * HH], [tcx + 0.75 * T.a, torsoBot - 0.1 * HH]], o.belt!, 5.5 * u, 1.8 * u);
@@ -943,7 +979,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     p.band([B0, B1], "#7a4b2a", 5 * u, 1.5 * u, "round");
     p.band([lerp2(B0, B1, 0.6), B1], "#8d949c", 2.4 * u, 1.2 * u, "round");
   }
-  p.stroke(curve(near[0], near[1], near[2]), 7 * u, armCol); p.dot(near[2][0], near[2][1], 8 * u); p.dot(near[2][0], near[2][1], 3.4 * u, skin);
+  drawSideArm(near, armCol);
   // ---- head ----
   const hx = 300 + 4 * u;
   hatBehind(p, o, H, hx, hc, light, thick, ow, true);

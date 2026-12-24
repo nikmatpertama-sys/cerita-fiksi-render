@@ -1296,7 +1296,7 @@ export const d2Book = (p: THREE.Object3D, x: number, y: number, z: number, ry: n
   if (o.tilt) { // buku di stand miring menghadap kamera: halaman terbaca penuh, bukan foreshortened rata meja (Gate3-v8 temuan 3)
     grp.rotation.x = o.tilt;
     const stand = d2Box(p, w * 1.7, 0.03, h * 0.72, x, y - 0.015, z - 0.02, "#6b452a"); stand.rotation.x = o.tilt;
-    for (const sx of [-1, 1]) d2Box(p, 0.035, Math.sin(o.tilt) * h * 0.62, 0.035, x + sx * w * 0.72, y + Math.sin(o.tilt) * h * 0.28, z - Math.cos(o.tilt) * h * 0.34, "#6b452a");
+    for (const sx of [-1, 1]) d2Box(p, 0.035, Math.sin(o.tilt) * h * 0.4, 0.035, x + sx * w * 0.72, y + Math.sin(o.tilt) * h * 0.14, z - Math.cos(o.tilt) * h * 0.4, "#6b452a"); // tiang stand pendek di belakang halaman: ujungnya tidak menembus teks (Gate3-v12)
     // bibir penahan tepat di tepi BAWAH buku miring (Gate3-v10: dulu y+0,012
     // = batang cokelat melintang menutupi halaman di frame 52/69)
     d2Box(p, w * 1.7, 0.03, 0.035, x, y - Math.sin(o.tilt) * h * 0.5 + 0.008, z + Math.cos(o.tilt) * h * 0.52, "#6b452a");
@@ -1409,34 +1409,63 @@ export const d2Phone = (p: THREE.Object3D, x: number, y: number, z: number, ry: 
  *  kamera dari kartu), jadi genggaman/press tertutup itemnya sendiri.
  *  Dot kulit bertepi ink ini dipasang DI permukaan item, segaris ray kamera
  *  dengan ujung lengan kartu (handTo), sehingga kontak terbaca. */
-export const d2HandDot = (p: THREE.Object3D, x: number, y: number, z: number, skin: string, ry = 0, r = 0.019) => {
-  // Gate3-v11: dot lama = bola kulit penuh r0,021+rim = bola oranye/putih
-  // terpisah. Kini persis proporsi dot kartu: lingkaran ink r0,019 dengan
-  // pusat kulit kecil r0,010 di muka, terbaca tangan ink-dot, bukan bola.
+export const d2HandDot = (p: THREE.Object3D, x: number, y: number, z: number, skin: string, ry = 0, r = 0.024) => {
+  // Gate3-v12: tangan menggenggam proporsional tangan kartu (dia ~0,048 m):
+  // rim ink di belakang, telapak kulit menonjol, 3 jari melintasi muka
+  // genggaman + ibu jari di sisi. Dulu bola kecil terpisah dari lengan.
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.y = ry; grp.name = "tangan-kontak"; p.add(grp);
-  const rim = d2Sph(grp, r, 0, 0, -0.004, "#241a2e"); rim.scale.z = 0.45;
-  const hand = d2Sph(grp, r * 0.52, 0, 0, 0.006, skin); hand.scale.z = 0.5;
-  return grp;
-};
-/** lengan bawah 3D dari badan ke titik kontak (tangan menekan label di
- *  counter / menutup laptop): lengan kartu di belakang furniture tertutup
- *  furniture, jadi segmen terakhir digambar sebagai silinder lengan baju
- *  + hand dot di ujungnya, di atas permukaan furniture. */
-export const d2Forearm = (p: THREE.Object3D, from: [number, number, number], to: [number, number, number], sleeve: string, skin: string) => {
-  const a = new THREE.Vector3(...from), b = new THREE.Vector3(...to);
-  const dir = new THREE.Vector3().subVectors(b, a), len = dir.length();
-  const grp = new THREE.Group(); grp.name = "lengan-kontak"; p.add(grp);
-  // Gate3-v11: radius lama 0,040/0,032 = sosis raksasa + ink menelan sleeve
-  // (batang hitam 17/61). Kini setebal lengan kartu (ink 13u=0,029 m dia):
-  // ink r0,0165 di belakang, sleeve r0,0125 menonjol di muka.
-  for (const [rad, col, dz] of [[0.0165, "#241a2e", -0.007], [0.0125, sleeve, 0.004]] as const) {
-    const cyl = d2Mesh(grp, new THREE.CylinderGeometry(rad, rad * 1.15, len, 12), d2Mat(col),
-      (a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2 + dz);
-    cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+  const rim = d2Sph(grp, r, 0, 0, -0.006, "#241a2e"); rim.scale.z = 0.5;
+  const palm = d2Sph(grp, r * 0.8, 0, 0, 0.006, skin); palm.scale.z = 0.55;
+  for (let i = -1; i <= 1; i++) { // jari menggenggam melintasi item
+    const f = d2Cyl(grp, r * 0.3, r * 0.3, r * 1.25, i * r * 0.52, -r * 0.1, r * 0.62, skin, 8);
+    f.rotation.z = Math.PI / 2 - 0.35;
+    const fr = d2Cyl(grp, r * 0.36, r * 0.36, r * 1.3, i * r * 0.52, -r * 0.1, r * 0.5, "#241a2e", 8);
+    fr.rotation.z = Math.PI / 2 - 0.35;
   }
-  d2HandDot(grp, b.x, b.y, b.z + 0.012, skin);
+  const thumb = d2Sph(grp, r * 0.42, r * 0.78, r * 0.35, r * 0.45, skin); thumb.scale.z = 0.6;
   return grp;
 };
+/** satu segmen lengan kontak 3D setebal lengan kartu (ink dia 0,054 m,
+ *  sleeve menonjol ke arah kamera supaya warna baju terbaca, bukan batang
+ *  ink ungu-hitam): menipis ke pergelangan, cuff kulit di ujung. */
+const armSegment = (grp: THREE.Group, a: THREE.Vector3, b: THREE.Vector3,
+  sleeve: string, skin: string, camDir: THREE.Vector3, r0: number, r1: number, cuff = false) => {
+  const dir = new THREE.Vector3().subVectors(b, a), len = dir.length();
+  const mid = new THREE.Vector3().addVectors(a, b).multiplyScalar(0.5);
+  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+  const ink = d2Mesh(grp, new THREE.CylinderGeometry(r1, r0, len, 14), d2Mat("#241a2e"), mid.x, mid.y, mid.z);
+  ink.quaternion.copy(q);
+  const sl = d2Mesh(grp, new THREE.CylinderGeometry(r1 * 0.8, r0 * 0.8, len * 0.99, 14), d2Mat(sleeve),
+    mid.x + camDir.x * r0 * 0.34, mid.y + camDir.y * r0 * 0.34, mid.z + camDir.z * r0 * 0.34);
+  sl.quaternion.copy(q);
+  if (cuff) { // pergelangan kulit 18% terakhir segmen bawah
+    const w0 = a.clone().lerp(b, 0.82), wm = w0.clone().lerp(b, 0.5);
+    const wc = d2Mesh(grp, new THREE.CylinderGeometry(r1 * 0.78, r1 * 0.86, len * 0.18, 12), d2Mat(skin),
+      wm.x + camDir.x * r1 * 0.3, wm.y + camDir.y * r1 * 0.3, wm.z + camDir.z * r1 * 0.3);
+    wc.quaternion.copy(q);
+  }
+};
+/** lengan kontak DUA segmen bahu -> siku tekuk -> tangan menggenggam item
+ *  (Gate3-v12 redesign sistemik): siku berdot sleeve, ketebalan sama lengan
+ *  kartu, warna sleeve karakter, tangan berjari di titik kontak. */
+export const d2ContactArm = (p: THREE.Object3D, shoulder: [number, number, number],
+  elbow: [number, number, number], hand: [number, number, number],
+  sleeve: string, skin: string, camPos: [number, number, number]) => {
+  const S = new THREE.Vector3(...shoulder), E = new THREE.Vector3(...elbow), H = new THREE.Vector3(...hand);
+  const camDir = new THREE.Vector3(...camPos).sub(H).normalize();
+  const grp = new THREE.Group(); grp.name = "lengan-kontak"; p.add(grp);
+  armSegment(grp, S, E, sleeve, skin, camDir, 0.03, 0.026); // lengan atas
+  const er = d2Sph(grp, 0.028, E.x, E.y, E.z, "#241a2e"); er.scale.z = 0.7; // siku ink
+  const es = d2Sph(grp, 0.022, E.x + camDir.x * 0.01, E.y + camDir.y * 0.01, E.z + camDir.z * 0.01, sleeve); es.scale.z = 0.7;
+  armSegment(grp, E, H, sleeve, skin, camDir, 0.025, 0.02, true); // lengan bawah + pergelangan kulit
+  d2HandDot(grp, H.x + camDir.x * 0.014, H.y + camDir.y * 0.014, H.z + camDir.z * 0.014, skin,
+    Math.atan2(camDir.x, camDir.z));
+  return grp;
+};
+/** kompat: satu segmen (dipakai bila bahu tidak diketahui) */
+export const d2Forearm = (p: THREE.Object3D, from: [number, number, number], to: [number, number, number], sleeve: string, skin: string) =>
+  d2ContactArm(p, from, [(from[0] + to[0]) / 2, Math.min(from[1], to[1]) - 0.06, (from[2] + to[2]) / 2], to, sleeve, skin,
+    [to[0], to[1] + 0.4, to[2] + 2]);
 
 // ---- kampung: rumah+teras, pagar pembatas 1,08 m, karung padi ----
 export const d2House = (p: THREE.Object3D, x: number, z: number, o: { wall?: string; roof?: string; doorAngle?: number; winPane?: string } = {}) => {
@@ -1525,7 +1554,9 @@ export const d2PlateSet = (p: THREE.Object3D, x: number, y: number, z: number, r
   d2Cyl(grp, 0.012, 0.012, 0.07, 0.15, 0.06, 0.045, "#f2ead8", 8).rotation.z = 1.2; // tulang ayam
   d2Box(grp, 0.07, 0.03, 0.05, 0.05, 0.05, -0.085, "#d9a441"); // tempe
   d2Sph(grp, 0.032, -0.1, 0.045, 0.075, "#c0392b", 0.55); // sambal
-  const spoon = new THREE.Group(); spoon.position.set(0.24, 0.022, 0.02); spoon.rotation.y = 0.25; spoon.name = "sendok-di-samping-piring"; if (withSpoon) grp.add(spoon);
+  // sendok TERGELETAK rata menyamping di kiri piring (Gate3-v12: sumbu-z
+  // lama terproyeksi tegak melayang di samping piring/under buku)
+  const spoon = new THREE.Group(); spoon.position.set(-0.26, 0.014, 0.07); spoon.rotation.y = 1.32; spoon.name = "sendok-di-samping-piring"; if (withSpoon) grp.add(spoon);
   const hd = d2Cyl(spoon, 0.011, 0.011, 0.19, 0, 0, 0.045, "#c9d4dc", 8); hd.rotation.x = Math.PI / 2;
   const bowl = d2Sph(spoon, 0.042, 0, 0.008, -0.075, "#c9d4dc", 0.35); bowl.scale.x = 0.75;
   d2Blob(p, x, y, z, 0.5, 0.42);

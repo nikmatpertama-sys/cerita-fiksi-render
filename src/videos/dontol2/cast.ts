@@ -224,6 +224,7 @@ export type CharSpec = {
   hand?: [number, number]; blob?: boolean;
   /** target tangan ink-dot [dx, tinggi di atas sole] satuan desain (toon handR/handL) */
   handR?: [number, number]; handL?: [number, number];
+  hideArmR?: boolean; hideArmL?: boolean;
 };
 const resolve = (who: string): { o: Outfit; seed: number; scale: number; key: string } => {
   if (who.startsWith("extraKid:")) { const v = +who.slice(9); return { o: EXTRA2_KID(v), seed: 101 + v * 7, scale: 0.72, key: who }; }
@@ -244,7 +245,7 @@ export const placeChars = (root: THREE.Object3D, specs: CharSpec[], camPos: THRE
     const a = new Actor(root);
     const fo: FrontOpts = { mode: sp.mode ?? "stand", phase: sp.phase ?? 0, expr: sp.expr ?? "neutral", facing: sp.facing ?? 0,
       look: sp.look ?? 0, pose: sp.pose, tilt: sp.tilt ?? 0, headTilt: sp.headTilt ?? 0, seed: c.seed,
-      handR: sp.handR, handL: sp.handL };
+      handR: sp.handR, handL: sp.handL, hideArmR: sp.hideArmR, hideArmL: sp.hideArmL };
     const so: SideOpts = { mode: sp.sideMode ?? (sp.mode === "stroll" || sp.mode === "march" ? "march" : "stand"),
       phase: sp.phase ?? 0, expr: sp.expr ?? "neutral", pose: sp.sidePose ?? 0, hand: sp.hand, seed: c.seed };
     a.r = pool.req(`${c.key}|${sp.side ? "S" : "F"}|${JSON.stringify(sp.side ? so : fo)}`, 720, 1200, 1.2,
