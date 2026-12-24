@@ -206,15 +206,15 @@ const blob = (out: Stage, x: number, y: number, z: number, sc = 1, k = 1) => {
     const len = Math.min(2.4, Math.max(0.5, 1.6 / Math.tan(el))) * sc, h = len + 0.55 * sc, c = 0.3 * h; // feet at v = .2 of the card
     const tc = hexOf(TAIL, k);
     out.fx.push({ key: `blob|shadow|${tc}`, cw: 128, ch: 256, draw: (p) => fxShadow(p, tc), x: x + ox * c, y: y + 0.018, z: z + oz * c,
-      w: 0.72 * sc, h, flat: true, rot });
+      w: 0.6 * sc, h: h * 0.72, flat: true, rot });
   }
   const cc = hexOf(CONTACT[LNAME], k);
   out.fx.push({ key: `blob|contact|${cc}`, cw: 128, ch: 128, draw: (p) => fxContact(p, cc), x: x + ox * 0.03 * sc, y: y + 0.022, z: z + oz * 0.03 * sc,
-    w: 0.52 * sc, h: 0.4 * sc, flat: true, rot });
+    w: 0.46 * sc, h: 0.34 * sc, flat: true, rot });
 };
 
 // ---------------- Dontol2 placement (Tahap 2-3 stills + Tahap 5 nanti) ----------------
-// Skala pasang terkunci Tahap 2a: adult/stout scale 1 (\u00b11,68/1,66 m), kid scale 0,72 (\u00b10,96 m).
+// Skala per karakter dikalibrasi lawan pintu 2,1 m di toon.ts DONTOL2_CAST (Gate3 v2).
 export type CharSpec = {
   who: string;            // nama DONTOL2_CAST, atau "extra:<v>" / "extraKid:<v>"
   x: number; y?: number; z: number;
@@ -222,6 +222,8 @@ export type CharSpec = {
   mode?: FrontOpts["mode"]; pose?: FrontOpts["pose"]; phase?: number;
   side?: boolean; mirror?: boolean; sideMode?: SideOpts["mode"]; sidePose?: number;
   hand?: [number, number]; blob?: boolean;
+  /** target tangan ink-dot [dx, tinggi di atas sole] satuan desain (toon handR/handL) */
+  handR?: [number, number]; handL?: [number, number];
 };
 const resolve = (who: string): { o: Outfit; seed: number; scale: number; key: string } => {
   if (who.startsWith("extraKid:")) { const v = +who.slice(9); return { o: EXTRA2_KID(v), seed: 101 + v * 7, scale: 0.72, key: who }; }
@@ -241,7 +243,8 @@ export const placeChars = (root: THREE.Object3D, specs: CharSpec[], camPos: THRE
     const y = sp.y ?? 0;
     const a = new Actor(root);
     const fo: FrontOpts = { mode: sp.mode ?? "stand", phase: sp.phase ?? 0, expr: sp.expr ?? "neutral", facing: sp.facing ?? 0,
-      look: sp.look ?? 0, pose: sp.pose, tilt: sp.tilt ?? 0, headTilt: sp.headTilt ?? 0, seed: c.seed };
+      look: sp.look ?? 0, pose: sp.pose, tilt: sp.tilt ?? 0, headTilt: sp.headTilt ?? 0, seed: c.seed,
+      handR: sp.handR, handL: sp.handL };
     const so: SideOpts = { mode: sp.sideMode ?? (sp.mode === "stroll" || sp.mode === "march" ? "march" : "stand"),
       phase: sp.phase ?? 0, expr: sp.expr ?? "neutral", pose: sp.sidePose ?? 0, hand: sp.hand, seed: c.seed };
     a.r = pool.req(`${c.key}|${sp.side ? "S" : "F"}|${JSON.stringify(sp.side ? so : fo)}`, 720, 1200, 1.2,
@@ -251,7 +254,7 @@ export const placeChars = (root: THREE.Object3D, specs: CharSpec[], camPos: THRE
     a.mesh.rotation.y = Math.atan2(camPos.x - sp.x, camPos.z - sp.z);
     a.mesh.visible = true;
     actors.push(a);
-    if (sp.blob !== false) blob(fxStage, sp.x, sp.mode === "sit" ? Math.max(0, y - 0.32) : y, sp.z, c.scale);
+    if (sp.blob !== false) blob(fxStage, sp.x, Math.max(0, y), sp.z, c.scale, 0.55);
   }
   pool.flush();
   actors.forEach((a) => a.bind());
@@ -267,3 +270,11 @@ export const placeChars = (root: THREE.Object3D, specs: CharSpec[], camPos: THRE
   return actors;
 };
 export { FPS };
+
+/** posisi dunia titik tangan ink-dot: dx/tinggi satuan desain -> meter (SU x scale karakter).
+ *  Item ambil/pakai dipasang di sini supaya kontak tangan terbaca, bukan melayang. */
+export const handWorld = (who: string, x: number, y: number, z: number, hd: [number, number]): [number, number, number] => {
+  const c = resolve(who);
+  return [x + hd[0] * SU * c.scale, y + hd[1] * SU * c.scale, z + 0.09];
+};
+export const scaleOf = (who: string) => resolve(who).scale;
