@@ -143,7 +143,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             ffmpeg xvfb \
-            libgl1-mesa-dri libegl1-mesa libglx-mesa0 libgbm1 \
+            libgl1-mesa-dri libegl1 libglx-mesa0 libgbm1 \
             libnss3 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 \
             libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
             libxrandr2 libpango-1.0-0 libcairo2 libasound2t64
