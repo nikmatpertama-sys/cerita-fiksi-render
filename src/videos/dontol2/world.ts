@@ -637,10 +637,10 @@ const setAgen = (r: G, cam: V3) => {
   const [bx5, by5, bz5] = HW(wargaBaju, [0, 400]);
   d2ClothesPackage(r, bx5, by5 - 0.24, bz5 + 0.08, -0.06);
   handDotAt(r, "extra:22", [bx5 - 0.27, by5 - 0.04, bz5 + 0.3]); handDotAt(r, "extra:22", [bx5 + 0.27, by5 - 0.04, bz5 + 0.3]);
-  const wargaTarif: CharSpec = { who: "extra:23", x: 2.4, z: -0.3, expr: "neutral", facing: 1 }; // Gate3-v20: tangan KIRI terangkat menunjuk papan di belakang-kiri (tangan kanan lama di samping kepala, ujung jari px1058 di luar tepi kanan papan px1017) (5)
-  wargaTarif.handL = [-150, 740]; // tangan px988,279 di dalam muka papan, bebas kepala (pusat px1057)
+  const wargaTarif: CharSpec = { who: "extra:23", x: 2.56, z: -0.3, expr: "neutral", facing: 1 }; // Gate3-v21: geser kanan 0,16 — batang jari lama melintasi huruf r "Luar kota" px981-987; kini melintasi celah kota/Rp px1014, baris utuh terbaca (5)
+  wargaTarif.handL = [-150, 740]; // tangan px1021,279 di dalam muka papan, bebas kepala (pusat px1088)
   wargaTarif.handR = [90, 380];
-  pointFinger(r, HW(wargaTarif, wargaTarif.handL), 2.1, "extra:23"); // ujung jari px976,254 di dalam papan TARIF ONGKIR px953-1063,146-294, sumbu ke kiri-atas isi papan (5)
+  pointFinger(r, HW(wargaTarif, wargaTarif.handL), 2.1, "extra:23"); // ujung jari px1009,254 di dalam papan TARIF ONGKIR px953-1063,146-294, sumbu ke kiri-atas isi papan (5)
   const nadia: CharSpec = { who: "Nadia", x: 1.2, z: -0.5, expr: "smile", facing: -1 }; // kepala bebas layar laptop di kanannya
   nadia.handL = handTo(cam, nadia, [1.92, 0.95, -0.85]); // satu tangan di tepi depan keyboard, lengan di bawah layar tidak menutup teks
   contactArm(r, nadia, -1, [1.92, 0.96, -0.82]);
@@ -855,7 +855,7 @@ const setMotorStep = (r: G, cam: V3, step: 0 | 1 | 2) => {
 // ---------- scene kunci tambahan ----------
 const setSerahBuku = (r: G, cam: V3) => {
   halamanShell(r);
-  for (let i = 0; i < 5; i++) d2Sack(r, -3.05 + i * 0.8, 0, -1.1, 1.0, i % 2 ? "#d9c49a" : "#cbb489"); // Gate3-v17: label PADI foreground utuh IN frame (22)
+  for (let i = 0; i < 5; i++) d2Sack(r, -3.4 + i * 0.8, 0, -1.1, 1.0, i % 2 ? "#d9c49a" : "#cbb489"); // Gate3-v21: baris sama persis 59/71 — label foreground utuh px32-259 + 356-583, label karung kiri keluar frame utuh (tidak kepotong), badan karung terakhir bebas kaki Dontol kecil px705/789 (22)
   d2Bench(r, 1.62, -2.6, 0, 1.7, 0.34); // Gate3-v20: dudukan 0,34 di bawah tangan pangkuan, bangku+Bu Lastri masuk frame (22)
   mejaKecilFlashback(r, false); // meja kecil asal buku, kini kosong sesudah diambil Pak Darma
   // Beat 2 (temuan 1, Gate3-v8): Pak Darma menyerahkan buku dengan kontak
@@ -874,7 +874,7 @@ const setSerahBuku = (r: G, cam: V3) => {
   darma.handL = [-95, 290];
   chars(r, cam, "golden", [
     darma, kid,
-    { who: "BuLastri", x: 1.32, z: -2.3, mode: "sit", expr: "smile", facing: -1, handL: [-50, 225], handR: [50, 225] }, // Gate3-v20: bebas tiang teras x1,8 (x1,78 lama segaris tiang = garis vertikal menembus badan), dua telapak px855/987 bebas kaki bangku, tangan pangkuan h0,49 di atas dudukan (22)
+    { who: "BuLastri", x: 1.32, z: -2.21, mode: "sit", expr: "smile", facing: -1 }, // Gate3-v21: TANPA override handL/R (override v20 menimpa pose duduk toon = tangan tetap di tepi rok); telapak pangkuan dari toon sit. z-2,21 = 0,39 di depan pusat bangku seperti 71: betis kiri z-2,29 di depan muka dudukan z-2,36, dua kaki menapak terbaca; bebas tiang teras x1,8 (22)
     ...anakPagar(),
   ]);
 };
@@ -1086,9 +1086,9 @@ const setAgenGeser = (r: G, cam: V3) => {
   holdBookOne(r, dontol, -1, 448, "Catatan", ["430 + 380"]);
   dontol.handR = [28, 478]; // Gate3-v13: tangan kanan di tepi kanan buku kecilnya, tidak melintasi badan
   penAt(r, HW(dontol, dontol.handR), "#2a3a8c", "pulpen-dontol", -0.95);
-  const penanyaPulang: CharSpec = { who: "extra:23", x: 2.4, z: -0.3, expr: "neutral", facing: 1, mode: "stroll", phase: 0.22 }; // Gate3-v20: tangan KIRI menunjuk papan di belakang-kiri, berbalik pulang tanpa paket, torso bebas layar laptop (51)
-  penanyaPulang.handL = [-150, 740]; penanyaPulang.handR = [90, 380]; // tangan px968,281 di dalam muka papan, bebas kepala (pusat px1033)
-  pointFinger(r, HW(penanyaPulang, penanyaPulang.handL), 2.1, "extra:23"); // ujung jari px957,256 di dalam papan px940-1047,147-292, sumbu kiri-atas isi papan (51)
+  const penanyaPulang: CharSpec = { who: "extra:23", x: 2.56, z: -0.3, expr: "neutral", facing: 1, mode: "stroll", phase: 0.22 }; // Gate3-v21: geser kanan 0,16 sama frame 5 — jari melintasi celah kota/Rp px996, "Luar kota" utuh; berbalik pulang tanpa paket, torso bebas layar laptop (51)
+  penanyaPulang.handL = [-150, 740]; penanyaPulang.handR = [90, 380]; // tangan px999,281 di dalam muka papan, bebas kepala (pusat px1064)
+  pointFinger(r, HW(penanyaPulang, penanyaPulang.handL), 2.1, "extra:23"); // ujung jari px988,256 di dalam papan px940-1047,147-292, sumbu kiri-atas isi papan (51)
   chars(r, cam, "interiorSenja", [dimas, owner, nadia, dontol, penanyaPulang]);
 };
 const setBukuAgenClose = (page: "01" | "02") => (r: G, cam: V3) => {
@@ -1361,16 +1361,16 @@ const setSariPulpenStep = (r: G, cam: V3, step: 0 | 1) => {
  *  Bu Sari 75 kontak ujung pulpen terbaca dekat). */
 const setTerasSebelum = (r: G, cam: V3) => {
   halamanShell(r);
-  for (let i = 0; i < 6; i++) d2Sack(r, -2.82 + i * 0.8, 0, -0.85, 1.0, i % 2 ? "#d9c49a" : "#cbb489"); // Gate3-v17: label PADI kiri utuh IN frame (70)
+  for (let i = 0; i < 6; i++) d2Sack(r, -2.0 + i * 0.65, 0, -0.85, 1.0, i % 2 ? "#d9c49a" : "#cbb489"); // Gate3-v21: 6 label PADI utuh IN frame px14-935 (baris lama -2,82/0,8: label pertama px-167..-44 kepotong keluar = cuma 5 terbaca); label terakhir di depan Pak Darma, tidak tertutup badannya (70)
   d2Bench(r, 2.88, -2.55, 0, 1.7, 0.42); // bangku bebas Pak Darma
   mejaKecilFlashback(r, true, 1.62, 0.3); // buku+pensil MASIH di meja kecil foreground, label PADI + kaki Bu Lastri bebas tertutup meja (70)
-  const kid: CharSpec = { who: "DontolKid", x: -1.3, z: -0.18, expr: "pensive", facing: -1, headTilt: 6 }; // di celah dua label PADI, teks utuh (70)
+  const kid: CharSpec = { who: "DontolKid", x: -1.36, z: -0.18, expr: "pensive", facing: -1, headTilt: 6 }; // di celah label PADI 1-2 (torso px118-184, teks dua label bebas), teks utuh (70)
   kid.handR = [160, 500]; kid.handL = [-70, 330]; // Gate3-v19: tangan terangkat menunjuk leher karung, siku/forearm di atas label PADI (70)
   const darma: CharSpec = { who: "PakDarma", x: 1.38, z: -1.0, expr: "smile", facing: 1 }; // label karung terakhir bebas badan
   darma.handR = handTo(cam, darma, [1.45, 0.64, 0.05]); // tangan meraih buku di meja kecil foreground, belum terangkat
   darma.handL = [-90, 300];
   chars(r, cam, "golden", [kid, darma,
-    { who: "BuLastri", x: 2.88, z: -2.28, mode: "sit", expr: "smile", facing: -1 }, ...anakPagar()]); // dua kaki terbaca, tidak tertutup Pak Darma
+    { who: "BuLastri", x: 2.88, z: -2.14, mode: "sit", expr: "smile", facing: -1 }, ...anakPagar()]); // Gate3-v21: z-2,14 di depan pusat bangku seperti 71 — betis kiri z-2,26 di depan muka dudukan z-2,31, dua kaki menapak terbaca, tidak tertutup Pak Darma/meja (70)
 };
 const setSerahKontak = (r: G, cam: V3) => {
   halamanShell(r);

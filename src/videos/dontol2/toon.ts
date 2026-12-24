@@ -645,10 +645,10 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   // rifle at the order: butt by the right hip, held by the hanging right hand, muzzle past the crown
   const R0: P2 = [300 + 47 * u, torsoBot + 0.12 * HH], R1: P2 = [300 + 64 * u, crown - 0.32 * HH];
   const rifle = !!o.rifle && (mode === "march" || mode === "stand" || mode === "stroll");
-  type Arm = { pts: [P2, P2, P2]; front: boolean };
+  type Arm = { pts: [P2, P2, P2]; front: boolean; palm?: boolean };
   const arms: Arm[] = [];
   if (mode === "crouch") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * 1.62 * T.a, sh(side)[1] + 0.55 * HH], [300 + side * 150, sole - 0.74 * HH + 12]], front: true }); // Gate3-v17: tangan bertumpu di atas lutut jongkok lebar
-  else if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * 1.28 * T.a, sh(side)[1] + 0.5 * HH], [300 + side * 55, hipY + 11]], front: true }); // Gate3-v19: tangan di pangkuan di atas paha (y hipY+11), jauh di atas hem rok hipY+64 — v18 hipY+52 masih menggenggam hem (22)
+  else if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * 1.3 * T.a, sh(side)[1] + 0.52 * HH], [300 + side * 72, hipY + 22]], front: true, palm: true }); // Gate3-v21: telapak RATA di atas paha (x72 segaris paha hip30->lutut122, y hipY+22, bawah telapak hipY+37 bebas pita hem hipY+49) — dot genggam v19 di x55/hipY+11 tetap terbaca menggenggam rok (22/70/71)
   else if (mode === "fall") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 12 * u), sh(side)[1] - 0.25 * HH], [tcx + side * (1.3 * T.a + 24 * u), sh(side)[1] - 0.68 * HH]], front: false });
   else {
     arms.push({ pts: prop === "shako" ? hang(-1, 0) : hang(-1, -sw), front: false });
@@ -706,6 +706,11 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     const W: P2 = [E[0] + (H[0] - E[0]) * 0.82, E[1] + (H[1] - E[1]) * 0.82];
     p.stroke([E, W], 10.5 * u, INK); p.stroke([E, W], 6.8 * u, armCol); // forearm menipis, tidak sosis
     p.stroke([W, H], 9 * u, INK); p.stroke([W, H], 5.8 * u, skin); // pergelangan kulit
+    if (a.palm) { // Gate3-v21: telapak rata pangkuan — elips mendatar + garis jari ke bawah, bukan dot genggam di hem rok
+      p.ell(H[0], H[1], 15 * u, 6.5 * u, skin, 3.4 * u);
+      for (const dx of [-7, 0, 7]) p.stroke([[H[0] + dx * u, H[1] + 1.5 * u], [H[0] + dx * u, H[1] + 5 * u]], 1.7 * u);
+      return;
+    }
     p.dot(H[0], H[1], 7.6 * u, INK); p.dot(H[0], H[1], 5.0 * u, skin); // Gate3-v17: genggaman ramping, tidak menutup teks item
     const fx = H[0] - W[0], fy = H[1] - W[1], fl = Math.hypot(fx, fy) || 1;
     for (const t of [-0.38, 0.05]) // garis jari melintasi genggaman
