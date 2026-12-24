@@ -1,12 +1,10 @@
 {
-  "name": "cerita-fiksi-render",
+  "name": "cas",
   "version": "1.0.0",
-  "description": "Cerita Fiksi episode render (Remotion + three.js), rendered on GitHub Actions",
+  "description": "",
   "main": "index.js",
   "scripts": {
-    "decode-assets": "bash scripts/decode-assets.sh",
-    "render-chunk": "bash scripts/render-chunk.sh",
-    "merge-final": "bash scripts/merge-final.sh"
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
   "author": "",

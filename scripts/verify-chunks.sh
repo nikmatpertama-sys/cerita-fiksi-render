@@ -1,25 +1,25 @@
 #!/usr/bin/env bash
 # Verifikasi chunk hasil download artifact SEBELUM digabung:
-# - chunk terurut lengkap tanpa lubang nomor (00, 01, 02, ...)
+# - chunk terurut lengkap tanpa lubang nomor (000, 001, 002, ...)
 # - tiap chunk kecuali terakhir berisi persis CHUNK_FRAMES frame
-# - total frame = TOTAL_FRAMES (render) atau PREVIEW_FRAMES (preview)
-# Usage: MODE=render|preview TOTAL_FRAMES=<n> CHUNK_FRAMES=225 \
+# - total frame = TOTAL_FRAMES (render full)
+# CHUNK_FRAMES wajib chunk efektif yang sama dengan yang dirender
+# (diteruskan job prepare workflow ke job merge; tanpa default 225
+# supaya chunk_frames yang dinaikkan tidak gagal verify palsu).
+# Usage: MODE=render TOTAL_FRAMES=<n> CHUNK_FRAMES=<chunk-efektif> \
 #        bash scripts/verify-chunks.sh [dir]   (default dir: out/chunks)
 # Gagal = exit 1, merge tidak boleh jalan. Chunk yang kurang/rusak
-# di-render ulang job itu saja, bukan seluruh episode.
+# di-retry chunk itu saja lewat input workflow only_chunk=<indeks>,
+# bukan dispatch ulang seluruh episode.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 DIR="${1:-out/chunks}"
 MODE="${MODE:-render}"
-CHUNK_FRAMES="${CHUNK_FRAMES:-225}"
-if [ "$MODE" = "preview" ]; then
-  WANT_TOTAL="${PREVIEW_FRAMES:?PREVIEW_FRAMES env required in preview mode}"
-  PREFIX="preview"
-else
-  WANT_TOTAL="${TOTAL_FRAMES:?TOTAL_FRAMES env required in render mode}"
-  PREFIX="chunk"
-fi
+CHUNK_FRAMES="${CHUNK_FRAMES:?CHUNK_FRAMES env required (chunk efektif dari workflow)}"
+[ "$MODE" = "render" ] || { echo "unknown mode: $MODE (render only)" >&2; exit 1; }
+WANT_TOTAL="${TOTAL_FRAMES:?TOTAL_FRAMES env required in render mode}"
+PREFIX="chunk"
 WANT_CHUNKS=$(( (WANT_TOTAL + CHUNK_FRAMES - 1) / CHUNK_FRAMES ))
 
 count_frames() {
@@ -29,7 +29,7 @@ count_frames() {
 
 TOTAL=0
 for ((i = 0; i < WANT_CHUNKS; i++)); do
-  f="$(printf '%s/%s-%02d.mp4' "$DIR" "$PREFIX" "$i")"
+  f="$(printf '%s/%s-%03d.mp4' "$DIR" "$PREFIX" "$i")"
   [ -s "$f" ] || { echo "MISSING chunk $i: $f" >&2; exit 1; }
   got="$(count_frames "$f")"
   if [ "$i" -lt $((WANT_CHUNKS - 1)) ] && [ "$got" != "$CHUNK_FRAMES" ]; then

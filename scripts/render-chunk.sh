@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Render satu chunk frame komposisi Remotion (Chromium headless + llvmpipe).
 # Usage: bash scripts/render-chunk.sh <job_index> [prefix]
-# Env wajib: COMPOSITION, TOTAL_FRAMES. Env opsional: CHUNK_FRAMES (225),
-# START_FRAME (0; dipakai mode preview), EPISODE (label saja).
+# Env wajib: COMPOSITION, TOTAL_FRAMES, CHUNK_FRAMES (chunk efektif dari
+# job prepare workflow; tanpa default supaya tidak diam-diam beda dari
+# yang diverifikasi merge). Env opsional: START_FRAME (0), EPISODE.
 # Output: out/<prefix>-NN.mp4, diverifikasi ffprobe jumlah frame-nya persis.
-# Job yang range-nya di luar TOTAL_FRAMES keluar 0 tanpa output (matrix tetap).
+# Matrix dinamis workflow hanya membuat job sebanyak chunk yang
+# dibutuhkan (sampai 256); job di luar TOTAL_FRAMES keluar 0 tanpa output.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -12,7 +14,7 @@ JOB="${1:?usage: render-chunk.sh <job_index> [prefix]}"
 PREFIX="${2:-chunk}"
 COMPOSITION="${COMPOSITION:?COMPOSITION env required (Remotion composition id)}"
 TOTAL_FRAMES="${TOTAL_FRAMES:?TOTAL_FRAMES env required}"
-CHUNK_FRAMES="${CHUNK_FRAMES:-225}"
+CHUNK_FRAMES="${CHUNK_FRAMES:?CHUNK_FRAMES env required (chunk efektif dari workflow)}"
 START_FRAME="${START_FRAME:-0}"
 
 REL_START=$((JOB * CHUNK_FRAMES))
@@ -31,7 +33,7 @@ export TMPDIR="$PWD/out/.tmp" LEMO_ANGLE=gl
 # Remotion bundled headless shell fails WebGL context; use Playwright shell when present
 BROWSER_EXECUTABLE="${BROWSER_EXECUTABLE:-$(ls "$HOME"/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell 2>/dev/null | head -1)}"
 BROWSER_FLAG=(); [ -n "$BROWSER_EXECUTABLE" ] && BROWSER_FLAG=(--browser-executable="$BROWSER_EXECUTABLE")
-OUT="$(printf 'out/%s-%02d.mp4' "$PREFIX" "$JOB")"
+OUT="$(printf 'out/%s-%03d.mp4' "$PREFIX" "$JOB")"
 
 count_frames() {
   ffprobe -v error -select_streams v:0 -count_frames \

@@ -1,4 +1,4 @@
-name: Fiksi render (stills / preview / full)
+name: Fiksi render (stills / full)
 
 # Template workflow skill fiksi. Salin file ini ke repo render sebagai
 # .github/workflows/render.yml dan folder references/github-render/scripts/
@@ -10,10 +10,15 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "stills = still per frame, preview = klip range pendek, render = full chunk + merge final"
+        description: "stills = still gambar diam per frame, render = render full video utuh per chunk + merge sesuai merge_mode"
         type: choice
-        options: [stills, preview, render]
+        options: [stills, render]
         default: render
+      merge_mode:
+        description: "animation = Tahap 5, concat animasi saja; final = Tahap 8, concat + subtitle + watermark + VO/SFX/ambience"
+        type: choice
+        options: [animation, final]
+        default: animation
       episode:
         description: "Nama episode (folder episodes/<episode>/ di repo)"
         type: string
@@ -27,43 +32,104 @@ on:
         type: number
         default: 3306
       chunk_frames:
-        description: "Frame per chunk (matrix 20 job; chunk di luar range dilewati)"
+        description: "Frame per chunk (matrix dinamis sampai 256 chunk; dinaikkan otomatis hanya bila perlu supaya total chunk tidak melewati 256)"
         type: number
         default: 225
       still_frames:
         description: "Mode stills: daftar frame dipisah koma, mis. 0,150,300,450"
         type: string
         default: "0"
-      preview_start:
-        description: "Mode preview: frame awal klip"
-        type: number
-        default: 0
-      preview_frames:
-        description: "Mode preview: jumlah frame klip"
-        type: number
-        default: 90
+      only_chunk:
+        description: "Retry satu chunk saja (mode render): indeks chunk 0-based, mis. 17. Kosong = semua chunk + merge; terisi = hanya chunk itu dirender, merge dilewati"
+        type: string
+        default: ""
 
 permissions:
   contents: read
 
 jobs:
+  # Matrix dihitung dari kebutuhan episode, bukan plafon tetap 20 job:
+  # episode panjang (mis. 12 menit = 21.600 frame, 96 chunk @225)
+  # mendapat chunk sebanyak yang dibutuhkan, sampai batas matrix
+  # GitHub 256 job. Bila chunk_frames yang diminta menghasilkan
+  # >256 chunk, chunk efektif dinaikkan secukupnya (ceil(total/256))
+  # dan nilai efektif yang sama diteruskan ke job work DAN job merge,
+  # supaya verify-chunks.sh di merge memeriksa ukuran chunk yang
+  # benar-benar dirender, bukan default 225.
+  prepare:
+    name: Prepare matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      jobs: ${{ steps.plan.outputs.jobs }}
+      chunk_frames: ${{ steps.plan.outputs.chunk_frames }}
+      total_chunks: ${{ steps.plan.outputs.total_chunks }}
+    env:
+      MODE: ${{ inputs.mode }}
+      TOTAL_FRAMES: ${{ inputs.total_frames }}
+      CHUNK_FRAMES: ${{ inputs.chunk_frames }}
+      STILL_FRAMES: ${{ inputs.still_frames }}
+      ONLY_CHUNK: ${{ inputs.only_chunk }}
+    steps:
+      - id: plan
+        shell: bash
+        run: |
+          set -euo pipefail
+          for v in "$TOTAL_FRAMES" "$CHUNK_FRAMES"; do
+            case "$v" in
+              ''|*[!0-9]*) echo "total_frames/chunk_frames harus bilangan bulat positif: '$v'" >&2; exit 1 ;;
+            esac
+            [ "$v" -gt 0 ] || { echo "total_frames/chunk_frames harus > 0" >&2; exit 1; }
+          done
+          effective="$CHUNK_FRAMES"
+          if [ "$MODE" = "render" ]; then
+            min_chunk=$(( (TOTAL_FRAMES + 255) / 256 ))
+            [ "$effective" -lt "$min_chunk" ] && effective="$min_chunk"
+            count=$(( (TOTAL_FRAMES + effective - 1) / effective ))
+          elif [ "$MODE" = "stills" ]; then
+            IFS=',' read -ra frames <<< "$STILL_FRAMES"
+            count="${#frames[@]}"
+            if [ "$count" -gt 256 ]; then
+              echo "still_frames $count melebihi batas matrix 256; pecah dispatch stills" >&2
+              exit 1
+            fi
+          else
+            echo "unknown mode: $MODE" >&2; exit 1
+          fi
+          if [ -n "$ONLY_CHUNK" ]; then
+            [ "$MODE" = "render" ] || { echo "only_chunk hanya untuk mode render" >&2; exit 1; }
+            case "$ONLY_CHUNK" in
+              ''|*[!0-9]*) echo "only_chunk harus indeks chunk bilangan bulat >= 0: '$ONLY_CHUNK'" >&2; exit 1 ;;
+            esac
+            [ "$ONLY_CHUNK" -lt "$count" ] || { echo "only_chunk $ONLY_CHUNK di luar rentang 0..$((count - 1))" >&2; exit 1; }
+            jobs="[$ONLY_CHUNK]"
+          else
+            jobs="[$(seq -s, 0 $((count - 1)))]"
+          fi
+          echo "mode=$MODE total_frames=$TOTAL_FRAMES chunk_frames_input=$CHUNK_FRAMES chunk_frames_effective=$effective total_chunks=$count only_chunk=${ONLY_CHUNK:-}"
+          {
+            echo "jobs=$jobs"
+            echo "chunk_frames=$effective"
+            echo "total_chunks=$count"
+          } >> "$GITHUB_OUTPUT"
+
   work:
     name: ${{ inputs.mode }} job ${{ matrix.job }}
+    needs: prepare
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
       fail-fast: false
+      max-parallel: 20
       matrix:
-        job: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+        job: ${{ fromJSON(needs.prepare.outputs.jobs) }}
     env:
       MODE: ${{ inputs.mode }}
       EPISODE: ${{ inputs.episode }}
       COMPOSITION: ${{ inputs.composition }}
       TOTAL_FRAMES: ${{ inputs.total_frames }}
-      CHUNK_FRAMES: ${{ inputs.chunk_frames }}
+      CHUNK_FRAMES: ${{ needs.prepare.outputs.chunk_frames }}
       STILL_FRAMES: ${{ inputs.still_frames }}
-      PREVIEW_START: ${{ inputs.preview_start }}
-      PREVIEW_FRAMES: ${{ inputs.preview_frames }}
     steps:
       - uses: actions/checkout@v4
 
@@ -77,7 +143,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             ffmpeg xvfb \
-            libgl1-mesa-dri libegl1 libglx-mesa0 libgbm1 \
+            libgl1-mesa-dri libegl1-mesa libglx-mesa0 libgbm1 \
             libnss3 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 \
             libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
             libxrandr2 libpango-1.0-0 libcairo2 libasound2t64
@@ -94,8 +160,6 @@ jobs:
         run: |
           case "$MODE" in
             stills)  bash scripts/render-still.sh "${{ matrix.job }}" ;;
-            preview) START_FRAME="$PREVIEW_START" TOTAL_FRAMES="$PREVIEW_FRAMES" \
-                       bash scripts/render-chunk.sh "${{ matrix.job }}" preview ;;
             render)  bash scripts/render-chunk.sh "${{ matrix.job }}" chunk ;;
             *) echo "unknown mode: $MODE" >&2; exit 1 ;;
           esac
@@ -105,26 +169,37 @@ jobs:
           name: ${{ inputs.mode }}-${{ matrix.job }}
           path: |
             out/chunk-*.mp4
-            out/preview-*.mp4
             out/still-*.png
           if-no-files-found: ignore
           retention-days: 7
 
   merge:
-    name: Merge (${{ inputs.mode }})
-    if: inputs.mode != 'stills'
-    needs: work
+    name: Merge (${{ inputs.merge_mode }})
+    # Run retry chunk tunggal (only_chunk terisi) tidak merge:
+    # artifact-nya hanya satu chunk, verify lengkap pasti gagal.
+    if: inputs.mode == 'render' && inputs.only_chunk == ''
+    needs: [prepare, work]
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
       MODE: ${{ inputs.mode }}
+      MERGE_MODE: ${{ inputs.merge_mode }}
       EPISODE: ${{ inputs.episode }}
       TOTAL_FRAMES: ${{ inputs.total_frames }}
-      PREVIEW_FRAMES: ${{ inputs.preview_frames }}
+      # Chunk efektif dari prepare, sama persis dengan yang dirender
+      # job work — verify-chunks.sh tidak boleh jatuh ke default.
+      CHUNK_FRAMES: ${{ needs.prepare.outputs.chunk_frames }}
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install ffmpeg
+        if: inputs.merge_mode == 'animation'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
       - name: Install ffmpeg and subtitle font
+        if: inputs.merge_mode == 'final'
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-core
@@ -138,23 +213,23 @@ jobs:
       - name: Verify every chunk frame count before merging
         run: bash scripts/verify-chunks.sh
 
-      - name: Decode binary assets (if packed as .b64)
-        if: inputs.mode == 'render'
+      - name: Decode binary assets for final merge (if packed as .b64)
+        if: inputs.merge_mode == 'final'
         run: bash scripts/decode-assets.sh "$EPISODE"
 
-      - name: Merge preview clip
-        if: inputs.mode == 'preview'
-        run: bash scripts/merge-preview.sh
+      - name: Merge animation only (Tahap 5, concat chunks)
+        if: inputs.merge_mode == 'animation'
+        run: bash scripts/merge-final.sh "$EPISODE" animation
 
-      - name: Merge final (concat + subtitle + watermark + VO/SFX mux)
-        if: inputs.mode == 'render'
-        run: bash scripts/merge-final.sh "$EPISODE"
+      - name: Merge final (Tahap 8, concat + subtitle + watermark + VO/SFX/ambience mux)
+        if: inputs.merge_mode == 'final'
+        run: bash scripts/merge-final.sh "$EPISODE" final
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ inputs.episode }}-${{ inputs.mode }}-merged
+          name: ${{ inputs.episode }}-${{ inputs.mode }}-${{ inputs.merge_mode }}-merged
           path: |
+            out/${{ inputs.episode }}-animation.mp4
             out/${{ inputs.episode }}-final.mp4
-            out/${{ inputs.episode }}-preview.mp4
           if-no-files-found: error
           retention-days: 30
