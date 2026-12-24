@@ -1263,14 +1263,14 @@ export const d2LaptopTex = (lines: string[]) => d2Canvas(1024, 640, (g) => {
   g.fillStyle = "#eef4fb"; g.fillRect(0, 0, 1024, 640);
   g.fillStyle = "#2e6b9a"; g.fillRect(0, 0, 1024, 96);
   g.fillStyle = "#ffffff"; g.textAlign = "left";
-  fitFont(g, "Data Pengiriman Agen", 950, 72); g.fillText("Data Pengiriman Agen", 36, 72);
+  fitFont(g, "Data Pengiriman Agen", 950, 78); g.fillText("Data Pengiriman Agen", 36, 74);
   lines.forEach((l, i) => {
     const yy = 205 + i * 215;
     g.fillStyle = i % 2 ? "#dcebf7" : "#ffffff"; g.fillRect(24, yy - 82, 976, 192);
     g.strokeStyle = "#9ab8d4"; g.lineWidth = 4; g.strokeRect(24, yy - 82, 976, 192);
     const parts = l.split("|");
-    g.fillStyle = "#2a2438"; fitFont(g, parts[0], 930, 104); g.fillText(parts[0], 48, yy);
-    if (parts[1]) { g.fillStyle = "#b03a2e"; fitFont(g, parts[1], 930, 104); g.fillText(parts[1], 48, yy + 98); }
+    g.fillStyle = "#2a2438"; fitFont(g, parts[0], 930, 116); g.fillText(parts[0], 48, yy);
+    if (parts[1]) { g.fillStyle = "#b03a2e"; fitFont(g, parts[1], 930, 116); g.fillText(parts[1], 48, yy + 100); } // Gate3-v17: font layar naik, skala laptop turun
   });
 });
 export const d2Laptop = (p: THREE.Object3D, x: number, y: number, z: number, ry: number, lidAngle: number, lines: string[] | null, name = "laptop") => {
@@ -1294,9 +1294,9 @@ export const d2BookTex = (title: string, lines: string[]) => d2Canvas(640, 800, 
   g.strokeStyle = "#b8a888"; g.lineWidth = 4;
   for (let i = 0; i < 9; i++) { g.beginPath(); g.moveTo(48, 250 + i * 62); g.lineTo(592, 250 + i * 62); g.stroke(); }
   g.fillStyle = "#2a2438"; g.textAlign = "left";
-  title.split("\n").forEach((l, i) => { fitFont(g, l, 560, 100); g.fillText(l, 40, 128 + i * 104); });
+  title.split("\n").forEach((l, i) => { fitFont(g, l, 515, 100); g.fillText(l, 44, 128 + i * 104); });
   g.fillStyle = "#b03a2e";
-  lines.forEach((l, i) => { fitFont(g, l, 560, 94); g.fillText(l, 40, 360 + i * 108); });
+  lines.forEach((l, i) => { fitFont(g, l, 515, 94); g.fillText(l, 44, 360 + i * 108); }); // Gate3-v17: teks halaman bermargin kanan, tangan tepi tidak menutup kata
 });
 export const d2Book = (p: THREE.Object3D, x: number, y: number, z: number, ry: number, openAngle: number,
   o: { w?: number; cover?: string; title?: string; lines?: string[]; name?: string; leftTitle?: string; leftLines?: string[]; tilt?: number } = {}) => {
@@ -1369,8 +1369,8 @@ export const d2HeldBook = (p: THREE.Object3D, x: number, y: number, z: number,
       g.fillStyle = cover; g.fillRect(0, 0, 512, 720);
       g.strokeStyle = "#f2e3b3"; g.lineWidth = 8; g.strokeRect(28, 28, 456, 664);
       g.fillStyle = "#fdfaf0"; g.textAlign = "center";
-      (o.title ?? "Catatan").split("\n").forEach((l, i) => { fitFont(g, l, 420, 84); g.fillText(l, 256, 300 + i * 96); });
-      g.fillStyle = "#f2e3b3"; (o.lines ?? []).forEach((l, i) => { fitFont(g, l, 420, 60); g.fillText(l, 256, 520 + i * 76); });
+      (o.title ?? "Catatan").split("\n").forEach((l, i) => { fitFont(g, l, 380, 84); g.fillText(l, 256, 300 + i * 96); });
+      g.fillStyle = "#f2e3b3"; (o.lines ?? []).forEach((l, i) => { fitFont(g, l, 355, 56); g.fillText(l, 256, 520 + i * 76); }); // Gate3-v17: kode sampul bermargin, tidak terbaca AGN-SKM-017 (74)
     });
     d2Face(grp, w - 0.012, h - 0.012, tex, 0, 0, 0.017, 0.9);
   } else {
@@ -1409,9 +1409,9 @@ export const d2Phone = (p: THREE.Object3D, x: number, y: number, z: number, ry: 
     g.fillStyle = "#2e7a5a"; g.fillRect(0, 0, 512, 118);
     g.fillStyle = "#fff"; g.textAlign = "left"; fitFont(g, title, 440, 60); g.fillText(title, 36, 80);
     lines.forEach((l, i) => {
-      const yy = 252 + i * 148;
-      g.fillStyle = i === 0 ? "#d8ecd2" : "#ffffff"; g.beginPath(); g.roundRect(24, yy - 92, 464, 128, 22); g.fill();
-      g.fillStyle = "#2a2438"; fitFont(g, l, 400, 86); g.fillText(l, 40, yy); // Gate3-v14: margin kanan bubble utuh
+      const yy = 240 + i * 116;
+      g.fillStyle = i === 0 ? "#d8ecd2" : "#ffffff"; g.beginPath(); g.roundRect(24, yy - 78, 464, 104, 22); g.fill();
+      g.fillStyle = "#2a2438"; fitFont(g, l, 415, 92); g.fillText(l, 40, yy); // Gate3-v17: font pesan besar rapat, terbaca di wide 4/23
     });
     g.fillStyle = "#ffffff"; g.beginPath(); g.roundRect(24, 918, 464, 84, 40); g.fill();
     g.strokeStyle = "#9ab8a4"; g.lineWidth = 4; g.beginPath(); g.roundRect(24, 918, 464, 84, 40); g.stroke();
@@ -1426,7 +1426,7 @@ export const d2Phone = (p: THREE.Object3D, x: number, y: number, z: number, ry: 
  *  kamera dari kartu), jadi genggaman/press tertutup itemnya sendiri.
  *  Dot kulit bertepi ink ini dipasang DI permukaan item, segaris ray kamera
  *  dengan ujung lengan kartu (handTo), sehingga kontak terbaca. */
-export const d2HandDot = (p: THREE.Object3D, x: number, y: number, z: number, skin: string, ry = 0, r = 0.026) => { // Gate3-v13: genggaman kecil di tepi item, tidak menutup teks
+export const d2HandDot = (p: THREE.Object3D, x: number, y: number, z: number, skin: string, ry = 0, r = 0.021) => { // Gate3-v17: genggaman kecil di tepi item, tidak menutup teks buku/layar
   // Gate3-v12: tangan menggenggam proporsional tangan kartu (dia ~0,048 m):
   // rim ink di belakang, telapak kulit menonjol, 3 jari melintasi muka
   // genggaman + ibu jari di sisi. Dulu bola kecil terpisah dari lengan.
@@ -1541,7 +1541,7 @@ export const d2Sack = (p: THREE.Object3D, x: number, y: number, z: number, s = 1
   const tex = d2Canvas(512, 256, (g) => {
     g.fillStyle = c; g.fillRect(0, 0, 512, 256);
     g.strokeStyle = "#b03a2e"; g.lineWidth = 10; g.strokeRect(26, 26, 460, 204);
-    g.fillStyle = "#b03a2e"; g.font = "700 118px sans-serif"; g.textAlign = "center";
+    g.fillStyle = "#b03a2e"; g.font = "700 104px sans-serif"; g.textAlign = "center"; // Gate3-v17: BERAS/PADI bermargin stempel
     g.fillText(name.includes("beras") ? "BERAS" : "PADI", 256, 140);
     g.font = "700 52px sans-serif"; g.fillText(name.includes("beras") ? "5 kg" : "panen", 256, 198);
   });
@@ -1662,10 +1662,10 @@ export const d2LabelStack = (p: THREE.Object3D, x: number, y: number, z: number)
   const tex = d2Canvas(512, 320, (g) => {
     g.fillStyle = "#fdfaf0"; g.fillRect(0, 0, 512, 320);
     g.strokeStyle = "#b03a2e"; g.lineWidth = 10; g.strokeRect(12, 12, 488, 296);
-    g.fillStyle = "#b03a2e"; g.font = "700 96px sans-serif"; g.textAlign = "center"; g.fillText("LABEL", 256, 158);
-    g.fillStyle = "#2a2438"; g.font = "700 62px sans-serif"; g.fillText("AGN-SKM-02", 256, 252);
+    g.fillStyle = "#b03a2e"; g.font = "700 88px sans-serif"; g.textAlign = "center"; g.fillText("LABEL", 256, 156);
+    g.fillStyle = "#2a2438"; g.font = "700 58px sans-serif"; g.fillText("AGN-SKM-02", 256, 248); // margin tepi kartu utuh
   });
-  d2Box(grp, 0.34, 0.24, 0.015, 0, 0.17, -0.13, "#fdfaf0"); const upright = d2Face(grp, 0.33, 0.23, tex, 0, 0.17, -0.12); upright.rotation.x = -0.12; // label tegak terbaca di wide, bukan buku (Gate3-v9)
+  d2Box(grp, 0.34, 0.24, 0.015, 0, 0.17, -0.13, "#fdfaf0"); const upright = d2Face(grp, 0.33, 0.23, tex, 0, 0.17, -0.092); upright.rotation.x = -0.12; // Gate3-v17: muka label di depan box penopang, LABEL utuh tidak kepotong (5/16/17/18/51/72) // label tegak terbaca di wide, bukan buku (Gate3-v9)
   d2Blob(p, x, y, z, 0.45, 0.32);
   return grp;
 };
@@ -1675,8 +1675,8 @@ export const d2SingleLabel = (p: THREE.Object3D, x: number, y: number, z: number
   const tex = d2Canvas(512, 320, (g) => {
     g.fillStyle = "#fdfaf0"; g.fillRect(0, 0, 512, 320);
     g.strokeStyle = "#b03a2e"; g.lineWidth = 10; g.strokeRect(12, 12, 488, 296);
-    g.fillStyle = "#b03a2e"; g.font = "700 76px sans-serif"; g.textAlign = "center"; g.fillText("SUKAMAJU", 256, 138);
-    g.fillStyle = "#2a2438"; g.font = "700 58px sans-serif"; g.fillText("AGN-SKM-02", 256, 238);
+    g.fillStyle = "#b03a2e"; g.font = "700 68px sans-serif"; g.textAlign = "center"; g.fillText("SUKAMAJU", 256, 136);
+    g.fillStyle = "#2a2438"; g.font = "700 54px sans-serif"; g.fillText("AGN-SKM-02", 256, 234); // Gate3-v17: kode label kecil utuh bermargin
   });
   const face = d2Face(grp, 0.30, 0.20, tex, 0, 0.01, 0); face.rotation.x = -Math.PI / 2;
   return grp;
