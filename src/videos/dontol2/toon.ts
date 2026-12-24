@@ -648,7 +648,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   type Arm = { pts: [P2, P2, P2]; front: boolean };
   const arms: Arm[] = [];
   if (mode === "crouch") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * 1.62 * T.a, sh(side)[1] + 0.55 * HH], [300 + side * 150, sole - 0.74 * HH + 12]], front: true }); // Gate3-v17: tangan bertumpu di atas lutut jongkok lebar
-  else if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * 1.28 * T.a, sh(side)[1] + 0.5 * HH], [300 + side * 42, hipY + 52]], front: true }); // Gate3-v17: tangan istirahat di pangkuan, bukan menggenggam hem rok/lutut (22)
+  else if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * 1.28 * T.a, sh(side)[1] + 0.5 * HH], [300 + side * 55, hipY + 11]], front: true }); // Gate3-v19: tangan di pangkuan di atas paha (y hipY+11), jauh di atas hem rok hipY+64 — v18 hipY+52 masih menggenggam hem (22)
   else if (mode === "fall") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 12 * u), sh(side)[1] - 0.25 * HH], [tcx + side * (1.3 * T.a + 24 * u), sh(side)[1] - 0.68 * HH]], front: false });
   else {
     arms.push({ pts: prop === "shako" ? hang(-1, 0) : hang(-1, -sw), front: false });

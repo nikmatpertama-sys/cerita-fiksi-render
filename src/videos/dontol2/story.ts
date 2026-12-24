@@ -42,7 +42,7 @@ export const STILLS: StillDef[] = [
   { id: 1, scene: "rapat-rabu", light: "interiorDay", cam: [1.35, 1.78, 4.05], look: [-0.55, 1.16, -1.9], fov: 48 },
   { id: 2, scene: "halaman-flashback", light: "golden", cam: [0, 1.8, 4.7], look: [0, 0.95, -1.2], fov: 48 },
   { id: 3, scene: "meja-makan", light: "interiorLamp", cam: [0.1, 1.58, 2.9], look: [0, 1.0, -1.0], fov: 44 },
-  { id: 4, scene: "meja-nadia", light: "interiorDay", cam: [0.4, 1.6, 1.1], look: [-0.12, 1.0, -1.2], fov: 49 }, // Gate3-v17 audit: framing rapat, layar ponsel ~125px teks terbaca (wide lama 80px tidak terbaca),
+  { id: 4, scene: "meja-nadia", light: "interiorDay", cam: [0.45, 1.62, 0.92], look: [0.15, 1.05, -0.75], fov: 49 }, // Gate3-v19: framing rapat + fokus di Dontol/ponsel seperti 23 (layar ~153px, kepala Dontol utuh IN frame, teks terbaca)
   { id: 5, scene: "agen-sore", light: "interiorSenja", cam: [0.15, 1.82, 4.25], look: [0.12, 1.02, -1.6], fov: 50 },
   { id: 6, scene: "teras-malam", light: "night", cam: [0.55, 1.58, 0.75], look: [0.55, 0.9, -2.5], fov: 47 },
   { id: 7, scene: "buku-ambil", light: "interiorDay", cam: [1.95, 1.98, 2.35], look: [0.05, 1.18, -1.9], fov: 52 },
@@ -60,7 +60,7 @@ export const STILLS: StillDef[] = [
   { id: 19, scene: "motor-ambil", light: "golden", cam: [0.1, 1.55, 3.9], look: [-0.3, 0.92, -0.85], fov: 42 },
   { id: 20, scene: "motor-pakai", light: "golden", cam: [0.1, 1.55, 3.9], look: [-0.3, 0.92, -0.85], fov: 42 },
   { id: 21, scene: "motor-parkir", light: "golden", cam: [0.1, 1.55, 3.9], look: [-0.3, 0.92, -0.85], fov: 42 },
-  { id: 22, scene: "serah-buku", light: "golden", cam: [0.22, 1.35, 0.9], look: [0.22, 0.78, -1.45], fov: 44 },
+  { id: 22, scene: "serah-buku", light: "golden", cam: [0.22, 1.42, 1.18], look: [0.22, 0.8, -1.45], fov: 44 }, // Gate3-v19: kamera mundur, peci Pak Darma utuh IN frame (atas peci px y31)
   { id: 23, scene: "ponsel", light: "interiorDay", cam: [0.58, 1.62, 0.65], look: [-0.05, 0.97, -1.15], fov: 48 }, // Gate3-v17 audit: framing rapat layar ponsel ~138px teks terbaca, kepala Dontol IN frame,
   { id: 24, scene: "tepuk-bahu", light: "interiorDay", cam: [1.35, 1.78, 4.05], look: [-0.55, 1.16, -1.9], fov: 48 },
   { id: 25, scene: "teh-antar", light: "night", cam: [0.55, 1.58, 0.75], look: [0.55, 0.9, -2.5], fov: 47 },
