@@ -84,25 +84,25 @@ export const townsfolk = (v = 0): Outfit => {
 // dipisah (Bu Lastri plum), pola rok/sarung beda (hem/dots/plaid).
 export const DONTOL2: Outfit = { jacket:"#1f7a6d", pants:"#2c3a5e", boots:"#26262c", hat:"hair", hairStyle:"short", hair:"#17120e", skin:"#ad6a36", lower:"long", lowerCol:"#2c3a5e", stripe:"#e8c45a", idCard:"#f2f0e6", buttons:"#f2f0e6", mark:"id" };
 export const DONTOL2_KID: Outfit = { jacket:"#1f7a6d", pants:"#6b4a2c", boots:"#f4f1ea", hat:"hair", hairStyle:"short", hair:"#17120e", skin:"#ad6a36", lower:"shorts", lowerCol:"#6b4a2c", stripe:"#e8c45a", build:"kid", mark:"id" };
-export const RAKA2: Outfit = { jacket:"#7a2436", pants:"#23242e", boots:"#17171e", hat:"hair", hairStyle:"curly", hair:"#3a2415", skin:"#f6d7b0", lower:"long", lowerCol:"#23242e", tie:"#e8a13a", buttons:"#e8c45a", mark:"tie" };
+export const RAKA2: Outfit = { jacket:"#7a2436", pants:"#23242e", boots:"#17171e", hat:"hair", hairStyle:"curly", hair:"#3a2415", skin:"#eecfa8", lower:"long", lowerCol:"#23242e", tie:"#e8a13a", buttons:"#e8c45a", mark:"tie" };
 export const BU_SARI: Outfit = { jacket:"#24365e", pants:"#24365e", boots:"#1d1b22", hat:"hair", hairStyle:"bun", hair:"#4a4038", skin:"#eec39a", lower:"skirt", lowerCol:"#24365e", lowerCol2:"#c9a44a", lowerPattern:"hem", pin:"#e8c45a", buttons:"#d9dde0", mark:"pin" };
-export const PAK_DARMA: Outfit = { jacket:"#6b4a2c", pants:"#4a3a2c", boots:"#3a2c1e", hat:"peci", cap:"#f7f2e4", hair:"#9a958c", skin:"#7a4526", lower:"sarung", lowerCol:"#4a5e4a", lowerCol2:"#e8dcc2", lowerPattern:"plaid", moustache:"#e8e2d4", build:"stout", buttons:"#e8dcc2", mark:"moustache" };
+export const PAK_DARMA: Outfit = { jacket:"#6b4a2c", pants:"#4a3a2c", boots:"#3a2c1e", hat:"peci", cap:"#f7f2e4", hair:"#9a958c", skin:"#7a4526", lower:"sarung", lowerCol:"#4a5e4a", lowerCol2:"#e8dcc2", lowerPattern:"plaid", moustache:"#b8a888", build:"stout", buttons:"#e8dcc2", mark:"moustache" };
 export const BU_LASTRI: Outfit = { jacket:"#7a3b4f", pants:"#5e4a3a", boots:"#4a3426", hat:"hijab", cap:"#e8b4c4", hair:"#2a1a12", skin:"#8a4f2c", lower:"skirt", lowerCol:"#8c5a2b", lowerCol2:"#f2e3b3", lowerPattern:"dots", build:"stout", buttons:"#f2e3b3", mark:"brooch" };
-export const DIMAS2: Outfit = { jacket:"#e2703a", pants:"#2b2f36", boots:"#26262c", hat:"cap", cap:"#b03a2e", hair:"#17120e", skin:"#4f2a18", lower:"threequarter", lowerCol:"#2b2f36", stripe:"#f2f0e6", buttons:"#f2f0e6", mark:"stripe2" };
+export const DIMAS2: Outfit = { jacket:"#e2703a", pants:"#2b2f36", boots:"#26262c", hat:"cap", cap:"#b03a2e", hair:"#17120e", skin:"#6b3a20", lower:"threequarter", lowerCol:"#2b2f36", stripe:"#f2f0e6", buttons:"#f2f0e6", mark:"stripe2" };
 export const NADIA2: Outfit = { jacket:"#7b5ac9", pants:"#3b3f52", boots:"#2a2438", hat:"hair", hairStyle:"long", hair:"#241a12", skin:"#c47a45", lower:"long", lowerCol:"#3b3f52", glasses:true, buttons:"#e8d5f2", mark:"glasses" };
 export type CastEntry = { name: string; o: Outfit; seed: number; scale: number };
 // skala dikalibrasi ke tinggi target lawan pintu 2,1 m (adult 0,76-0,84,
 // stout 0,75-0,83, kid 0,43-0,48): Dontol 1,68 Raka 1,72 BuSari 1,62
 // PakDarma 1,66 BuLastri 1,60 Dimas 1,70 Nadia 1,64 kid 0,96 m.
 export const DONTOL2_CAST: CastEntry[] = [
-  { name:"Dontol", o:DONTOL2, seed:61, scale:1.025 },
+  { name:"Dontol", o:DONTOL2, seed:61, scale:1.04 },
   { name:"DontolKid", o:DONTOL2_KID, seed:61, scale:0.75 },
-  { name:"Raka", o:RAKA2, seed:67, scale:1.052 },
-  { name:"BuSari", o:BU_SARI, seed:71, scale:0.992 },
-  { name:"PakDarma", o:PAK_DARMA, seed:73, scale:1.072 },
-  { name:"BuLastri", o:BU_LASTRI, seed:79, scale:0.966 },
-  { name:"Dimas", o:DIMAS2, seed:83, scale:1.008 },
-  { name:"Nadia", o:NADIA2, seed:89, scale:1.068 },
+  { name:"Raka", o:RAKA2, seed:67, scale:1.055 },
+  { name:"BuSari", o:BU_SARI, seed:71, scale:1.005 },
+  { name:"PakDarma", o:PAK_DARMA, seed:73, scale:1.035 },
+  { name:"BuLastri", o:BU_LASTRI, seed:79, scale:1.0 },
+  { name:"Dimas", o:DIMAS2, seed:83, scale:1.055 },
+  { name:"Nadia", o:NADIA2, seed:89, scale:1.018 },
 ];
 /** extra kelompok generik: tanpa identitas individu, konstruksi CAS sama */
 export const EXTRA2 = (v = 0): Outfit => {
@@ -292,7 +292,7 @@ const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: Mou
   smile_closed: { eye: ["happy", "happy"], brow: [0, -1], mouth: "smile" },
   lick: { eye: ["dot", "dot"], brow: [0, -1], mouth: "lick" },
   sad: { eye: ["lid", "lid"], brow: [-6, 4], mouth: "frown" },
-  touched: { eye: ["happy", "happy"], brow: [-4, 0], mouth: "smileWide" },
+  touched: { eye: ["happy", "happy"], brow: [-6, 2], mouth: "smileSmall" },
   pensive: { eye: ["slit", "slit"], brow: [4, 4], mouth: "dash" },
   angry: { eye: ["slit", "slit"], brow: [5, -3], mouth: "teeth" },
 };
@@ -334,7 +334,7 @@ const dmouth = (p: Pen, mx: number, y: number, rx: number, ry: number, u: number
 const mouth = (p: Pen, kind: MouthK, mx: number, my: number, u: number, k = 1) => {
   const mw = 4 * u;
   switch (kind) {
-    case "dash": p.stroke([[mx - 5.5 * u * k, my], [mx + 5.5 * u * k, my - 0.8 * u]], mw); break;
+    case "dash": p.stroke([[mx - 7.5 * u * k, my + 1.5 * u], [mx + 7.5 * u * k, my + 1.5 * u]], mw); break;
     case "frown": p.arc(mx, my + 3 * u, 6.5 * u * k, 3.5 * u, 200, 340, mw); break;
     case "frownSmall": p.arc(mx, my + 2.5 * u, 4.5 * u * k, 2.6 * u, 205, 335, mw); break;
     case "smileSmall": p.arc(mx, my - 2.5 * u, 5.5 * u * k, 3.2 * u, 25, 155, mw); break;
@@ -371,7 +371,7 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
   const mx = cx + 8 * u * facing, my = cy + 20 * u;
   mouth(p, F.mouth, mx, my, u, 1.15);
   if (moustache) for (const s of [-1, 1])
-    taper(p, [mx + s * 1.5 * u, cy + 12.5 * u], [mx + s * (stout ? 19 : 15) * u, cy + (stout ? 10.5 : 15) * u], stout ? 5.5 * u : 4.5 * u, 1.6 * u, moustache);
+    taper(p, [mx + s * 1.5 * u, cy + 10 * u], [mx + s * (stout ? 17 : 14) * u, cy + (stout ? 8 : 12) * u], stout ? 3.6 * u : 3.2 * u, 1.2 * u, moustache);
 };
 
 /** profile face (facing screen-right): one eye, brow, nose tick, mouth near the front edge; no skin bump nose, no ear */
@@ -533,7 +533,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
   // body bob 5 % (march) / 3 % (stroll) of the height, lowest at contact (phase 0 and 0.5)
   const bob = mode === "march" ? 0.025 * tall * Math.cos(2 * two * phase) : mode === "stroll" ? 0.015 * tall * Math.cos(2 * two * phase) : 0;
-  const torsoBot = mode === "sit" ? sole - 0.98 * HH : mode === "crouch" ? sole - 0.72 * HH : sole - Bd.legs * HH + bob;
+  const torsoBot = mode === "sit" ? sole - 0.98 * HH : mode === "crouch" ? sole - 0.56 * HH : sole - Bd.legs * HH + bob;
   const chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
   const thick = thickAngle(light), ow = 5 * u;
   const legCol = mix(o.pants, INK, 0.55), armCol = mix(o.jacket, INK, 0.5), footCol = o.boots;
@@ -542,7 +542,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   p.rot = null;
   if (mode === "crouch") { // jongkok: pinggul dekat tumit, lutut keluar, kaki menempel sole
     for (const side of [-1, 1]) {
-      const h: P2 = [300 + side * 14 * u, hipY], k: P2 = [300 + side * 48 * u, hipY + 0.24 * HH], f: P2 = [300 + side * 42 * u, sole - 6 * u];
+      const h: P2 = [300 + side * 14 * u, hipY], k: P2 = [300 + side * 64 * u, hipY + 0.02 * HH], f: P2 = [300 + side * 56 * u, sole - 6 * u];
       p.stroke(curve(h, k, f), legW, legCol);
       footStroke(p, [f[0] - side * 4 * u, f[1]], [f[0] + side * 14 * u, f[1]], footW, footCol);
     }
@@ -597,7 +597,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const rifle = !!o.rifle && (mode === "march" || mode === "stand" || mode === "stroll");
   type Arm = { pts: [P2, P2, P2]; front: boolean };
   const arms: Arm[] = [];
-  if (mode === "crouch") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.25 * T.a), sh(side)[1] + 0.55 * HH], [tcx + side * 1.05 * T.a, torsoBot + 0.3 * HH]], front: true });
+  if (mode === "crouch") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.45 * T.a), sh(side)[1] + 0.5 * HH], [tcx + side * 1.35 * T.a, sole - 0.18 * HH]], front: true });
   else if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 8 * u), sh(side)[1] + 0.42 * HH], [tcx + side * 0.72 * T.a, torsoBot + 0.34 * HH]], front: true });
   else if (mode === "fall") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 12 * u), sh(side)[1] - 0.25 * HH], [tcx + side * (1.3 * T.a + 24 * u), sh(side)[1] - 0.68 * HH]], front: false });
   else {
@@ -685,7 +685,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   if (o.lower && mode !== "fall" && !dress) {
     const lc = o.lowerCol ?? o.pants, lc2 = o.lowerCol2 ?? shade(lc, 0.75);
     if (o.lower === "sarung" || o.lower === "skirt") {
-      const hemY = mode === "sit" ? sole - 0.36 * HH : sole - 0.42 * HH, topY = torsoBot - 0.16 * HH;
+      const hemY = mode === "sit" ? sole - 0.36 * HH : mode === "crouch" ? sole - 0.24 * HH : sole - 0.42 * HH, topY = torsoBot - 0.16 * HH;
       const hw = mode === "sit" ? 1.3 : 1.12; const pts: P2[] = [[tcx - 0.92 * T.a, topY], [tcx + 0.92 * T.a, topY], [tcx + hw * T.a, hemY], [tcx - hw * T.a, hemY]];
       p.gradFill(pts, lc, mul(lc, SH_CLOTH), light);
       p.clip(pts, () => {
@@ -708,7 +708,8 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   }
   // in front of the body: hands holding props
   for (const a of arms) if (a.front) {
-    drawArm(a); if (opts.pose) { p.dot(a.pts[2][0], a.pts[2][1], 10 * u); p.dot(a.pts[2][0], a.pts[2][1], 4.6 * u, skin); }
+    drawArm(a); if (opts.pose) { p.dot(a.pts[2][0], a.pts[2][1], 10 * u); p.dot(a.pts[2][0], a.pts[2][1], 4.6 * u, skin);
+      if (opts.pose === "point" && a.pts[2][0] > 300) p.stroke([[a.pts[2][0] + 6 * u, a.pts[2][1] - 2 * u], [a.pts[2][0] + 24 * u, a.pts[2][1] - 4 * u]], 4.5 * u); }
     const [hx, hy] = a.pts[2];
     if (prop === "icecream") {
       p.poly([[hx - 8 * u, hy - 12 * u], [hx + 8 * u, hy - 12 * u], [hx, hy + 7 * u]], "#e0a35a", 1.8 * u);
@@ -746,7 +747,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", seed);
     const u2 = W / 100, fx2 = 300 + 7 * u2 * facing;
     if (o.beard) { p.arc(fx2, hc + 26 * u2, 26 * u2, 20 * u2, 15, 165, 7 * u2, o.beard); p.arc(fx2, hc + 30 * u2, 20 * u2, 15 * u2, 20, 160, 5 * u2, o.beard); }
-    if (o.glasses) { for (const sd of [-1, 1]) p.ell(fx2 + sd * 13 * u2, hc, 11.5 * u2, 10 * u2, null, 2.6 * u2); p.stroke([[fx2 - 2 * u2, hc - 2 * u2], [fx2 + 2 * u2, hc - 2 * u2]], 2.4 * u2); }
+    if (o.glasses) { for (const sd of [-1, 1]) { p.ell(fx2 + sd * 14 * u2, hc, 15 * u2, 13 * u2, null, 3.6 * u2); p.stroke([[fx2 + sd * 29 * u2, hc - 3 * u2], [fx2 + sd * 46 * u2, hc - 6 * u2]], 3 * u2); } p.stroke([[fx2 - 3 * u2, hc - 4 * u2], [fx2 + 3 * u2, hc - 4 * u2]], 3.4 * u2); }
   }
   p.rot = null;
 };
@@ -798,9 +799,9 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     lean = 4 + 3 * Math.cos(2 * two * phase); // 7 deg at contact, 1 deg at passing
     nearFwd = nL.x / (S / 2);
   } else if (mode === "ride") {
-    hipY = sole - 415; // jok motor ~0,9 m di atas tanah (satuan desain)
-    legs.push({ ank: [300 + 58 * u, sole - 185], pitch: 0, near: false }, { ank: [300 + 66 * u, sole - 180], pitch: 0, near: true });
-    lean = 6;
+    hipY = sole - 335; // jok motor ~0,74 m; kepala tidak lebih tinggi dari berdiri
+    legs.push({ ank: [300 + 52 * u, sole - 205], pitch: 0, near: false }, { ank: [300 + 62 * u, sole - 198], pitch: 0, near: true });
+    lean = 9;
   } else if (mode === "push") {
     hipY = ankY - 0.87 * legLen;
     legs.push({ ank: [300 - 0.5 * legLen, ankY], pitch: rad(-8), near: false }, { ank: [300 + 0.32 * legLen, ankY], pitch: 0, near: true });
@@ -815,10 +816,10 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   } else {
     legs.push({ ank: [300 - 4 * u, ankY], pitch: 0, near: false }, { ank: [300 + 4 * u, ankY], pitch: 0, near: true });
   }
-  const torsoBot = hipY + 0.12 * HH, chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hip: P2 = [300, hipY];
+  const torsoBot = hipY + 0.12 * HH, chin = torsoBot - (mode === "ride" ? 1.08 : Bd.torso) * HH, hc = chin - H.b, crown = hc - H.b, hip: P2 = [300, hipY];
   p.rot = null;
   for (const L of legs) {
-    const knee = mode === "ride" ? ([300 + 118 * u, hipY + 120] as P2)
+    const knee = mode === "ride" ? ([300 + 112 * u, hipY + 78] as P2)
       : mode === "swing" ? ([300 + l1 * 0.98 + (L.near ? 0 : -6 * u), hipY + 6 * u] as P2) : ik(hip, L.ank, l1, l2);
     const hp0: P2 = [300 + (L.near ? 0 : -5 * u), hipY];
     p.stroke([hp0, knee, L.ank], 7.6 * u, L.near ? nearCol : farCol);
@@ -895,7 +896,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "peci" && o.hat !== "hijab";
   faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout");
   if (o.beard) p.arc(hx + 24 * u, hc + 28 * u, 20 * u, 16 * u, 10, 160, 6 * u, o.beard);
-  if (o.glasses) p.ell(hx + 27 * u, hc, 11.5 * u, 10 * u, null, 2.6 * u);
+  if (o.glasses) { p.ell(hx + 27 * u, hc, 15 * u, 13 * u, null, 3.6 * u); p.stroke([[hx + 12 * u, hc - 4 * u], [hx - 30 * u, hc - 7 * u]], 3 * u); }
   p.rot = null;
 };
 
