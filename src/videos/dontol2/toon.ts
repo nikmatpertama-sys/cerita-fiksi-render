@@ -632,7 +632,9 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   // target tangan eksplisit menang atas pose: lengan selalu tergambar ke item
   const handArm = (side: number, hd: [number, number]): Arm => {
     const S = sh(side), H: P2 = [300 + hd[0], sole - hd[1]];
-    const ex = tcx + side * Math.max(1.3 * T.a, Math.abs(H[0] - tcx) * 0.62);
+    // siku dibatasi keluar badan (Gate3-v8): target jauh tidak lagi membuat
+    // lengan diagonal raksasa melintasi badan, siku tetap di sisi torso
+    const ex = tcx + side * Math.min(1.85 * T.a, Math.max(1.3 * T.a, Math.abs(H[0] - tcx) * 0.62));
     const ey = H[1] < S[1] ? S[1] + 0.3 * HH : Math.max(S[1] + 0.42 * HH, (S[1] + H[1]) / 2 + 0.16 * HH);
     return { pts: [S, [ex, ey], H], front: true };
   };

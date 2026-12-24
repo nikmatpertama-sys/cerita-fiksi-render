@@ -1125,6 +1125,11 @@ export const d2Table = (p: THREE.Object3D, w: number, d: number, x: number, z: n
   const grp = new THREE.Group(); grp.position.set(x, 0, z); grp.name = "meja"; p.add(grp);
   d2Box(grp, w, 0.08, d, 0, h - 0.04, 0, c, 0, rep(planksHD(), Math.max(0.4, w / 2), Math.max(0.3, d / 2)));
   d2Box(grp, w - 0.15, 0.1, d - 0.15, 0, h - 0.13, 0, "#7a4f33");
+  // apron kayu depan/belakang (Gate3-v8 temuan 4): betis figur duduk di
+  // belakang meja tidak lagi terbaca kaki hantu lurus menembus bidang meja;
+  // torso + sandaran kursi yang terbaca = duduk. Meja kecil apron lebih pendek.
+  const apronH = Math.min(0.36, h * 0.46);
+  for (const sz of [-1, 1]) d2Box(grp, w - 0.18, apronH, 0.045, 0, h - 0.1 - apronH / 2, sz * (d / 2 - 0.1), "#7a4f33", 0, rep(planksHD(), Math.max(0.4, w / 2), 0.22));
   for (const sx of [-1, 1]) for (const sz of [-1, 1])
     d2Box(grp, 0.09, h - 0.08, 0.09, sx * (w / 2 - 0.12), (h - 0.08) / 2, sz * (d / 2 - 0.12), "#6b452a");
   d2Blob(p, x, 0, z, w * 1.05, d * 1.1);
@@ -1264,9 +1269,15 @@ export const d2BookTex = (title: string, lines: string[]) => d2Canvas(640, 800, 
   lines.forEach((l, i) => { fitFont(g, l, 545, 66); g.fillText(l, 48, 330 + i * 88); });
 });
 export const d2Book = (p: THREE.Object3D, x: number, y: number, z: number, ry: number, openAngle: number,
-  o: { w?: number; cover?: string; title?: string; lines?: string[]; name?: string; leftTitle?: string; leftLines?: string[] } = {}) => {
+  o: { w?: number; cover?: string; title?: string; lines?: string[]; name?: string; leftTitle?: string; leftLines?: string[]; tilt?: number } = {}) => {
   const w = o.w ?? 0.17, h = w * 1.42, cover = o.cover ?? "#8c5a2b";
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.y = ry; grp.name = o.name ?? "buku"; p.add(grp);
+  if (o.tilt) { // buku di stand miring menghadap kamera: halaman terbaca penuh, bukan foreshortened rata meja (Gate3-v8 temuan 3)
+    grp.rotation.x = o.tilt;
+    const stand = d2Box(p, w * 1.7, 0.03, h * 0.72, x, y - 0.015, z - 0.02, "#6b452a"); stand.rotation.x = o.tilt;
+    for (const sx of [-1, 1]) d2Box(p, 0.035, Math.sin(o.tilt) * h * 0.62, 0.035, x + sx * w * 0.72, y + Math.sin(o.tilt) * h * 0.28, z - Math.cos(o.tilt) * h * 0.34, "#6b452a");
+    d2Box(p, w * 1.7, 0.035, 0.04, x, y + 0.012, z + h * 0.4, "#6b452a"); // bibir penahan bawah buku
+  }
   if (openAngle >= 0.3) {
     // Gate3-v5: SATU buku terbuka — sampul bawah utuh membentang di bawah DUA
     // halaman + punggung tengah menyambung, bukan dua buku terpisah di meja.
@@ -1337,16 +1348,16 @@ export const d2HeldBook = (p: THREE.Object3D, x: number, y: number, z: number,
 };
 export const d2Pen = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0.6, c = "#2a3a8c", name = "pulpen") => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.y = ry; grp.name = name; p.add(grp);
-  const b = d2Cyl(grp, 0.015, 0.015, 0.2, 0, 0.016, 0, c, 10); b.rotation.z = Math.PI / 2;
-  const tip = d2Mesh(grp, new THREE.ConeGeometry(0.015, 0.045, 10), d2Mat("#f2e3b3"), 0.122, 0.016, 0); tip.rotation.z = -Math.PI / 2;
-  d2Box(grp, 0.05, 0.01, 0.02, -0.06, 0.03, 0, "#e8c45a"); // klip
+  const b = d2Cyl(grp, 0.011, 0.011, 0.11, 0, 0.012, 0, c, 10); b.rotation.z = Math.PI / 2; // badan 0,11 m, total pulpen 0,14 m
+  const tip = d2Mesh(grp, new THREE.ConeGeometry(0.011, 0.03, 10), d2Mat("#f2e3b3"), 0.068, 0.012, 0); tip.rotation.z = -Math.PI / 2; // ujung di x +0,083
+  d2Box(grp, 0.04, 0.008, 0.016, -0.035, 0.024, 0, "#e8c45a"); // klip
   return grp;
 };
 export const d2Pencil = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0.6) => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.y = ry; grp.name = "pensil-pendek"; p.add(grp);
-  const b = d2Cyl(grp, 0.016, 0.016, 0.13, 0, 0.018, 0, "#f2c230", 10); b.rotation.z = Math.PI / 2;
-  const tip = d2Mesh(grp, new THREE.ConeGeometry(0.009, 0.028, 10), d2Mat("#e8cfa4"), 0.062, 0.012, 0); tip.rotation.z = -Math.PI / 2;
-  const lead = d2Mesh(grp, new THREE.ConeGeometry(0.004, 0.014, 8), d2Mat("#2a2438"), 0.08, 0.012, 0); lead.rotation.z = -Math.PI / 2;
+  const b = d2Cyl(grp, 0.013, 0.013, 0.09, 0, 0.014, 0, "#f2c230", 10); b.rotation.z = Math.PI / 2; // pensil pendek total 0,10 m
+  const tip = d2Mesh(grp, new THREE.ConeGeometry(0.008, 0.022, 10), d2Mat("#e8cfa4"), 0.052, 0.01, 0); tip.rotation.z = -Math.PI / 2;
+  const lead = d2Mesh(grp, new THREE.ConeGeometry(0.0035, 0.012, 8), d2Mat("#2a2438"), 0.066, 0.01, 0); lead.rotation.z = -Math.PI / 2; // ujung di x +0,072
   return grp;
 };
 /** ponsel tegak menghadap kamera, layar pesan terbaca */
@@ -1438,7 +1449,7 @@ export const d2Ground = (p: THREE.Object3D, kind: "kampung" | "halaman") => {
 };
 
 // ---- meja makan: piring+sendok per orang, nasi+lauk tengah ----
-export const d2PlateSet = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0) => {
+export const d2PlateSet = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0, withSpoon = true) => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.y = ry; grp.name = "piring-sendok"; p.add(grp);
   d2Cyl(grp, 0.17, 0.12, 0.035, 0, 0.018, 0, "#e8f0f2", 22);
   d2Cyl(grp, 0.115, 0.115, 0.012, 0, 0.038, 0, "#ffffff", 22);
@@ -1447,7 +1458,7 @@ export const d2PlateSet = (p: THREE.Object3D, x: number, y: number, z: number, r
   d2Cyl(grp, 0.012, 0.012, 0.07, 0.15, 0.06, 0.045, "#f2ead8", 8).rotation.z = 1.2; // tulang ayam
   d2Box(grp, 0.07, 0.03, 0.05, 0.05, 0.05, -0.085, "#d9a441"); // tempe
   d2Sph(grp, 0.032, -0.1, 0.045, 0.075, "#c0392b", 0.55); // sambal
-  const spoon = new THREE.Group(); spoon.position.set(0.24, 0.022, 0.02); spoon.rotation.y = 0.25; spoon.name = "sendok"; grp.add(spoon);
+  const spoon = new THREE.Group(); spoon.position.set(0.24, 0.022, 0.02); spoon.rotation.y = 0.25; spoon.name = "sendok-di-samping-piring"; if (withSpoon) grp.add(spoon);
   const hd = d2Cyl(spoon, 0.011, 0.011, 0.19, 0, 0, 0.045, "#c9d4dc", 8); hd.rotation.x = Math.PI / 2;
   const bowl = d2Sph(spoon, 0.042, 0, 0.008, -0.075, "#c9d4dc", 0.35); bowl.scale.x = 0.75;
   d2Blob(p, x, y, z, 0.5, 0.42);
