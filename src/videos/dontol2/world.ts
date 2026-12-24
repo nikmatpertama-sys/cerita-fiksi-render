@@ -440,7 +440,7 @@ const mejaKecilFlashback = (r: G, withBook: boolean, tx = 1.62, tz = -0.18) => {
 const setHalaman = (r: G, cam: V3) => {
   halamanShell(r);
   for (const [i, sx] of [-3.1, -2.3, -1.68, -0.6, 0.18, 0.92].entries()) d2Sack(r, sx, 0, -0.85, 1.0, i % 2 ? "#d9c49a" : "#cbb489"); // Gate3-v20: celah karung 3-4 dilebarkan, kepala Dontol kecil di celah label PADI dua-duanya utuh (2)
-  d2Bench(r, 2.78, -2.55, 0, 1.7, 0.42); // Gate3-v17: bangku digeser kanan bebas Pak Darma/meja kecil, duduk+dua kaki terbaca (2)
+  d2Bench(r, 2.78, -2.35, 0, 1.7, 0.42); // Gate3-v22: bangku+Bu Lastri maju 0,20 segaris (relasi duduk sama) — sepatu jauh z-2,18 di depan tepi lantai teras z-2,25, tidak lagi buntung di bawah slab teras (2); bebas Pak Darma/meja kecil
   mejaKecilFlashback(r, true, 1.35, 0.6); // meja foreground dekat kamera: label PADI karung terakhir + kaki Bu Lastri bebas tertutup meja (2)
   const kid: CharSpec = { who: "DontolKid", x: -1.06, z: -0.5, expr: "pensive", facing: -1, headTilt: 6 }; // Gate3-v19: di celah dua label, torso+siku bebas teks PADI dua-duanya (2)
   kid.handR = [120, 500]; // tangan terangkat menunjuk leher karung berikutnya, siku/forearm di atas label PADI
@@ -450,7 +450,7 @@ const setHalaman = (r: G, cam: V3) => {
   darma.handL = [-90, 300];
   chars(r, cam, "golden", [
     kid, darma,
-    { who: "BuLastri", x: 2.78, z: -2.28, mode: "sit", expr: "smile", facing: -1 }, // duduk di dudukan bangku, dua kaki menapak bebas meja
+    { who: "BuLastri", x: 2.78, z: -2.08, mode: "sit", expr: "smile", facing: -1 }, // Gate3-v22: ikut bangku maju 0,20, dua sepatu menapak px917-1011 di atas meja foreground (back edge y468), tangan pangkuan toon sit tidak berubah (2)
     ...anakPagar(),
   ]);
 };
@@ -658,18 +658,18 @@ const setTeras = (r: G, cam: V3, antar = false) => {
   d2House(r, 0.6, -4.35, { winPane: "#ffd9a0" });
   d2Tree(r, -6.2, -2.0, 1.0); d2Tree(r, 6.4, -1.5, 0.88);
   const moon = d2Sph(r, 0.5, 6.5, 6.4, -14, "#e8e2d0"); moon.material = new THREE.MeshBasicMaterial({ color: "#e8e2d0" }); moon.layers.set(NOINK);
-  d2Bench(r, 0.85, -2.62, 0, 2.0, 0.42); // bangku di tanah teras, kaki duduk menapak + pijakan
+  d2Bench(r, 0.85, -2.24, 0, 2.0, 0.42); // Gate3-v22: bangku di tepi lantai teras (muka dudukan z-2,0 = tepi slab), bangku+dua figur duduk maju 0,38 segaris — sepatu tidak lagi buntung di bawah slab teras top y0,14 (6/25)
   const st = d2Table(r, 0.8, 0.55, -0.28, -2.4, "#8a5f3d", 0.55); void st; // meja kecil di samping Dontol
   d2LampHang(r, 0.55, -2.05, 2.75, "#a8725a", true, 0.85); // lampu teras masuk frame di atas mereka: sumber cahaya malam TERLIHAT (temuan 5, bulb px 640,89)
   d2LightPool(r, 0.55, 0.02, -2.35, 1.6);
   d2Fence(r, -8.5, -2.7, 1.9); d2Fence(r, 2.7, 8.5, 1.9);
-  const dontol: CharSpec = { who: "Dontol", x: 0.42, z: -2.28, mode: "sit", expr: "pensive", facing: 1, headTilt: 8 }; // Gate3-v15: pantat di dudukan bangku, paha mendatar, betis tegak, telapak lantai teras
+  const dontol: CharSpec = { who: "Dontol", x: 0.42, z: -1.9, mode: "sit", expr: "pensive", facing: 1, headTilt: 8 }; // Gate3-v22: ikut bangku maju 0,38, dua sepatu menapak paving px497-709 (6/25); pantat di dudukan, paha mendatar, betis tegak
   holdBook(r, dontol, 392, "Catatan", ["besok bicara..."], true, "besok", ["bicara..."]);
   if (!antar) {
     d2TeaGlass(r, -0.32, 0.56, -2.38); // teh terparkir di meja kecil samping Dontol
     chars(r, cam, "night", [
       dontol,
-      { who: "BuLastri", x: 1.32, z: -2.28, mode: "sit", expr: "smile_closed", facing: -1 } // Gate3-v15: di atas dudukan bangku, senyum mendukung tanpa air mata, // Gate3-v13: duduk di atas dudukan bangku, rok menjuntai di muka bangku, betis+telapak di lantai
+      { who: "BuLastri", x: 1.32, z: -1.9, mode: "sit", expr: "smile_closed", facing: -1 } // Gate3-v22: ikut bangku maju 0,38 — betis jauh z-1,97 di depan tepi slab z-2,0, dua sepatu menapak px752-974, tangan pangkuan tidak berubah (6); senyum mendukung tanpa air mata
     ]);
   } else {
     const lastri: CharSpec = { who: "BuLastri", x: 1.52, z: -1.92, expr: "smile", facing: -1, handL: [-54, 428], handR: [54, 428] };
@@ -856,7 +856,7 @@ const setMotorStep = (r: G, cam: V3, step: 0 | 1 | 2) => {
 const setSerahBuku = (r: G, cam: V3) => {
   halamanShell(r);
   for (let i = 0; i < 5; i++) d2Sack(r, -3.4 + i * 0.8, 0, -1.1, 1.0, i % 2 ? "#d9c49a" : "#cbb489"); // Gate3-v21: baris sama persis 59/71 — label foreground utuh px32-259 + 356-583, label karung kiri keluar frame utuh (tidak kepotong), badan karung terakhir bebas kaki Dontol kecil px705/789 (22)
-  d2Bench(r, 1.62, -2.6, 0, 1.7, 0.34); // Gate3-v20: dudukan 0,34 di bawah tangan pangkuan, bangku+Bu Lastri masuk frame (22)
+  d2Bench(r, 1.62, -2.48, 0, 1.7, 0.34); // Gate3-v22: bangku+Bu Lastri maju 0,12 segaris (dudukan 0,34 + relasi duduk sama persis v21) — sepatu jauh z-2,17 di depan tepi lantai teras z-2,25 (22)
   mejaKecilFlashback(r, false); // meja kecil asal buku, kini kosong sesudah diambil Pak Darma
   // Beat 2 (temuan 1, Gate3-v8): Pak Darma menyerahkan buku dengan kontak
   // tangan di tepi atas sampul, Dontol kecil MENERIMA DUA TANGAN di sudut
@@ -874,7 +874,7 @@ const setSerahBuku = (r: G, cam: V3) => {
   darma.handL = [-95, 290];
   chars(r, cam, "golden", [
     darma, kid,
-    { who: "BuLastri", x: 1.32, z: -2.21, mode: "sit", expr: "smile", facing: -1 }, // Gate3-v21: TANPA override handL/R (override v20 menimpa pose duduk toon = tangan tetap di tepi rok); telapak pangkuan dari toon sit. z-2,21 = 0,39 di depan pusat bangku seperti 71: betis kiri z-2,29 di depan muka dudukan z-2,36, dua kaki menapak terbaca; bebas tiang teras x1,8 (22)
+    { who: "BuLastri", x: 1.32, z: -2.09, mode: "sit", expr: "smile", facing: -1 }, // Gate3-v22: TANPA override handL/R, telapak pangkuan toon sit tidak berubah; 0,39 di depan pusat bangku seperti 71, betis jauh z-2,17 + ujung sepatu z-2,21 di depan tepi slab teras z-2,25 = sepatu jauh menapak px823-882 seperti 59/70/71; bebas tiang teras x1,8 (22)
     ...anakPagar(),
   ]);
 };
@@ -1043,7 +1043,7 @@ const setLaptopRakaBuka = (r: G, cam: V3) => {
 const setKarungHitung = (r: G, cam: V3) => {
   halamanShell(r);
   for (let i = 0; i < 6; i++) d2Sack(r, -2.62 + i * 0.75, 0, -0.85, 1.0, i % 2 ? "#d9c49a" : "#cbb489"); // baris PADI utuh di frame, label tidak kepotong
-  d2Bench(r, 2.95, -2.55, 0, 1.1, 0.42); // bangku+Bu Lastri di kanan bebas Pak Darma, utuh IN frame (50)
+  d2Bench(r, 2.78, -2.35, 0, 1.1, 0.42); // Gate3-v22: bangku+Bu Lastri maju 0,20 + kiri 0,17 segaris — sepatu jauh di depan tepi slab teras, sepatu dekat px1262 tetap IN frame (50)
   mejaKecilFlashback(r, true, 1.62, 0.3); // meja foreground turun di frame: kaki Bu Lastri + label PADI bebas tertutup meja (50)
   const kid: CharSpec = { who: "DontolKid", x: 0.7, z: -0.55, expr: "pensive", facing: -1, headTilt: 6 }; // Gate3-v19: mundur di celah dua label, torso+siku bebas teks PADI dua-duanya (50)
   kid.handL = [-140, 500]; // tangan terangkat menunjuk leher karung yang sedang dihitung, siku di atas label
@@ -1053,7 +1053,7 @@ const setKarungHitung = (r: G, cam: V3) => {
   darma.handL = [-90, 300];
   chars(r, cam, "golden", [
     kid, darma,
-    { who: "BuLastri", x: 2.95, z: -2.28, mode: "sit", expr: "smile", facing: -1 }, // dua kaki menapak terbaca, tidak tertutup Pak Darma/meja (50)
+    { who: "BuLastri", x: 2.78, z: -2.08, mode: "sit", expr: "smile", facing: -1 }, // Gate3-v22: betis jauh z-2,21 di depan tepi slab z-2,25, dua sepatu menapak px1112-1262 di atas buku meja (y485), tangan pangkuan tidak berubah (50)
     ...anakPagar(),
   ]);
 };
@@ -1361,13 +1361,13 @@ const setSariPulpenStep = (r: G, cam: V3, step: 0 | 1) => {
  *  Bu Sari 75 kontak ujung pulpen terbaca dekat). */
 const setTerasSebelum = (r: G, cam: V3) => {
   halamanShell(r);
-  for (let i = 0; i < 6; i++) d2Sack(r, -2.0 + i * 0.65, 0, -0.85, 1.0, i % 2 ? "#d9c49a" : "#cbb489"); // Gate3-v21: 6 label PADI utuh IN frame px14-935 (baris lama -2,82/0,8: label pertama px-167..-44 kepotong keluar = cuma 5 terbaca); label terakhir di depan Pak Darma, tidak tertutup badannya (70)
+  for (const [i, sx] of [-2.06, -1.29, -0.7, -0.05, 0.6, 1.25].entries()) d2Sack(r, sx, 0, -0.85, 1.0, i % 2 ? "#d9c49a" : "#cbb489"); // Gate3-v22: tetap 6 karung, karung 1-2 direnggangkan (celah teks label 1 px32-96 ke label 2 px208-273) supaya Dontol kecil muat di celah tanpa menutup huruf; label 3-6 sama persis v21, label terakhir di depan Pak Darma (70)
   d2Bench(r, 2.88, -2.55, 0, 1.7, 0.42); // bangku bebas Pak Darma
-  mejaKecilFlashback(r, true, 1.62, 0.3); // buku+pensil MASIH di meja kecil foreground, label PADI + kaki Bu Lastri bebas tertutup meja (70)
-  const kid: CharSpec = { who: "DontolKid", x: -1.36, z: -0.18, expr: "pensive", facing: -1, headTilt: 6 }; // di celah label PADI 1-2 (torso px118-184, teks dua label bebas), teks utuh (70)
-  kid.handR = [160, 500]; kid.handL = [-70, 330]; // Gate3-v19: tangan terangkat menunjuk leher karung, siku/forearm di atas label PADI (70)
+  mejaKecilFlashback(r, true, 1.62, 0.42); // Gate3-v22: meja maju 0,12 ke kamera — sudut belakang-kiri meja px889,551 di bawah teks label keenam (px830-894, y503-542), "PADI/panen" utuh; buku+pensil ikut meja, kaki Bu Lastri bebas (70)
+  const kid: CharSpec = { who: "DontolKid", x: -1.52, z: -0.43, expr: "pensive", facing: -1, headTilt: 6 }; // Gate3-v22: mundur segaris ray kamera ke celah label 1-2, torso px115-204 di antara teks px96 dan px208, dua label utuh (70)
+  kid.handR = [160, 500]; // Gate3-v22: tangan kanan terangkat menunjuk leher karung 2, siku di atas label; tangan kiri TANPA override = hang rapat badan (siku px116), override lama [-70,330] menyikut keluar menutup "I/panen" label 1 (70)
   const darma: CharSpec = { who: "PakDarma", x: 1.38, z: -1.0, expr: "smile", facing: 1 }; // label karung terakhir bebas badan
-  darma.handR = handTo(cam, darma, [1.45, 0.64, 0.05]); // tangan meraih buku di meja kecil foreground, belum terangkat
+  darma.handR = handTo(cam, darma, [1.45, 0.64, 0.17]); // Gate3-v22: target ikut buku di meja yang maju 0,12 (dx220, tidak clamp), tangan meraih buku belum terangkat (70)
   darma.handL = [-90, 300];
   chars(r, cam, "golden", [kid, darma,
     { who: "BuLastri", x: 2.88, z: -2.14, mode: "sit", expr: "smile", facing: -1 }, ...anakPagar()]); // Gate3-v21: z-2,14 di depan pusat bangku seperti 71 — betis kiri z-2,26 di depan muka dudukan z-2,31, dua kaki menapak terbaca, tidak tertutup Pak Darma/meja (70)
