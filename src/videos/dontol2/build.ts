@@ -925,9 +925,16 @@ export const buildPond = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []): Pon
 // bagian bergerak terpisah berpivot di engsel sebenarnya (buku, laptop, pintu).
 type G2 = THREE.Group;
 export const d2Mat = (c: string, tex?: THREE.Texture) => lam("d2" + c + (tex ? tex.uuid : ""), () => {
-  if (tex) { tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(1.5, 1.5); }
+  if (tex) { tex.wrapS = tex.wrapT = THREE.RepeatWrapping; }
   return { color: c, ...(tex ? { map: tex } : {}) };
 });
+/** teks muat lebar: kecilkan font sampai muat (tidak kepotong kanan) */
+const fitFont = (g: CanvasRenderingContext2D, text: string, maxW: number, px: number, weight = 700) => {
+  let size = px;
+  g.font = `${weight} ${size}px sans-serif`;
+  while (g.measureText(text).width > maxW && size > 18) { size -= 2; g.font = `${weight} ${size}px sans-serif`; }
+  return size;
+};
 export const d2Mesh = (p: THREE.Object3D, geo: THREE.BufferGeometry, mat: THREE.Material, x = 0, y = 0, z = 0) => {
   const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z);
   m.castShadow = true; m.receiveShadow = true; p.add(m); return m;
@@ -943,8 +950,11 @@ export const d2Sph = (p: THREE.Object3D, r: number, x: number, y: number, z: num
 /** bayangan kontak di permukaan penopang (grounding) */
 export const d2Blob = (p: THREE.Object3D, x: number, y: number, z: number, w: number, d = w * 0.55) => {
   const m = new THREE.Mesh(new THREE.CircleGeometry(0.5, 24),
-    new THREE.MeshBasicMaterial({ color: "#2c2440", transparent: true, opacity: 0.26, depthWrite: false }));
+    new THREE.MeshBasicMaterial({ color: "#241c38", transparent: true, opacity: 0.44, depthWrite: false }));
   m.rotation.x = -Math.PI / 2; m.position.set(x, y + 0.012, z); m.scale.set(w, d, 1); m.layers.set(NOINK); p.add(m);
+  const core = new THREE.Mesh(new THREE.CircleGeometry(0.5, 24),
+    new THREE.MeshBasicMaterial({ color: "#1c1530", transparent: true, opacity: 0.4, depthWrite: false }));
+  core.rotation.x = -Math.PI / 2; core.position.set(x, y + 0.016, z); core.scale.set(w * 0.62, d * 0.62, 1); core.layers.set(NOINK); p.add(core);
 };
 export const d2Canvas = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => {
   const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
@@ -959,24 +969,29 @@ export const d2Face = (p: THREE.Object3D, w: number, h: number, tex: THREE.Textu
 
 // ---- kulit ruang interior: lantai kontak, dinding belakang+samping, plafon, skirting, cornice ----
 export const d2Room = (p: G2, wall: string, floor: string, w = 12, d = 9, h = 3.15, floorTex?: THREE.Texture, accent = "#7a8c62") => {
-  const fl = d2Box(p, w, 0.12, d, 0, -0.06, 0, floor, 0, floorTex ?? planksHD()); fl.castShadow = false;
+  const fl = d2Box(p, w, 0.12, d, 0, -0.06, 0, floor, 0, floorTex ?? rep(planksHD(), w / 2, d / 2)); fl.castShadow = false;
   const shadeC = (c: string, k: number) => "#" + new THREE.Color(c).multiplyScalar(k).getHexString();
   const back = d2Box(p, w, h, 0.18, 0, h / 2, -d / 2, wall); back.castShadow = false;
   for (const sx of [-1, 1]) {
-    const side = d2Box(p, 0.18, h, d, sx * w / 2, h / 2, 0, shadeC(wall, 0.82)); side.castShadow = false;
-    // dinding samping terbaca: wainscot + panel sudut
-    d2Box(p, 0.06, 1.05, d, sx * (w / 2 - 0.12), 0.52, 0, accent);
-    d2Box(p, 0.08, 0.09, d, sx * (w / 2 - 0.12), 1.09, 0, "#e8dcc2");
-    d2Box(p, 0.24, h, 0.24, sx * (w / 2 - 0.12), h / 2, -d / 2 + 0.12, shadeC(wall, 0.7)); // pilaster sudut
+    const side = d2Box(p, 0.18, h, d, sx * w / 2, h / 2, 0, shadeC(wall, 0.78)); side.castShadow = false;
+    // dinding samping terbaca sebagai bidang kedalaman: wainscot, rel, pilaster sudut + tengah
+    d2Box(p, 0.1, 1.05, d, sx * (w / 2 - 0.14), 0.52, 0, shadeC(accent, 0.85));
+    d2Box(p, 0.12, 0.1, d, sx * (w / 2 - 0.14), 1.1, 0, "#e8dcc2");
+    d2Box(p, 0.12, 0.16, d, sx * (w / 2 - 0.14), h - 0.08, 0, "#e8dcc2"); // cornice samping
+    for (const pz of [-d / 2 + 0.3, -d / 6, d / 3])
+      d2Box(p, 0.3, h, 0.3, sx * (w / 2 - 0.18), h / 2, pz, shadeC(wall, 0.66)); // pilaster: sudut + ritme kedalaman
   }
+  // karpet tengah: lapisan lantai yang memisahkan foreground dari dinding belakang
+  const rug = d2Box(p, w * 0.52, 0.012, d * 0.42, 0, 0.006, -d * 0.08, shadeC(accent, 1.12)); rug.castShadow = false;
+  d2Box(p, w * 0.52 - 0.3, 0.014, d * 0.42 - 0.3, 0, 0.007, -d * 0.08, shadeC(accent, 0.92)).castShadow = false;
   d2Box(p, w, 1.05, 0.06, 0, 0.52, -d / 2 + 0.12, accent); // wainscot belakang
   d2Box(p, w, 0.09, 0.08, 0, 1.09, -d / 2 + 0.12, "#e8dcc2");
-  for (const px of [-w / 4, 0, w / 4]) d2Box(p, w / 4 - 0.5, 1.5, 0.04, px, 2.05, -d / 2 + 0.11, shadeC(wall, 1.06)); // panel dinding
+  for (const px of [-w / 2 + 0.35, w / 2 - 0.35]) d2Box(p, 0.34, h, 0.3, px, h / 2, -d / 2 + 0.18, shadeC(wall, 0.72)); // pilaster sudut belakang
   d2Box(p, w, 0.22, 0.06, 0, 0.11, -d / 2 + 0.16, "#8a7a66");
   d2Box(p, w, 0.16, 0.24, 0, h - 0.08, -d / 2 + 0.1, "#e8dcc2");
   const ceil = d2Box(p, w, 0.14, d, 0, h + 0.07, 0, "#f2e4c8"); ceil.castShadow = false;
   // balok plafon menempel dinding ke dinding + header depan (tidak melayang)
-  for (const bx of [-w / 4, w / 4]) { const bm = d2Box(p, 0.22, 0.2, d, bx, h - 0.1, 0, "#a8724a", 0, beamHD()); bm.castShadow = false; }
+  for (const bz of [-d / 3, 0, d / 3]) { const bm = d2Box(p, w, 0.2, 0.22, 0, h - 0.1, bz, "#a8724a", 0, rep(beamHD(), w / 3, 0.35)); bm.castShadow = false; }
   const hdr = d2Box(p, w, 0.24, 0.22, 0, h - 0.12, d / 2 - 0.4, "#a8724a", 0, beamHD()); hdr.castShadow = false;
 };
 export const d2Window = (p: THREE.Object3D, x: number, y: number, z: number, w: number, h: number, pane = "#bfe0f2", ry = 0) => {
@@ -986,24 +1001,25 @@ export const d2Window = (p: THREE.Object3D, x: number, y: number, z: number, w: 
     const gr = g.createLinearGradient(0, 0, 0, 384);
     if (kind === "night") { gr.addColorStop(0, "#1e2a4a"); gr.addColorStop(1, "#3a4a72"); }
     else if (kind === "golden") { gr.addColorStop(0, "#c4848e"); gr.addColorStop(0.55, "#f7ae78"); gr.addColorStop(1, "#ffd08a"); }
-    else { gr.addColorStop(0, "#6a9fe0"); gr.addColorStop(0.6, "#a8cfe8"); gr.addColorStop(1, "#d9ecf7"); }
+    else { gr.addColorStop(0, "#5a8fd0"); gr.addColorStop(0.6, "#93bede"); gr.addColorStop(1, "#bcd8ec"); }
     g.fillStyle = gr; g.fillRect(0, 0, 512, 384);
-    if (kind === "golden") { const sg = g.createRadialGradient(150, 300, 8, 150, 300, 150);
-      sg.addColorStop(0, "rgba(255,240,200,0.95)"); sg.addColorStop(0.25, "rgba(255,200,130,0.55)"); sg.addColorStop(1, "rgba(255,200,130,0)");
-      g.fillStyle = sg; g.fillRect(0, 0, 512, 384); g.fillStyle = "#fff3d0"; g.beginPath(); g.arc(150, 300, 34, 0, 7); g.fill(); }
+    if (kind === "golden") { const sg = g.createRadialGradient(150, 320, 8, 150, 320, 190);
+      sg.addColorStop(0, "rgba(255,214,150,0.75)"); sg.addColorStop(1, "rgba(255,200,130,0)");
+      g.fillStyle = sg; g.fillRect(0, 0, 512, 384); }
     if (kind === "night") { g.fillStyle = "#f2ead8"; for (let i = 0; i < 40; i++) g.fillRect((i * 137) % 512, (i * 89) % 240, 3, 3); }
     g.fillStyle = kind === "night" ? "#141e36" : kind === "golden" ? "#7a4a52" : "#7a9a72";
     g.beginPath(); g.moveTo(0, 384); g.lineTo(0, 320); g.lineTo(120, 285); g.lineTo(260, 325); g.lineTo(390, 290); g.lineTo(512, 330); g.lineTo(512, 384); g.fill();
   });
   // reveal: kusen dalam berketebalan, bukan bidang datar
-  d2Box(grp, w + 0.24, h + 0.24, 0.22, 0, 0, -0.08, "#d8cbb0");
-  d2Box(grp, w + 0.1, h + 0.1, 0.1, 0, 0, 0.0, "#f2ead8");
+  const frameC = kind === "night" ? "#3a4258" : "#d8cbb0", frameC2 = kind === "night" ? "#4a546e" : "#f2ead8";
+  d2Box(grp, w + 0.24, h + 0.24, 0.22, 0, 0, -0.08, frameC);
+  d2Box(grp, w + 0.1, h + 0.1, 0.1, 0, 0, 0.0, frameC2);
   const gl = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex }));
   gl.position.z = 0.04; gl.layers.set(NOINK); grp.add(gl);
-  d2Box(grp, 0.07, h, 0.07, 0, 0, 0.06, "#f2ead8");
-  d2Box(grp, w, 0.07, 0.07, 0, 0, 0.06, "#f2ead8");
-  d2Box(grp, w + 0.34, 0.09, 0.3, 0, -h / 2 - 0.12, 0.08, "#e8dcc2"); // sill relief
-  d2Box(grp, w + 0.34, 0.12, 0.26, 0, h / 2 + 0.14, 0.06, "#e8dcc2"); // hood relief
+  d2Box(grp, 0.07, h, 0.07, 0, 0, 0.06, frameC2);
+  d2Box(grp, w, 0.07, 0.07, 0, 0, 0.06, frameC2);
+  d2Box(grp, w + 0.34, 0.09, 0.3, 0, -h / 2 - 0.12, 0.08, frameC); // sill relief
+  d2Box(grp, w + 0.34, 0.12, 0.26, 0, h / 2 + 0.14, 0.06, frameC); // hood relief
   return grp;
 };
 /** pintu orang 2,1 m: kusen tetap + daun terpisah berpivot di engsel kiri, angle 0=tutup */
@@ -1020,27 +1036,27 @@ export const d2Door = (p: THREE.Object3D, x: number, z: number, ry: number, c = 
 };
 export const d2LampHang = (p: THREE.Object3D, x: number, z: number, yTop = 3.15, c = "#2e6b7a", withLight = true) => {
   const grp = new THREE.Group(); grp.name = "lampu-gantung"; p.add(grp);
-  d2Cyl(grp, 0.015, 0.015, 0.7, x, yTop - 0.35, z, "#2a2438", 6);
-  const shadeM = d2Mesh(grp, new THREE.ConeGeometry(0.34, 0.3, 20, 1, true),
-    lam("d2shade" + c, () => ({ color: c, side: THREE.DoubleSide })), x, yTop - 0.82, z);
+  d2Cyl(grp, 0.015, 0.015, 0.42, x, yTop - 0.21, z, "#2a2438", 6);
+  const shadeM = d2Mesh(grp, new THREE.ConeGeometry(0.25, 0.23, 20, 1, true),
+    lam("d2shade" + c, () => ({ color: c, side: THREE.DoubleSide })), x, yTop - 0.53, z);
   shadeM.castShadow = false;
-  const bulb = d2Sph(grp, 0.09, x, yTop - 0.95, z, "#ffe9b0");
+  const bulb = d2Sph(grp, 0.06, x, yTop - 0.63, z, "#ffe9b0");
   bulb.material = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.8, 1.1) });
   bulb.layers.set(NOINK); bulb.castShadow = false;
-  if (withLight) { const pt = new THREE.PointLight("#ffd9a0", 26, 11, 1.7); pt.position.set(x, yTop - 1.0, z); grp.add(pt); }
+  if (withLight) { const pt = new THREE.PointLight("#ffd9a0", 26, 11, 1.7); pt.position.set(x, yTop - 0.68, z); grp.add(pt); }
   return grp;
 };
 export const d2Chair = (p: THREE.Object3D, x: number, z: number, ry: number, c = "#5a6f8c", y = 0) => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.y = ry; grp.name = "kursi"; p.add(grp);
-  d2Box(grp, 0.52, 0.07, 0.5, 0, 0.47, 0, c);
-  d2Box(grp, 0.52, 0.62, 0.07, 0, 0.82, -0.24, c);
-  for (const sx of [-0.22, 0.22]) for (const sz of [-0.2, 0.2]) d2Cyl(grp, 0.025, 0.025, 0.47, sx, 0.235, sz, "#2a2a34", 8);
+  d2Box(grp, 0.52, 0.07, 0.5, 0, 0.45, 0, c);
+  d2Box(grp, 0.52, 0.55, 0.07, 0, 0.76, -0.24, c);
+  for (const sx of [-0.22, 0.22]) for (const sz of [-0.2, 0.2]) d2Cyl(grp, 0.025, 0.025, 0.45, sx, 0.225, sz, "#2a2a34", 8);
   d2Blob(p, x, y, z, 0.65);
   return grp;
 };
 export const d2Table = (p: THREE.Object3D, w: number, d: number, x: number, z: number, c = "#a8724a", h = 0.78) => {
   const grp = new THREE.Group(); grp.position.set(x, 0, z); grp.name = "meja"; p.add(grp);
-  d2Box(grp, w, 0.08, d, 0, h - 0.04, 0, c, 0, planksHD());
+  d2Box(grp, w, 0.08, d, 0, h - 0.04, 0, c, 0, rep(planksHD(), Math.max(0.4, w / 2), Math.max(0.3, d / 2)));
   d2Box(grp, w - 0.15, 0.1, d - 0.15, 0, h - 0.13, 0, "#7a4f33");
   for (const sx of [-1, 1]) for (const sz of [-1, 1])
     d2Box(grp, 0.09, h - 0.08, 0.09, sx * (w / 2 - 0.12), (h - 0.08) / 2, sz * (d / 2 - 0.12), "#6b452a");
@@ -1049,8 +1065,8 @@ export const d2Table = (p: THREE.Object3D, w: number, d: number, x: number, z: n
 };
 export const d2Bench = (p: THREE.Object3D, x: number, z: number, ry = 0, w = 1.9) => {
   const grp = new THREE.Group(); grp.position.set(x, 0, z); grp.rotation.y = ry; grp.name = "bangku"; p.add(grp);
-  d2Box(grp, w, 0.09, 0.48, 0, 0.47, 0, "#8a5f3d", 0, planksHD());
-  d2Box(grp, w, 0.42, 0.07, 0, 0.82, -0.22, "#7a4f33", 0, planksHD());
+  d2Box(grp, w, 0.09, 0.48, 0, 0.45, 0, "#8a5f3d", 0, rep(planksHD(), w / 2, 0.3));
+  d2Box(grp, w, 0.42, 0.07, 0, 0.78, -0.22, "#7a4f33", 0, rep(planksHD(), w / 2, 0.25));
   for (const sx of [-1, 1]) d2Box(grp, 0.1, 0.46, 0.42, sx * (w / 2 - 0.14), 0.23, 0, "#6b452a");
   d2Blob(p, x, 0, z, w * 1.05, 0.7);
   return grp;
@@ -1092,9 +1108,9 @@ export const d2ScreenTex = (mode: "380" | "810") => d2Canvas(1280, 800, (g) => {
   g.strokeStyle = "#2a2438"; g.lineWidth = 10; g.strokeRect(12, 12, 1256, 776);
   g.textAlign = "center"; g.fillStyle = "#2a2438";
   if (mode === "380") {
-    g.font = "700 92px sans-serif"; g.fillText("Agen Sukamaju", 640, 125);
-    g.font = "700 64px sans-serif"; g.fillStyle = "#b03a2e"; g.fillText("AGN-SKM-02", 640, 215);
-    g.fillStyle = "#2a2438"; g.font = "600 52px sans-serif"; g.fillText("September-November", 640, 290);
+    fitFont(g, "Agen Sukamaju", 1050, 96); g.fillText("Agen Sukamaju", 640, 150);
+    g.font = "700 68px sans-serif"; g.fillStyle = "#b03a2e"; g.fillText("AGN-SKM-02", 640, 238);
+    g.fillStyle = "#2a2438"; g.font = "600 56px sans-serif"; g.fillText("September-November", 640, 312);
     // batang 380 jauh di bawah garis batas 750 (skala 750 = y 360, dasar y 690)
     g.fillStyle = "#3a8c5a"; g.fillRect(500, 690 - 330 * 380 / 750, 280, 330 * 380 / 750);
     g.strokeStyle = "#b03a2e"; g.lineWidth = 8; g.setLineDash([26, 18]);
@@ -1105,7 +1121,7 @@ export const d2ScreenTex = (mode: "380" | "810") => d2Canvas(1280, 800, (g) => {
     g.fillText("380 paket", 640, 690 - 330 * 380 / 750 - 28);
     g.strokeStyle = "#2a2438"; g.lineWidth = 6; g.beginPath(); g.moveTo(140, 690); g.lineTo(1140, 690); g.stroke();
   } else {
-    g.font = "700 66px sans-serif"; g.fillText("Agen Sukamaju, September-November", 640, 115);
+    fitFont(g, "Agen Sukamaju, September-November", 1120, 72); g.fillText("Agen Sukamaju, September-November", 640, 140);
     // batang gabungan 430+380=810 melewati garis 750 (skala 810 = y 250, dasar y 690)
     const y750 = 690 - 440 * 750 / 810, y430 = 690 - 440 * 430 / 810;
     g.fillStyle = "#2e6b9a"; g.fillRect(320, y430, 640, 690 - y430);
@@ -1115,17 +1131,17 @@ export const d2ScreenTex = (mode: "380" | "810") => d2Canvas(1280, 800, (g) => {
     g.fillStyle = "#b03a2e"; g.font = "700 52px sans-serif"; g.textAlign = "left";
     g.fillText("batas sewa 750 paket", 150, y750 - 22);
     g.textAlign = "center"; g.fillStyle = "#2a2438"; g.font = "700 88px sans-serif";
-    g.fillText("810 paket", 640, 215);
+    g.fillText("810 paket", 640, 232);
     g.font = "700 54px sans-serif"; g.fillStyle = "#ffffff";
     g.fillText("AGN-SKM-02: 380 paket", 640, (250 + y430) / 2 + 20);
     g.fillText("AGN-SKM-01: 430 paket", 640, (y430 + 690) / 2 + 20);
     g.strokeStyle = "#2a2438"; g.lineWidth = 6; g.beginPath(); g.moveTo(140, 690); g.lineTo(1140, 690); g.stroke();
   }
 });
-export const d2Screen = (p: THREE.Object3D, mode: "380" | "810", x: number, y: number, z: number, w = 3.6) => {
+export const d2Screen = (p: THREE.Object3D, mode: "380" | "810" | "blank", x: number, y: number, z: number, w = 3.0) => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.name = "layar-presentasi"; p.add(grp);
   d2Box(grp, w + 0.16, w * 0.625 + 0.16, 0.09, 0, 0, -0.05, "#2a2438");
-  d2Face(grp, w, w * 0.625, d2ScreenTex(mode), 0, 0, 0.005);
+  if (mode === "blank") d2Box(grp, w, w * 0.625, 0.02, 0, 0, 0.005, "#eef2f4"); else d2Face(grp, w, w * 0.625, d2ScreenTex(mode), 0, 0, 0.005);
   d2Cyl(grp, 0.035, 0.035, 0.5, 0, -w * 0.3125 - 0.3, -0.05, "#2a2438", 8);
   return grp;
 };
@@ -1133,31 +1149,30 @@ export const d2Screen = (p: THREE.Object3D, mode: "380" | "810", x: number, y: n
 // ---- laptop artikulasi: alas+keyboard tetap, tutup/layar berpivot di engsel belakang ----
 export const d2LaptopTex = (lines: string[]) => d2Canvas(1024, 640, (g) => {
   g.fillStyle = "#eef4fb"; g.fillRect(0, 0, 1024, 640);
-  g.fillStyle = "#2e6b9a"; g.fillRect(0, 0, 1024, 84);
-  g.fillStyle = "#ffffff"; g.font = "700 44px sans-serif"; g.textAlign = "left";
-  g.fillText("Data Agen Pengiriman", 36, 58);
-  g.fillStyle = "#2a2438"; g.font = "700 58px sans-serif";
+  g.fillStyle = "#2e6b9a"; g.fillRect(0, 0, 1024, 96);
+  g.fillStyle = "#ffffff"; g.textAlign = "left";
+  fitFont(g, "Data Agen Pengiriman", 950, 58); g.fillText("Data Agen Pengiriman", 36, 68);
   lines.forEach((l, i) => {
-    const yy = 190 + i * 150;
-    g.fillStyle = i % 2 ? "#dcebf7" : "#ffffff"; g.fillRect(28, yy - 62, 968, 118);
-    g.fillStyle = "#2a2438";
+    const yy = 215 + i * 205;
+    g.fillStyle = i % 2 ? "#dcebf7" : "#ffffff"; g.fillRect(24, yy - 78, 976, 176);
+    g.strokeStyle = "#9ab8d4"; g.lineWidth = 4; g.strokeRect(24, yy - 78, 976, 176);
     const parts = l.split("|");
-    g.fillText(parts[0], 48, yy);
-    if (parts[1]) { g.font = "700 54px sans-serif"; g.fillStyle = "#b03a2e"; g.fillText(parts[1], 48, yy + 58); g.font = "700 58px sans-serif"; }
+    g.fillStyle = "#2a2438"; fitFont(g, parts[0], 930, 66); g.fillText(parts[0], 48, yy);
+    if (parts[1]) { g.fillStyle = "#b03a2e"; fitFont(g, parts[1], 930, 72); g.fillText(parts[1], 48, yy + 82); }
   });
 });
 export const d2Laptop = (p: THREE.Object3D, x: number, y: number, z: number, ry: number, lidAngle: number, lines: string[] | null, name = "laptop") => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.y = ry; grp.name = name; p.add(grp);
-  d2Box(grp, 0.8, 0.04, 0.54, 0, 0.02, 0, "#3a3f4a"); // alas
-  d2Box(grp, 0.68, 0.012, 0.36, 0, 0.045, -0.04, "#2a2e38"); // keyboard
+  d2Box(grp, 0.38, 0.025, 0.26, 0, 0.013, 0, "#3a3f4a"); // alas ukuran wajar
+  d2Box(grp, 0.32, 0.008, 0.17, 0, 0.028, -0.02, "#2a2e38"); // keyboard
   for (let r = 0; r < 3; r++) for (let i = 0; i < 8; i++)
-    d2Box(grp, 0.05, 0.008, 0.05, -0.21 + i * 0.06, 0.05, -0.13 + r * 0.09, "#5a6274");
-  d2Box(grp, 0.2, 0.01, 0.12, 0, 0.042, 0.14, "#4a5164"); // trackpad
-  const hinge = new THREE.Group(); hinge.position.set(0, 0.04, -0.26); hinge.rotation.x = Math.PI / 2 - lidAngle; hinge.name = "tutup-laptop"; grp.add(hinge); // 0=tutup, 1,85=terbuka
-  d2Box(hinge, 0.8, 0.54, 0.035, 0, 0.27, -0.018, "#3a3f4a");
-  if (lines) d2Face(hinge, 0.73, 0.47, d2LaptopTex(lines), 0, 0.27, 0.002);
-  else d2Box(hinge, 0.73, 0.47, 0.006, 0, 0.27, 0.002, "#1d2738");
-  d2Blob(p, x, y, z, 0.75, 0.55);
+    d2Box(grp, 0.026, 0.006, 0.026, -0.105 + i * 0.03, 0.033, -0.07 + r * 0.045, "#5a6274");
+  d2Box(grp, 0.1, 0.006, 0.06, 0, 0.027, 0.07, "#4a5164"); // trackpad
+  const hinge = new THREE.Group(); hinge.position.set(0, 0.025, -0.125); hinge.rotation.x = Math.PI / 2 - lidAngle; hinge.name = "tutup-laptop"; grp.add(hinge); // 0=tutup, 1,85=terbuka
+  d2Box(hinge, 0.38, 0.26, 0.02, 0, 0.13, -0.01, "#3a3f4a");
+  if (lines) d2Face(hinge, 0.345, 0.225, d2LaptopTex(lines), 0, 0.13, 0.002);
+  else d2Box(hinge, 0.345, 0.225, 0.005, 0, 0.13, 0.002, "#1d2738");
+  d2Blob(p, x, y, z, 0.42, 0.3);
   return grp;
 };
 
@@ -1166,14 +1181,14 @@ export const d2BookTex = (title: string, lines: string[]) => d2Canvas(640, 800, 
   g.fillStyle = "#fdfaf0"; g.fillRect(0, 0, 640, 800);
   g.strokeStyle = "#b8a888"; g.lineWidth = 4;
   for (let i = 0; i < 9; i++) { g.beginPath(); g.moveTo(48, 250 + i * 62); g.lineTo(592, 250 + i * 62); g.stroke(); }
-  g.fillStyle = "#2a2438"; g.textAlign = "left"; g.font = "700 62px sans-serif";
-  title.split("\n").forEach((l, i) => g.fillText(l, 48, 105 + i * 64));
-  g.font = "700 54px sans-serif"; g.fillStyle = "#b03a2e";
-  lines.forEach((l, i) => g.fillText(l, 48, 300 + i * 72));
+  g.fillStyle = "#2a2438"; g.textAlign = "left";
+  title.split("\n").forEach((l, i) => { fitFont(g, l, 545, 72); g.fillText(l, 48, 118 + i * 78); });
+  g.fillStyle = "#b03a2e";
+  lines.forEach((l, i) => { fitFont(g, l, 545, 66); g.fillText(l, 48, 330 + i * 88); });
 });
 export const d2Book = (p: THREE.Object3D, x: number, y: number, z: number, ry: number, openAngle: number,
   o: { w?: number; cover?: string; title?: string; lines?: string[]; name?: string } = {}) => {
-  const w = o.w ?? 0.34, h = w * 1.3, cover = o.cover ?? "#8c5a2b";
+  const w = o.w ?? 0.17, h = w * 1.42, cover = o.cover ?? "#8c5a2b";
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.y = ry; grp.name = o.name ?? "buku"; p.add(grp);
   d2Box(grp, w, 0.025, h, w / 2, 0.013, 0, cover); // sampul belakang + halaman kanan
   d2Box(grp, w - 0.03, 0.03, h - 0.03, w / 2, 0.028, 0, "#fdfaf0");
@@ -1188,38 +1203,67 @@ export const d2Book = (p: THREE.Object3D, x: number, y: number, z: number, ry: n
   d2Blob(p, x + w / 3, y, z, w * 2.1, h * 1.1);
   return grp;
 };
+/** buku dipegang di dada menghadap kamera: terbuka = dua halaman terbaca, tertutup = sampul+judul.
+ *  Pusat grup = pusat buku; tangan pemegang dipasang di sudut bawah kiri/kanan buku. */
+export const d2HeldBook = (p: THREE.Object3D, x: number, y: number, z: number,
+  o: { w?: number; cover?: string; title?: string; lines?: string[]; open?: boolean; name?: string } = {}) => {
+  const w = o.w ?? 0.17, h = w * 1.42, cover = o.cover ?? "#8c5a2b";
+  const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.x = -0.14; grp.name = o.name ?? "buku-di-tangan"; p.add(grp);
+  if (o.open === false) {
+    d2Box(grp, w, h, 0.03, 0, 0, 0, cover);
+    const tex = d2Canvas(512, 720, (g) => {
+      g.fillStyle = cover; g.fillRect(0, 0, 512, 720);
+      g.strokeStyle = "#f2e3b3"; g.lineWidth = 8; g.strokeRect(28, 28, 456, 664);
+      g.fillStyle = "#fdfaf0"; g.textAlign = "center";
+      (o.title ?? "Catatan").split("\n").forEach((l, i) => { fitFont(g, l, 420, 84); g.fillText(l, 256, 300 + i * 96); });
+      g.fillStyle = "#f2e3b3"; (o.lines ?? []).forEach((l, i) => { fitFont(g, l, 420, 60); g.fillText(l, 256, 520 + i * 76); });
+    });
+    d2Face(grp, w - 0.012, h - 0.012, tex, 0, 0, 0.017);
+  } else {
+    d2Box(grp, w * 2 + 0.02, h + 0.015, 0.018, 0, 0, -0.014, cover);
+    const page = (side: number, title: string, lines: string[]) => {
+      const pg = new THREE.Group(); pg.position.set(side * w / 2, 0, 0); pg.rotation.y = -side * 0.16; grp.add(pg);
+      d2Box(pg, w, h, 0.012, 0, 0, 0, "#fdfaf0");
+      d2Face(pg, w - 0.014, h - 0.014, d2BookTex(title, lines), 0, 0, 0.008);
+    };
+    page(-1, o.title ?? "Catatan", o.lines ?? []);
+    page(1, "", o.lines ?? []);
+    d2Box(grp, 0.016, h, 0.03, 0, 0, -0.004, cover); // punggung tengah
+  }
+  return grp;
+};
 export const d2Pen = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0.6, c = "#2a3a8c", name = "pulpen") => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.y = ry; grp.name = name; p.add(grp);
-  const b = d2Cyl(grp, 0.024, 0.024, 0.38, 0, 0.026, 0, c, 10); b.rotation.z = Math.PI / 2;
-  const tip = d2Mesh(grp, new THREE.ConeGeometry(0.024, 0.07, 10), d2Mat("#c9d4dc"), 0.22, 0.026, 0); tip.rotation.z = -Math.PI / 2;
-  d2Box(grp, 0.07, 0.01, 0.02, -0.1, 0.04, 0, "#e8c45a"); // klip
+  const b = d2Cyl(grp, 0.009, 0.009, 0.14, 0, 0.011, 0, c, 10); b.rotation.z = Math.PI / 2;
+  const tip = d2Mesh(grp, new THREE.ConeGeometry(0.009, 0.03, 10), d2Mat("#c9d4dc"), 0.085, 0.011, 0); tip.rotation.z = -Math.PI / 2;
+  d2Box(grp, 0.035, 0.006, 0.012, -0.04, 0.02, 0, "#e8c45a"); // klip
   return grp;
 };
 export const d2Pencil = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0.6) => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.y = ry; grp.name = "pensil-pendek"; p.add(grp);
-  const b = d2Cyl(grp, 0.026, 0.026, 0.26, 0, 0.028, 0, "#f2c230", 10); b.rotation.z = Math.PI / 2;
-  const tip = d2Mesh(grp, new THREE.ConeGeometry(0.018, 0.05, 10), d2Mat("#e8cfa4"), 0.125, 0.02, 0); tip.rotation.z = -Math.PI / 2;
-  const lead = d2Mesh(grp, new THREE.ConeGeometry(0.007, 0.025, 8), d2Mat("#2a2438"), 0.155, 0.02, 0); lead.rotation.z = -Math.PI / 2;
+  const b = d2Cyl(grp, 0.01, 0.01, 0.1, 0, 0.012, 0, "#f2c230", 10); b.rotation.z = Math.PI / 2;
+  const tip = d2Mesh(grp, new THREE.ConeGeometry(0.009, 0.028, 10), d2Mat("#e8cfa4"), 0.062, 0.012, 0); tip.rotation.z = -Math.PI / 2;
+  const lead = d2Mesh(grp, new THREE.ConeGeometry(0.004, 0.014, 8), d2Mat("#2a2438"), 0.08, 0.012, 0); lead.rotation.z = -Math.PI / 2;
   return grp;
 };
 /** ponsel tegak menghadap kamera, layar pesan terbaca */
 export const d2Phone = (p: THREE.Object3D, x: number, y: number, z: number, ry: number, title: string, lines: string[]) => {
-  const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.set(-0.12, ry, 0); grp.name = "ponsel"; p.add(grp);
-  d2Box(grp, 0.42, 0.8, 0.04, 0, 0, 0, "#1d1b26");
-  const tex = d2Canvas(512, 960, (g) => {
-    g.fillStyle = "#e8f0e2"; g.fillRect(0, 0, 512, 960);
-    g.fillStyle = "#2e7a5a"; g.fillRect(0, 0, 512, 110);
-    g.fillStyle = "#fff"; g.font = "700 52px sans-serif"; g.textAlign = "left"; g.fillText(title, 36, 74);
-    g.font = "700 50px sans-serif";
+  const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.set(-0.1, ry, 0); grp.name = "ponsel"; p.add(grp);
+  d2Box(grp, 0.088, 0.18, 0.012, 0, 0, 0, "#1d1b26");
+  const tex = d2Canvas(512, 1024, (g) => {
+    g.fillStyle = "#e8f0e2"; g.fillRect(0, 0, 512, 1024);
+    g.fillStyle = "#2e7a5a"; g.fillRect(0, 0, 512, 118);
+    g.fillStyle = "#fff"; g.textAlign = "left"; fitFont(g, title, 440, 60); g.fillText(title, 36, 80);
     lines.forEach((l, i) => {
-      const yy = 200 + i * 96;
-      g.fillStyle = "#ffffff"; g.beginPath(); g.roundRect(28, yy - 58, 456, 84, 20); g.fill();
-      g.fillStyle = "#2a2438"; g.fillText(l, 52, yy);
+      const yy = 218 + i * 104;
+      g.fillStyle = "#ffffff"; g.beginPath(); g.roundRect(24, yy - 64, 464, 92, 20); g.fill();
+      g.fillStyle = "#2a2438"; fitFont(g, l, 428, 66); g.fillText(l, 48, yy);
     });
-    g.fillStyle = "#ffffff"; g.beginPath(); g.roundRect(28, 850, 456, 76, 36); g.fill();
-    g.fillStyle = "#8a94a4"; g.font = "600 40px sans-serif"; g.fillText("Ketik pesan...", 56, 902);
+    g.fillStyle = "#ffffff"; g.beginPath(); g.roundRect(24, 918, 464, 84, 40); g.fill();
+    g.strokeStyle = "#9ab8a4"; g.lineWidth = 4; g.beginPath(); g.roundRect(24, 918, 464, 84, 40); g.stroke();
+    g.fillStyle = "#5a6a72"; fitFont(g, "Ketik pesan...", 400, 48, 600); g.fillText("Ketik pesan...", 52, 976);
   });
-  d2Face(grp, 0.38, 0.74, tex, 0, 0, 0.022);
+  d2Face(grp, 0.08, 0.17, tex, 0, 0, 0.007);
   return grp;
 };
 
@@ -1227,7 +1271,8 @@ export const d2Phone = (p: THREE.Object3D, x: number, y: number, z: number, ry: 
 export const d2House = (p: THREE.Object3D, x: number, z: number, o: { wall?: string; roof?: string; doorAngle?: number; winPane?: string } = {}) => {
   const grp = new THREE.Group(); grp.position.set(x, 0, z); grp.name = "rumah"; p.add(grp);
   const wall = o.wall ?? "#f2dfba";
-  d2Box(grp, 9, 3.3, 0.3, 0, 1.65, 0, wall, 0, planksHD()); // fasad
+  d2Box(grp, 9, 3.3, 0.3, 0, 1.65, 0, wall); // fasad
+  d2Box(grp, 9, 0.5, 0.34, 0, 0.72, 0.02, "#c9a87a"); // band bawah fasad
   d2Box(grp, 9.4, 0.4, 0.6, 0, 0.2, 0.1, "#8a7a66"); // plinth
   const roof = d2Box(grp, 10, 0.16, 3.4, 0, 3.85, 0.7, o.roof ?? "#a85a4a", 0, roofHD(o.roof ?? "#a85a4a"));
   roof.rotation.x = 0.32;
@@ -1235,9 +1280,9 @@ export const d2House = (p: THREE.Object3D, x: number, z: number, o: { wall?: str
   roof2.rotation.x = -0.32;
   d2Box(grp, 9.6, 0.18, 0.4, 0, 3.32, 0.25, "#e8dcc2"); // cornice
   // teras: lantai + tiang + atap teras
-  d2Box(grp, 9, 0.14, 2.2, 0, 0.07, 1.25, "#c9b896", 0, stoneHD());
+  d2Box(grp, 9, 0.14, 2.2, 0, 0.07, 1.25, "#c9b896", 0, rep(stoneHD(), 2.2, 0.6));
   for (const px of [-4.2, -1.4, 1.4, 4.2]) { d2Cyl(grp, 0.09, 0.11, 2.7, px, 1.35, 2.2, "#7a4f33", 10); d2Blob(grp, px, 0.14, 2.2, 0.45); }
-  const proof = d2Box(grp, 9.6, 0.12, 2.9, 0, 2.95, 1.35, o.roof ?? "#a85a4a", 0, roofHD(o.roof ?? "#a85a4a"));
+  const proof = d2Box(grp, 9.6, 0.12, 2.9, 0, 2.95, 1.35, o.roof ?? "#a85a4a", 0, rep(roofHD(o.roof ?? "#a85a4a"), 2.4, 0.8));
   proof.rotation.x = 0.18;
   d2Door(grp, -2.6, 0.18, 0, "#5e7a4a", o.doorAngle ?? 0);
   d2Window(grp, 0.6, 1.95, 0.18, 1.7, 1.3, o.winPane ?? "#ffd9a0");
@@ -1280,29 +1325,32 @@ export const d2Sack = (p: THREE.Object3D, x: number, y: number, z: number, s = 1
   return grp;
 };
 export const d2Ground = (p: THREE.Object3D, kind: "kampung" | "halaman") => {
-  const g1 = d2Box(p, 30, 0.12, 20, 0, -0.06, 2, kind === "kampung" ? "#d8cbb2" : "#d3c6ac", 0, cobbleHD());
+  // cobble tile = 8 m: repeat per meter nyata, sett kecil, tiling jauh berkurang
+  const g1 = d2Box(p, 30, 0.12, 20, 0, -0.06, 2, kind === "kampung" ? "#d8cbb2" : "#d3c6ac", 0, rep(cobbleHD(), 30 / 8, 20 / 8));
   g1.castShadow = false;
-  const g2 = d2Box(p, 30, 0.1, 7, 0, -0.04, 10.5, "#7ab648", 0, grassHD()); g2.castShadow = false;
-  const g3 = d2Box(p, 30, 0.1, 6, 0, -0.04, -8, "#6aab4f", 0, grassHD()); g3.castShadow = false;
+  const g2 = d2Box(p, 30, 0.1, 7, 0, -0.04, 10.5, "#7ab648", 0, rep(grassHD(), 8, 2)); g2.castShadow = false;
+  const g3 = d2Box(p, 30, 0.1, 6, 0, -0.04, -8, "#6aab4f", 0, rep(grassHD(), 8, 1.6)); g3.castShadow = false;
+  // jalur tanah tengah memecah bidang cobble + lapisan foreground
+  const path = d2Box(p, 2.2, 0.024, 13, 0.4, -0.002, 0.5, "#c2a87e", 0, rep(stoneHD(), 0.6, 3.2)); path.castShadow = false;
 };
 
 // ---- meja makan: piring+sendok per orang, nasi+lauk tengah ----
 export const d2PlateSet = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0) => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.y = ry; grp.name = "piring-sendok"; p.add(grp);
-  d2Cyl(grp, 0.23, 0.16, 0.04, 0, 0.02, 0, "#e8f0f2", 22);
-  d2Cyl(grp, 0.15, 0.15, 0.012, 0, 0.04, 0, "#ffffff", 22);
-  d2Sph(grp, 0.1, -0.03, 0.055, 0, "#fdfaf0", 0.45); // nasi di piring
+  d2Cyl(grp, 0.17, 0.12, 0.035, 0, 0.018, 0, "#e8f0f2", 22);
+  d2Cyl(grp, 0.115, 0.115, 0.012, 0, 0.038, 0, "#ffffff", 22);
+  d2Sph(grp, 0.075, -0.025, 0.05, 0, "#fdfaf0", 0.45); // nasi di piring
   d2Sph(grp, 0.055, 0.08, 0.05, 0.05, "#b85538", 0.6); // lauk
-  const spoon = new THREE.Group(); spoon.position.set(0.32, 0.025, 0.02); spoon.rotation.y = 0.25; spoon.name = "sendok"; grp.add(spoon);
-  const hd = d2Cyl(spoon, 0.018, 0.018, 0.26, 0, 0, 0.06, "#c9d4dc", 8); hd.rotation.x = Math.PI / 2;
-  const bowl = d2Sph(spoon, 0.06, 0, 0.008, -0.1, "#c9d4dc", 0.35); bowl.scale.x = 0.75;
+  const spoon = new THREE.Group(); spoon.position.set(0.24, 0.022, 0.02); spoon.rotation.y = 0.25; spoon.name = "sendok"; grp.add(spoon);
+  const hd = d2Cyl(spoon, 0.011, 0.011, 0.19, 0, 0, 0.045, "#c9d4dc", 8); hd.rotation.x = Math.PI / 2;
+  const bowl = d2Sph(spoon, 0.042, 0, 0.008, -0.075, "#c9d4dc", 0.35); bowl.scale.x = 0.75;
   d2Blob(p, x, y, z, 0.5, 0.42);
   return grp;
 };
 export const d2FoodCenter = (p: THREE.Object3D, x: number, y: number, z: number) => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.name = "nasi-lauk-tengah"; p.add(grp);
-  d2Cyl(grp, 0.34, 0.24, 0.16, -0.35, 0.08, 0, "#2e6b9a", 22); // bakul nasi
-  d2Sph(grp, 0.3, -0.35, 0.18, 0, "#fdfaf0", 0.55);
+  d2Cyl(grp, 0.26, 0.19, 0.14, -0.3, 0.07, 0, "#2e6b9a", 22); // bakul nasi
+  d2Sph(grp, 0.23, -0.3, 0.155, 0, "#fdfaf0", 0.55);
   d2Cyl(grp, 0.3, 0.2, 0.07, 0.38, 0.035, 0.1, "#e8f0f2", 22); // piring lauk
   d2Sph(grp, 0.16, 0.3, 0.09, 0.05, "#b85538", 0.6);
   d2Sph(grp, 0.13, 0.5, 0.09, 0.18, "#e2703a", 0.6);
@@ -1314,14 +1362,14 @@ export const d2FoodCenter = (p: THREE.Object3D, x: number, y: number, z: number)
 };
 export const d2TeaGlass = (p: THREE.Object3D, x: number, y: number, z: number) => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.name = "gelas-teh"; p.add(grp);
-  const glass = d2Cyl(grp, 0.085, 0.068, 0.22, 0, 0.11, 0, "#cfe3f2", 20);
+  const glass = d2Cyl(grp, 0.062, 0.05, 0.16, 0, 0.08, 0, "#cfe3f2", 20);
   glass.material = lam("d2glass", () => ({ color: "#cfe3f2", transparent: true, opacity: 0.45 }));
-  d2Cyl(grp, 0.078, 0.064, 0.165, 0, 0.09, 0, "#a85a1e", 20); // teh amber terbaca
-  d2Cyl(grp, 0.082, 0.082, 0.018, 0, 0.175, 0, "#d98a3a", 20); // permukaan teh
-  const rim = d2Mesh(grp, new THREE.TorusGeometry(0.085, 0.01, 8, 24), d2Mat("#e8f4fa"), 0, 0.22, 0);
+  d2Cyl(grp, 0.057, 0.047, 0.12, 0, 0.065, 0, "#a85a1e", 20); // teh amber terbaca
+  d2Cyl(grp, 0.06, 0.06, 0.014, 0, 0.128, 0, "#d98a3a", 20); // permukaan teh
+  const rim = d2Mesh(grp, new THREE.TorusGeometry(0.062, 0.008, 8, 24), d2Mat("#e8f4fa"), 0, 0.16, 0);
   rim.rotation.x = Math.PI / 2;
-  d2Cyl(grp, 0.13, 0.1, 0.018, 0, 0.01, 0, "#e8f0f2", 22); // alas
-  const spoon = d2Cyl(grp, 0.012, 0.012, 0.2, 0.05, 0.16, 0.03, "#c9d4dc", 8); spoon.rotation.z = 0.5;
+  d2Cyl(grp, 0.1, 0.078, 0.016, 0, 0.008, 0, "#e8f0f2", 22); // alas
+  const spoon = d2Cyl(grp, 0.009, 0.009, 0.15, 0.04, 0.12, 0.02, "#c9d4dc", 8); spoon.rotation.z = 0.5;
   d2Blob(p, x, y, z, 0.3);
   return grp;
 };
@@ -1329,9 +1377,9 @@ export const d2TeaGlass = (p: THREE.Object3D, x: number, y: number, z: number) =
 // ---- agen pengiriman: rak paket, paket berlabel, label, papan tarif ----
 export const d2Package = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0, s = 1, label: string | null = "SUKAMAJU") => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.y = ry; grp.scale.setScalar(s); grp.name = "paket"; p.add(grp);
-  d2Box(grp, 0.52, 0.38, 0.4, 0, 0.19, 0, "#c49a68", 0, planksHD());
-  d2Box(grp, 0.54, 0.05, 0.42, 0, 0.39, 0, "#a87f52"); // tutup atas
-  d2Box(grp, 0.08, 0.4, 0.42, 0, 0.2, 0, "#e8dcc2"); // lakban tengah
+  d2Box(grp, 0.44, 0.32, 0.34, 0, 0.16, 0, "#c49a68", 0, rep(planksHD(), 0.25, 0.2));
+  d2Box(grp, 0.46, 0.045, 0.36, 0, 0.335, 0, "#a87f52"); // tutup atas
+  d2Box(grp, 0.07, 0.34, 0.36, 0, 0.17, 0, "#e8dcc2"); // lakban tengah
   if (label) {
     const tex = d2Canvas(512, 320, (g) => {
       g.fillStyle = "#fdfaf0"; g.fillRect(0, 0, 512, 320);
@@ -1342,7 +1390,7 @@ export const d2Package = (p: THREE.Object3D, x: number, y: number, z: number, ry
       g.fillText("AGN-SKM-02", 256, 205);
       for (let i = 0; i < 14; i++) g.fillRect(70 + i * 27, 240, i % 3 ? 10 : 18, 52); // barcode
     });
-    d2Face(grp, 0.36, 0.225, tex, 0, 0.2, 0.205);
+    d2Face(grp, 0.3, 0.19, tex, 0, 0.17, 0.175);
   }
   d2Blob(p, x, y, z, 0.65 * s, 0.5 * s);
   return grp;
@@ -1363,38 +1411,37 @@ export const d2PackageShelf = (p: THREE.Object3D, x: number, z: number, ry: numb
 };
 export const d2LabelStack = (p: THREE.Object3D, x: number, y: number, z: number) => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.name = "tumpukan-label"; p.add(grp);
-  for (let i = 0; i < 6; i++) d2Box(grp, 0.34, 0.012, 0.22, (i % 3 - 1) * 0.012, 0.008 + i * 0.013, (i % 2) * 0.01, "#fdfaf0", (i % 3 - 1) * 0.07);
+  for (let i = 0; i < 6; i++) d2Box(grp, 0.22, 0.012, 0.15, (i % 3 - 1) * 0.012, 0.008 + i * 0.013, (i % 2) * 0.01, "#fdfaf0", (i % 3 - 1) * 0.07);
   const tex = d2Canvas(512, 320, (g) => {
     g.fillStyle = "#fdfaf0"; g.fillRect(0, 0, 512, 320);
     g.strokeStyle = "#b03a2e"; g.lineWidth = 10; g.strokeRect(12, 12, 488, 296);
     g.fillStyle = "#b03a2e"; g.font = "700 72px sans-serif"; g.textAlign = "center"; g.fillText("LABEL", 256, 150);
     g.fillStyle = "#2a2438"; g.font = "600 46px sans-serif"; g.fillText("AGN-SKM-02", 256, 240);
   });
-  const top = d2Face(grp, 0.32, 0.2, tex, 0, 0.09, 0); top.rotation.x = -Math.PI / 2;
+  const top = d2Face(grp, 0.21, 0.14, tex, 0, 0.09, 0); top.rotation.x = -Math.PI / 2;
   d2Blob(p, x, y, z, 0.45, 0.32);
   return grp;
 };
 export const d2SingleLabel = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0, rx = 0) => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.set(rx, ry, 0); grp.name = "label"; p.add(grp);
-  d2Box(grp, 0.46, 0.014, 0.3, 0, 0, 0, "#fdfaf0");
+  d2Box(grp, 0.22, 0.012, 0.15, 0, 0, 0, "#fdfaf0");
   const tex = d2Canvas(512, 320, (g) => {
     g.fillStyle = "#fdfaf0"; g.fillRect(0, 0, 512, 320);
     g.strokeStyle = "#b03a2e"; g.lineWidth = 10; g.strokeRect(12, 12, 488, 296);
     g.fillStyle = "#b03a2e"; g.font = "700 64px sans-serif"; g.textAlign = "center"; g.fillText("SUKAMAJU", 256, 130);
     g.fillStyle = "#2a2438"; g.font = "600 46px sans-serif"; g.fillText("AGN-SKM-02", 256, 225);
   });
-  const face = d2Face(grp, 0.44, 0.28, tex, 0, 0.01, 0); face.rotation.x = -Math.PI / 2;
+  const face = d2Face(grp, 0.21, 0.14, tex, 0, 0.009, 0); face.rotation.x = -Math.PI / 2;
   return grp;
 };
 export const d2TariffBoard = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0) => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.y = ry; grp.name = "papan-tarif-ongkir"; p.add(grp);
-  d2Box(grp, 1.5, 1.9, 0.07, 0, 0, -0.04, "#7a4f33", 0, planksHD());
+  d2Box(grp, 1.02, 1.32, 0.06, 0, 0, -0.035, "#7a4f33", 0, rep(planksHD(), 0.55, 0.7));
   const tex = d2Canvas(768, 960, (g) => {
     g.fillStyle = "#fdfaf0"; g.fillRect(0, 0, 768, 960);
     g.fillStyle = "#b03a2e"; g.fillRect(0, 0, 768, 150);
-    g.fillStyle = "#ffffff"; g.font = "700 76px sans-serif"; g.textAlign = "center";
-    g.fillText("TARIF ONGKIR", 384, 102);
-    g.fillStyle = "#2a2438"; g.font = "700 56px sans-serif"; g.textAlign = "left";
+    g.fillStyle = "#ffffff"; g.textAlign = "center"; fitFont(g, "TARIF ONGKIR", 700, 84); g.fillText("TARIF ONGKIR", 384, 104);
+    g.fillStyle = "#2a2438"; g.font = "700 62px sans-serif"; g.textAlign = "left";
     const rows = [["Sukamaju", "Rp8.000"], ["Kecamatan", "Rp12.000"], ["Kota", "Rp18.000"], ["Luar kota", "Rp25.000"], ["Beras /kg", "Rp3.000"]];
     rows.forEach((r, i) => {
       const yy = 270 + i * 135;
@@ -1404,21 +1451,21 @@ export const d2TariffBoard = (p: THREE.Object3D, x: number, y: number, z: number
       g.beginPath(); g.moveTo(48, yy + 34); g.lineTo(720, yy + 34); g.stroke();
     });
   });
-  d2Face(grp, 1.38, 1.72, tex, 0, 0, 0.005);
+  d2Face(grp, 0.94, 1.24, tex, 0, 0, 0.005);
   return grp;
 };
 /** paket baju belum ditutup: kotak terbuka + baju anak terlipat di atasnya */
 export const d2ClothesPackage = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0) => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.y = ry; grp.name = "paket-baju"; p.add(grp);
-  d2Box(grp, 0.68, 0.36, 0.52, 0, 0.18, 0, "#c49a68", 0, planksHD());
-  const flapL = d2Box(grp, 0.56, 0.03, 0.24, 0, 0.38, -0.3, "#a87f52"); flapL.rotation.x = -0.7;
-  const flapR = d2Box(grp, 0.56, 0.03, 0.24, 0, 0.38, 0.3, "#a87f52"); flapR.rotation.x = 0.7;
+  d2Box(grp, 0.48, 0.3, 0.38, 0, 0.15, 0, "#c49a68", 0, rep(planksHD(), 0.28, 0.2));
+  const flapL = d2Box(grp, 0.42, 0.025, 0.18, 0, 0.32, -0.22, "#a87f52"); flapL.rotation.x = -0.7;
+  const flapR = d2Box(grp, 0.42, 0.025, 0.18, 0, 0.32, 0.22, "#a87f52"); flapR.rotation.x = 0.7;
   // baju anak terlipat di atas paket
-  d2Box(grp, 0.5, 0.11, 0.38, 0, 0.42, 0, "#7ab4d4");
-  d2Box(grp, 0.5, 0.05, 0.16, 0, 0.5, 0, "#f2c8d8");
-  d2Box(grp, 0.16, 0.05, 0.2, 0, 0.51, -0.1, "#ffffff"); // kerah baju anak
-  d2Box(grp, 0.12, 0.04, 0.3, -0.2, 0.4, 0, "#7ab4d4"); // lengan terlipat
-  d2Box(grp, 0.12, 0.04, 0.3, 0.2, 0.4, 0, "#7ab4d4");
+  d2Box(grp, 0.38, 0.09, 0.3, 0, 0.345, 0, "#7ab4d4");
+  d2Box(grp, 0.38, 0.045, 0.13, 0, 0.41, 0, "#f2c8d8");
+  d2Box(grp, 0.13, 0.045, 0.16, 0, 0.42, -0.08, "#ffffff"); // kerah baju anak
+  d2Box(grp, 0.1, 0.035, 0.24, -0.16, 0.33, 0, "#7ab4d4"); // lengan terlipat
+  d2Box(grp, 0.1, 0.035, 0.24, 0.16, 0.33, 0, "#7ab4d4");
   d2Blob(p, x, y, z, 0.72, 0.58);
   return grp;
 };
@@ -1439,12 +1486,12 @@ export const d2ShelfBooks = (p: THREE.Object3D, x: number, z: number, ry: number
 // ---- motor + helm (diambil-dikendarai-diparkir) ----
 export const d2Helmet = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0) => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.y = ry; grp.name = "helm"; p.add(grp);
-  const shell = d2Sph(grp, 0.17, 0, 0.1, 0, "#2e6b9a", 0.92);
-  shell.scale.z = 1.12;
-  d2Box(grp, 0.26, 0.1, 0.03, 0, 0.1, 0.17, "#2a2438"); // visor
-  d2Box(grp, 0.3, 0.035, 0.34, 0, 0.015, 0, "#24365e"); // rim bawah
-  d2Box(grp, 0.06, 0.02, 0.3, 0, 0.26, 0, "#e8c45a"); // stripe tengah simetris
-  d2Blob(p, x, y, z, 0.42);
+  const shell = d2Sph(grp, 0.27, 0, 0.14, 0, "#2e6b9a", 0.95);
+  shell.scale.z = 1.08;
+  d2Box(grp, 0.4, 0.13, 0.04, 0, 0.13, 0.26, "#2a2438"); // visor
+  d2Box(grp, 0.48, 0.05, 0.52, 0, 0.0, 0, "#24365e"); // rim bawah
+  d2Box(grp, 0.09, 0.03, 0.46, 0, 0.39, 0, "#e8c45a"); // stripe tengah simetris
+  d2Blob(p, x, y, z, 0.55);
   return grp;
 };
 export const d2Motor = (p: THREE.Object3D, x: number, z: number, ry: number, o: { lean?: number; helmetAt?: "spion" | "none" } = {}) => {

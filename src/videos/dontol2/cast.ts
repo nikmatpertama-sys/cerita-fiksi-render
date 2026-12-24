@@ -201,16 +201,16 @@ const toSrgb = (v: number) => { const c = clamp01(v); return c <= 0.0031308 ? 12
 const hexOf = (c: [number, number, number], k: number) => "#" + c.map((v) => Math.round(255 * toSrgb(1 - (1 - v) * k)).toString(16).padStart(2, "0")).join("");
 const blob = (out: Stage, x: number, y: number, z: number, sc = 1, k = 1) => {
   const hl = Math.hypot(SUN.x, SUN.z) || 1, ox = -SUN.x / hl, oz = -SUN.z / hl, rot = Math.atan2(-ox, -oz);
-  if (LNAME === "day") {
+  {
     const el = Math.asin(Math.min(0.99, Math.max(0.1, SUN.y)));
-    const len = Math.min(2.4, Math.max(0.5, 1.6 / Math.tan(el))) * sc, h = len + 0.55 * sc, c = 0.3 * h; // feet at v = .2 of the card
+    const len = Math.min(LNAME === "day" ? 2.4 : 1.5, Math.max(0.5, 1.6 / Math.tan(el))) * sc, h = len + 0.55 * sc, c = 0.3 * h; // feet at v = .2 of the card
     const tc = hexOf(TAIL, k);
     out.fx.push({ key: `blob|shadow|${tc}`, cw: 128, ch: 256, draw: (p) => fxShadow(p, tc), x: x + ox * c, y: y + 0.018, z: z + oz * c,
       w: 0.6 * sc, h: h * 0.72, flat: true, rot });
   }
   const cc = hexOf(CONTACT[LNAME], k);
   out.fx.push({ key: `blob|contact|${cc}`, cw: 128, ch: 128, draw: (p) => fxContact(p, cc), x: x + ox * 0.03 * sc, y: y + 0.022, z: z + oz * 0.03 * sc,
-    w: 0.46 * sc, h: 0.34 * sc, flat: true, rot });
+    w: 0.6 * sc, h: 0.44 * sc, flat: true, rot });
 };
 
 // ---------------- Dontol2 placement (Tahap 2-3 stills + Tahap 5 nanti) ----------------
@@ -254,7 +254,7 @@ export const placeChars = (root: THREE.Object3D, specs: CharSpec[], camPos: THRE
     a.mesh.rotation.y = Math.atan2(camPos.x - sp.x, camPos.z - sp.z);
     a.mesh.visible = true;
     actors.push(a);
-    if (sp.blob !== false) blob(fxStage, sp.x, Math.max(0, y), sp.z, c.scale, 0.55);
+    if (sp.blob !== false) blob(fxStage, sp.x, Math.max(0, y), sp.z, c.scale, 0.95);
   }
   pool.flush();
   actors.forEach((a) => a.bind());
@@ -275,6 +275,6 @@ export { FPS };
  *  Item ambil/pakai dipasang di sini supaya kontak tangan terbaca, bukan melayang. */
 export const handWorld = (who: string, x: number, y: number, z: number, hd: [number, number]): [number, number, number] => {
   const c = resolve(who);
-  return [x + hd[0] * SU * c.scale, y + hd[1] * SU * c.scale, z + 0.09];
+  return [x + hd[0] * SU * c.scale, y + hd[1] * SU * c.scale, z + 0.05];
 };
 export const scaleOf = (who: string) => resolve(who).scale;
