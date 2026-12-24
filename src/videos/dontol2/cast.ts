@@ -276,6 +276,7 @@ export { FPS };
  *  pada kamera miring). World.update memasangnya sebelum builder jalan. */
 let HAND_CAM: [number, number, number] = [0, 1.6, 4];
 export const setHandCam = (cam: [number, number, number]) => { HAND_CAM = cam; };
+export const handCamPos = (): [number, number, number] => HAND_CAM;
 export const handYaw = (x: number, z: number) => Math.atan2(HAND_CAM[0] - x, HAND_CAM[2] - z);
 /** posisi dunia titik tangan ink-dot: dx/tinggi satuan desain -> meter (SU x scale karakter),
  *  diputar yaw billboard yang sama dengan kartu + 5 cm ke arah kamera (di depan kartu).

@@ -1256,12 +1256,12 @@ export const d2LaptopTex = (lines: string[]) => d2Canvas(1024, 640, (g) => {
   g.fillStyle = "#ffffff"; g.textAlign = "left";
   fitFont(g, "Data Agen Pengiriman", 950, 58); g.fillText("Data Agen Pengiriman", 36, 68);
   lines.forEach((l, i) => {
-    const yy = 215 + i * 205;
-    g.fillStyle = i % 2 ? "#dcebf7" : "#ffffff"; g.fillRect(24, yy - 78, 976, 176);
-    g.strokeStyle = "#9ab8d4"; g.lineWidth = 4; g.strokeRect(24, yy - 78, 976, 176);
+    const yy = 205 + i * 215;
+    g.fillStyle = i % 2 ? "#dcebf7" : "#ffffff"; g.fillRect(24, yy - 82, 976, 192);
+    g.strokeStyle = "#9ab8d4"; g.lineWidth = 4; g.strokeRect(24, yy - 82, 976, 192);
     const parts = l.split("|");
-    g.fillStyle = "#2a2438"; fitFont(g, parts[0], 930, 66); g.fillText(parts[0], 48, yy);
-    if (parts[1]) { g.fillStyle = "#b03a2e"; fitFont(g, parts[1], 930, 72); g.fillText(parts[1], 48, yy + 82); }
+    g.fillStyle = "#2a2438"; fitFont(g, parts[0], 930, 84); g.fillText(parts[0], 48, yy);
+    if (parts[1]) { g.fillStyle = "#b03a2e"; fitFont(g, parts[1], 930, 88); g.fillText(parts[1], 48, yy + 92); }
   });
 });
 export const d2Laptop = (p: THREE.Object3D, x: number, y: number, z: number, ry: number, lidAngle: number, lines: string[] | null, name = "laptop") => {
@@ -1285,9 +1285,9 @@ export const d2BookTex = (title: string, lines: string[]) => d2Canvas(640, 800, 
   g.strokeStyle = "#b8a888"; g.lineWidth = 4;
   for (let i = 0; i < 9; i++) { g.beginPath(); g.moveTo(48, 250 + i * 62); g.lineTo(592, 250 + i * 62); g.stroke(); }
   g.fillStyle = "#2a2438"; g.textAlign = "left";
-  title.split("\n").forEach((l, i) => { fitFont(g, l, 545, 72); g.fillText(l, 48, 118 + i * 78); });
+  title.split("\n").forEach((l, i) => { fitFont(g, l, 545, 86); g.fillText(l, 48, 122 + i * 92); });
   g.fillStyle = "#b03a2e";
-  lines.forEach((l, i) => { fitFont(g, l, 545, 66); g.fillText(l, 48, 330 + i * 88); });
+  lines.forEach((l, i) => { fitFont(g, l, 545, 80); g.fillText(l, 48, 345 + i * 98); });
 });
 export const d2Book = (p: THREE.Object3D, x: number, y: number, z: number, ry: number, openAngle: number,
   o: { w?: number; cover?: string; title?: string; lines?: string[]; name?: string; leftTitle?: string; leftLines?: string[]; tilt?: number } = {}) => {
@@ -1394,11 +1394,11 @@ export const d2Phone = (p: THREE.Object3D, x: number, y: number, z: number, ry: 
     lines.forEach((l, i) => {
       const yy = 252 + i * 148;
       g.fillStyle = i === 0 ? "#d8ecd2" : "#ffffff"; g.beginPath(); g.roundRect(24, yy - 92, 464, 128, 22); g.fill();
-      g.fillStyle = "#2a2438"; fitFont(g, l, 428, 74); g.fillText(l, 48, yy);
+      g.fillStyle = "#2a2438"; fitFont(g, l, 428, 82); g.fillText(l, 48, yy);
     });
     g.fillStyle = "#ffffff"; g.beginPath(); g.roundRect(24, 918, 464, 84, 40); g.fill();
     g.strokeStyle = "#9ab8a4"; g.lineWidth = 4; g.beginPath(); g.roundRect(24, 918, 464, 84, 40); g.stroke();
-    g.fillStyle = "#5a6a72"; fitFont(g, "Ketik pesan...", 400, 48, 600); g.fillText("Ketik pesan...", 52, 976);
+    g.fillStyle = "#5a6a72"; fitFont(g, "Ketik pesan...", 400, 58, 600); g.fillText("Ketik pesan...", 52, 976);
   });
   d2Face(grp, 0.08, 0.17, tex, 0, 0, 0.007);
   return grp;
@@ -1409,10 +1409,13 @@ export const d2Phone = (p: THREE.Object3D, x: number, y: number, z: number, ry: 
  *  kamera dari kartu), jadi genggaman/press tertutup itemnya sendiri.
  *  Dot kulit bertepi ink ini dipasang DI permukaan item, segaris ray kamera
  *  dengan ujung lengan kartu (handTo), sehingga kontak terbaca. */
-export const d2HandDot = (p: THREE.Object3D, x: number, y: number, z: number, skin: string, ry = 0, r = 0.021) => {
+export const d2HandDot = (p: THREE.Object3D, x: number, y: number, z: number, skin: string, ry = 0, r = 0.019) => {
+  // Gate3-v11: dot lama = bola kulit penuh r0,021+rim = bola oranye/putih
+  // terpisah. Kini persis proporsi dot kartu: lingkaran ink r0,019 dengan
+  // pusat kulit kecil r0,010 di muka, terbaca tangan ink-dot, bukan bola.
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.y = ry; grp.name = "tangan-kontak"; p.add(grp);
-  const rim = d2Sph(grp, r * 1.22, 0, 0, -0.007, "#241a2e"); rim.scale.z = 0.5;
-  const hand = d2Sph(grp, r, 0, 0, 0.002, skin); hand.scale.z = 0.62;
+  const rim = d2Sph(grp, r, 0, 0, -0.004, "#241a2e"); rim.scale.z = 0.45;
+  const hand = d2Sph(grp, r * 0.52, 0, 0, 0.006, skin); hand.scale.z = 0.5;
   return grp;
 };
 /** lengan bawah 3D dari badan ke titik kontak (tangan menekan label di
@@ -1423,7 +1426,10 @@ export const d2Forearm = (p: THREE.Object3D, from: [number, number, number], to:
   const a = new THREE.Vector3(...from), b = new THREE.Vector3(...to);
   const dir = new THREE.Vector3().subVectors(b, a), len = dir.length();
   const grp = new THREE.Group(); grp.name = "lengan-kontak"; p.add(grp);
-  for (const [rad, col, dz] of [[0.04, "#241a2e", -0.01], [0.032, sleeve, 0]] as const) {
+  // Gate3-v11: radius lama 0,040/0,032 = sosis raksasa + ink menelan sleeve
+  // (batang hitam 17/61). Kini setebal lengan kartu (ink 13u=0,029 m dia):
+  // ink r0,0165 di belakang, sleeve r0,0125 menonjol di muka.
+  for (const [rad, col, dz] of [[0.0165, "#241a2e", -0.007], [0.0125, sleeve, 0.004]] as const) {
     const cyl = d2Mesh(grp, new THREE.CylinderGeometry(rad, rad * 1.15, len, 12), d2Mat(col),
       (a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2 + dz);
     cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
@@ -1603,7 +1609,6 @@ export const d2LabelStack = (p: THREE.Object3D, x: number, y: number, z: number)
     g.fillStyle = "#b03a2e"; g.font = "700 72px sans-serif"; g.textAlign = "center"; g.fillText("LABEL", 256, 150);
     g.fillStyle = "#2a2438"; g.font = "600 46px sans-serif"; g.fillText("AGN-SKM-02", 256, 240);
   });
-  const top = d2Face(grp, 0.26, 0.17, tex, 0, 0.08, 0.01); top.rotation.x = -Math.PI / 2 + 0.35;
   const upright = d2Face(grp, 0.26, 0.17, tex, 0, 0.155, -0.11); upright.rotation.x = -0.18; // label tegak terbaca di wide, bukan buku (Gate3-v9)
   d2Blob(p, x, y, z, 0.45, 0.32);
   return grp;
@@ -1638,6 +1643,8 @@ export const d2TariffBoard = (p: THREE.Object3D, x: number, y: number, z: number
     });
   });
   d2Face(grp, 0.94, 1.24, tex, 0, 0, 0.005);
+  for (const sx of [-0.4, 0.4]) for (const sy of [-0.48, 0.48])
+    d2Box(grp, 0.06, 0.06, 0.3, sx, sy, -0.2, "#5a3d28"); // bracket ke dinding: papan di depan pilaster, teks utuh (Gate3-v11)
   return grp;
 };
 /** paket baju belum ditutup: kotak terbuka + baju anak terlipat di atasnya */
