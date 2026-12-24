@@ -94,15 +94,18 @@ export type CastEntry = { name: string; o: Outfit; seed: number; scale: number }
 // skala dikalibrasi ke tinggi target lawan pintu 2,1 m (adult 0,76-0,84,
 // stout 0,75-0,83, kid 0,43-0,48): Dontol 1,68 Raka 1,72 BuSari 1,62
 // PakDarma 1,66 BuLastri 1,60 Dimas 1,70 Nadia 1,64 kid 0,96 m.
+// Gate3-v4: rasio pixel terukur di bawah rentang + label tak cocok tinggi desain
+// per seed. Scale dikalibrasi ulang: tinggi desain (sole->crown per seed) x SU x
+// scale = label tinggi persis, rasio lawan pintu 2,1 m = label/2,1 di dalam rentang.
 export const DONTOL2_CAST: CastEntry[] = [
-  { name:"Dontol", o:DONTOL2, seed:61, scale:1.04 },
-  { name:"DontolKid", o:DONTOL2_KID, seed:61, scale:0.75 },
-  { name:"Raka", o:RAKA2, seed:67, scale:1.055 },
-  { name:"BuSari", o:BU_SARI, seed:71, scale:1.005 },
-  { name:"PakDarma", o:PAK_DARMA, seed:73, scale:1.035 },
-  { name:"BuLastri", o:BU_LASTRI, seed:79, scale:1.0 },
-  { name:"Dimas", o:DIMAS2, seed:83, scale:1.055 },
-  { name:"Nadia", o:NADIA2, seed:89, scale:1.018 },
+  { name:"Dontol", o:DONTOL2, seed:61, scale:1.026 },   // 758u -> 1,68 m, rasio 0,80
+  { name:"DontolKid", o:DONTOL2_KID, seed:61, scale:0.734 }, // 593u -> 0,94 m, rasio 0,45
+  { name:"Raka", o:RAKA2, seed:67, scale:1.041 },       // 756u -> 1,70 m, rasio 0,81
+  { name:"BuSari", o:BU_SARI, seed:71, scale:0.994 },   // 754u -> 1,62 m, rasio 0,77
+  { name:"PakDarma", o:PAK_DARMA, seed:73, scale:1.071 }, // 717u -> 1,66 m, rasio 0,79
+  { name:"BuLastri", o:BU_LASTRI, seed:79, scale:0.965 }, // 767u -> 1,60 m, rasio 0,76
+  { name:"Dimas", o:DIMAS2, seed:83, scale:1.009 },     // 780u -> 1,70 m, rasio 0,81
+  { name:"Nadia", o:NADIA2, seed:89, scale:1.070 },     // 710u -> 1,64 m, rasio 0,78
 ];
 /** extra kelompok generik: tanpa identitas individu, konstruksi CAS sama */
 export const EXTRA2 = (v = 0): Outfit => {
@@ -822,10 +825,10 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     const knee = mode === "ride" ? ([300 + 112 * u, hipY + 78] as P2)
       : mode === "swing" ? ([300 + l1 * 0.98 + (L.near ? 0 : -6 * u), hipY + 6 * u] as P2) : ik(hip, L.ank, l1, l2);
     const hp0: P2 = [300 + (L.near ? 0 : -5 * u), hipY];
-    p.stroke([hp0, knee, L.ank], 7.6 * u, L.near ? nearCol : farCol);
+    p.stroke([hp0, knee, L.ank], (mode === "ride" ? 11 : 7.6) * u, L.near ? nearCol : farCol); // kaki ride tebal terbaca di pijakan
     const c = Math.cos(L.pitch), s = Math.sin(L.pitch);
     footStroke(p, [L.ank[0] - 3 * u * c, L.ank[1] - 3 * u * s], [L.ank[0] + 13 * u * c, L.ank[1] + 13 * u * s + 0.5 * u],
-      7.5 * u, L.near ? footCol : footCol === INK ? INK : shade(footCol, 0.82));
+      (mode === "ride" ? 10 : 7.5) * u, L.near ? footCol : footCol === INK ? INK : shade(footCol, 0.82));
   }
   // ---- upper body leans about the hip ----
   p.rot = lean ? [rad(lean), 300, hipY] : null;

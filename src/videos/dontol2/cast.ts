@@ -271,10 +271,22 @@ export const placeChars = (root: THREE.Object3D, specs: CharSpec[], camPos: THRE
 };
 export { FPS };
 
-/** posisi dunia titik tangan ink-dot: dx/tinggi satuan desain -> meter (SU x scale karakter).
+/** kamera still aktif: titik tangan harus mengikuti yaw billboard kartu
+ *  (Gate3-v4: handWorld sumbu-x dunia membuat item melayang di samping tangan
+ *  pada kamera miring). World.update memasangnya sebelum builder jalan. */
+let HAND_CAM: [number, number, number] = [0, 1.6, 4];
+export const setHandCam = (cam: [number, number, number]) => { HAND_CAM = cam; };
+export const handYaw = (x: number, z: number) => Math.atan2(HAND_CAM[0] - x, HAND_CAM[2] - z);
+/** posisi dunia titik tangan ink-dot: dx/tinggi satuan desain -> meter (SU x scale karakter),
+ *  diputar yaw billboard yang sama dengan kartu + 5 cm ke arah kamera (di depan kartu).
  *  Item ambil/pakai dipasang di sini supaya kontak tangan terbaca, bukan melayang. */
 export const handWorld = (who: string, x: number, y: number, z: number, hd: [number, number]): [number, number, number] => {
   const c = resolve(who);
-  return [x + hd[0] * SU * c.scale, y + hd[1] * SU * c.scale, z + 0.05];
+  const yaw = handYaw(x, z), dxm = hd[0] * SU * c.scale;
+  return [
+    x + dxm * Math.cos(yaw) + Math.sin(yaw) * 0.05,
+    y + hd[1] * SU * c.scale,
+    z - dxm * Math.sin(yaw) + Math.cos(yaw) * 0.05,
+  ];
 };
 export const scaleOf = (who: string) => resolve(who).scale;
