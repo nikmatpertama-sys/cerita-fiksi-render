@@ -982,8 +982,11 @@ export const d2RugTex = (base: string, accent: string) => d2Canvas(1024, 640, (g
   }
   for (let i = 0; i < 900; i++) { g.fillStyle = i % 2 ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.05)"; g.fillRect((i * 173) % 1024, (i * 271) % 640, 7, 3); }
 });
-/** dekor dinding belakang: poster + jam + kalender (depth/texture, teks tidak wajib) */
-export const d2WallDecor = (p: THREE.Object3D, x: number, y: number, z: number, accent = "#2e6b7a") => {
+/** dekor dinding belakang: poster + jam + kalender. Gate3-v5: SATU jam + SATU
+ *  kalender per ruangan (parts), kalender November hanya 1-30. */
+export const d2WallDecor = (p: THREE.Object3D, x: number, y: number, z: number, accent = "#2e6b7a",
+  parts: { poster?: boolean; clock?: boolean; cal?: boolean } = {}) => {
+  const show = { poster: true, clock: true, cal: true, ...parts };
   const poster = d2Canvas(512, 640, (g) => {
     g.fillStyle = "#fdfaf0"; g.fillRect(0, 0, 512, 640);
     g.fillStyle = accent; g.fillRect(0, 0, 512, 130);
@@ -992,7 +995,7 @@ export const d2WallDecor = (p: THREE.Object3D, x: number, y: number, z: number, 
     g.fillStyle = "#e8a13a"; g.fillRect(330, 270, 90, 300);
     g.strokeStyle = "#2a2438"; g.lineWidth = 6; g.beginPath(); g.moveTo(50, 570); g.lineTo(462, 570); g.stroke();
   });
-  d2Box(p, 0.72, 0.92, 0.05, x, y, z, "#7a4f33"); d2Face(p, 0.64, 0.84, poster, x, y, z + 0.03);
+  if (show.poster) { d2Box(p, 0.72, 0.92, 0.05, x, y, z, "#7a4f33"); d2Face(p, 0.64, 0.84, poster, x, y, z + 0.03); }
   const clock = d2Canvas(256, 256, (g) => {
     g.fillStyle = "#fdfaf0"; g.beginPath(); g.arc(128, 128, 118, 0, 7); g.fill();
     g.strokeStyle = "#2a2438"; g.lineWidth = 12; g.stroke();
@@ -1001,15 +1004,18 @@ export const d2WallDecor = (p: THREE.Object3D, x: number, y: number, z: number, 
     g.lineWidth = 11; g.beginPath(); g.moveTo(128, 128); g.lineTo(128, 62); g.stroke();
     g.lineWidth = 8; g.beginPath(); g.moveTo(128, 128); g.lineTo(178, 152); g.stroke();
   });
-  const cm = d2Face(p, 0.52, 0.52, clock, x + 0.95, y + 0.22, z + 0.03); cm.material.transparent = true;
+  if (show.clock) { const cm = d2Face(p, 0.52, 0.52, clock, x + 0.95, y + 0.22, z + 0.03); cm.material.transparent = true; }
   const cal = d2Canvas(384, 512, (g) => {
     g.fillStyle = "#fdfaf0"; g.fillRect(0, 0, 384, 512);
     g.fillStyle = "#b03a2e"; g.fillRect(0, 0, 384, 96);
     g.fillStyle = "#fff"; g.font = "700 54px sans-serif"; g.textAlign = "center"; g.fillText("NOVEMBER", 192, 66);
     g.fillStyle = "#2a2438"; g.font = "600 40px sans-serif";
-    for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) g.fillText(String(r * 7 + c + 1), 42 + c * 50, 168 + r * 68);
+    // November = 30 hari: sel sesudah 30 kosong (Gate3-v5: sampai 35)
+    for (let d = 1; d <= 30; d++) { const i = d - 1; g.fillText(String(d), 42 + (i % 7) * 50, 168 + Math.floor(i / 7) * 68); }
+    g.strokeStyle = "#d8cbb0"; g.lineWidth = 3;
+    for (let r = 0; r < 5; r++) { g.beginPath(); g.moveTo(24, 188 + r * 68); g.lineTo(360, 188 + r * 68); g.stroke(); }
   });
-  d2Box(p, 0.56, 0.74, 0.04, x - 0.85, y - 0.05, z, "#7a4f33"); d2Face(p, 0.5, 0.68, cal, x - 0.85, y - 0.05, z + 0.025);
+  if (show.cal) { d2Box(p, 0.56, 0.74, 0.04, x - 0.85, y - 0.05, z, "#7a4f33"); d2Face(p, 0.5, 0.68, cal, x - 0.85, y - 0.05, z + 0.025); }
 };
 /** kolam cahaya lampu di lantai/meja: gradien hangat terbaca dari sumber terlihat */
 export const d2LightPool = (p: THREE.Object3D, x: number, y: number, z: number, r = 1.5) => {
@@ -1163,41 +1169,48 @@ export const d2Tree = (p: THREE.Object3D, x: number, z: number, s = 1) => {
 
 // ---- layar presentasi: grafik terbaca persis naskah ----
 export const d2ScreenTex = (mode: "380" | "810") => d2Canvas(1280, 800, (g) => {
+  // Gate3-v5: jarak baris label batang >= 68px untuk font 54 (sebelumnya 32-48px
+  // untuk font 58-62 = tumpang tindih); label batas dalam kotak utuh di ATAS
+  // garis putus-putus, garis tidak menembus kotak/teks.
   g.fillStyle = "#fdfaf0"; g.fillRect(0, 0, 1280, 800);
   g.strokeStyle = "#2a2438"; g.lineWidth = 10; g.strokeRect(12, 12, 1256, 776);
   g.textAlign = "center"; g.fillStyle = "#2a2438";
-  // header terpisah dari area grafik (y>=300): tidak ada teks di jalur garis batas
-  fitFont(g, "Agen Sukamaju", 1050, 92); g.fillText("Agen Sukamaju", 640, 128);
-  g.font = "600 54px sans-serif"; g.fillText("September-November", 640, 202);
-  const base = 700, top = 310, scale = (base - top) / 850; // 850 paket = y310
+  fitFont(g, "Agen Sukamaju", 1050, 84); g.fillText("Agen Sukamaju", 640, 104);
+  g.font = "600 50px sans-serif"; g.fillText("September-November", 640, 172);
+  const base = 730, scale = 0.52; // 850 paket = y288, 750 = y340, 430 = y506, 380 = y532
   const yOf = (v: number) => base - v * scale;
-  g.strokeStyle = "#d8cbb0"; g.lineWidth = 3;
-  for (const v of [250, 500, 750]) { g.beginPath(); g.moveTo(120, yOf(v)); g.lineTo(1160, yOf(v)); g.stroke(); }
-  if (mode === "380") {
-    g.fillStyle = "#3a8c5a"; g.fillRect(250, yOf(380), 440, 380 * scale);
-    g.fillStyle = "#2a2438"; g.font = "700 76px sans-serif"; g.fillText("380 paket", 470, yOf(380) - 26);
-    g.fillStyle = "#ffffff"; fitFont(g, "AGN-SKM-02", 400, 58); g.fillText("AGN-SKM-02", 470, yOf(190));
-    fitFont(g, "380 paket", 400, 58); g.fillText("380 paket", 470, yOf(120));
-  } else {
-    // batang lebar 440: tiap segmen label 2 baris utuh di DALAM batang (Gate3-v4: label 1 baris terpotong)
-    g.fillStyle = "#2e6b9a"; g.fillRect(250, yOf(430), 440, 430 * scale);
-    g.fillStyle = "#3a8c5a"; g.fillRect(250, yOf(810), 440, 380 * scale);
-    g.strokeStyle = "#fdfaf0"; g.lineWidth = 6;
-    g.beginPath(); g.moveTo(250, yOf(430)); g.lineTo(690, yOf(430)); g.stroke();
-    g.fillStyle = "#2a2438"; g.font = "700 76px sans-serif"; g.fillText("810 paket", 470, yOf(810) - 24);
+  const bx = 300, bw = 360, bcx = bx + bw / 2;
+  g.strokeStyle = "#e2d6bc"; g.lineWidth = 3;
+  for (const v of [250, 500]) { g.beginPath(); g.moveTo(140, yOf(v)); g.lineTo(1140, yOf(v)); g.stroke(); }
+  const segLabel = (code: string, val: string, yTop: number, yBot: number) => {
+    const cy = (yTop + yBot) / 2; // dua baris simetris di tengah segmen, jarak 68
     g.fillStyle = "#ffffff";
-    fitFont(g, "AGN-SKM-02", 400, 62); g.fillText("AGN-SKM-02", 470, yOf(665));
-    fitFont(g, "380 paket", 400, 62); g.fillText("380 paket", 470, yOf(560));
-    fitFont(g, "AGN-SKM-01", 400, 62); g.fillText("AGN-SKM-01", 470, yOf(280));
-    fitFont(g, "430 paket", 400, 62); g.fillText("430 paket", 470, yOf(175));
+    fitFont(g, code, bw - 36, 54); g.fillText(code, bcx, cy - 14);
+    fitFont(g, val, bw - 36, 54); g.fillText(val, bcx, cy + 54);
+  };
+  if (mode === "380") {
+    g.fillStyle = "#3a8c5a"; g.fillRect(bx, yOf(380), bw, 380 * scale);
+    segLabel("AGN-SKM-02", "380 paket", yOf(380), base);
+  } else {
+    g.fillStyle = "#2e6b9a"; g.fillRect(bx, yOf(430), bw, 430 * scale);
+    g.fillStyle = "#3a8c5a"; g.fillRect(bx, yOf(810), bw, 380 * scale);
+    g.strokeStyle = "#fdfaf0"; g.lineWidth = 6;
+    g.beginPath(); g.moveTo(bx, yOf(430)); g.lineTo(bx + bw, yOf(430)); g.stroke();
+    segLabel("AGN-SKM-02", "380 paket", yOf(810), yOf(430));
+    segLabel("AGN-SKM-01", "430 paket", yOf(430), base);
+    g.fillStyle = "#2a2438"; g.font = "700 68px sans-serif";
+    g.fillText("810 paket", bcx, yOf(810) - 26); // total di atas batang, bebas header/garis
   }
-  // garis batas + label di kanan grafik, latar putih, jauh dari batang & header
+  // garis batas: putus-putus berhenti sebelum kotak label; kotak utuh di atas garis
+  const ly = yOf(750), boxX = 700, boxW = 460, boxH = 64, boxY = ly - boxH - 10;
   g.strokeStyle = "#b03a2e"; g.lineWidth = 8; g.setLineDash([26, 18]);
-  g.beginPath(); g.moveTo(120, yOf(750)); g.lineTo(1160, yOf(750)); g.stroke(); g.setLineDash([]);
-  g.fillStyle = "#fdfaf0"; g.fillRect(690, yOf(750) - 78, 470, 66);
-  g.strokeStyle = "#b03a2e"; g.lineWidth = 4; g.strokeRect(690, yOf(750) - 78, 470, 66);
-  g.fillStyle = "#b03a2e"; g.font = "700 48px sans-serif"; g.fillText("batas sewa 750 paket", 925, yOf(750) - 32);
-  g.strokeStyle = "#2a2438"; g.lineWidth = 6; g.beginPath(); g.moveTo(120, base); g.lineTo(1160, base); g.stroke();
+  g.beginPath(); g.moveTo(140, ly); g.lineTo(boxX - 14, ly); g.stroke();
+  g.beginPath(); g.moveTo(boxX + boxW + 6, ly); g.lineTo(1200, ly); g.stroke(); g.setLineDash([]);
+  g.fillStyle = "#fdfaf0"; g.fillRect(boxX, boxY, boxW, boxH);
+  g.strokeStyle = "#b03a2e"; g.lineWidth = 4; g.strokeRect(boxX, boxY, boxW, boxH);
+  g.fillStyle = "#b03a2e"; fitFont(g, "batas sewa 750 paket", boxW - 36, 46);
+  g.fillText("batas sewa 750 paket", boxX + boxW / 2, boxY + boxH / 2 + 17);
+  g.strokeStyle = "#2a2438"; g.lineWidth = 6; g.beginPath(); g.moveTo(140, base); g.lineTo(1140, base); g.stroke();
 });
 export const d2Screen = (p: THREE.Object3D, mode: "380" | "810" | "blank", x: number, y: number, z: number, w = 3.0) => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.name = "layar-presentasi"; p.add(grp);
@@ -1251,17 +1264,29 @@ export const d2Book = (p: THREE.Object3D, x: number, y: number, z: number, ry: n
   o: { w?: number; cover?: string; title?: string; lines?: string[]; name?: string; leftTitle?: string; leftLines?: string[] } = {}) => {
   const w = o.w ?? 0.17, h = w * 1.42, cover = o.cover ?? "#8c5a2b";
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.y = ry; grp.name = o.name ?? "buku"; p.add(grp);
+  if (openAngle >= 0.3) {
+    // Gate3-v5: SATU buku terbuka — sampul bawah utuh membentang di bawah DUA
+    // halaman + punggung tengah menyambung, bukan dua buku terpisah di meja.
+    d2Box(grp, w * 2 + 0.03, 0.018, h + 0.02, 0, 0.009, 0, cover);
+    d2Box(grp, w * 2 - 0.02, 0.026, h - 0.02, 0, 0.024, 0, "#e8d9b8"); // blok halaman menyambung
+    d2Box(grp, 0.03, 0.04, h, 0, 0.03, 0, cover); // punggung tengah di antara halaman
+  }
   d2Box(grp, w, 0.025, h, w / 2, 0.013, 0, cover); // sampul belakang + halaman kanan
   d2Box(grp, w - 0.03, 0.03, h - 0.03, w / 2, 0.028, 0, "#e8d9b8");
   if (o.title && openAngle >= 0.3) {
     const face = d2Face(grp, w - 0.04, h - 0.04, d2BookTex(o.title, o.lines ?? []), w / 2, 0.045, 0, 0.86);
     face.rotation.x = -Math.PI / 2;
   }
-  const hinge = new THREE.Group(); hinge.position.set(0, 0.03, 0); hinge.rotation.z = -(Math.PI - openAngle); hinge.name = "sampul-depan-buku"; grp.add(hinge); // 0=tertutup, 2,75=terbuka
+  const hinge = new THREE.Group(); hinge.position.set(0, 0.03, 0);
+  // terbuka penuh: halaman kiri hampir rata sebidang halaman kanan (angkat 7° saja,
+  // bukan 24° yang membuatnya terbaca buku kedua terpisah)
+  hinge.rotation.z = openAngle >= 0.3 ? -0.12 : -(Math.PI - openAngle);
+  hinge.name = "sampul-depan-buku"; grp.add(hinge); // 0=tertutup, 2,72=terbuka
   d2Box(hinge, w, 0.02, h, -w / 2, 0.01, 0, cover);
   d2Box(hinge, w - 0.03, 0.018, h - 0.03, -w / 2, 0.024, 0, "#e8d9b8");
-  if (openAngle >= 0.3 && o.leftTitle) { // halaman kiri terbaca (AGN-SKM-01)
-    const lf = d2Face(hinge, w - 0.04, h - 0.04, d2BookTex(o.leftTitle, o.leftLines ?? []), -w / 2, 0.036, 0, 0.86);
+  if (openAngle >= 0.3) { // halaman kiri selalu ada: isi bila diberi, bergaris kosong bila halaman fokus di kanan
+    const lf = d2Face(hinge, w - 0.04, h - 0.04,
+      d2BookTex(o.leftTitle ?? "", o.leftLines ?? []), -w / 2, 0.036, 0, 0.86);
     lf.rotation.x = -Math.PI / 2; // tegak sama arah halaman kanan (Gate3-v4: terbalik)
   }
   if (openAngle < 0.3 && o.title) { // tertutup: sampul cokelat + judul di atas
@@ -1546,12 +1571,15 @@ export const d2ClothesPackage = (p: THREE.Object3D, x: number, y: number, z: num
   d2Box(grp, 0.48, 0.3, 0.38, 0, 0.15, 0, "#c49a68", 0, rep(planksHD(), 0.28, 0.2));
   const flapL = d2Box(grp, 0.42, 0.025, 0.18, 0, 0.32, -0.22, "#a87f52"); flapL.rotation.x = -0.7;
   const flapR = d2Box(grp, 0.42, 0.025, 0.18, 0, 0.32, 0.22, "#a87f52"); flapR.rotation.x = 0.7;
-  // baju anak terlipat di atas paket
-  d2Box(grp, 0.38, 0.09, 0.3, 0, 0.345, 0, "#7ab4d4");
-  d2Box(grp, 0.38, 0.045, 0.13, 0, 0.41, 0, "#f2c8d8");
-  d2Box(grp, 0.13, 0.045, 0.16, 0, 0.42, -0.08, "#ffffff"); // kerah baju anak
-  d2Box(grp, 0.1, 0.035, 0.24, -0.16, 0.33, 0, "#7ab4d4"); // lengan terlipat
-  d2Box(grp, 0.1, 0.035, 0.24, 0.16, 0.33, 0, "#7ab4d4");
+  // baju anak terlipat di atas paket: tumpukan tinggi kontras (Gate3-v5: nyaris
+  // tidak terbaca) — baju biru + lapisan pink + kerah putih + lengan terlipat
+  d2Box(grp, 0.42, 0.13, 0.32, 0, 0.365, 0, "#4a9ad4");
+  d2Box(grp, 0.42, 0.05, 0.32, 0, 0.315, 0, "#f2c8d8"); // lapisan baju pink di bawah
+  d2Box(grp, 0.4, 0.06, 0.15, 0, 0.455, -0.06, "#f2c8d8"); // lipatan atas pink
+  d2Box(grp, 0.15, 0.05, 0.17, 0, 0.465, -0.07, "#ffffff"); // kerah baju anak
+  d2Box(grp, 0.11, 0.09, 0.26, -0.2, 0.36, 0, "#4a9ad4"); // lengan terlipat kiri
+  d2Box(grp, 0.11, 0.09, 0.26, 0.2, 0.36, 0, "#4a9ad4"); // lengan terlipat kanan
+  d2Box(grp, 0.42, 0.035, 0.05, 0, 0.4, 0.15, "#ffffff"); // garis dada putih
   d2Blob(p, x, y, z, 0.72, 0.58);
   return grp;
 };
