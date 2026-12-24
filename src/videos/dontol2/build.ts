@@ -1535,8 +1535,8 @@ export const d2Sack = (p: THREE.Object3D, x: number, y: number, z: number, s = 1
   const fold = d2Sph(grp, 0.13, 0.05, 0.8, 0, c, 0.62); fold.scale.x = 1.25; fold.rotation.z = -0.35; // lipatan mulut karung
   const tie = d2Mesh(grp, new THREE.TorusGeometry(0.12, 0.028, 8, 18), d2Mat("#8c5a2b"), 0, 0.63, 0);
   tie.rotation.x = Math.PI / 2; tie.scale.y = 0.78;
-  for (const sx of [-0.2, 0.2]) { // jahitan samping
-    const seam = d2Box(grp, 0.025, 0.52, 0.02, sx, 0.34, 0.245, "#a8875e"); seam.rotation.z = sx > 0 ? -0.1 : 0.1;
+  for (const sx of [-0.33, 0.33]) { // Gate3-v20: jahitan di luar muka stempel (x+-0,28) di permukaan badan; x+-0,2 lama memotong huruf B/S BERAS (5/17/18/51/72)
+    const seam = d2Box(grp, 0.025, 0.52, 0.02, sx, 0.34, 0.17, "#a8875e"); seam.rotation.z = sx > 0 ? -0.1 : 0.1;
   }
   const tex = d2Canvas(512, 256, (g) => {
     g.fillStyle = c; g.fillRect(0, 0, 512, 256);

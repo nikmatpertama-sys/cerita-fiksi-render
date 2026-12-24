@@ -43,7 +43,7 @@ export const STILLS: StillDef[] = [
   { id: 2, scene: "halaman-flashback", light: "golden", cam: [0, 1.8, 4.7], look: [0, 0.95, -1.2], fov: 48 },
   { id: 3, scene: "meja-makan", light: "interiorLamp", cam: [0.1, 1.58, 2.9], look: [0, 1.0, -1.0], fov: 44 },
   { id: 4, scene: "meja-nadia", light: "interiorDay", cam: [0.45, 1.62, 0.92], look: [0.15, 1.05, -0.75], fov: 49 }, // Gate3-v19: framing rapat + fokus di Dontol/ponsel seperti 23 (layar ~153px, kepala Dontol utuh IN frame, teks terbaca)
-  { id: 5, scene: "agen-sore", light: "interiorSenja", cam: [0.15, 1.82, 4.25], look: [0.12, 1.02, -1.6], fov: 50 },
+  { id: 5, scene: "agen-sore", light: "interiorSenja", cam: [0.35, 1.82, 4.25], look: [0.32, 1.02, -1.6], fov: 43 }, // Gate3-v20: wide agen dirapatkan, teks buku/laptop terbaca, label+warga+papan tetap IN frame,
   { id: 6, scene: "teras-malam", light: "night", cam: [0.55, 1.58, 0.75], look: [0.55, 0.9, -2.5], fov: 47 },
   { id: 7, scene: "buku-ambil", light: "interiorDay", cam: [1.95, 1.98, 2.35], look: [0.05, 1.18, -1.9], fov: 52 },
   { id: 8, scene: "buku-pakai", light: "interiorDay", cam: [1.95, 1.98, 2.35], look: [0.05, 1.18, -1.9], fov: 52 },
@@ -89,7 +89,7 @@ export const STILLS: StillDef[] = [
   { id: 48, scene: "pulpen-sari-ketuk", light: "interiorDay", cam: [-0.15, 1.92, 2.7], look: [-1.25, 1.12, -1.7], fov: 52 },
   { id: 49, scene: "laptop-raka-buka", light: "interiorDay", cam: [-0.4, 1.6, 1.2], look: [-1.15, 1.02, -1.1], fov: 42 },
   { id: 50, scene: "karung-hitung", light: "golden", cam: [-0.15, 1.55, 3.1], look: [-0.35, 0.85, -0.9], fov: 44 },
-  { id: 51, scene: "agen-geser", light: "interiorSenja", cam: [0.15, 1.88, 4.45], look: [0.15, 1.0, -1.6], fov: 50 },
+  { id: 51, scene: "agen-geser", light: "interiorSenja", cam: [0.35, 1.88, 4.45], look: [0.35, 1.0, -1.6], fov: 43 }, // Gate3-v20: wide agen dirapatkan sama frame 5
   { id: 52, scene: "buku-agen-close", light: "interiorSenja", cam: [0.0, 1.95, 1.6], look: [0.22, 1.12, -1.2], fov: 50 },
   { id: 53, scene: "layar-380-close", light: "interiorDay", cam: [-0.1, 1.85, 0.6], look: [-0.2, 1.78, -3.8], fov: 42 },
   { id: 54, scene: "ekspresi-DontolKid", light: "interiorDay", cam: [0, 1.35, 3.55], look: [0, 0.78, -1.25], fov: 46 },
