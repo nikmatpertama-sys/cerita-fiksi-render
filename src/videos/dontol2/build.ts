@@ -1095,16 +1095,19 @@ export const d2Door = (p: THREE.Object3D, x: number, z: number, ry: number, c = 
   d2Box(grp, 1.2, 0.09, 0.34, 0, 0.045, 0.14, "#b8a888"); // step
   return grp;
 };
-export const d2LampHang = (p: THREE.Object3D, x: number, z: number, yTop = 3.15, c = "#2e6b7a", withLight = true) => {
+export const d2LampHang = (p: THREE.Object3D, x: number, z: number, yTop = 3.15, c = "#2e6b7a", withLight = true, drop = 0.42) => {
+  // drop = panjang kabel dari plafon; interior lampu/malam memakai drop
+  // panjang supaya kap+bohlam MASUK frame sebagai sumber cahaya terlihat
+  // (Gate3-v6 temuan 5: lampu lama di atas frame, cahaya tanpa sumber).
   const grp = new THREE.Group(); grp.name = "lampu-gantung"; p.add(grp);
-  d2Cyl(grp, 0.015, 0.015, 0.42, x, yTop - 0.21, z, "#2a2438", 6);
+  d2Cyl(grp, 0.015, 0.015, drop, x, yTop - drop / 2, z, "#2a2438", 6);
   const shadeM = d2Mesh(grp, new THREE.ConeGeometry(0.25, 0.23, 20, 1, true),
-    lam("d2shade" + c, () => ({ color: c, side: THREE.DoubleSide })), x, yTop - 0.53, z);
+    lam("d2shade" + c, () => ({ color: c, side: THREE.DoubleSide })), x, yTop - drop - 0.11, z);
   shadeM.castShadow = false;
-  const bulb = d2Sph(grp, 0.06, x, yTop - 0.63, z, "#ffe9b0");
+  const bulb = d2Sph(grp, 0.06, x, yTop - drop - 0.21, z, "#ffe9b0");
   bulb.material = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.8, 1.1) });
   bulb.layers.set(NOINK); bulb.castShadow = false;
-  if (withLight) { const pt = new THREE.PointLight("#ffd9a0", 26, 11, 1.7); pt.position.set(x, yTop - 0.68, z); grp.add(pt); }
+  if (withLight) { const pt = new THREE.PointLight("#ffd9a0", 26, 11, 1.7); pt.position.set(x, yTop - drop - 0.26, z); grp.add(pt); }
   return grp;
 };
 export const d2Chair = (p: THREE.Object3D, x: number, z: number, ry: number, c = "#5a6f8c", y = 0) => {

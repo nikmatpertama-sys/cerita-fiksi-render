@@ -91,21 +91,19 @@ export const BU_LASTRI: Outfit = { jacket:"#7a3b4f", pants:"#5e4a3a", boots:"#4a
 export const DIMAS2: Outfit = { jacket:"#e2703a", pants:"#2b2f36", boots:"#26262c", hat:"cap", cap:"#b03a2e", hair:"#17120e", skin:"#6b3a20", lower:"threequarter", lowerCol:"#2b2f36", stripe:"#f2f0e6", buttons:"#f2f0e6", mark:"stripe2" };
 export const NADIA2: Outfit = { jacket:"#7b5ac9", pants:"#3b3f52", boots:"#2a2438", hat:"hair", hairStyle:"long", hair:"#241a12", skin:"#c47a45", lower:"long", lowerCol:"#3b3f52", glasses:true, buttons:"#e8d5f2", mark:"glasses" };
 export type CastEntry = { name: string; o: Outfit; seed: number; scale: number };
-// skala dikalibrasi ke tinggi target lawan pintu 2,1 m (adult 0,76-0,84,
-// stout 0,75-0,83, kid 0,43-0,48): Dontol 1,68 Raka 1,72 BuSari 1,62
-// PakDarma 1,66 BuLastri 1,60 Dimas 1,70 Nadia 1,64 kid 0,96 m.
-// Gate3-v4: rasio pixel terukur di bawah rentang + label tak cocok tinggi desain
-// per seed. Scale dikalibrasi ulang: tinggi desain (sole->crown per seed) x SU x
-// scale = label tinggi persis, rasio lawan pintu 2,1 m = label/2,1 di dalam rentang.
+// skala dikalibrasi ke kunci Tahap 2a lawan pintu 2,1 m: adult 1,68 m
+// (rasio 0,80), stout 1,66 m (0,79), kid 0,96 m (0,46) — label skala wajib
+// persis angka kunci ini (Gate3-v6 temuan 7: label 1,60-1,70/0,94 menyimpang).
+// Scale = target / (tinggi desain sole->crown per seed x SU), terhitung persis.
 export const DONTOL2_CAST: CastEntry[] = [
-  { name:"Dontol", o:DONTOL2, seed:61, scale:1.026 },   // 758u -> 1,68 m, rasio 0,80
-  { name:"DontolKid", o:DONTOL2_KID, seed:61, scale:0.734 }, // 593u -> 0,94 m, rasio 0,45
-  { name:"Raka", o:RAKA2, seed:67, scale:1.041 },       // 756u -> 1,70 m, rasio 0,81
-  { name:"BuSari", o:BU_SARI, seed:71, scale:0.994 },   // 754u -> 1,62 m, rasio 0,77
-  { name:"PakDarma", o:PAK_DARMA, seed:73, scale:1.071 }, // 717u -> 1,66 m, rasio 0,79
-  { name:"BuLastri", o:BU_LASTRI, seed:79, scale:0.965 }, // 767u -> 1,60 m, rasio 0,76
-  { name:"Dimas", o:DIMAS2, seed:83, scale:1.009 },     // 780u -> 1,70 m, rasio 0,81
-  { name:"Nadia", o:NADIA2, seed:89, scale:1.070 },     // 710u -> 1,64 m, rasio 0,78
+  { name:"Dontol", o:DONTOL2, seed:61, scale:1.0258 },   // 758u -> adult 1,68 m
+  { name:"DontolKid", o:DONTOL2_KID, seed:61, scale:0.7491 }, // 593u -> kid 0,96 m
+  { name:"Raka", o:RAKA2, seed:67, scale:1.0289 },       // 756u -> adult 1,68 m
+  { name:"BuSari", o:BU_SARI, seed:71, scale:1.0309 },   // 754u -> adult 1,68 m
+  { name:"PakDarma", o:PAK_DARMA, seed:73, scale:1.0712 }, // 717u -> stout 1,66 m
+  { name:"BuLastri", o:BU_LASTRI, seed:79, scale:1.0015 }, // 767u -> stout 1,66 m
+  { name:"Dimas", o:DIMAS2, seed:83, scale:0.9971 },     // 780u -> adult 1,68 m
+  { name:"Nadia", o:NADIA2, seed:89, scale:1.0960 },     // 710u -> adult 1,68 m
 ];
 /** extra kelompok generik: tanpa identitas individu, konstruksi CAS sama */
 export const EXTRA2 = (v = 0): Outfit => {
@@ -550,10 +548,16 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       footStroke(p, [f[0] - side * 4 * u, f[1]], [f[0] + side * 14 * u, f[1]], footW, footCol);
     }
   } else if (mode === "sit") {
+    // Gate3-v6 temuan 5: lutut lama (46u, di dalam lebar torso) tertutup
+    // torso/rok/meja sehingga figur duduk terbaca BERDIRI dengan kaki stick
+    // lurus. Duduk terbaca = paha mendatar setinggi dudukan kursi ke lutut
+    // LEBAR di luar torso (86u), betis tegak dari lutut ke telapak rata.
     for (const side of [-1, 1]) {
-      const h: P2 = [300 + side * 15 * u, hipY], k: P2 = [300 + side * 46 * u, hipY + 0.13 * HH], f: P2 = [300 + side * 46 * u, sole - 6 * u];
-      p.stroke(curve(h, k, f), legW, legCol);
-      footStroke(p, [f[0] - side * 4 * u, f[1]], [f[0] + side * 14 * u, f[1]], footW, footCol);
+      const h: P2 = [300 + side * 16 * u, hipY], k: P2 = [300 + side * 86 * u, hipY + 0.04 * HH], f: P2 = [300 + side * 86 * u, sole - 6 * u];
+      p.stroke([h, k], legW * 1.5, legCol); // paha mendatar tebal di atas dudukan
+      p.stroke([k, f], legW, legCol); // betis tegak lutut -> lantai
+      p.dot(k[0], k[1], 6.5 * u, legCol); // lutut terbaca di sudut paha-betis
+      footStroke(p, [f[0] - side * 4 * u, f[1]], [f[0] + side * 16 * u, f[1]], footW, footCol);
     }
   } else if (mode === "fall") {
     const legs: [P2, P2, P2][] = [
@@ -688,8 +692,10 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   if (o.lower && mode !== "fall" && !dress) {
     const lc = o.lowerCol ?? o.pants, lc2 = o.lowerCol2 ?? shade(lc, 0.75);
     if (o.lower === "sarung" || o.lower === "skirt") {
-      const hemY = mode === "sit" ? sole - 0.36 * HH : mode === "crouch" ? sole - 0.24 * HH : sole - 0.42 * HH, topY = torsoBot - 0.16 * HH;
-      const hw = mode === "sit" ? 1.3 : 1.12; const pts: P2[] = [[tcx - 0.92 * T.a, topY], [tcx + 0.92 * T.a, topY], [tcx + hw * T.a, hemY], [tcx - hw * T.a, hemY]];
+      // duduk: hem rok/sarung berhenti di atas lutut (0,70 HH di atas sole)
+      // dan melebar menutupi paha, lutut+betis muncul di bawahnya (temuan 5)
+      const hemY = mode === "sit" ? sole - 0.70 * HH : mode === "crouch" ? sole - 0.24 * HH : sole - 0.42 * HH, topY = torsoBot - 0.16 * HH;
+      const hw = mode === "sit" ? 1.5 : 1.12; const pts: P2[] = [[tcx - 0.92 * T.a, topY], [tcx + 0.92 * T.a, topY], [tcx + hw * T.a, hemY], [tcx - hw * T.a, hemY]];
       p.gradFill(pts, lc, mul(lc, SH_CLOTH), light);
       p.clip(pts, () => {
         const pat = o.lowerPattern ?? "stripe";
