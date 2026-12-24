@@ -1297,7 +1297,9 @@ export const d2Book = (p: THREE.Object3D, x: number, y: number, z: number, ry: n
     grp.rotation.x = o.tilt;
     const stand = d2Box(p, w * 1.7, 0.03, h * 0.72, x, y - 0.015, z - 0.02, "#6b452a"); stand.rotation.x = o.tilt;
     for (const sx of [-1, 1]) d2Box(p, 0.035, Math.sin(o.tilt) * h * 0.62, 0.035, x + sx * w * 0.72, y + Math.sin(o.tilt) * h * 0.28, z - Math.cos(o.tilt) * h * 0.34, "#6b452a");
-    d2Box(p, w * 1.7, 0.035, 0.04, x, y + 0.012, z + h * 0.4, "#6b452a"); // bibir penahan bawah buku
+    // bibir penahan tepat di tepi BAWAH buku miring (Gate3-v10: dulu y+0,012
+    // = batang cokelat melintang menutupi halaman di frame 52/69)
+    d2Box(p, w * 1.7, 0.03, 0.035, x, y - Math.sin(o.tilt) * h * 0.5 + 0.008, z + Math.cos(o.tilt) * h * 0.52, "#6b452a");
   }
   if (openAngle >= 0.3) {
     // Gate3-v5: SATU buku terbuka — sampul bawah utuh membentang di bawah DUA
@@ -1399,6 +1401,34 @@ export const d2Phone = (p: THREE.Object3D, x: number, y: number, z: number, ry: 
     g.fillStyle = "#5a6a72"; fitFont(g, "Ketik pesan...", 400, 48, 600); g.fillText("Ketik pesan...", 52, 976);
   });
   d2Face(grp, 0.08, 0.17, tex, 0, 0, 0.007);
+  return grp;
+};
+
+/** tangan 3D di titik kontak item (Gate3-v10 akar kontak hilang): ink-dot
+ *  tangan di bidang kartu SELALU di belakang item 3D (item dipasang +5 cm ke
+ *  kamera dari kartu), jadi genggaman/press tertutup itemnya sendiri.
+ *  Dot kulit bertepi ink ini dipasang DI permukaan item, segaris ray kamera
+ *  dengan ujung lengan kartu (handTo), sehingga kontak terbaca. */
+export const d2HandDot = (p: THREE.Object3D, x: number, y: number, z: number, skin: string, ry = 0, r = 0.021) => {
+  const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.y = ry; grp.name = "tangan-kontak"; p.add(grp);
+  const rim = d2Sph(grp, r * 1.22, 0, 0, -0.007, "#241a2e"); rim.scale.z = 0.5;
+  const hand = d2Sph(grp, r, 0, 0, 0.002, skin); hand.scale.z = 0.62;
+  return grp;
+};
+/** lengan bawah 3D dari badan ke titik kontak (tangan menekan label di
+ *  counter / menutup laptop): lengan kartu di belakang furniture tertutup
+ *  furniture, jadi segmen terakhir digambar sebagai silinder lengan baju
+ *  + hand dot di ujungnya, di atas permukaan furniture. */
+export const d2Forearm = (p: THREE.Object3D, from: [number, number, number], to: [number, number, number], sleeve: string, skin: string) => {
+  const a = new THREE.Vector3(...from), b = new THREE.Vector3(...to);
+  const dir = new THREE.Vector3().subVectors(b, a), len = dir.length();
+  const grp = new THREE.Group(); grp.name = "lengan-kontak"; p.add(grp);
+  for (const [rad, col, dz] of [[0.04, "#241a2e", -0.01], [0.032, sleeve, 0]] as const) {
+    const cyl = d2Mesh(grp, new THREE.CylinderGeometry(rad, rad * 1.15, len, 12), d2Mat(col),
+      (a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2 + dz);
+    cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+  }
+  d2HandDot(grp, b.x, b.y, b.z + 0.012, skin);
   return grp;
 };
 
@@ -1580,14 +1610,14 @@ export const d2LabelStack = (p: THREE.Object3D, x: number, y: number, z: number)
 };
 export const d2SingleLabel = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0, rx = 0) => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.set(rx, ry, 0); grp.name = "label"; p.add(grp);
-  d2Box(grp, 0.25, 0.014, 0.17, 0, 0, 0, "#fdfaf0");
+  d2Box(grp, 0.31, 0.014, 0.21, 0, 0, 0, "#fdfaf0");
   const tex = d2Canvas(512, 320, (g) => {
     g.fillStyle = "#fdfaf0"; g.fillRect(0, 0, 512, 320);
     g.strokeStyle = "#b03a2e"; g.lineWidth = 10; g.strokeRect(12, 12, 488, 296);
-    g.fillStyle = "#b03a2e"; g.font = "700 64px sans-serif"; g.textAlign = "center"; g.fillText("SUKAMAJU", 256, 130);
-    g.fillStyle = "#2a2438"; g.font = "600 46px sans-serif"; g.fillText("AGN-SKM-02", 256, 225);
+    g.fillStyle = "#b03a2e"; g.font = "700 76px sans-serif"; g.textAlign = "center"; g.fillText("SUKAMAJU", 256, 138);
+    g.fillStyle = "#2a2438"; g.font = "700 58px sans-serif"; g.fillText("AGN-SKM-02", 256, 238);
   });
-  const face = d2Face(grp, 0.24, 0.16, tex, 0, 0.01, 0); face.rotation.x = -Math.PI / 2;
+  const face = d2Face(grp, 0.30, 0.20, tex, 0, 0.01, 0); face.rotation.x = -Math.PI / 2;
   return grp;
 };
 export const d2TariffBoard = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0) => {
