@@ -66,9 +66,9 @@ export const WALKS: Walk[] = [
     { who: "Dontol", from: [0.62, 0, -0.95], to: [1.95, 0, -2.65], items: ["helm", "tangan-kontak"], hand: "keep" } ] },
   // A109+A110 Dontol masuk kantor melewati meja-meja ke meja Nadia (masuk-kantor)
   { id: "A109", start: 8150, end: 8258, still: 43, actors: [
-    { who: "Dontol", from: [2.6, 0, 0.6], to: [1.8, 0, -0.2], items: ["buku-kecil-cokelat", "tangan-kontak"], hand: "keep" } ] },
+    { who: "Dontol", from: [2.15, 0, 0.35], to: [1.55, 0, -0.3], items: ["buku-kecil-cokelat", "tangan-kontak"], hand: "keep" } ] },
   { id: "A110", start: 8258, end: 8365, still: 43, actors: [
-    { who: "Dontol", from: [1.8, 0, -0.2], to: [0.95, 0, -0.75], items: ["buku-kecil-cokelat", "tangan-kontak"], hand: "keep" } ] },
+    { who: "Dontol", from: [1.55, 0, -0.3], to: [0.95, 0, -0.75], items: ["buku-kecil-cokelat", "tangan-kontak"], hand: "keep" } ] },
   // A143 Dontol berjalan kembali ke mejanya sendiri (nadia-pulpen-laptop, keluar kanan)
   { id: "A143", start: 10798, end: 10856, still: 74, actors: [
     { who: "Dontol", from: [0.22, 0, -1.15], via: [[1.15, 0, -0.45]], to: [2.3, 0, 0.65], items: ["buku-kecil-cokelat", "tangan-kontak"], hand: "keep" } ] },
@@ -80,7 +80,7 @@ export const WALKS: Walk[] = [
     { who: "Dontol", from: [-3.55, 0, 0.95], via: [[-1.7, 0, 0.55]], to: [0.75, 0, -0.48], pre: 11054,
       items: ["buku-kecil-cokelat", "pulpen-dontol", "tangan-kontak"], hand: "keep" } ] },
   { id: "A155", start: 11126, end: 11234, still: 5, actors: [
-    { who: "Nadia", from: [-3.95, 0, 0.15], via: [[-1.9, 0, -0.28]], delay: 0.12, dur: 0.88, to: [1.2, 0, -0.5], pre: 11054,
+    { who: "Nadia", from: [-3.95, 0, 0.15], via: [[-1.9, 0, -0.28]], delay: 0.25, dur: 0.75, to: [1.2, 0, -0.5], pre: 11054,
       items: ["laptop-nadia", "pulpen-nadia", "tangan-kontak"], hand: "keep" } ] },
   // A174 Bu Lastri keluar membawa segelas teh ke meja kecil samping Dontol (teh-antar)
   { id: "A174", start: 13221, end: 13356, still: 25, holdUntil: 13541, actors: [
