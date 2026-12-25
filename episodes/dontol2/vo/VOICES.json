@@ -11,10 +11,12 @@
       "approved": false,
       "fallback": {
         "provider": "elevenlabs",
-        "voice_id": null,
+        "voice_id": "vNEgkFQwCXKBqEmf9GPq",
         "voice_language": "id-ID",
         "voice_approved": false,
-        "approved": false
+        "approved": false,
+        "voice_name": "Razaq - Warm Indonesian Storyteller",
+        "selection_note": "warm mid-range male Indonesian storyteller"
       }
     },
     "DIALOG Dontol": {
@@ -27,11 +29,13 @@
       "approved": false,
       "fallback": {
         "provider": "elevenlabs",
-        "voice_id": null,
+        "voice_id": "vNEgkFQwCXKBqEmf9GPq",
         "voice_language": "id-ID",
         "voice_approved": false,
         "approved": false,
-        "identity_group": "dontol"
+        "identity_group": "dontol",
+        "voice_name": "Razaq - Warm Indonesian Storyteller",
+        "selection_note": "same POV character identity as narration"
       }
     },
     "DIALOG Bu Sari": {
@@ -44,11 +48,13 @@
       "approved": false,
       "fallback": {
         "provider": "elevenlabs",
-        "voice_id": null,
+        "voice_id": "Vlt4jqnoS3W7eyQdofEJ",
         "voice_language": "id-ID",
         "voice_approved": false,
         "approved": false,
-        "identity_group": "bu-sari"
+        "identity_group": "bu-sari",
+        "voice_name": "KALILA - Clear Indonesian Female",
+        "selection_note": "mature clear authoritative female"
       }
     },
     "DIALOG Raka": {
@@ -61,11 +67,13 @@
       "approved": false,
       "fallback": {
         "provider": "elevenlabs",
-        "voice_id": null,
+        "voice_id": "4Fbha95RE4o9qMqI0ZYA",
         "voice_language": "id-ID",
         "voice_approved": false,
         "approved": false,
-        "identity_group": "raka"
+        "identity_group": "raka",
+        "voice_name": "Arya - Professional Narrator",
+        "selection_note": "confident clear professional male"
       }
     },
     "DIALOG Pak Darma": {
@@ -78,11 +86,13 @@
       "approved": false,
       "fallback": {
         "provider": "elevenlabs",
-        "voice_id": null,
+        "voice_id": "GmkWJneRwj7Dm7KM5NPf",
         "voice_language": "id-ID",
         "voice_approved": false,
         "approved": false,
-        "identity_group": "pak-darma"
+        "identity_group": "pak-darma",
+        "voice_name": "BonaErwin Pro Bahasa Indonesia voice",
+        "selection_note": "older male formal voice"
       }
     },
     "DIALOG Bu Lastri": {
@@ -95,11 +105,13 @@
       "approved": false,
       "fallback": {
         "provider": "elevenlabs",
-        "voice_id": null,
+        "voice_id": "3cseTG8NPjP78Lh86mVs",
         "voice_language": "id-ID",
         "voice_approved": false,
         "approved": false,
-        "identity_group": "bu-lastri"
+        "identity_group": "bu-lastri",
+        "voice_name": "Puspita",
+        "selection_note": "gentle paced female narrator"
       }
     },
     "DIALOG Dimas": {
@@ -112,11 +124,13 @@
       "approved": false,
       "fallback": {
         "provider": "elevenlabs",
-        "voice_id": null,
+        "voice_id": "lsc72oTRJJgEZYtlnNJg",
         "voice_language": "id-ID",
         "voice_approved": false,
         "approved": false,
-        "identity_group": "dimas"
+        "identity_group": "dimas",
+        "voice_name": "Sandikala - Warm Indonesian Voice",
+        "selection_note": "young warm male conversational voice"
       }
     },
     "DIALOG Nadia": {
@@ -129,11 +143,13 @@
       "approved": false,
       "fallback": {
         "provider": "elevenlabs",
-        "voice_id": null,
+        "voice_id": "qslYR2r25wG4TMeLjFkY",
         "voice_language": "id-ID",
         "voice_approved": false,
         "approved": false,
-        "identity_group": "nadia"
+        "identity_group": "nadia",
+        "voice_name": "Saza – Crisp, Clear & Warm Indonesian Female Voice",
+        "selection_note": "young clear professional female"
       }
     },
     "EXTRAS": {
@@ -146,11 +162,13 @@
       "approved": false,
       "fallback": {
         "provider": "elevenlabs",
-        "voice_id": null,
+        "voice_id": "BxH8oMlxtmhtFrSd6Ni9",
         "voice_language": "id-ID",
         "voice_approved": false,
         "approved": false,
-        "identity_group": "extras"
+        "identity_group": "extras",
+        "voice_name": "Tom - Casual and Energetic",
+        "selection_note": "generic short energetic extra reactions"
       }
     }
   }
