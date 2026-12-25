@@ -3,5 +3,6 @@
   "mode": "audition",
   "episode": "dontol2",
   "script_path": "episodes/dontol2/SCRIPT-BERSIH.md",
-  "voices_path": "episodes/dontol2/vo/VOICES.json"
+  "voices_path": "episodes/dontol2/vo/VOICES.json",
+  "revision": 1
 }
