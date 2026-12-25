@@ -44,28 +44,38 @@ artifact merged (`<episode>-preview-merged` / `<episode>-render-merged`)
 
 ## Automated voice-over (VO)
 
-Six repository secrets are read by the VO workflows; secret values must
-never be committed to the repository:
+The VO workflows read these existing repository secrets:
 
-- Gemini: `GEMINI1`, `GEMINI2`, `GEMINI3`
-- ElevenLabs: `ELE1`, `ELE2`, `ELE3`
+- Gemini Developer API keys: `GEMINI1`, `GEMINI2`, `GEMINI3`
+- ElevenLabs API keys: `ELE1`, `ELE2`, `ELE3`
 
-The credential preflight workflow verifies API-key access, the configured
-TTS model, ElevenLabs model access, remaining ElevenLabs character quota,
-and whether the three ElevenLabs keys belong to separate workspaces.
-It does not generate audio. Gemini API-key preflight confirms that the key
-can list the TTS model and that `generateContent` is exposed; it cannot read
-the project's live remaining daily quota from this endpoint. Gemini limits
-are project-level, not key-level, so three keys from one Google project share
-the same quota. A 429/503 response is therefore handled conservatively.
+Important: the three Gemini Developer API keys are valid Developer API
+credentials, but they do **not** authenticate the required
+`gemini-3.8-flash-tts` Gemini Enterprise model. That model is served by the
+Gemini Enterprise Agent Platform and requires Google Cloud OAuth via a
+service account. Add at least one new secret named
+`GCP_TTS_SA1_JSON` containing the complete Google Cloud service-account JSON.
+Optional `GCP_TTS_SA2_JSON` and `GCP_TTS_SA3_JSON` can hold service accounts
+from other Google Cloud projects. The workflow tests OAuth token creation
+without generating speech. The first actual model/permission check is the
+50-character audition. Give the service account the Agent Platform User role
+(`roles/aiplatform.user`) and enable the Gemini Enterprise Agent Platform
+API in its project. Three service accounts in one project share that
+project's quota; only separate projects create separate project quota.
+
+The credential preflight checks Google Cloud OAuth, ElevenLabs model access,
+remaining ElevenLabs character quota, and whether the ElevenLabs keys share a
+workspace. It does not generate audio. Gemini TTS quota is not exposed by
+the model's Count Tokens API; usage metadata comes with the audio-generation
+response.
 
 The generator is configured with Gemini as primary and ElevenLabs as
-whole-speaker-group fallback. It rotates provider keys only after explicit
-429/503 rejection; ambiguous network outcomes stop rather than risking a
-duplicate charge. It groups narration, named characters, and extras
-separately. Gemini requests are split only at paragraph boundaries at
-3,500 characters maximum. Full generation is blocked until each speaker's
-voice recipe and audition are approved.
+whole-speaker-group fallback. It rotates Gemini accounts only on explicit
+HTTP 429 quota/rate rejection; 503, timeouts, and other uncertain outcomes
+stop rather than risking a duplicate charge. It groups narration, each
+important character, and extras separately. Requests are split only at
+paragraph boundaries at 3,500 characters maximum. Full generation is blocked
+until each speaker's voice recipe and audition are approved.
 
 Current command state is intentionally disabled:
 `vo-run-command.json` has `run: false`.
