@@ -224,22 +224,44 @@ def preflight(provider: str, texts: list[str], recipe: dict[str, Any]) -> list[s
 
     if provider == "elevenlabs":
         voice_id = str(recipe.get("voice_id", "")).strip()
-        if not voice_id:
-            raise VOError("Resep ElevenLabs harus berisi voice_id.")
+        voice_name = str(recipe.get("voice_name", "")).strip()
+        if not voice_id and not voice_name:
+            raise VOError("Resep ElevenLabs harus berisi voice_name atau voice_id.")
         quotas: list[tuple[str, int]] = []
+        resolved: dict[str, str] = {}
         needed = sum(map(len, texts))
         for slot in SLOTS[provider]:
             key = api_key(slot)
-            status, _, voice = request(
-                f"https://api.elevenlabs.io/v1/voices/{urllib.parse.quote(voice_id, safe='')}",
-                {"xi-api-key": key, "accept": "application/json"}, allow_404=True,
-            )
-            if status == 404 or not isinstance(voice, dict) or voice.get("voice_id") != voice_id:
-                continue
-            _, _, sub = request("https://api.elevenlabs.io/v1/user/subscription",
-                                {"xi-api-key": key, "accept": "application/json"})
+            headers = {"xi-api-key": key, "accept": "application/json"}
+            selected_id = voice_id
+            if voice_name:
+                _, _, catalog = request("https://api.elevenlabs.io/v1/voices", headers)
+                voices = catalog.get("voices", []) if isinstance(catalog, dict) else []
+                matches = [
+                    voice for voice in voices
+                    if isinstance(voice, dict)
+                    and str(voice.get("name", "")).strip().casefold() == voice_name.casefold()
+                    and isinstance(voice.get("labels"), dict)
+                    and voice["labels"].get("language") == "id"
+                ]
+                if not matches:
+                    continue
+                selected_id = str(matches[0].get("voice_id", "")).strip()
+                if not selected_id:
+                    continue
+            else:
+                status, _, voice = request(
+                    f"https://api.elevenlabs.io/v1/voices/{urllib.parse.quote(voice_id, safe='')}",
+                    headers, allow_404=True,
+                )
+                if status == 404 or not isinstance(voice, dict) or voice.get("voice_id") != voice_id:
+                    continue
+            _, _, sub = request("https://api.elevenlabs.io/v1/user/subscription", headers)
             remaining = max(0, int(sub["character_limit"]) - int(sub["character_count"]))
             quotas.append((slot, remaining))
+            resolved[slot] = selected_id
+        if not quotas:
+            raise VOError(f"Voice ElevenLabs '{voice_name or voice_id}' tidak tersedia di ELE1–ELE3.")
         total = sum(q for _, q in quotas)
         if total < needed:
             raise VOError(f"Kuota ElevenLabs voice ini kurang: perlu {needed}, tersedia {total} karakter.")
@@ -250,7 +272,8 @@ def preflight(provider: str, texts: list[str], recipe: dict[str, Any]) -> list[s
                 raise VOError("Kuota ElevenLabs tidak cukup untuk mengalokasikan setiap request utuh.")
             available[candidate] -= len(text)
         ordered = [slot for slot, _ in sorted(quotas, key=lambda x: x[1], reverse=True)]
-        print(f"PRECHECK ElevenLabs: perlu {needed}, tersedia {total} karakter pada {len(ordered)} akun yang memiliki voice ini.")
+        recipe["_voice_ids_by_slot"] = {slot: resolved[slot] for slot in ordered}
+        print(f"PRECHECK ElevenLabs: voice '{voice_name or voice_id}' ada di {len(ordered)} akun; perlu {needed}, tersedia {total} karakter.")
         return ordered
     raise VOError(f"Provider tidak dikenal: {provider}")
 
@@ -290,7 +313,9 @@ def gemini_audio(text: str, slot: str, recipe: dict[str, Any]) -> tuple[bytes, A
 
 
 def eleven_audio(text: str, key: str, recipe: dict[str, Any]) -> tuple[bytes, Any]:
-    voice_id = str(recipe["voice_id"])
+    voice_id = str((recipe.get("_voice_ids_by_slot") or {}).get(key, recipe.get("voice_id") or "")).strip()
+    if not voice_id:
+        raise VOError("ElevenLabs voice ID tidak berhasil di-resolve untuk key akun ini.")
     query = urllib.parse.urlencode({"output_format": "mp3_44100_128"})
     body = {
         "text": text,
@@ -319,7 +344,10 @@ def save_state(path: Path, state: dict[str, Any]) -> None:
 
 
 def voice_identity(provider: str, recipe: dict[str, Any]) -> str:
-    value = recipe.get("voice") if provider == "gemini" else recipe.get("voice_id")
+    if provider == "gemini":
+        value = recipe.get("voice")
+    else:
+        value = recipe.get("voice_id") or recipe.get("voice_name")
     return str(value or "").strip()
 
 
@@ -551,7 +579,7 @@ def main() -> int:
             for provider, voice_recipe, variant in variants:
                 if provider not in SLOTS or voice_recipe.get("voice_language") != language:
                     raise VOError(f"Recipe {variant} untuk {speaker} tidak valid.")
-                selected_voice = voice_recipe.get("voice") if provider == "gemini" else voice_recipe.get("voice_id")
+                selected_voice = voice_recipe.get("voice") if provider == "gemini" else (voice_recipe.get("voice_id") or voice_recipe.get("voice_name"))
                 if not selected_voice:
                     if variant == "fallback":
                         print(f"Audition fallback {speaker} dilewati: voice ID ElevenLabs belum dipilih dari katalog bahasa Indonesia.")
