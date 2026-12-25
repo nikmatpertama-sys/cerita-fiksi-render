@@ -64,10 +64,20 @@ API in its project. Three service accounts in one project share that
 project's quota; only separate projects create separate project quota.
 
 The credential preflight checks Google Cloud OAuth, ElevenLabs model access,
-remaining ElevenLabs character quota, and whether the ElevenLabs keys share a
-workspace. It does not generate audio. Gemini TTS quota is not exposed by
-the model's Count Tokens API; usage metadata comes with the audio-generation
+remaining ElevenLabs character quota, and whether the three ElevenLabs keys
+share a workspace. It does not generate audio. Gemini TTS quota is not exposed
+by the model's Count Tokens API; usage metadata comes with the audio-generation
 response.
+
+The current ElevenLabs API keys are all Free tier. Their API voice catalogs
+contain English voices only; Indonesian voices returned by the connected
+ElevenLabs app workspace are not available to these three keys. Voice Library
+voices cannot be used through the API on Free. The combined remaining TTS
+balance measured on 2026-12-25 was 2,413 characters, too little for a full
+episode fallback. The project does not assign English voices to Indonesian
+characters or silently use the wrong voice. ElevenLabs remains configurable,
+but this fallback stays disabled until an Indonesian voice owned/available
+through the API and sufficient quota are present.
 
 The generator is configured with Gemini as primary and ElevenLabs as
 whole-speaker-group fallback. It rotates Gemini accounts only on explicit
