@@ -193,7 +193,7 @@ def render_markdown(report: dict[str, Any]) -> str:
         "",
         "## ElevenLabs (secret ELE1–ELE3)",
         "",
-        "| Secret | Key valid | Plan | Sisa karakter | eleven_v4 tersedia | Workspace fingerprint | Status |",
+        "| Secret | Key valid | Plan | Sisa karakter | eleven_v4 tersedia | Workspace | Status |",
         "|---|---:|---|---:|---:|---|---|",
     ]
     for row in report["elevenlabs"]:
@@ -202,14 +202,9 @@ def render_markdown(report: dict[str, Any]) -> str:
             f"| {row['slot']} | {'ya' if row.get('api_key_valid') else 'tidak'} | "
             f"{row.get('tier', '—')} | {remain} | "
             f"{'ya' if row.get('eleven_v4_available') else 'tidak'} | "
-            f"{row.get('workspace_fingerprint', '—')} | {row['status']} |"
+            f"{row.get('workspace_status', '—')} | {row['status']} |"
         )
-    fingerprints: dict[str, list[str]] = {}
-    for row in report["elevenlabs"]:
-        fp = row.get("workspace_fingerprint")
-        if fp:
-            fingerprints.setdefault(fp, []).append(row["slot"])
-    duplicates = [slots for slots in fingerprints.values() if len(slots) > 1]
+    duplicates = report.get("duplicate_workspace_groups", [])
     lines += ["", "## Catatan penting", ""]
     if duplicates:
         for slots in duplicates:
@@ -237,16 +232,7 @@ def render_markdown(report: dict[str, Any]) -> str:
         "",
     ]
     for row in report["elevenlabs"]:
-        lines.append(f"### {row['slot']}")
-        for voice in row.get("voices", []):
-            labels = ", ".join(
-                str(voice.get(key))
-                for key in ("language", "accent")
-                if voice.get(key)
-            ) or "label bahasa tidak tersedia"
-            lines.append(
-                f"- {voice.get('name')} — {voice.get('voice_id')} — {labels}"
-            )
+        lines.append(f"- {row['slot']}: {row.get('voice_count', 0)} voice tersedia; katalog rinci tidak dimasukkan ke artifact.")
     lines.append("")
     return "\n".join(lines)
 
@@ -263,6 +249,21 @@ def main() -> int:
         "gemini": [check_gemini(f"GEMINI{i}") for i in range(1, 4)],
         "elevenlabs": [check_elevenlabs(f"ELE{i}") for i in range(1, 4)],
     }
+    fp_groups: dict[str, list[str]] = {}
+    for row in report["elevenlabs"]:
+        fp = row.get("workspace_fingerprint")
+        if fp:
+            fp_groups.setdefault(fp, []).append(row["slot"])
+    duplicates = [slots for slots in fp_groups.values() if len(slots) > 1]
+    duplicate_slots = {slot for group in duplicates for slot in group}
+    report["duplicate_workspace_groups"] = duplicates
+    for row in report["elevenlabs"]:
+        row["workspace_status"] = (
+            "workspace sama" if row["slot"] in duplicate_slots else
+            ("workspace terpisah" if row.get("workspace_fingerprint") else "tidak diketahui")
+        )
+        row.pop("workspace_fingerprint", None)
+        row.pop("voices", None)
     OUT_JSON.write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
