@@ -24,7 +24,7 @@ WANT_CHUNKS=$(( (WANT_TOTAL + CHUNK_FRAMES - 1) / CHUNK_FRAMES ))
 
 count_frames() {
   ffprobe -v error -select_streams v:0 -count_frames \
-    -show_entries stream=nb_read_frames -of csv=p=0 "$1" 2>/dev/null || echo 0
+    -show_entries stream=nb_read_frames -of default=noprint_wrappers=1:nokey=1 "$1" 2>/dev/null || echo 0
 }
 
 TOTAL=0

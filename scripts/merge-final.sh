@@ -56,7 +56,7 @@ for c in "${CHUNKS[@]}"; do echo "file '$PWD/$c'" >> "$LIST"; done
 ffmpeg -nostdin -v error -y -f concat -safe 0 -i "$LIST" -c copy out/video-silent.mp4
 
 FRAMES="$(ffprobe -v error -select_streams v:0 -count_frames \
-  -show_entries stream=nb_read_frames -of csv=p=0 out/video-silent.mp4)"
+  -show_entries stream=nb_read_frames -of default=noprint_wrappers=1:nokey=1 out/video-silent.mp4)"
 echo "concat frames=$FRAMES"
 if [ -n "${TOTAL_FRAMES:-}" ] && [ "$FRAMES" != "$TOTAL_FRAMES" ]; then
   echo "frame count mismatch: got $FRAMES, expected $TOTAL_FRAMES" >&2
@@ -77,10 +77,10 @@ else
   # Audio lebih panjang dari video = gagal terang-terangan;
   # audio lebih pendek di-pad hening sampai durasi video.
   VIDEO_DUR="$(ffprobe -v error -show_entries format=duration \
-    -of csv=p=0 out/video-silent.mp4)"
+    -of default=noprint_wrappers=1:nokey=1 out/video-silent.mp4)"
   for f in "$VO" "$SFX" "$AMBIENCE"; do
     ADUR="$(ffprobe -v error -show_entries format=duration \
-      -of csv=p=0 "$f")"
+      -of default=noprint_wrappers=1:nokey=1 "$f")"
     awk -v a="$ADUR" -v v="$VIDEO_DUR" 'BEGIN{exit !(a > v + 0.034)}' && {
       echo "audio $f duration $ADUR exceeds video duration $VIDEO_DUR; refusing to cut tail" >&2
       exit 1
