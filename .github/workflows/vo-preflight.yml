@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  actions: write
 
 jobs:
   preflight:
@@ -29,6 +30,13 @@ jobs:
           python-version: "3.12"
       - name: Run safe credential and model preflight
         run: python scripts/vo_preflight.py
+      - name: Remove earlier artifacts containing private voice identifiers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for artifact_id in 17859714482 17860405551; do
+            gh api --silent --method DELETE "/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id" || true
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: vo-credential-preflight
