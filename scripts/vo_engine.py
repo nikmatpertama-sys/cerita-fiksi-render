@@ -16,10 +16,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from google.auth.transport.requests import Request as GoogleAuthRequest
+from google.oauth2 import service_account
+
 ROOT = Path(__file__).resolve().parents[1]
 COMMAND = ROOT / "vo-run-command.json"
 CONFIG = ROOT / "vo-config.json"
-SLOTS = {"gemini": ["GEMINI1", "GEMINI2", "GEMINI3"],
+SLOTS = {"gemini": ["GCP_TTS_SA1_JSON", "GCP_TTS_SA2_JSON", "GCP_TTS_SA3_JSON"],
          "elevenlabs": ["ELE1", "ELE2", "ELE3"]}
 MODELS = {"gemini": "gemini-3.8-flash-tts", "elevenlabs": "eleven_v4"}
 GEMINI_MAX = 3500
@@ -155,7 +158,7 @@ def request(url: str, headers: dict[str, str], body: dict[str, Any] | None = Non
         payload = None
     if status == 404 and allow_404:
         return status, raw, payload
-    if status in (429, 503):
+    if status == 429:
         message = "Penolakan eksplisit provider."
         if isinstance(payload, dict) and isinstance(payload.get("error"), dict):
             message = str(payload["error"].get("message") or message)[:300]
@@ -175,26 +178,48 @@ def api_key(slot: str) -> str:
     return value
 
 
+def gemini_service_account(slot: str):
+    raw = os.getenv(slot, "").strip()
+    if not raw:
+        raise VOError(f"Secret {slot} belum tersedia. Gemini TTS model ini butuh service-account JSON Google Cloud.")
+    try:
+        info = json.loads(raw)
+        if not isinstance(info, dict) or info.get("type") != "service_account":
+            raise ValueError("not service_account")
+        project_id = str(info.get("project_id", "")).strip()
+        if not project_id:
+            raise ValueError("project_id missing")
+        credentials = service_account.Credentials.from_service_account_info(
+            info,
+            scopes=["https://www.googleapis.com/auth/cloud-platform"],
+        )
+        credentials.refresh(GoogleAuthRequest())
+        if not credentials.token:
+            raise ValueError("OAuth token missing")
+        return credentials.token, project_id
+    except Exception as exc:
+        raise VOError(f"Secret {slot} bukan service-account JSON aktif / OAuth gagal ({type(exc).__name__}).") from exc
+
+
 def preflight(provider: str, texts: list[str], recipe: dict[str, Any]) -> list[str]:
     if provider == "gemini":
         ready: list[str] = []
+        projects: set[str] = set()
         for slot in SLOTS[provider]:
-            key = os.getenv(slot, "").strip()
-            if not key:
+            if not os.getenv(slot, "").strip():
                 continue
-            _, _, catalog = request(
-                "https://generativelanguage.googleapis.com/v1beta/models",
-                {"x-goog-api-key": key, "accept": "application/json"},
-            )
-            models = catalog.get("models", []) if isinstance(catalog, dict) else []
-            if any(isinstance(m, dict)
-                   and str(m.get("name", "")).endswith("/gemini-3.8-flash-tts")
-                   and "generateContent" in m.get("supportedGenerationMethods", [])
-                   for m in models):
-                ready.append(slot)
+            _, project_id = gemini_service_account(slot)
+            if project_id in projects:
+                print(f"PRECHECK Gemini: {slot} berbagi project yang sudah terdaftar; tidak dihitung sebagai kuota tambahan.")
+                continue
+            projects.add(project_id)
+            ready.append(slot)
         if not ready:
-            raise VOError("Model Gemini TTS tidak tersedia pada key yang ada.")
-        print(f"PRECHECK Gemini: model tersedia pada {len(ready)} key; kuota harian tidak terbaca lewat API key.")
+            raise VOError(
+                "Belum ada service-account JSON Google Cloud untuk Gemini Enterprise. "
+                "API key GEMINI1–3 tidak mengautentikasi gemini-3.8-flash-tts."
+            )
+        print(f"PRECHECK Gemini: OAuth berhasil pada {len(ready)} project berbeda; model access/billing baru terbukti setelah audition pertama.")
         return ready
 
     if provider == "elevenlabs":
@@ -230,10 +255,11 @@ def preflight(provider: str, texts: list[str], recipe: dict[str, Any]) -> list[s
     raise VOError(f"Provider tidak dikenal: {provider}")
 
 
-def gemini_audio(text: str, key: str, recipe: dict[str, Any]) -> tuple[bytes, Any]:
+def gemini_audio(text: str, slot: str, recipe: dict[str, Any]) -> tuple[bytes, Any]:
     voice, style = recipe.get("voice"), recipe.get("style")
     if not voice or not style:
         raise VOError("Resep Gemini harus berisi voice dan style direction.")
+    token, project_id = gemini_service_account(slot)
     body = {
         "contents": [{"role": "user", "parts": [
             {"text": text, "speechMetadata": {"style": style}}
@@ -241,14 +267,19 @@ def gemini_audio(text: str, key: str, recipe: dict[str, Any]) -> tuple[bytes, An
         "generationConfig": {
             "responseModalities": ["AUDIO"],
             "speechConfig": {
-                "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}},
+                "voiceConfig": {"voice": voice},
                 "languageCode": recipe["voice_language"],
             },
         },
     }
+    endpoint = (
+        "https://aiplatform.googleapis.com/v1/projects/"
+        f"{urllib.parse.quote(project_id, safe='')}/locations/global/publishers/google/"
+        "models/gemini-3.8-flash-tts:generateContent"
+    )
     _, _, result = request(
-        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent",
-        {"x-goog-api-key": key, "content-type": "application/json"}, body,
+        endpoint,
+        {"Authorization": f"Bearer {token}", "content-type": "application/json"}, body,
     )
     try:
         parts = result["candidates"][0]["content"]["parts"]
@@ -267,7 +298,6 @@ def eleven_audio(text: str, key: str, recipe: dict[str, Any]) -> tuple[bytes, An
         "language_code": recipe["voice_language"].split("-")[0],
         "voice_settings": {
             "stability": 0.3,
-            "style": 0.5,
             "similarity_boost": 0.85,
             "use_speaker_boost": True,
         },
@@ -410,7 +440,7 @@ def generate(provider: str, text: str, recipe: dict[str, Any], slots: list[str],
         save_state(state_path, state)
         try:
             if provider == "gemini":
-                audio, usage = gemini_audio(text, api_key(slot), recipe)
+                audio, usage = gemini_audio(text, slot, recipe)
             else:
                 audio, usage = eleven_audio(text, api_key(slot), recipe)
             expected.parent.mkdir(parents=True, exist_ok=True)
@@ -544,7 +574,7 @@ def main() -> int:
             raise VOError(f"Full VO untuk {speaker} ditahan sampai voice sample didengar dan disetujui.")
 
         def make_chunks(provider: str):
-            limit = GEMINI_MAX if provider == "gemini" else int(config.get("elevenlabs_max_chars_per_request", 9000))
+            limit = GEMINI_MAX
             chunk_list = chunks_for(parts, limit)
             texts = ["\n\n".join(p.text for p in chunk) for chunk in chunk_list]
             return chunk_list, texts
