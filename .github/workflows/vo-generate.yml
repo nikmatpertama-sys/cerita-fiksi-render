@@ -24,6 +24,9 @@ jobs:
       GEMINI1: ${{ secrets.GEMINI1 }}
       GEMINI2: ${{ secrets.GEMINI2 }}
       GEMINI3: ${{ secrets.GEMINI3 }}
+      GCP_TTS_SA1_JSON: ${{ secrets.GCP_TTS_SA1_JSON }}
+      GCP_TTS_SA2_JSON: ${{ secrets.GCP_TTS_SA2_JSON }}
+      GCP_TTS_SA3_JSON: ${{ secrets.GCP_TTS_SA3_JSON }}
       ELE1: ${{ secrets.ELE1 }}
       ELE2: ${{ secrets.ELE2 }}
       ELE3: ${{ secrets.ELE3 }}
@@ -34,6 +37,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install Google OAuth dependency
+        run: pip install --disable-pip-version-check google-auth
       - name: Safe run gate and self-test
         id: gate
         shell: bash
