@@ -21,15 +21,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [ -z "${GH_TOKEN:-}" ]; then
-            echo "Missing repository secret RENDER_PAT. Add a PAT with Actions: write permission."
-            exit 1
-          fi
-
           run="$(jq -r '.run // false' render-command.json)"
           if [ "$run" != "true" ]; then
             echo "run=false; skipping dispatch."
             exit 0
+          fi
+
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "Missing repository secret RENDER_PAT. Add a PAT with Actions: write permission."
+            exit 1
           fi
 
           episode="$(jq -r '.episode // empty' render-command.json)"
