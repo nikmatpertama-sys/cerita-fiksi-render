@@ -379,7 +379,7 @@ const mouth = (p: Pen, kind: MouthK, mx: number, my: number, u: number, k = 1) =
 /** face v2 (front / 3-4). u = 1 % of the head path width W. Eyes 26u apart on the centre line, brows 20u up, mouth 20u
  *  down, everything slid toward the facing side. No blush, no catchlights. */
 const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing: number, look: number, lid: number, brim: boolean,
-  skin: string, moustache?: string, stout = false, seed = 1) => {
+  skin: string, moustache?: string, stout = false, seed = 1, mouthOpen = false) => {
   const u = W / 100, F = FACE[expr], fx = cx + 7 * u * facing;
   const ex = ((F.eye[0] === "shock" ? 12 : 11.5 + 3 * rnd(seed, 31))) * u, ey = cy + (rnd(seed, 32) - 0.5) * 4 * u;
   for (const side of [-1, 1]) {
@@ -391,7 +391,7 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
     else taper(p, [x - side * (7 + 3 * rnd(seed, 33)) * u, by + dI * u], [x + side * (7 + 3 * rnd(seed, 33)) * u, by + dO * u], (3.5 + 3 * rnd(seed, 34)) * u, 2.5 * u);
   }
   const mx = cx + 8 * u * facing, my = cy + 20 * u;
-  mouth(p, F.mouth, mx, my, u, 1.15);
+  mouth(p, mouthOpen ? "grin" : F.mouth, mx, my, u, 1.15);
   // Gate3-v9 penanda ekspresi terbaca di wide: sad = air mata mengalir dua
   // pipi; touched = satu air mata haru + senyum; nervous = tetes keringat
   // di pelipis. Smile polos tidak punya penanda ini.
@@ -413,7 +413,7 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
 };
 
 /** profile face (facing screen-right): one eye, brow, nose tick, mouth near the front edge; no skin bump nose, no ear */
-const faceSide = (p: Pen, hx: number, hy: number, W: number, expr: Expr, lid: number, brim: boolean, skin: string, moustache?: string, stout = false) => {
+const faceSide = (p: Pen, hx: number, hy: number, W: number, expr: Expr, lid: number, brim: boolean, skin: string, moustache?: string, stout = false, mouthOpen = false) => {
   const u = W / 100, F = FACE[expr], ex = hx + 27 * u, ey = hy;
   const kind = eyeKind(F.eye[1], lid);
   eye(p, kind, ex, ey, u, 1, 0.6, skin);
@@ -421,7 +421,7 @@ const faceSide = (p: Pen, hx: number, hy: number, W: number, expr: Expr, lid: nu
   if (kind === "shock" || kind === "shockHalf") p.arc(ex, by - 6 * u, 9 * u, 3 * u, 200, 340, 4 * u);
   else taper(p, [ex + 8 * u, by + dI * u], [ex - 7 * u, by - u + dO * u], 5 * u, 2.5 * u);
   p.stroke([[hx + 44 * u, hy + 4 * u], [hx + 47.5 * u, hy + 9 * u], [hx + 43 * u, hy + 10 * u]], 3 * u);
-  mouth(p, F.mouth, hx + 33 * u, hy + 21 * u, u, 0.62);
+  mouth(p, mouthOpen ? "grin" : F.mouth, hx + 33 * u, hy + 21 * u, u, 0.62);
   // Gate3-v15: efek emosi samping menempel wajah karakter yang beremosi itu
   if (expr === "sad" || expr === "touched") {
     p.stroke([[ex + 2 * u, ey + 9 * u], [ex + 3.5 * u, ey + 22 * u]], 3 * u, "#7ab4d4");
@@ -569,6 +569,8 @@ export type FrontOpts = {
   /** lengan kartu disembunyikan: segmen 3D bahu-siku-tangan menggantikannya
    *  (Gate3-v12: dua lengan sejajar kartu+3D terbaca batang ganda) */
   hideArmR?: boolean; hideArmL?: boolean;
+  /** Tahap 5: mulut terbuka sinkron kata (mata/alis ekspresi tetap) */
+  mouthOpen?: boolean;
 };
 
 const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
@@ -889,7 +891,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     if (o.hat !== "peci") { const bp = blobPts(300, hc, { ...H, a: H.a * 1.01, b: H.b * 1.01 }); p.shadedFill(bp, bc, mul(bc, SH_CLOTH), light, H.a); p.inkRing(bp, ow, thick); hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
       if (o.hat === "hair") { const u3 = W / 100; for (const dx of [-24, 0, 24]) p.arc(300 + dx * u3, hc + 6 * u3, 20 * u3, 34 * u3, 200, 340, 2.2 * u3, "#4a3826"); } }
   } else {
-    faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", seed);
+    faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", seed, opts.mouthOpen ?? false);
     const u2 = W / 100, fx2 = 300 + 7 * u2 * facing;
     if (o.beard) { p.arc(fx2, hc + 26 * u2, 26 * u2, 20 * u2, 15, 165, 7 * u2, o.beard); p.arc(fx2, hc + 30 * u2, 20 * u2, 15 * u2, 20, 160, 5 * u2, o.beard); }
     if (o.glasses) { for (const sd of [-1, 1]) { p.ell(fx2 + sd * 14 * u2, hc, 15 * u2, 13 * u2, null, 3.6 * u2); p.stroke([[fx2 + sd * 29 * u2, hc - 3 * u2], [fx2 + sd * 46 * u2, hc - 6 * u2]], 3 * u2); } p.stroke([[fx2 - 3 * u2, hc - 4 * u2], [fx2 + 3 * u2, hc - 4 * u2]], 3.4 * u2); }
@@ -903,6 +905,7 @@ export type SideOpts = {
   stride?: number; light?: number; seed?: number;
   /** push mode: where the hands land at pose 1, in final canvas units (e.g. the swing kid's back) */
   hand?: [number, number];
+  mouthOpen?: boolean;
 };
 
 /** two-bone leg, knee bending forward (+x) */
@@ -1061,7 +1064,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, hx, hc, light, seed, 1, true);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "peci" && o.hat !== "hijab";
-  faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout");
+  faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout", opts.mouthOpen ?? false);
   if (o.beard) p.arc(hx + 24 * u, hc + 28 * u, 20 * u, 16 * u, 10, 160, 6 * u, o.beard);
   if (o.glasses) { p.ell(hx + 27 * u, hc, 15 * u, 13 * u, null, 3.6 * u); p.stroke([[hx + 12 * u, hc - 4 * u], [hx - 30 * u, hc - 7 * u]], 3 * u); }
   p.rot = null;

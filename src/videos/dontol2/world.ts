@@ -28,7 +28,7 @@ import { CARD_K } from "./cardshade";
 import { NOINK } from "./ink";
 import { placeChars, handWorld, handYaw, handCamPos, setHandCam, scaleOf, SU, CharSpec } from "./cast";
 import { STILLS, stillAt, LightCond, V3, glide } from "./story";
-import { animSegAt } from "./anim";
+import { animSegAt, phraseAt, LOC, TRIGGERS, ENERGY } from "./anim";
 import { Expr } from "./toon";
 
 type C3 = [number, number, number];
@@ -1591,41 +1591,78 @@ export class World {
 
   updateAnim(f: number, camera: THREE.PerspectiveCamera, scene: THREE.Scene): THREE.Vector3 {
     const seg = animSegAt(f);
-    const target = this.update(seg.still, camera, scene);
-    const still = STILLS[seg.still];
+    const { p: phrase, prev } = phraseAt(f);
+    const target = this.update(phrase.still, camera, scene);
+    const still = STILLS[phrase.still];
     const t = f / 30;
+    const energy = (ENERGY.charCodeAt(Math.min(f, ENERGY.length - 1)) - 48) / 9; // 0..1 RMS VO frame ini
+    const speaking = t >= seg.start && t <= seg.end && energy > 0.12;
     // Kamera CAS: creep push-in 0,22%/frame maks 90 frame (faktor kumulatif <1,20),
-    // lalu glide smootherstep 30 frame kembali ke framing awal segmen creep berikutnya.
-    const cyc = f % 120;
-    let dist = 1;
-    if (cyc < 90) dist = Math.pow(1 - 0.0022, cyc);
-    else dist = Math.pow(1 - 0.0022, 90) + (1 - Math.pow(1 - 0.0022, 90)) * glide((cyc - 90) / 30);
-    const cam0 = new THREE.Vector3(...still.cam);
-    const look = new THREE.Vector3(...still.look);
-    const pos = look.clone().add(cam0.clone().sub(look).multiplyScalar(dist));
-    // pan lateral halus mengikuti creep (glide kecil, bukan hold statis)
-    pos.x += Math.sin(t * 0.35) * 0.05;
-    pos.y += Math.sin(t * 0.27 + 1.3) * 0.02;
-    camera.position.copy(pos);
-    camera.lookAt(look);
-    camera.fov = still.fov; camera.updateProjectionMatrix();
-    // Gerak hidup kontinu: semua kartu karakter bob/sway/tilt terukur (>4px_L),
-    // fase beda per kartu, tidak ada yang diam >3 detik termasuk CTA.
+    // lalu glide smootherstep 30 frame kembali. Antar frasa satu lokasi: glide
+    // smootherstep 24 frame dari framing frasa sebelumnya ke framing frasa ini
+    // (reframe/close-up item tanpa cut); cut hanya pindah lokasi.
+    const creepDist = (ff: number) => {
+      const cyc = ((ff % 120) + 120) % 120;
+      if (cyc < 90) return Math.pow(1 - 0.0022, cyc);
+      return Math.pow(1 - 0.0022, 90) + (1 - Math.pow(1 - 0.0022, 90)) * glide((cyc - 90) / 30);
+    };
+    const framing = (st: typeof still, ff: number) => {
+      const look = new THREE.Vector3(...st.look);
+      const pos = look.clone().add(new THREE.Vector3(...st.cam).sub(look).multiplyScalar(creepDist(ff)));
+      pos.x += Math.sin((ff / 30) * 0.35) * 0.05;
+      pos.y += Math.sin((ff / 30) * 0.27 + 1.3) * 0.02;
+      return { pos, look, fov: st.fov };
+    };
+    let fr = framing(still, f);
+    const phraseStartF = Math.round(phrase.start * 30);
+    if (prev && prev.still !== phrase.still && LOC[prev.still] && LOC[prev.still] === LOC[phrase.still] && f - phraseStartF < 24 && f >= phraseStartF) {
+      const a = framing(STILLS[prev.still], phraseStartF);
+      const u = glide((f - phraseStartF) / 24);
+      fr = { pos: a.pos.clone().lerp(fr.pos, u), look: a.look.clone().lerp(fr.look, u), fov: a.fov + (fr.fov - a.fov) * u };
+    }
+    camera.position.copy(fr.pos);
+    camera.lookAt(fr.look);
+    camera.fov = fr.fov; camera.updateProjectionMatrix();
+    // Akting per frasa: pembicara mulut buka/tutup sinkron energi kata VO +
+    // gestur bob/tilt mengikuti energi; pendengar sway, menoleh bergantian
+    // tiap frasa, dan bereaksi (lompat kecil) tepat kata pemicu.
+    const roleWho: Record<string, string[]> = {
+      Narasi: ["Dontol", "DontolKid"], Dontol: ["Dontol", "DontolKid"], Raka: ["Raka"],
+      "Bu Sari": ["BuSari"], "Pak Darma": ["PakDarma"], "Bu Lastri": ["BuLastri"],
+      Dimas: ["Dimas"], Nadia: ["Nadia"], Warga: ["extra:"], "Anak-anak": ["extraKid:", "extra:"],
+    };
+    const want = roleWho[seg.role] ?? [];
+    const isSpeaker = (who: string) => want.some((w) => (w.endsWith(":") ? who.startsWith(w) : who === w));
+    let react = 0;
+    for (const tt of TRIGGERS) { const dt = t - tt; if (dt >= 0 && dt < 0.45) react = Math.max(react, Math.sin((dt / 0.45) * Math.PI)); }
     const grp = this.cache.get(still.scene);
     if (grp) {
-      let i = 0;
+      let i = 0; let speakerTaken = false;
       grp.traverse((o) => {
         const m = o as THREE.Mesh;
         if (!m.isMesh) return;
-        const g = m.geometry as THREE.PlaneGeometry;
-        const w = (g.parameters as any)?.width, h = (g.parameters as any)?.height;
-        if (!w || !h || Math.abs(w - 1.296) > 0.01 || Math.abs(h - 2.16) > 0.01) return;
-        if (!m.userData.animBase) m.userData.animBase = { x: m.position.x, y: m.position.y, z: m.position.z, rz: m.rotation.z, i: i };
+        const who = m.userData.who as string | undefined;
+        if (!who) return;
+        if (!m.userData.animBase) m.userData.animBase = { x: m.position.x, y: m.position.y, z: m.position.z, rz: m.rotation.z, ry: m.rotation.y, i: i };
         const b = m.userData.animBase; i++;
         const ph = b.i * 1.37;
-        m.position.x = b.x + Math.sin(t * 2.1 + ph) * 0.014;
-        m.position.y = b.y + Math.abs(Math.sin(t * 2.8 + ph)) * 0.02;
-        m.rotation.z = b.rz + Math.sin(t * 1.9 + ph) * 0.022;
+        const speaker = !speakerTaken && isSpeaker(who);
+        if (speaker) speakerTaken = true;
+        // mulut sinkron kata: varian tekstur mulut terbuka saat energi VO tinggi
+        const mouthOpen = speaker && speaking && energy > 0.3;
+        if (m.userData.mouthState !== mouthOpen && m.userData.mouthTex) {
+          m.userData.mouthState = mouthOpen;
+          const tex = m.userData.mouthTex(mouthOpen);
+          (m.material as THREE.MeshLambertMaterial).map = tex;
+          if (m.customDepthMaterial) (m.customDepthMaterial as THREE.MeshDepthMaterial).map = tex;
+        }
+        const amp = speaker ? 1 + energy * 1.6 : 1;
+        m.position.x = b.x + Math.sin(t * 2.1 + ph) * 0.014 * amp;
+        m.position.y = b.y + Math.abs(Math.sin(t * 2.8 + ph)) * 0.02 * amp + (speaker ? energy * 0.012 : react * 0.035);
+        m.rotation.z = b.rz + Math.sin(t * 1.9 + ph) * 0.022 * amp + (speaker ? Math.sin(t * 5.2 + ph) * 0.02 * energy : react * 0.03 * Math.sin(ph));
+        // pendengar menoleh ke arah pembicara bergantian tiap frasa (yaw kartu)
+        const turn = speaker ? Math.sin(t * 1.4 + ph) * 0.05 : ((phrase.seg + b.i) % 2 === 0 ? 0.14 : -0.1);
+        m.rotation.y = b.ry + turn;
       });
     }
     return target;

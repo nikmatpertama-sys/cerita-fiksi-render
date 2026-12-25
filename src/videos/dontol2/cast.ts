@@ -250,6 +250,21 @@ export const placeChars = (root: THREE.Object3D, specs: CharSpec[], camPos: THRE
       phase: sp.phase ?? 0, expr: sp.expr ?? "neutral", pose: sp.sidePose ?? 0, hand: sp.hand, seed: c.seed };
     a.r = pool.req(`${c.key}|${sp.side ? "S" : "F"}|${JSON.stringify(sp.side ? so : fo)}`, 720, 1200, 1.2,
       (pen: Pen) => (sp.side ? bodySide(pen, c.o, so) : bodyFront(pen, c.o, fo)));
+    // Tahap 5: identitas + varian mulut terbuka untuk sinkron kata
+    a.mesh.userData.who = sp.who;
+    a.mesh.userData.mouthTex = (open: boolean) => {
+      const cache = (a.mesh.userData._mt ??= {}) as Record<string, THREE.CanvasTexture>;
+      const k = open ? "open" : "closed";
+      if (!cache[k]) {
+        const cv = document.createElement("canvas"); cv.width = 720; cv.height = 1200;
+        const g = cv.getContext("2d")!; g.setTransform(1.2, 0, 0, 1.2, 0, 0);
+        const pen = new Pen(g);
+        if (sp.side) bodySide(pen, c.o, { ...so, mouthOpen: open }); else bodyFront(pen, c.o, { ...fo, mouthOpen: open });
+        const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+        cache[k] = tex;
+      }
+      return cache[k];
+    };
     a.mesh.position.set(sp.x, y, sp.z);
     a.mesh.scale.set(sp.mirror ? -c.scale : c.scale, c.scale, c.scale);
     a.mesh.rotation.y = Math.atan2(camPos.x - sp.x, camPos.z - sp.z);
