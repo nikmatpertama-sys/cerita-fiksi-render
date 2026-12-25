@@ -217,19 +217,16 @@ def render_markdown(report: dict[str, Any]) -> str:
             )
     else:
         lines.append("- Tidak ditemukan duplikasi workspace pada tiga key ElevenLabs yang berhasil dicek.")
-    if not any(row.get("required_model_available") for row in report["gemini"]):
-        lines += [
-            "- Key Gemini teruji sebagai key API, tetapi model wajib gemini-3.8-flash-tts tidak tersedia "
-            "melalui katalog Gemini Developer API. Jalur resmi model tersebut memakai Gemini Enterprise/"
-            "Agent Platform dan OAuth/service account. Tiga API key saja belum cukup untuk menjalankan model itu.",
-            "- Tidak ada fallback diam-diam ke model TTS lain. Nama model tidak diganti dari spesifikasi skill.",
-        ]
+    lines += [
+        "- Model Gemini TTS tidak mendukung countTokens; kuota harian tidak dapat dibaca lewat endpoint itu. Usage metadata tersedia pada respons pembuatan audio; 429/503 hanya dirotasi setelah penolakan eksplisit.",
+        "- Pemeriksaan ini hanya membaca autentikasi dan katalog model; belum ada audio dibuat. Generate pertama harus berupa audition maksimal 50 karakter.",
+        "- Tidak ada fallback diam-diam ke model/voice lain. Provider alternatif wajib punya resep voice yang telah dites dan disetujui.",
+    ]
     lines += [
         "- Eleven v4 hanya mendukung stability dan similarity_boost (serta clone_strength untuk "
         "jenis voice tertentu); style dan speed tidak didukung. Emosi/tempo perlu dibentuk lewat teks, "
         "tanda baca, dan audio tags yang kompatibel.",
-        "- Voice catalog tiap secret disertakan di JSON hasil preflight agar suara yang sesuai bahasa "
-        "bisa dipilih dan dikunci per pembicara.",
+        "- Jumlah voice tersedia dicek; nama dan voice ID akun tidak dimasukkan ke artifact publik.",
         "",
         "## Voice count",
         "",
