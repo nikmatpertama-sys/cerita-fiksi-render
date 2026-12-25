@@ -1,0 +1,64 @@
+name: Cerita Fiksi — Generate VO
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "vo-run-command.json"
+      - "vo-config.json"
+      - "scripts/vo_engine.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cerita-fiksi-vo-generation
+  cancel-in-progress: false
+
+jobs:
+  generate-vo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GEMINI1: ${{ secrets.GEMINI1 }}
+      GEMINI2: ${{ secrets.GEMINI2 }}
+      GEMINI3: ${{ secrets.GEMINI3 }}
+      ELE1: ${{ secrets.ELE1 }}
+      ELE2: ${{ secrets.ELE2 }}
+      ELE3: ${{ secrets.ELE3 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Safe run gate and self-test
+        id: gate
+        shell: bash
+        run: |
+          python scripts/vo_engine.py --self-test
+          RUN="$(python -c 'import json; print(str(bool(json.load(open("vo-run-command.json"))["run"])).lower())')"
+          echo "run=$RUN" >> "$GITHUB_OUTPUT"
+          if [ "$RUN" != "true" ]; then
+            echo "VO command run=false; no generation or API calls."
+            exit 0
+          fi
+      - name: Generate audition or approved full VO
+        if: steps.gate.outputs.run == 'true'
+        run: python scripts/vo_engine.py
+      - name: Commit VO output and manifest
+        if: steps.gate.outputs.run == 'true'
+        shell: bash
+        run: |
+          EPISODE="$(python -c 'import json; print(json.load(open("vo-run-command.json"))["episode"])')"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "episodes/$EPISODE/vo"
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate VO assets for $EPISODE"
+            git push origin HEAD:main
+          else
+            echo "No new VO files to commit."
+          fi
