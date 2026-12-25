@@ -4,8 +4,8 @@ Status: **resep draf dikunci untuk sampel; belum disetujui untuk full generation
 
 Bahasa naskah dan VO: Bahasa Indonesia (id-ID).
 
-- Model utama: Gemini `gemini-3.8-flash-tts`.
-- Provider cadangan: ElevenLabs `eleven_v4`.
+- Model utama: Gemini `gemini-3.8-flash-tts` melalui Gemini Enterprise Agent Platform (Google Cloud OAuth/service account).
+- Provider cadangan: ElevenLabs `eleven_v4`; style/speed tidak dikirim karena tidak didukung v4.
 - Narasi POV Dontol dan dialog Dontol menggunakan identitas suara yang sama, tetapi tetap dua kelompok generate terpisah.
 - Dialog karakter penting: satu kelompok suara masing-masing.
 - Dialog extra `Anak-anak` dan `Warga` digabung dalam kelompok suara generik `EXTRAS`; label asal tetap dipertahankan di peta segmen.
@@ -28,7 +28,9 @@ Bahasa naskah dan VO: Bahasa Indonesia (id-ID).
 | DIALOG Nadia | Leda | Nadia |
 | EXTRAS | Callirrhoe | Kelompok umum |
 
-Voice fallback ElevenLabs belum dikunci karena catalog voice bahasa Indonesia dari akun user perlu diperiksa, dan voice ID yang sama harus tersedia di akun yang dipakai untuk rotasi.
+Voice fallback ElevenLabs belum dikunci karena katalog voice bahasa Indonesia dari akun user perlu diperiksa, dan voice ID yang sama harus tersedia di akun yang dipakai untuk rotasi.
+
+Status akses Gemini: API key `GEMINI1–3` tidak dapat mengautentikasi Gemini Enterprise TTS. Perlu minimal satu secret `GCP_TTS_SA1_JSON` berisi service-account JSON Google Cloud dengan akses `roles/aiplatform.user`; SA2/SA3 hanya menambah rotasi bila berasal dari project berbeda.
 
 ## Catatan akses Gemini
 
