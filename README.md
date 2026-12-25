@@ -53,7 +53,11 @@ never be committed to the repository:
 The credential preflight workflow verifies API-key access, the configured
 TTS model, ElevenLabs model access, remaining ElevenLabs character quota,
 and whether the three ElevenLabs keys belong to separate workspaces.
-It does not generate audio.
+It does not generate audio. Gemini API-key preflight confirms that the key
+can list the TTS model and that `generateContent` is exposed; it cannot read
+the project's live remaining daily quota from this endpoint. Gemini limits
+are project-level, not key-level, so three keys from one Google project share
+the same quota. A 429/503 response is therefore handled conservatively.
 
 The generator is configured with Gemini as primary and ElevenLabs as
 whole-speaker-group fallback. It rotates provider keys only after explicit
@@ -76,6 +80,11 @@ Set `mode: "audition"` and `run: true` only after those episode files
 are prepared. Each audition is limited to 50 characters per provider/voice.
 Listen to the audition and mark the recipe approved before switching to
 `mode: "full"`.
+
+Eleven v4 does not support the skill's requested `style=0.5` or a speed
+parameter. The generator therefore applies the supported v4 settings only:
+stability 0.3, similarity boost 0.85, and speaker boost enabled; emotion and
+pacing must be expressed through supported text/audio tags and punctuation.
 
 The generator writes grouped speaker audio and a generation manifest under
 `episodes/<episode>/vo/`. **This is not yet the finished final VO mix**:
