@@ -82,15 +82,25 @@ def check_gemini(name: str) -> dict[str, Any]:
         None,
     ) if isinstance(models, list) else None
     result["required_model_available"] = bool(target)
-    if target:
-        result["model_methods"] = target.get("supportedGenerationMethods", [])
-        result["status"] = "ready"
-    else:
+    if not target:
         result["status"] = "key_valid_model_not_available_on_gemini_api"
-        result["detail"] = (
-            "API key valid, tetapi gemini-3.8-flash-tts tidak muncul di katalog Gemini Developer API. "
-            "Dokumentasi model saat ini memakai Gemini Enterprise/Agent Platform dengan OAuth/service account."
-        )
+        result["detail"] = "API key valid, tetapi model wajib tidak muncul di katalog Gemini Developer API."
+        return result
+    result["model_methods"] = target.get("supportedGenerationMethods", [])
+    # countTokens is a no-audio, no-character-charge check that verifies
+    # model-level access before enabling any paid TTS generation.
+    count_status, count_payload, count_detail = request_json(
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:countTokens",
+        headers={"x-goog-api-key": key, "content-type": "application/json"},
+    )
+    result["count_tokens_http_status"] = count_status or None
+    result["count_tokens_access"] = count_status == 200 and isinstance(count_payload, dict)
+    if result["count_tokens_access"]:
+        result["status"] = "ready_for_audition"
+        result["test_token_count"] = count_payload.get("totalTokens")
+    else:
+        result["status"] = "model_listed_but_count_tokens_blocked"
+        result["detail"] = count_detail or f"countTokens HTTP {count_status or 'network error'}"
     return result
 
 
