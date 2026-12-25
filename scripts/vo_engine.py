@@ -267,6 +267,7 @@ def eleven_audio(text: str, key: str, recipe: dict[str, Any]) -> tuple[bytes, An
         "language_code": recipe["voice_language"].split("-")[0],
         "voice_settings": {
             "stability": 0.3,
+            "style": 0.5,
             "similarity_boost": 0.85,
             "use_speaker_boost": True,
         },
@@ -344,28 +345,30 @@ def validate_distinct_voices(groups: dict[str, Any]) -> None:
         if provider not in SLOTS:
             raise VOError(f"Provider utama tidak valid untuk {speaker}.")
         identity = voice_identity(provider, recipe)
+        identity_group = str(recipe.get("identity_group") or speaker)
         if identity:
             token = (provider, identity)
-            if token in used and used[token] != speaker:
+            if token in used and used[token] != identity_group:
                 raise VOError(
-                    f"Voice {identity} dipakai dua kelompok ({used[token]} dan {speaker}); "
-                    "peran penting harus punya identitas suara berbeda."
+                    f"Voice {identity} dipakai dua identitas berbeda ({used[token]} dan {identity_group}); "
+                    "hanya NARASI dan dialog Dontol yang boleh berbagi suara POV."
                 )
-            used[token] = speaker
+            used[token] = identity_group
         fallback = recipe.get("fallback")
         if isinstance(fallback, dict):
             fb_provider = str(fallback.get("provider", "")).lower()
             if fb_provider not in SLOTS:
                 raise VOError(f"Provider fallback tidak valid untuk {speaker}.")
             fb_identity = voice_identity(fb_provider, fallback)
+            fb_group = str(fallback.get("identity_group") or identity_group)
             if fb_identity:
                 token = (fb_provider, fb_identity)
-                if token in used and used[token] != speaker:
+                if token in used and used[token] != fb_group:
                     raise VOError(
-                        f"Fallback voice {fb_identity} dipakai dua kelompok; "
-                        "setiap peran harus punya identitas suara berbeda."
+                        f"Fallback voice {fb_identity} dipakai dua identitas berbeda; "
+                        "setiap karakter harus punya suara stabil."
                     )
-                used[token] = speaker
+                used[token] = fb_group
 
 
 def audition_text(text: str, maximum: int = 50) -> str:
@@ -449,6 +452,20 @@ def main() -> int:
             assert [x.index for x in grouped["NARASI"]] == [1, 4]
             assert [x.index for x in grouped["DIALOG Raka"]] == [2, 5]
             assert [x.index for x in grouped["EXTRAS"]] == [3]
+            validate_distinct_voices({
+                "NARASI": {"provider": "gemini", "voice": "Charon", "identity_group": "dontol"},
+                "DIALOG Dontol": {"provider": "gemini", "voice": "Charon", "identity_group": "dontol"},
+                "DIALOG Raka": {"provider": "gemini", "voice": "Alnilam", "identity_group": "raka"},
+            })
+            try:
+                validate_distinct_voices({
+                    "DIALOG Raka": {"provider": "gemini", "voice": "Charon"},
+                    "DIALOG Dimas": {"provider": "gemini", "voice": "Charon"},
+                })
+            except VOError:
+                pass
+            else:
+                raise AssertionError("duplicate voice across different characters was not blocked")
             assert len(chunks_for(grouped["NARASI"], 24)) == 2
             assert len(audition_text("Ini contoh suara yang cukup panjang.", 20)) <= 20
             try:
@@ -504,8 +521,12 @@ def main() -> int:
             for provider, voice_recipe, variant in variants:
                 if provider not in SLOTS or voice_recipe.get("voice_language") != language:
                     raise VOError(f"Recipe {variant} untuk {speaker} tidak valid.")
-                if not (voice_recipe.get("voice") if provider == "gemini" else voice_recipe.get("voice_id")):
-                    raise VOError(f"Voice {variant} untuk {speaker} belum dipilih.")
+                selected_voice = voice_recipe.get("voice") if provider == "gemini" else voice_recipe.get("voice_id")
+                if not selected_voice:
+                    if variant == "fallback":
+                        print(f"Audition fallback {speaker} dilewati: voice ID ElevenLabs belum dipilih dari katalog bahasa Indonesia.")
+                        continue
+                    raise VOError(f"Voice utama untuk {speaker} belum dipilih.")
                 sample = audition_text(parts[0].text, 50)
                 slots = preflight(provider, [sample], voice_recipe)
                 safe_speaker = re.sub(r"[^a-z0-9_-]+", "-", speaker.casefold()).strip("-") or "speaker"
