@@ -5,7 +5,7 @@
     "gemini": "gemini-3.8-flash-tts",
     "elevenlabs": "eleven_v4"
   },
-  "elevenlabs_max_chars_per_request": 9000,
+  "elevenlabs_max_chars_per_request": 3500,
   "extra_speaker_labels": [
     "Orang-orang",
     "Murid-murid",
@@ -19,7 +19,9 @@
   "policies": {
     "gemini_max_chars_per_request": 3500,
     "test_max_chars_per_voice": 50,
-    "rotate_only_on_explicit_http": [429, 503],
+    "rotate_only_on_explicit_http": [
+      429
+    ],
     "never_retry_ambiguous_request": true,
     "fallback_scope": "whole_speaker_group",
     "fallback_requires_approved_voice_sample": true,
