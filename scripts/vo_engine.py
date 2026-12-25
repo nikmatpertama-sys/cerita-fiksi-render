@@ -287,6 +287,97 @@ def save_state(path: Path, state: dict[str, Any]) -> None:
     tmp.replace(path)
 
 
+def voice_identity(provider: str, recipe: dict[str, Any]) -> str:
+    return str(recipe.get("voice") if provider == "gemini" else recipe.get("voice_id") or "").strip()
+
+
+def write_voice_registry(path: Path, language: str, groups: dict[str, Any]) -> None:
+    lines = [
+        "# Voice registry",
+        "",
+        f"- Script language: {language}",
+        "- This file is generated from VOICES.json and records the locked TTS recipes.",
+        "",
+    ]
+    for speaker, recipe in groups.items():
+        provider = str(recipe.get("provider", "gemini")).lower()
+        voice = voice_identity(provider, recipe)
+        lines += [
+            f"## {speaker}",
+            f"- Provider/model: {provider} / {MODELS.get(provider, 'unknown')}",
+            f"- Voice: {voice or '[not selected]'}",
+            f"- Voice language: {recipe.get('voice_language', '[missing]')}",
+        ]
+        if provider == "gemini":
+            lines.append(f"- Style direction: {recipe.get('style', '[missing]')}")
+        elif provider == "elevenlabs":
+            lines += [
+                "- Stability: 0.3",
+                "- Similarity boost: 0.85",
+                "- Speaker boost: on",
+                "- Style=0.5 is not sent: Eleven v4 does not support the style parameter.",
+            ]
+        else:
+            lines.append("- Unsupported provider; generation is blocked.")
+        lines.append(f"- Audition approved: {bool(recipe.get('voice_approved'))}")
+        lines.append(f"- Full generation approved: {bool(recipe.get('approved'))}")
+        fallback = recipe.get("fallback")
+        if isinstance(fallback, dict):
+            fb_provider = str(fallback.get("provider", "")).lower()
+            fb_voice = voice_identity(fb_provider, fallback)
+            lines += [
+                f"- Fallback: {fb_provider or '[missing]'} / {MODELS.get(fb_provider, 'unknown')}",
+                f"- Fallback voice: {fb_voice or '[not selected]'}",
+                f"- Fallback audition approved: {bool(fallback.get('voice_approved'))}",
+                f"- Fallback full generation approved: {bool(fallback.get('approved'))}",
+            ]
+        lines.append("")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines), encoding="utf-8")
+
+
+def validate_distinct_voices(groups: dict[str, Any]) -> None:
+    used: dict[tuple[str, str], str] = {}
+    for speaker, recipe in groups.items():
+        provider = str(recipe.get("provider", "gemini")).lower()
+        if provider not in SLOTS:
+            raise VOError(f"Provider utama tidak valid untuk {speaker}.")
+        identity = voice_identity(provider, recipe)
+        if identity:
+            token = (provider, identity)
+            if token in used and used[token] != speaker:
+                raise VOError(
+                    f"Voice {identity} dipakai dua kelompok ({used[token]} dan {speaker}); "
+                    "peran penting harus punya identitas suara berbeda."
+                )
+            used[token] = speaker
+        fallback = recipe.get("fallback")
+        if isinstance(fallback, dict):
+            fb_provider = str(fallback.get("provider", "")).lower()
+            if fb_provider not in SLOTS:
+                raise VOError(f"Provider fallback tidak valid untuk {speaker}.")
+            fb_identity = voice_identity(fb_provider, fallback)
+            if fb_identity:
+                token = (fb_provider, fb_identity)
+                if token in used and used[token] != speaker:
+                    raise VOError(
+                        f"Fallback voice {fb_identity} dipakai dua kelompok; "
+                        "setiap peran harus punya identitas suara berbeda."
+                    )
+                used[token] = speaker
+
+
+def audition_text(text: str, maximum: int = 50) -> str:
+    sample = text[:maximum].rstrip()
+    if len(text) > maximum and " " in sample:
+        sample = sample.rsplit(" ", 1)[0].rstrip()
+    if not sample:
+        raise VOError("Teks audition kosong setelah batas 50 karakter.")
+    if len(sample) > maximum:
+        raise VOError("Teks audition melebihi batas 50 karakter.")
+    return sample
+
+
 def generate(provider: str, text: str, recipe: dict[str, Any], slots: list[str],
              output_base: Path, request_id: str, state: dict[str, Any], state_path: Path,
              start_after: str | None = None) -> str:
@@ -358,6 +449,7 @@ def main() -> int:
             assert [x.index for x in grouped["DIALOG Raka"]] == [2, 5]
             assert [x.index for x in grouped["EXTRAS"]] == [3]
             assert len(chunks_for(grouped["NARASI"], 24)) == 2
+            assert len(audition_text("Ini contoh suara yang cukup panjang.", 20)) <= 20
             try:
                 chunks_for([Segment(1, "NARASI", "NARASI", "x" * 40)], 30)
             except VOError:
@@ -387,6 +479,9 @@ def main() -> int:
         raise VOError("Bahasa naskah harus disetel eksplisit di VOICES.json.")
     segments = parse_script(script, config.get("extra_speaker_labels", []))
     groups = group_segments(segments)
+    recipes = voice_doc.get("groups", {})
+    validate_distinct_voices(recipes)
+    write_voice_registry(vo_dir / "VOICES.md", language, recipes)
     state_path = vo_dir / "state.json"
     state = read_json(state_path) if state_path.exists() else {"episode": episode, "requests": {}}
     vo_dir.mkdir(parents=True, exist_ok=True)
@@ -410,7 +505,7 @@ def main() -> int:
                     raise VOError(f"Recipe {variant} untuk {speaker} tidak valid.")
                 if not (voice_recipe.get("voice") if provider == "gemini" else voice_recipe.get("voice_id")):
                     raise VOError(f"Voice {variant} untuk {speaker} belum dipilih.")
-                sample = parts[0].text[:50]
+                sample = audition_text(parts[0].text, 50)
                 slots = preflight(provider, [sample], voice_recipe)
                 safe_speaker = re.sub(r"[^a-z0-9_-]+", "-", speaker.casefold()).strip("-") or "speaker"
                 out = vo_dir / "auditions" / f"{safe_speaker}-{variant}-{provider}"
@@ -447,9 +542,18 @@ def main() -> int:
                         raise
                     raise VOError(f"{speaker}: penolakan setelah sebagian grup tergenerate; tidak pindah provider.") from exc
                 last_slot = used
-                produced.append({"speaker": speaker, "segments": [p.index for p in chunk],
-                                 "provider": provider, "key_slot": used, "characters": len(spoken),
-                                 "output": str(base.with_suffix('.wav' if provider == 'gemini' else '.mp3').relative_to(ROOT))})
+                produced.append({
+                    "speaker": speaker,
+                    "segments": [p.index for p in chunk],
+                    "segment_data": [
+                        {"index": p.index, "label": p.label, "text": p.text}
+                        for p in chunk
+                    ],
+                    "provider": provider,
+                    "key_slot": used,
+                    "characters": len(spoken),
+                    "output": str(base.with_suffix('.wav' if provider == 'gemini' else '.mp3').relative_to(ROOT)),
+                })
             return produced
 
         active_provider, active_recipe = primary, recipe
