@@ -87,20 +87,12 @@ def check_gemini(name: str) -> dict[str, Any]:
         result["detail"] = "API key valid, tetapi model wajib tidak muncul di katalog Gemini Developer API."
         return result
     result["model_methods"] = target.get("supportedGenerationMethods", [])
-    # countTokens is a no-audio, no-character-charge check that verifies
-    # model-level access before enabling any paid TTS generation.
-    count_status, count_payload, count_detail = request_json(
-        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:countTokens",
-        headers={"x-goog-api-key": key, "content-type": "application/json"},
-    )
-    result["count_tokens_http_status"] = count_status or None
-    result["count_tokens_access"] = count_status == 200 and isinstance(count_payload, dict)
-    if result["count_tokens_access"]:
-        result["status"] = "ready_for_audition"
-        result["test_token_count"] = count_payload.get("totalTokens")
-    else:
-        result["status"] = "model_listed_but_count_tokens_blocked"
-        result["detail"] = count_detail or f"countTokens HTTP {count_status or 'network error'}"
+    methods = target.get("supportedGenerationMethods", [])
+    result["generate_content_available"] = "generateContent" in methods
+    # Google documents that countTokens is not supported for TTS models;
+    # usageMetadata is returned by the actual audio-generation response.
+    result["count_tokens_applicable"] = False
+    result["status"] = "ready_for_audition" if result["generate_content_available"] else "model_listed_generate_content_missing"
     return result
 
 
@@ -189,14 +181,14 @@ def render_markdown(report: dict[str, Any]) -> str:
         "",
         "## Gemini (secret GEMINI1–GEMINI3)",
         "",
-        "| Secret | Key valid | model tersedia | countTokens | Status |",
+        "| Secret | Key valid | model tersedia | generateContent | Status |",
         "|---|---:|---:|---:|---|",
     ]
     for row in report["gemini"]:
         lines.append(
             f"| {row['slot']} | {'ya' if row.get('api_key_valid') else 'tidak'} | "
             f"{'ya' if row.get('required_model_available') else 'tidak'} | "
-            f"{'lolos' if row.get('count_tokens_access') else 'gagal'} | {row['status']} |"
+            f"{'tersedia' if row.get('generate_content_available') else 'tidak'} | {row['status']} |"
         )
         if row.get("detail"):
             lines.append(f"\n{row['slot']}: {row['detail']}\n")
