@@ -1,0 +1,41 @@
+name: Cerita Fiksi VO — credential preflight
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "vo-command.json"
+      - "scripts/vo_preflight.py"
+      - ".github/workflows/vo-preflight.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    name: Check six TTS secrets (no audio generation)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GEMINI1: ${{ secrets.GEMINI1 }}
+      GEMINI2: ${{ secrets.GEMINI2 }}
+      GEMINI3: ${{ secrets.GEMINI3 }}
+      ELE1: ${{ secrets.ELE1 }}
+      ELE2: ${{ secrets.ELE2 }}
+      ELE3: ${{ secrets.ELE3 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run safe credential and model preflight
+        run: python scripts/vo_preflight.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vo-credential-preflight
+          path: |
+            vo-preflight.md
+            vo-preflight.json
+          if-no-files-found: error
+          retention-days: 7
