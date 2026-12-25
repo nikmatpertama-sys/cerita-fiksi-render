@@ -7,10 +7,19 @@
   "gemini_model": "gemini-3.8-flash-tts",
   "elevenlabs_model": "eleven_v4",
   "secret_rotation": {
-    "gemini": ["GEMINI1", "GEMINI2", "GEMINI3"],
-    "elevenlabs": ["ELE1", "ELE2", "ELE3"]
+    "gemini": [
+      "GEMINI1",
+      "GEMINI2",
+      "GEMINI3"
+    ],
+    "elevenlabs": [
+      "ELE1",
+      "ELE2",
+      "ELE3"
+    ]
   },
   "max_gemini_chars_per_request": 3500,
   "max_test_chars_per_voice": 50,
-  "full_generation_requires_voice_test_approval": true
+  "full_generation_requires_voice_test_approval": true,
+  "revision": 1
 }
