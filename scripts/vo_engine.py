@@ -288,7 +288,8 @@ def save_state(path: Path, state: dict[str, Any]) -> None:
 
 
 def voice_identity(provider: str, recipe: dict[str, Any]) -> str:
-    return str(recipe.get("voice") if provider == "gemini" else recipe.get("voice_id") or "").strip()
+    value = recipe.get("voice") if provider == "gemini" else recipe.get("voice_id")
+    return str(value or "").strip()
 
 
 def write_voice_registry(path: Path, language: str, groups: dict[str, Any]) -> None:
