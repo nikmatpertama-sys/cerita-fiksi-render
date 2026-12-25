@@ -38,7 +38,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install Google OAuth dependency
-        run: pip install --disable-pip-version-check google-auth
+        run: pip install --disable-pip-version-check google-auth requests
       - name: Safe run gate and self-test
         id: gate
         shell: bash
