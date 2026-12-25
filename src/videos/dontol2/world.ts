@@ -1507,6 +1507,7 @@ for (const who of ["Dontol", "Raka", "BuSari", "PakDarma", "BuLastri", "Dimas", 
   BUILDERS[`pose-${who}`] = setPose(who);
 }
 
+const stillLightIsInteriorDay = (id: number) => STILLS[id].light === "interiorDay";
 export class World {
   root = new THREE.Group();
   private cache = new Map<string, G>();
@@ -1593,6 +1594,7 @@ export class World {
     const seg = animSegAt(f);
     const { p: phrase, prev } = phraseAt(f);
     const target = this.update(phrase.still, camera, scene);
+    if (stillLightIsInteriorDay(phrase.still)) TONE.uSat.value *= 1.18; // colour day animasi: saturasi dunia naik, karakter tidak kena twoTone
     const still = STILLS[phrase.still];
     const t = f / 30;
     const energy = (ENERGY.charCodeAt(Math.min(f, ENERGY.length - 1)) - 48) / 9; // 0..1 RMS VO frame ini
@@ -1602,13 +1604,13 @@ export class World {
     // smootherstep 24 frame dari framing frasa sebelumnya ke framing frasa ini
     // (reframe/close-up item tanpa cut); cut hanya pindah lokasi.
     const creepDist = (ff: number) => {
-      const cyc = ((ff % 120) + 120) % 120;
-      if (cyc < 90) return Math.pow(1 - 0.0022, cyc);
-      return Math.pow(1 - 0.0022, 90) + (1 - Math.pow(1 - 0.0022, 90)) * glide((cyc - 90) / 30);
+      const cyc = ((ff % 90) + 90) % 90;
+      if (cyc < 60) return Math.pow(1 - 0.0015, cyc);
+      return Math.pow(1 - 0.0015, 60) + (1 - Math.pow(1 - 0.0015, 60)) * glide((cyc - 60) / 30);
     };
     const framing = (st: typeof still, ff: number) => {
       const look = new THREE.Vector3(...st.look);
-      const pos = look.clone().add(new THREE.Vector3(...st.cam).sub(look).multiplyScalar(creepDist(ff)));
+      const pos = look.clone().add(new THREE.Vector3(...st.cam).sub(look).multiplyScalar(creepDist(ff) * 1.14)); // framing animasi lebih lebar dari still: kepala/teks tidak kepotong creep
       pos.x += Math.sin((ff / 30) * 0.35) * 0.05;
       pos.y += Math.sin((ff / 30) * 0.27 + 1.3) * 0.02;
       return { pos, look, fov: st.fov };
@@ -1657,11 +1659,11 @@ export class World {
           if (m.customDepthMaterial) (m.customDepthMaterial as THREE.MeshDepthMaterial).map = tex;
         }
         const amp = speaker ? 1 + energy * 1.6 : 1;
-        m.position.x = b.x + Math.sin(t * 2.1 + ph) * 0.014 * amp;
-        m.position.y = b.y + Math.abs(Math.sin(t * 2.8 + ph)) * 0.02 * amp + (speaker ? energy * 0.012 : react * 0.035);
-        m.rotation.z = b.rz + Math.sin(t * 1.9 + ph) * 0.022 * amp + (speaker ? Math.sin(t * 5.2 + ph) * 0.02 * energy : react * 0.03 * Math.sin(ph));
+        m.position.x = b.x + Math.sin(t * 2.1 + ph) * 0.005 * amp;
+        m.position.y = b.y + Math.abs(Math.sin(t * 2.8 + ph)) * 0.007 * amp + (speaker ? energy * 0.006 : react * 0.02);
+        m.rotation.z = b.rz + Math.sin(t * 1.9 + ph) * 0.008 * amp + (speaker ? Math.sin(t * 5.2 + ph) * 0.012 * energy : react * 0.02 * Math.sin(ph));
         // pendengar menoleh ke arah pembicara bergantian tiap frasa (yaw kartu)
-        const turn = speaker ? Math.sin(t * 1.4 + ph) * 0.05 : ((phrase.seg + b.i) % 2 === 0 ? 0.14 : -0.1);
+        const turn = speaker ? Math.sin(t * 1.4 + ph) * 0.02 : ((phrase.seg + b.i) % 2 === 0 ? 0.05 : -0.04);
         m.rotation.y = b.ry + turn;
       });
     }

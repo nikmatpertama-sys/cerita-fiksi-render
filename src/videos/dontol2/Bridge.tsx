@@ -13,7 +13,7 @@ import { InkPass, noInkFallback } from "./ink";
 import { LensBlur, GrainEffect } from "./lensblur";
 import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "./grade";
 import { TOTAL, stillAt } from "./story";
-import { ANIM_FRAMES, animSegAt } from "./anim";
+import { ANIM_FRAMES, animSegAt, phraseAt } from "./anim";
 export { ANIM_FRAMES };
 
 export const STILL_FRAMES = TOTAL;
@@ -68,11 +68,11 @@ const Inner: React.FC<{anim?: boolean}> = ({anim}) => {
   // v8 cInf 2,6 = 0,98 px_L untuk semua shot = DOF nyaris tidak ada (GATE3-v8).
   // Registry: CU 12-14 (4,5-5,3 px_L), MS 10-12 (3,8-4,5), menengah-jauh 7
   // (2,6), golden wide 5 (1,9). Fokus = titik look (mata/item scene kunci).
-  const sc = stillAt(anim ? animSegAt(f).still : f).scene;
-  fx.lens.cInf = /close|buku-|laptop-|catatan-|label-|ponsel|serah|pensil|saku|pulpen|layar|ketuk|tempel|teras-sebelum/.test(sc) ? 13
+  const sc = stillAt(anim ? phraseAt(f).p.still : f).scene;
+  fx.lens.cInf = /close|buku-|laptop-|catatan-|label-|ponsel|serah|pensil|saku|pulpen|layar|ketuk|tempel|teras-sebelum/.test(sc) ? (anim ? 16 : 13)
     : /ekspresi|pose-|skala|referensi/.test(sc) ? 7
-    : stillAt(anim ? animSegAt(f).still : f).light === "golden" || stillAt(anim ? animSegAt(f).still : f).light === "day" ? 5 : 11;
-  gradeFor(fx.grade, PRESETS[stillAt(anim ? animSegAt(f).still : f).light].grade);
+    : stillAt(anim ? phraseAt(f).p.still : f).light === "golden" || stillAt(anim ? phraseAt(f).p.still : f).light === "day" ? (anim ? 8 : 5) : (anim ? 15 : 11);
+  gradeFor(fx.grade, PRESETS[stillAt(anim ? phraseAt(f).p.still : f).light].grade);
   fx.grain.seed = f;
   return (
     <>
