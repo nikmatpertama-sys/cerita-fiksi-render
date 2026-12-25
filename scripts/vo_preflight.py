@@ -13,6 +13,9 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+from google.auth.transport.requests import Request as GoogleAuthRequest
+from google.oauth2 import service_account
+
 ROOT = Path(__file__).resolve().parents[1]
 COMMAND = ROOT / "vo-command.json"
 OUT_JSON = ROOT / "vo-preflight.json"
@@ -57,7 +60,6 @@ def check_gemini(name: str) -> dict[str, Any]:
         "slot": name,
         "configured": bool(key),
         "api_key_valid": False,
-        "required_model_available": False,
         "status": "missing" if not key else "checking",
     }
     if not key:
@@ -67,32 +69,47 @@ def check_gemini(name: str) -> dict[str, Any]:
         headers={"x-goog-api-key": key},
     )
     result["http_status"] = status or None
-    if status != 200 or not isinstance(payload, dict):
+    if status == 200 and isinstance(payload, dict):
+        result["api_key_valid"] = True
+        result["status"] = "developer_api_key_valid_but_not_gemini_enterprise_auth"
+        result["detail"] = (
+            "Key valid di Gemini Developer API, tetapi bukan OAuth credential untuk Gemini Enterprise Agent Platform TTS."
+        )
+    else:
         result.update(status="invalid_or_unreachable", detail=detail or f"HTTP {status or 'network error'}")
+    return result
+
+
+def check_gcp_tts_service_account(name: str) -> dict[str, Any]:
+    raw = os.getenv(name, "").strip()
+    result: dict[str, Any] = {
+        "slot": name,
+        "configured": bool(raw),
+        "oauth_valid": False,
+        "status": "missing" if not raw else "checking",
+    }
+    if not raw:
         return result
-    result["api_key_valid"] = True
-    models = payload.get("models", [])
-    target = next(
-        (
-            model
-            for model in models
-            if isinstance(model, dict)
-            and str(model.get("name", "")).endswith("/gemini-3.8-flash-tts")
-        ),
-        None,
-    ) if isinstance(models, list) else None
-    result["required_model_available"] = bool(target)
-    if not target:
-        result["status"] = "key_valid_model_not_available_on_gemini_api"
-        result["detail"] = "API key valid, tetapi model wajib tidak muncul di katalog Gemini Developer API."
-        return result
-    result["model_methods"] = target.get("supportedGenerationMethods", [])
-    methods = target.get("supportedGenerationMethods", [])
-    result["generate_content_available"] = "generateContent" in methods
-    # Google documents that countTokens is not supported for TTS models;
-    # usageMetadata is returned by the actual audio-generation response.
-    result["count_tokens_applicable"] = False
-    result["status"] = "ready_for_audition" if result["generate_content_available"] else "model_listed_generate_content_missing"
+    try:
+        info = json.loads(raw)
+        if not isinstance(info, dict) or info.get("type") != "service_account":
+            raise ValueError("credential type must be service_account")
+        project_id = str(info.get("project_id", "")).strip()
+        if not project_id:
+            raise ValueError("project_id missing")
+        credentials = service_account.Credentials.from_service_account_info(
+            info,
+            scopes=["https://www.googleapis.com/auth/cloud-platform"],
+        )
+        credentials.refresh(GoogleAuthRequest())
+        if not credentials.token:
+            raise ValueError("OAuth token missing")
+        result["oauth_valid"] = True
+        result["project_id"] = project_id
+        result["status"] = "oauth_ready_model_permission_not_yet_tested"
+    except Exception as exc:
+        result["status"] = "invalid_service_account_or_oauth_failure"
+        result["detail"] = type(exc).__name__
     return result
 
 
@@ -194,6 +211,21 @@ def render_markdown(report: dict[str, Any]) -> str:
             lines.append(f"\n{row['slot']}: {row['detail']}\n")
     lines += [
         "",
+        "## Google Cloud service accounts (Gemini Enterprise TTS)",
+        "",
+        "| Secret | JSON configured | OAuth token valid | Project | Status |",
+        "|---|---:|---:|---|---|",
+    ]
+    for row in report["gcp_service_accounts"]:
+        lines.append(
+            f"| {row['slot']} | {'ya' if row.get('configured') else 'tidak'} | "
+            f"{'ya' if row.get('oauth_valid') else 'tidak'} | "
+            f"{row.get('project_id', '—')} | {row['status']} |"
+        )
+        if row.get("detail"):
+            lines.append(f"\n{row['slot']}: {row['detail']}\n")
+    lines += [
+        "",
         "## ElevenLabs (secret ELE1–ELE3)",
         "",
         "| Secret | Key valid | Plan | Sisa karakter | eleven_v4 tersedia | Workspace | Status |",
@@ -217,8 +249,18 @@ def render_markdown(report: dict[str, Any]) -> str:
             )
     else:
         lines.append("- Tidak ditemukan duplikasi workspace pada tiga key ElevenLabs yang berhasil dicek.")
+    gcp_projects = [row.get("project_id") for row in report["gcp_service_accounts"] if row.get("oauth_valid")]
+    project_groups: dict[str, list[str]] = {}
+    for row in report["gcp_service_accounts"]:
+        if row.get("project_id"):
+            project_groups.setdefault(row["project_id"], []).append(row["slot"])
+    if any(len(slots) > 1 for slots in project_groups.values()):
+        lines.append("- Beberapa service account memakai project yang sama; key itu tidak menambah kuota project.")
+    if not gcp_projects:
+        lines.append("- Gemini TTS belum siap: tambahkan GCP_TTS_SA1_JSON, GCP_TTS_SA2_JSON, GCP_TTS_SA3_JSON sebagai service-account JSON Google Cloud.")
     lines += [
-        "- Model Gemini TTS tidak mendukung countTokens; kuota harian tidak dapat dibaca lewat endpoint itu. Usage metadata tersedia pada respons pembuatan audio; 429/503 hanya dirotasi setelah penolakan eksplisit.",
+        "- GEMINI1–GEMINI3 valid sebagai Gemini Developer API key, tetapi tidak mengautentikasi model Enterprise TTS. Generator membaca GCP_TTS_SA1_JSON–GCP_TTS_SA3_JSON.",
+        "- Model Gemini TTS tidak mendukung countTokens; kuota harian tidak dapat dibaca lewat endpoint itu. Usage metadata tersedia pada respons audio; hanya HTTP 429 yang memicu rotasi setelah penolakan eksplisit.",
         "- Pemeriksaan ini hanya membaca autentikasi dan katalog model; belum ada audio dibuat. Generate pertama harus berupa audition maksimal 50 karakter.",
         "- Tidak ada fallback diam-diam ke model/voice lain. Provider alternatif wajib punya resep voice yang telah dites dan disetujui.",
     ]
@@ -226,7 +268,7 @@ def render_markdown(report: dict[str, Any]) -> str:
         "- Eleven v4 hanya mendukung stability dan similarity_boost (serta clone_strength untuk "
         "jenis voice tertentu); style dan speed tidak didukung. Emosi/tempo perlu dibentuk lewat teks, "
         "tanda baca, dan audio tags yang kompatibel.",
-        "- Jumlah voice tersedia dicek; nama dan voice ID akun tidak dimasukkan ke artifact publik.",
+        "- Jumlah voice tersedia dicek; nama dan voice ID akun tidak dimasukkan ke artifact publik. Eleven v4 tidak mendukung parameter style atau speed.",
         "",
         "## Voice count",
         "",
@@ -247,8 +289,17 @@ def main() -> int:
         "mode": "preflight_only",
         "audio_generated": False,
         "gemini": [check_gemini(f"GEMINI{i}") for i in range(1, 4)],
+        "gcp_service_accounts": [check_gcp_tts_service_account(f"GCP_TTS_SA{i}_JSON") for i in range(1, 4)],
         "elevenlabs": [check_elevenlabs(f"ELE{i}") for i in range(1, 4)],
     }
+    project_groups: dict[str, list[str]] = {}
+    for row in report["gcp_service_accounts"]:
+        project = row.get("project_id")
+        if project:
+            project_groups.setdefault(project, []).append(row["slot"])
+    report["duplicate_gcp_project_groups"] = [
+        slots for slots in project_groups.values() if len(slots) > 1
+    ]
     fp_groups: dict[str, list[str]] = {}
     for row in report["elevenlabs"]:
         fp = row.get("workspace_fingerprint")
