@@ -312,8 +312,9 @@ def gemini_audio(text: str, slot: str, recipe: dict[str, Any]) -> tuple[bytes, A
         raise VOError("Respons Gemini tidak memuat inlineData audio yang valid.") from exc
 
 
-def eleven_audio(text: str, key: str, recipe: dict[str, Any]) -> tuple[bytes, Any]:
-    voice_id = str((recipe.get("_voice_ids_by_slot") or {}).get(key, recipe.get("voice_id") or "")).strip()
+def eleven_audio(text: str, slot: str, recipe: dict[str, Any]) -> tuple[bytes, Any]:
+    key = api_key(slot)
+    voice_id = str((recipe.get("_voice_ids_by_slot") or {}).get(slot, recipe.get("voice_id") or "")).strip()
     if not voice_id:
         raise VOError("ElevenLabs voice ID tidak berhasil di-resolve untuk key akun ini.")
     query = urllib.parse.urlencode({"output_format": "mp3_44100_128"})
@@ -470,7 +471,7 @@ def generate(provider: str, text: str, recipe: dict[str, Any], slots: list[str],
             if provider == "gemini":
                 audio, usage = gemini_audio(text, slot, recipe)
             else:
-                audio, usage = eleven_audio(text, api_key(slot), recipe)
+                audio, usage = eleven_audio(text, slot, recipe)
             expected.parent.mkdir(parents=True, exist_ok=True)
             tmp = expected.with_suffix(expected.suffix + ".tmp")
             tmp.write_bytes(audio)
