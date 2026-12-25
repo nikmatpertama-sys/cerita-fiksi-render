@@ -1,0 +1,11 @@
+{
+  "run": false,
+  "episode": "",
+  "composition": "",
+  "mode": "render",
+  "merge_mode": "final",
+  "total_frames": 3306,
+  "chunk_frames": 225,
+  "still_frames": "0",
+  "only_chunk": ""
+}
