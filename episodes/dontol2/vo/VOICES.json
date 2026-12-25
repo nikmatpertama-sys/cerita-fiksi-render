@@ -1,0 +1,157 @@
+{
+  "language": "id-ID",
+  "groups": {
+    "NARASI": {
+      "provider": "gemini",
+      "voice": "Charon",
+      "voice_language": "id-ID",
+      "style": "Berbicara bahasa Indonesia natural seperti manusia sedang bercerita dari sudut pandang Dontol. Suara hangat, jernih, tenang tetapi hidup; intonasi naik turun manusiawi, ekspresif mengikuti maksud kalimat, artikulasi jelas, napas dan jeda antar kalimat natural, tempo normal terkendali dan santai, tidak cepat, tidak terburu-buru, tidak datar, tidak robot, tidak teatrikal.",
+      "identity_group": "dontol",
+      "voice_approved": false,
+      "approved": false,
+      "fallback": {
+        "provider": "elevenlabs",
+        "voice_id": null,
+        "voice_language": "id-ID",
+        "voice_approved": false,
+        "approved": false
+      }
+    },
+    "DIALOG Dontol": {
+      "provider": "gemini",
+      "voice": "Charon",
+      "voice_language": "id-ID",
+      "style": "Berbicara bahasa Indonesia natural dengan suara yang sama persis dengan narator Dontol: hangat, jernih, sedikit hati-hati, terdengar hidup, intonasi manusiawi sesuai maksud kalimat, artikulasi jelas, tempo normal terkendali, tidak cepat, tidak terburu-buru, tidak datar, tidak robot, tidak teatrikal.",
+      "identity_group": "dontol",
+      "voice_approved": false,
+      "approved": false,
+      "fallback": {
+        "provider": "elevenlabs",
+        "voice_id": null,
+        "voice_language": "id-ID",
+        "voice_approved": false,
+        "approved": false,
+        "identity_group": "dontol"
+      }
+    },
+    "DIALOG Bu Sari": {
+      "provider": "gemini",
+      "voice": "Kore",
+      "voice_language": "id-ID",
+      "style": "Berbicara bahasa Indonesia dengan suara perempuan dewasa yang tegas, profesional dan terkendali, artikulasi jelas, nada pemimpin rapat yang tenang, ekspresif sesuai konteks, tempo normal terkendali, tidak cepat, tidak robot, tidak berlebihan.",
+      "identity_group": "bu-sari",
+      "voice_approved": false,
+      "approved": false,
+      "fallback": {
+        "provider": "elevenlabs",
+        "voice_id": null,
+        "voice_language": "id-ID",
+        "voice_approved": false,
+        "approved": false,
+        "identity_group": "bu-sari"
+      }
+    },
+    "DIALOG Raka": {
+      "provider": "gemini",
+      "voice": "Alnilam",
+      "voice_language": "id-ID",
+      "style": "Berbicara bahasa Indonesia dengan suara laki-laki dewasa yang percaya diri, cepat merespons tetapi tempo audio tetap normal dan terkendali, sedikit dominan saat presentasi, ekspresif natural, artikulasi jelas, tidak berteriak, tidak robot, tidak teatrikal.",
+      "identity_group": "raka",
+      "voice_approved": false,
+      "approved": false,
+      "fallback": {
+        "provider": "elevenlabs",
+        "voice_id": null,
+        "voice_language": "id-ID",
+        "voice_approved": false,
+        "approved": false,
+        "identity_group": "raka"
+      }
+    },
+    "DIALOG Pak Darma": {
+      "provider": "gemini",
+      "voice": "Gacrux",
+      "voice_language": "id-ID",
+      "style": "Berbicara bahasa Indonesia dengan suara laki-laki lebih tua yang matang, hangat, sabar dan bijaksana, tempo normal sedikit santai tetapi tidak menyeret, artikulasi jelas dan natural, tanpa gaya teatrikal atau robot.",
+      "identity_group": "pak-darma",
+      "voice_approved": false,
+      "approved": false,
+      "fallback": {
+        "provider": "elevenlabs",
+        "voice_id": null,
+        "voice_language": "id-ID",
+        "voice_approved": false,
+        "approved": false,
+        "identity_group": "pak-darma"
+      }
+    },
+    "DIALOG Bu Lastri": {
+      "provider": "gemini",
+      "voice": "Vindemiatrix",
+      "voice_language": "id-ID",
+      "style": "Berbicara bahasa Indonesia dengan suara perempuan lebih tua yang lembut, hangat dan menenangkan, terdengar tulus dan alami, intonasi manusiawi, tempo normal terkendali dan santai, artikulasi jelas, tidak datar, tidak robot, tidak berlebihan.",
+      "identity_group": "bu-lासtri",
+      "voice_approved": false,
+      "approved": false,
+      "fallback": {
+        "provider": "elevenlabs",
+        "voice_id": null,
+        "voice_language": "id-ID",
+        "voice_approved": false,
+        "approved": false,
+        "identity_group": "bu-lastri"
+      }
+    },
+    "DIALOG Dimas": {
+      "provider": "gemini",
+      "voice": "Puck",
+      "voice_language": "id-ID",
+      "style": "Berbicara bahasa Indonesia dengan suara laki-laki muda yang akrab dan natural, sedikit lebih ringan daripada Dontol, emosi keluarga terasa tanpa dibuat-buat, artikulasi jelas, tempo normal terkendali, tidak cepat, tidak robot, tidak teatrikal.",
+      "identity_group": "dimas",
+      "voice_approved": false,
+      "approved": false,
+      "fallback": {
+        "provider": "elevenlabs",
+        "voice_id": null,
+        "voice_language": "id-ID",
+        "voice_approved": false,
+        "approved": false,
+        "identity_group": "dimas"
+      }
+    },
+    "DIALOG Nadia": {
+      "provider": "gemini",
+      "voice": "Leda",
+      "voice_language": "id-ID",
+      "style": "Berbicara bahasa Indonesia dengan suara perempuan dewasa muda yang jelas, rapi, cerdas dan bersahabat, nada profesional tetapi tidak kaku, artikulasi jelas, tempo normal terkendali, intonasi natural, tidak cepat, tidak robot, tidak teatrikal.",
+      "identity_group": "nadia",
+      "voice_approved": false,
+      "approved": false,
+      "fallback": {
+        "provider": "elevenlabs",
+        "voice_id": null,
+        "voice_language": "id-ID",
+        "voice_approved": false,
+        "approved": false,
+        "identity_group": "nadia"
+      }
+    },
+    "EXTRAS": {
+      "provider": "gemini",
+      "voice": "Callirrhoe",
+      "voice_language": "id-ID",
+      "style": "Berbicara bahasa Indonesia dengan suara kelompok umum yang natural dan mudah dipahami, ekspresi singkat spontan seperti seruan anak-anak dan warga, artikulasi jelas, tempo normal terkendali, tidak berlebihan dan tidak robot.",
+      "identity_group": "extras",
+      "voice_approved": false,
+      "approved": false,
+      "fallback": {
+        "provider": "elevenlabs",
+        "voice_id": null,
+        "voice_language": "id-ID",
+        "voice_approved": false,
+        "approved": false,
+        "identity_group": "extras"
+      }
+    }
+  }
+}
