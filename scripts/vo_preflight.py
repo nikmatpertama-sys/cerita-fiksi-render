@@ -228,7 +228,7 @@ def render_markdown(report: dict[str, Any]) -> str:
         "- Voice catalog tiap secret disertakan di JSON hasil preflight agar suara yang sesuai bahasa "
         "bisa dipilih dan dikunci per pembicara.",
         "",
-        "## Voice catalog",
+        "## Voice count",
         "",
     ]
     for row in report["elevenlabs"]:
