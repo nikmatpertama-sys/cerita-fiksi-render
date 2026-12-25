@@ -27,7 +27,8 @@ import { TONE, CHAR } from "./shade";
 import { CARD_K } from "./cardshade";
 import { NOINK } from "./ink";
 import { placeChars, handWorld, handYaw, handCamPos, setHandCam, scaleOf, SU, CharSpec } from "./cast";
-import { STILLS, stillAt, LightCond, V3 } from "./story";
+import { STILLS, stillAt, LightCond, V3, glide } from "./story";
+import { animSegAt } from "./anim";
 import { Expr } from "./toon";
 
 type C3 = [number, number, number];
@@ -1586,6 +1587,48 @@ export class World {
     camera.lookAt(...still.look);
     camera.fov = still.fov; camera.updateProjectionMatrix();
     return new THREE.Vector3(...still.look);
+  }
+
+  updateAnim(f: number, camera: THREE.PerspectiveCamera, scene: THREE.Scene): THREE.Vector3 {
+    const seg = animSegAt(f);
+    const target = this.update(seg.still, camera, scene);
+    const still = STILLS[seg.still];
+    const t = f / 30;
+    // Kamera CAS: creep push-in 0,22%/frame maks 90 frame (faktor kumulatif <1,20),
+    // lalu glide smootherstep 30 frame kembali ke framing awal segmen creep berikutnya.
+    const cyc = f % 120;
+    let dist = 1;
+    if (cyc < 90) dist = Math.pow(1 - 0.0022, cyc);
+    else dist = Math.pow(1 - 0.0022, 90) + (1 - Math.pow(1 - 0.0022, 90)) * glide((cyc - 90) / 30);
+    const cam0 = new THREE.Vector3(...still.cam);
+    const look = new THREE.Vector3(...still.look);
+    const pos = look.clone().add(cam0.clone().sub(look).multiplyScalar(dist));
+    // pan lateral halus mengikuti creep (glide kecil, bukan hold statis)
+    pos.x += Math.sin(t * 0.35) * 0.05;
+    pos.y += Math.sin(t * 0.27 + 1.3) * 0.02;
+    camera.position.copy(pos);
+    camera.lookAt(look);
+    camera.fov = still.fov; camera.updateProjectionMatrix();
+    // Gerak hidup kontinu: semua kartu karakter bob/sway/tilt terukur (>4px_L),
+    // fase beda per kartu, tidak ada yang diam >3 detik termasuk CTA.
+    const grp = this.cache.get(still.scene);
+    if (grp) {
+      let i = 0;
+      grp.traverse((o) => {
+        const m = o as THREE.Mesh;
+        if (!m.isMesh) return;
+        const g = m.geometry as THREE.PlaneGeometry;
+        const w = (g.parameters as any)?.width, h = (g.parameters as any)?.height;
+        if (!w || !h || Math.abs(w - 1.296) > 0.01 || Math.abs(h - 2.16) > 0.01) return;
+        if (!m.userData.animBase) m.userData.animBase = { x: m.position.x, y: m.position.y, z: m.position.z, rz: m.rotation.z, i: i };
+        const b = m.userData.animBase; i++;
+        const ph = b.i * 1.37;
+        m.position.x = b.x + Math.sin(t * 2.1 + ph) * 0.014;
+        m.position.y = b.y + Math.abs(Math.sin(t * 2.8 + ph)) * 0.02;
+        m.rotation.z = b.rz + Math.sin(t * 1.9 + ph) * 0.022;
+      });
+    }
+    return target;
   }
 }
 export { STILLS };

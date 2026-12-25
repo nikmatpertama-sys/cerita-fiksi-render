@@ -13,6 +13,8 @@ import { InkPass, noInkFallback } from "./ink";
 import { LensBlur, GrainEffect } from "./lensblur";
 import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "./grade";
 import { TOTAL, stillAt } from "./story";
+import { ANIM_FRAMES, animSegAt } from "./anim";
+export { ANIM_FRAMES };
 
 export const STILL_FRAMES = TOTAL;
 export const BRIDGE_FRAMES = TOTAL;
@@ -31,7 +33,7 @@ const makeBloom = () => {
 
 const fwd = new THREE.Vector3(), fpt = new THREE.Vector3();
 
-const Inner: React.FC = () => {
+const Inner: React.FC<{anim?: boolean}> = ({anim}) => {
   const f = useCurrentFrame();
   const { camera, scene } = useThree();
   const world = useMemo(() => new World(), []);
@@ -57,7 +59,7 @@ const Inner: React.FC = () => {
     </EffectComposer>
   ), [fx, on]);
   const cam = camera as THREE.PerspectiveCamera;
-  const target = world.update(f, cam, scene);
+  const target = anim ? world.updateAnim(f, cam, scene) : world.update(f, cam, scene);
   noInkFallback(world.root);
   cam.getWorldDirection(fwd);
   fpt.copy(target);
@@ -66,11 +68,11 @@ const Inner: React.FC = () => {
   // v8 cInf 2,6 = 0,98 px_L untuk semua shot = DOF nyaris tidak ada (GATE3-v8).
   // Registry: CU 12-14 (4,5-5,3 px_L), MS 10-12 (3,8-4,5), menengah-jauh 7
   // (2,6), golden wide 5 (1,9). Fokus = titik look (mata/item scene kunci).
-  const sc = stillAt(f).scene;
+  const sc = stillAt(anim ? animSegAt(f).still : f).scene;
   fx.lens.cInf = /close|buku-|laptop-|catatan-|label-|ponsel|serah|pensil|saku|pulpen|layar|ketuk|tempel|teras-sebelum/.test(sc) ? 13
     : /ekspresi|pose-|skala|referensi/.test(sc) ? 7
-    : stillAt(f).light === "golden" || stillAt(f).light === "day" ? 5 : 11;
-  gradeFor(fx.grade, PRESETS[stillAt(f).light].grade);
+    : stillAt(anim ? animSegAt(f).still : f).light === "golden" || stillAt(anim ? animSegAt(f).still : f).light === "day" ? 5 : 11;
+  gradeFor(fx.grade, PRESETS[stillAt(anim ? animSegAt(f).still : f).light].grade);
   fx.grain.seed = f;
   return (
     <>
@@ -92,3 +94,13 @@ export const Dontol2Stills: React.FC = () => (
   </AbsoluteFill>
 );
 export const BridgeShort = Dontol2Stills;
+
+export const Dontol2Anim: React.FC = () => (
+  <AbsoluteFill style={{ background: "#b8d0ec" }}>
+    <ThreeCanvas width={1280} height={720} {...(dprOverride() ? { dpr: dprOverride() } : {})} shadows
+      gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
+      camera={{ fov: 42, near: 0.2, far: 300 }}>
+      <Inner anim />
+    </ThreeCanvas>
+  </AbsoluteFill>
+);
