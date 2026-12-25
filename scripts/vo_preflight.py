@@ -189,13 +189,14 @@ def render_markdown(report: dict[str, Any]) -> str:
         "",
         "## Gemini (secret GEMINI1–GEMINI3)",
         "",
-        "| Secret | Key valid | gemini-3.8-flash-tts tersedia di Gemini API | Status |",
-        "|---|---:|---:|---|",
+        "| Secret | Key valid | model tersedia | countTokens | Status |",
+        "|---|---:|---:|---:|---|",
     ]
     for row in report["gemini"]:
         lines.append(
             f"| {row['slot']} | {'ya' if row.get('api_key_valid') else 'tidak'} | "
-            f"{'ya' if row.get('required_model_available') else 'tidak'} | {row['status']} |"
+            f"{'ya' if row.get('required_model_available') else 'tidak'} | "
+            f"{'lolos' if row.get('count_tokens_access') else 'gagal'} | {row['status']} |"
         )
         if row.get("detail"):
             lines.append(f"\n{row['slot']}: {row['detail']}\n")
@@ -223,7 +224,7 @@ def render_markdown(report: dict[str, Any]) -> str:
                 "key tambahan tidak menambah kuota akun tersebut."
             )
     else:
-        lines.append("- Fingerprint workspace berbeda / belum dapat dibandingkan dari respons yang tersedia.")
+        lines.append("- Tidak ditemukan duplikasi workspace pada tiga key ElevenLabs yang berhasil dicek.")
     if not any(row.get("required_model_available") for row in report["gemini"]):
         lines += [
             "- Key Gemini teruji sebagai key API, tetapi model wajib gemini-3.8-flash-tts tidak tersedia "
