@@ -21,5 +21,5 @@
   "max_gemini_chars_per_request": 3500,
   "max_test_chars_per_voice": 50,
   "full_generation_requires_voice_test_approval": true,
-  "revision": 4
+  "revision": 5
 }
