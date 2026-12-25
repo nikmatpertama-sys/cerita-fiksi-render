@@ -35,3 +35,11 @@ Status akses Gemini: API key `GEMINI1–3` tidak dapat mengautentikasi Gemini En
 ## Catatan akses Gemini
 
 Model Gemini 3.8 Flash TTS di dokumentasi Google saat ini diakses melalui Gemini Enterprise/Agent Platform dengan OAuth/service account, bukan sekadar Gemini Developer API key. Secret GEMINI1–3 saat ini lolos cek Gemini Developer API, tetapi belum bisa dinyatakan punya hak panggil model Enterprise. Lihat preflight terakhir.  
+
+
+## Status fallback ELE1–ELE3 (hasil preflight API key)
+
+- Ketiga key berada di paket Free dan katalog API masing-masing hanya memuat suara bahasa Inggris.
+- Voice Library voices tidak dapat dipakai lewat API pada paket Free. Suara Indonesia dari katalog workspace ElevenLabs yang terhubung bukan berarti tersedia di ketiga API key tersebut.
+- Sisa kuota TTS terakhir yang terukur: ELE1 1.804, ELE2 598, ELE3 11 karakter (total 2.413). Ini tidak cukup untuk menjadi cadangan seluruh naskah 1.432 kata.
+- Karena itu field fallback dibiarkan kosong, bukan dipaksa menggunakan voice beraksen Inggris untuk dialog Bahasa Indonesia. Fallback otomatis baru boleh diaktifkan setelah ada voice Indonesia yang benar-benar dimiliki/tersedia lewat API pada akun yang dipakai dan kuotanya memadai.
