@@ -1713,19 +1713,21 @@ export class World {
         // front stroll 1,4 m x scale; phase dari jarak tempuh nyata di path.
         const cycle = (actorMesh?.userData.isSide ? 1.6 : 1.4) * sc;
         walkState.set(a.who, { a, pos, dir, phase: travelled / cycle, active: u > 0 && u < 1 });
-        // item pegangan ikut delta tokoh dari posisi from; item hide disembunyikan
-        const delta = pos.clone().sub(new THREE.Vector3(...a.from));
+        // item pegangan ikut tokoh: delta dari posisi base aktor di scene
+        // (item di tangan/tujuan tetap relatif ke tokoh; di titik from item
+        // sudah terbawa), kecuali itemsFrom yang diambil di titik from.
+        const ab = actorMesh?.userData.animBase as Base | undefined;
+        const deltaBase = ab ? pos.clone().sub(new THREE.Vector3(ab.x, ab.y, ab.z)) : new THREE.Vector3();
+        const deltaFrom = pos.clone().sub(new THREE.Vector3(...a.from));
         for (const o of items) {
-          if (a.hideItems?.includes(o.name)) {
-            const b = o.userData.walkBase;
-            if (Math.hypot(b.x - a.from[0], b.z - a.from[2]) < 1.1) o.visible = false;
+          const b = o.userData.walkBase;
+          if (a.hideItems?.includes(o.name) && ab && Math.hypot(b.x - ab.x, b.z - ab.z) < 1.1) o.visible = false;
+          const nearActor = !ab || Math.hypot(b.x - ab.x, b.z - ab.z) < 0.85;
+          if (a.items?.includes(o.name) && (o.name !== "tangan-kontak" || nearActor)) {
+            o.position.set(b.x + deltaBase.x, b.y + deltaBase.y, b.z + deltaBase.z);
           }
-          if (a.items?.includes(o.name)) {
-            const b = o.userData.walkBase;
-            // tangan-kontak hanya yang dekat tokoh ini; item bernama unik selalu ikut
-            if (o.name !== "tangan-kontak" || Math.hypot(b.x - a.from[0], b.z - a.from[2]) < 0.75) {
-              o.position.set(b.x + delta.x, b.y + delta.y, b.z + delta.z);
-            }
+          if (a.itemsFrom?.includes(o.name)) {
+            o.position.set(b.x + deltaFrom.x, b.y + deltaFrom.y, b.z + deltaFrom.z);
           }
         }
       }
