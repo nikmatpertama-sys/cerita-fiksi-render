@@ -182,6 +182,8 @@ def check_elevenlabs(name: str, fallback_voice_ids: dict[str, str]) -> dict[str,
                     "category": voice.get("category"),
                     "language": labels.get("language") if isinstance(labels, dict) else None,
                     "accent": labels.get("accent") if isinstance(labels, dict) else None,
+                    "gender": labels.get("gender") if isinstance(labels, dict) else None,
+                    "age": labels.get("age") if isinstance(labels, dict) else None,
                     "description": (voice.get("description") or "")[:180],
                 })
         result["voices"] = voice_rows
@@ -342,6 +344,10 @@ def main() -> int:
             ("workspace terpisah" if row.get("workspace_fingerprint") else "tidak diketahui")
         )
         row.pop("workspace_fingerprint", None)
+        row["voice_catalog"] = [
+            {key: value for key, value in voice.items() if key != "voice_id"}
+            for voice in row.get("voices", [])
+        ]
         row.pop("voices", None)
         row.pop("fallback_voice_access", None)
     OUT_JSON.write_text(
