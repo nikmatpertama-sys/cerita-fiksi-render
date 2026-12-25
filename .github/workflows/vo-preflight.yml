@@ -5,8 +5,6 @@ on:
     branches: [main]
     paths:
       - "vo-command.json"
-      - "scripts/vo_preflight.py"
-      - ".github/workflows/vo-preflight.yml"
   workflow_dispatch:
 
 permissions:
