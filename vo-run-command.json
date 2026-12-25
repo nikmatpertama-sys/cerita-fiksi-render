@@ -1,7 +1,7 @@
 {
   "run": false,
   "mode": "audition",
-  "episode": "",
-  "script_path": "",
-  "voices_path": ""
+  "episode": "dontol2",
+  "script_path": "episodes/dontol2/SCRIPT-BERSIH.md",
+  "voices_path": "episodes/dontol2/vo/VOICES.json"
 }
