@@ -1,0 +1,35 @@
+{
+  "language": "id-ID",
+  "groups": {
+    "NARASI": {
+      "provider": "gemini",
+      "voice": null,
+      "voice_language": "id-ID",
+      "style": "Berbicara bahasa Indonesia secara natural seperti manusia bercerita, hidup dan hangat, ekspresif sesuai konteks kalimat, intonasi naik-turun manusiawi, artikulasi jelas, jeda natural, tempo normal terkendali dan santai, tidak cepat, tidak datar, tidak robot, tidak teatrikal.",
+      "voice_approved": false,
+      "approved": false,
+      "fallback": {
+        "provider": "elevenlabs",
+        "voice_id": null,
+        "voice_language": "id-ID",
+        "voice_approved": false,
+        "approved": false
+      }
+    },
+    "DIALOG NamaTokoh": {
+      "provider": "gemini",
+      "voice": null,
+      "voice_language": "id-ID",
+      "style": "Berbicara bahasa Indonesia dengan identitas suara tokoh ini yang konsisten, natural, artikulasi jelas, tempo normal terkendali, emosi mengikuti konteks dialog, tanpa terdengar robot atau teatrikal.",
+      "voice_approved": false,
+      "approved": false,
+      "fallback": {
+        "provider": "elevenlabs",
+        "voice_id": null,
+        "voice_language": "id-ID",
+        "voice_approved": false,
+        "approved": false
+      }
+    }
+  }
+}
