@@ -28,7 +28,7 @@ import { CARD_K } from "./cardshade";
 import { NOINK } from "./ink";
 import { placeChars, handWorld, handYaw, handCamPos, setHandCam, scaleOf, SU, CharSpec } from "./cast";
 import { STILLS, stillAt, LightCond, V3, glide } from "./story";
-import { animSegAt, phraseAt, LOC, TRIGGERS, ENERGY } from "./anim";
+import { animSegAt, phraseAt, LOC, TRIGGERS, ENERGY, WALKS, HIDE, effectiveStillAt, WalkActor } from "./anim";
 import { Expr } from "./toon";
 
 type C3 = [number, number, number];
@@ -675,8 +675,8 @@ const setTeras = (r: G, cam: V3, antar = false) => {
   } else {
     const lastri: CharSpec = { who: "BuLastri", x: 1.52, z: -1.92, expr: "smile", facing: -1, handL: [-54, 428], handR: [54, 428] };
     const [tx, ty, tz] = HW(lastri, [0, 432]);
-    const tray = d2Cyl(r, 0.17, 0.15, 0.02, tx, ty - 0.014, tz + 0.06, "#8a5f3d", 22); void tray; // v16 nampan kayu di depan badan
-    d2Cyl(r, 0.175, 0.175, 0.012, tx, ty - 0.002, tz + 0.06, "#a8724a", 22); // bibir nampan
+    const tray = d2Cyl(r, 0.17, 0.15, 0.02, tx, ty - 0.014, tz + 0.06, "#8a5f3d", 22); tray.name = "nampan-teh"; // v16 nampan kayu di depan badan
+    const trayRim = d2Cyl(r, 0.175, 0.175, 0.012, tx, ty - 0.002, tz + 0.06, "#a8724a", 22); trayRim.name = "nampan-teh"; // bibir nampan
     d2TeaGlass(r, tx, ty - 0.002, tz + 0.06); // gelas di tengah nampan
     handDotAt(r, "BuLastri", [tx - 0.15, ty - 0.03, tz + 0.1]); // dua tangan simetris menggenggam tepi nampan
     handDotAt(r, "BuLastri", [tx + 0.15, ty - 0.03, tz + 0.1]);
@@ -1592,17 +1592,16 @@ export class World {
 
   updateAnim(f: number, camera: THREE.PerspectiveCamera, scene: THREE.Scene): THREE.Vector3 {
     const seg = animSegAt(f);
-    const { p: phrase, prev } = phraseAt(f);
-    const target = this.update(phrase.still, camera, scene);
-    if (stillLightIsInteriorDay(phrase.still)) TONE.uSat.value *= 1.18; // colour day animasi: saturasi dunia naik, karakter tidak kena twoTone
-    const still = STILLS[phrase.still];
+    const effStill = effectiveStillAt(f);
+    const target = this.update(effStill, camera, scene);
+    if (stillLightIsInteriorDay(effStill)) TONE.uSat.value *= 1.18; // colour day animasi: saturasi dunia naik, karakter tidak kena twoTone
+    const still = STILLS[effStill];
     const t = f / 30;
     const energy = (ENERGY.charCodeAt(Math.min(f, ENERGY.length - 1)) - 48) / 9; // 0..1 RMS VO frame ini
     const speaking = t >= seg.start && t <= seg.end && energy > 0.12;
-    // Kamera CAS: creep push-in 0,22%/frame maks 90 frame (faktor kumulatif <1,20),
-    // lalu glide smootherstep 30 frame kembali. Antar frasa satu lokasi: glide
-    // smootherstep 24 frame dari framing frasa sebelumnya ke framing frasa ini
-    // (reframe/close-up item tanpa cut); cut hanya pindah lokasi.
+    // Kamera CAS: creep push-in 0,15%/frame maks 60 frame (faktor kumulatif <1,20),
+    // lalu glide smootherstep 30 frame kembali. Antar framing satu lokasi
+    // (frasa/walk/hold): glide smootherstep 24 frame; cut hanya pindah lokasi.
     const creepDist = (ff: number) => {
       const cyc = ((ff % 90) + 90) % 90;
       if (cyc < 60) return Math.pow(1 - 0.0015, cyc);
@@ -1616,18 +1615,27 @@ export class World {
       return { pos, look, fov: st.fov };
     };
     let fr = framing(still, f);
-    const phraseStartF = Math.round(phrase.start * 30);
-    if (prev && prev.still !== phrase.still && LOC[prev.still] && LOC[prev.still] === LOC[phrase.still] && f - phraseStartF < 24 && f >= phraseStartF) {
-      const a = framing(STILLS[prev.still], phraseStartF);
-      const u = glide((f - phraseStartF) / 24);
-      fr = { pos: a.pos.clone().lerp(fr.pos, u), look: a.look.clone().lerp(fr.look, u), fov: a.fov + (fr.fov - a.fov) * u };
+    // cari frame perubahan still efektif terakhir (<=24 frame lalu)
+    let changeF = -1;
+    for (let k = Math.max(0, f - 24); k <= f; k++) {
+      if (effectiveStillAt(k) === effStill && (k === 0 || effectiveStillAt(k - 1) !== effStill)) changeF = k;
+    }
+    if (changeF > 0 && f - changeF < 24) {
+      const prevStill = effectiveStillAt(changeF - 1);
+      if (prevStill !== effStill && LOC[prevStill] && LOC[prevStill] === LOC[effStill]) {
+        const a = framing(STILLS[prevStill], changeF);
+        const u = glide((f - changeF) / 24);
+        fr = { pos: a.pos.clone().lerp(fr.pos, u), look: a.look.clone().lerp(fr.look, u), fov: a.fov + (fr.fov - a.fov) * u };
+      }
     }
     camera.position.copy(fr.pos);
     camera.lookAt(fr.look);
     camera.fov = fr.fov; camera.updateProjectionMatrix();
     // Akting per frasa: pembicara mulut buka/tutup sinkron energi kata VO +
-    // gestur bob/tilt mengikuti energi; pendengar sway, menoleh bergantian
-    // tiap frasa, dan bereaksi (lompat kecil) tepat kata pemicu.
+    // gestur bob/tilt mengikuti energi; pendengar sway + reaksi kata pemicu.
+    // anim-v3: 22 aksi jalan WALKS bertranslasi from->to (phase anti-selip,
+    // bayangan kontak + item pegangan ikut), posisi akhir nyambung still
+    // frasa berikutnya / hold; tokoh keluar disembunyikan per HIDE.
     const roleWho: Record<string, string[]> = {
       Narasi: ["Dontol", "DontolKid"], Dontol: ["Dontol", "DontolKid"], Raka: ["Raka"],
       "Bu Sari": ["BuSari"], "Pak Darma": ["PakDarma"], "Bu Lastri": ["BuLastri"],
@@ -1638,22 +1646,135 @@ export class World {
     let react = 0;
     for (const tt of TRIGGERS) { const dt = t - tt; if (dt >= 0 && dt < 0.45) react = Math.max(react, Math.sin((dt / 0.45) * Math.PI)); }
     const grp = this.cache.get(still.scene);
-    if (grp) {
-      let i = 0; let speakerTaken = false;
-      grp.traverse((o) => {
-        const m = o as THREE.Mesh;
-        if (!m.isMesh) return;
-        const who = m.userData.who as string | undefined;
-        if (!who) return;
-        if (!m.userData.animBase) m.userData.animBase = { x: m.position.x, y: m.position.y, z: m.position.z, rz: m.rotation.z, ry: m.rotation.y, i: i };
-        const b = m.userData.animBase; i++;
-        const ph = b.i * 1.37;
-        const speaker = !speakerTaken && isSpeaker(who);
-        if (speaker) speakerTaken = true;
-        // mulut sinkron kata: varian tekstur mulut terbuka saat energi VO tinggi
-        const mouthOpen = speaker && speaking && energy > 0.3;
-        if (m.userData.mouthState !== mouthOpen && m.userData.mouthTex) {
-          m.userData.mouthState = mouthOpen;
+    if (!grp) return target;
+
+    // --- kumpulkan aktor, blob kontak, item bernama; rekam posisi base ---
+    type Base = { x: number; y: number; z: number; rz: number; ry: number; sx: number; i: number };
+    const actors: THREE.Mesh[] = [];
+    const blobs: THREE.Mesh[] = [];
+    const items: THREE.Object3D[] = [];
+    const ITEM_NAMES = new Set(["buku-kecil-cokelat", "pulpen-dontol", "pulpen-raka", "pulpen-nadia",
+      "laptop-nadia", "helm", "motor", "gelas-teh", "nampan-teh", "saku-kemeja", "pensil-pendek",
+      "tangan-kontak", "jari-menunjuk", "ponsel"]);
+    let idx = 0;
+    grp.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (m.isMesh && m.userData.who) {
+        if (!m.userData.animBase) m.userData.animBase = { x: m.position.x, y: m.position.y, z: m.position.z, rz: m.rotation.z, ry: m.rotation.y, sx: m.scale.x, i: idx } as Base;
+        idx++; actors.push(m);
+      } else if (m.isMesh && m.userData.blobFor) {
+        if (!m.userData.animBase) m.userData.animBase = { x: m.position.x, y: m.position.y, z: m.position.z, rz: m.rotation.z, ry: m.rotation.y, sx: m.scale.x, i: 0 } as Base;
+        blobs.push(m);
+      }
+    });
+    for (const o of grp.children) {
+      if (ITEM_NAMES.has(o.name)) {
+        if (!o.userData.walkBase) o.userData.walkBase = { x: o.position.x, y: o.position.y, z: o.position.z };
+        items.push(o);
+      }
+    }
+    // reset item + blob ke base tiap frame (walk menerapkan delta sesudahnya)
+    for (const o of items) { const b = o.userData.walkBase; o.position.set(b.x, b.y, b.z); o.visible = true; }
+    for (const m of blobs) { const b = m.userData.animBase as Base; m.position.set(b.x, b.y, b.z); m.visible = true; }
+
+    // --- keadaan walk per tokoh frame ini ---
+    type WalkState = { a: WalkActor; pos: THREE.Vector3; dir: THREE.Vector3; phase: number; active: boolean };
+    const walkState = new Map<string, WalkState>();
+    const pathOf = (a: WalkActor) => [a.from, ...(a.via ?? []), a.to].map((p) => new THREE.Vector3(...p));
+    const pathAt = (a: WalkActor, u: number) => {
+      const pts = pathOf(a);
+      const lens: number[] = []; let total = 0;
+      for (let i = 1; i < pts.length; i++) { const l = pts[i].distanceTo(pts[i - 1]); lens.push(l); total += l; }
+      // kecepatan trapezoidal: campuran linear+glide (ease tepi, bukan slow-mo tengah)
+      const e = u + (glide(u) - u) * 0.35;
+      let d = e * total;
+      for (let i = 0; i < lens.length; i++) {
+        if (d <= lens[i] || i === lens.length - 1) {
+          const s = lens[i] > 0 ? Math.min(1, d / lens[i]) : 0;
+          const pos = pts[i].clone().lerp(pts[i + 1], s);
+          const dir = pts[i + 1].clone().sub(pts[i]).normalize();
+          return { pos, dir, travelled: e * total, total };
+        }
+        d -= lens[i];
+      }
+      return { pos: pts[pts.length - 1].clone(), dir: new THREE.Vector3(1, 0, 0), travelled: total, total };
+    };
+    for (const w of WALKS) {
+      if (w.still !== effStill) continue;
+      for (const a of w.actors) {
+        const pre = a.pre ?? w.start;
+        if (f < pre || f > (w.holdUntil ?? w.end)) continue;
+        const delay = a.delay ?? 0, dur = a.dur ?? 1;
+        const u = f <= w.start ? 0 : Math.min(1, Math.max(0, ((f - w.start) / Math.max(1, w.end - w.start) - delay) / dur));
+        const { pos, dir, travelled } = pathAt(a, u);
+        const actorMesh = actors.find((m) => m.userData.who === a.who);
+        const sc = (actorMesh?.userData.charScale as number) ?? 1;
+        // phase anti-selip: 1 siklus = 2 langkah; side march CAS 1,6 m x scale,
+        // front stroll 1,4 m x scale; phase dari jarak tempuh nyata di path.
+        const cycle = (actorMesh?.userData.isSide ? 1.6 : 1.4) * sc;
+        walkState.set(a.who, { a, pos, dir, phase: travelled / cycle, active: u > 0 && u < 1 });
+        // item pegangan ikut delta tokoh dari posisi from; item hide disembunyikan
+        const delta = pos.clone().sub(new THREE.Vector3(...a.from));
+        for (const o of items) {
+          if (a.hideItems?.includes(o.name)) {
+            const b = o.userData.walkBase;
+            if (Math.hypot(b.x - a.from[0], b.z - a.from[2]) < 1.1) o.visible = false;
+          }
+          if (a.items?.includes(o.name)) {
+            const b = o.userData.walkBase;
+            // tangan-kontak hanya yang dekat tokoh ini; item bernama unik selalu ikut
+            if (o.name !== "tangan-kontak" || Math.hypot(b.x - a.from[0], b.z - a.from[2]) < 0.75) {
+              o.position.set(b.x + delta.x, b.y + delta.y, b.z + delta.z);
+            }
+          }
+        }
+      }
+    }
+    // --- hide tokoh yang sudah keluar ---
+    const hidden = new Set<string>();
+    for (const h of HIDE) {
+      if (f < h.from || f > h.to || !h.stills.includes(effStill)) continue;
+      if (walkState.has(h.who)) continue;
+      hidden.add(h.who);
+      for (const o of items) if (h.items?.includes(o.name)) o.visible = false;
+    }
+
+    let speakerTaken = false;
+    for (const m of actors) {
+      const who = m.userData.who as string;
+      const b = m.userData.animBase as Base;
+      const ph = b.i * 1.37;
+      const speaker = !speakerTaken && isSpeaker(who) && !hidden.has(who);
+      if (speaker) speakerTaken = true;
+      const mouthOpen = speaker && speaking && energy > 0.3;
+      const ws = walkState.get(who);
+      m.visible = !hidden.has(who);
+      if (ws) {
+        const dirSign = ws.dir.x < -0.05 ? -1 : 1;
+        m.position.set(ws.pos.x, ws.pos.y + (ws.a.ride ? Math.sin(t * 22) * 0.004 : 0), ws.pos.z);
+        m.rotation.y = b.ry + (m.userData.isSide ? 0 : ws.dir.x * 0.3);
+        m.rotation.z = b.rz + (ws.a.ride ? 0 : ws.dir.x * 0.025);
+        if (m.userData.isSide && !ws.a.ride) m.scale.x = dirSign * Math.abs(b.sx);
+        else m.scale.x = b.sx;
+        const texKey = `walk|${Math.round(ws.phase * 16)}|${dirSign}|${mouthOpen ? 1 : 0}|${ws.a.hand ?? "keep"}`;
+        if (m.userData.texKey !== texKey && m.userData.walkTex) {
+          m.userData.texKey = texKey;
+          const tex = m.userData.walkTex(ws.phase, dirSign, mouthOpen, ws.a.hand ?? "keep");
+          (m.material as THREE.MeshLambertMaterial).map = tex;
+          if (m.customDepthMaterial) (m.customDepthMaterial as THREE.MeshDepthMaterial).map = tex;
+        }
+        // bayangan kontak di bawah kaki tokoh yang berjalan
+        for (const bl of blobs) {
+          if (bl.userData.blobFor !== who) continue;
+          const bb = bl.userData.animBase as Base;
+          bl.position.set(bb.x + (ws.pos.x - b.x), bb.y, bb.z + (ws.pos.z - b.z));
+          bl.visible = m.visible;
+        }
+      } else {
+        m.scale.x = b.sx;
+        const texKey = `mouth|${mouthOpen ? 1 : 0}`;
+        if (m.userData.texKey !== texKey && m.userData.mouthTex) {
+          m.userData.texKey = texKey;
           const tex = m.userData.mouthTex(mouthOpen);
           (m.material as THREE.MeshLambertMaterial).map = tex;
           if (m.customDepthMaterial) (m.customDepthMaterial as THREE.MeshDepthMaterial).map = tex;
@@ -1662,10 +1783,10 @@ export class World {
         m.position.x = b.x + Math.sin(t * 2.1 + ph) * 0.005 * amp;
         m.position.y = b.y + Math.abs(Math.sin(t * 2.8 + ph)) * 0.007 * amp + (speaker ? energy * 0.006 : react * 0.02);
         m.rotation.z = b.rz + Math.sin(t * 1.9 + ph) * 0.008 * amp + (speaker ? Math.sin(t * 5.2 + ph) * 0.012 * energy : react * 0.02 * Math.sin(ph));
-        // pendengar menoleh ke arah pembicara bergantian tiap frasa (yaw kartu)
-        const turn = speaker ? Math.sin(t * 1.4 + ph) * 0.02 : ((phrase.seg + b.i) % 2 === 0 ? 0.05 : -0.04);
+        const turn = speaker ? Math.sin(t * 1.4 + ph) * 0.02 : ((seg.idx + b.i) % 2 === 0 ? 0.05 : -0.04);
         m.rotation.y = b.ry + turn;
-      });
+        for (const bl of blobs) if (bl.userData.blobFor === who) bl.visible = m.visible;
+      }
     }
     return target;
   }

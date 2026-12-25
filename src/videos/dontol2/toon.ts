@@ -620,7 +620,8 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     const L = mode === "march" ? lift * 1.25 : mode === "stroll" ? lift * 0.55 : 0;
     for (const [side, ph] of [[-1, 0], [1, 0.5]] as const) {
       const up = Math.max(0, Math.sin(two * (phase + ph))) * L;
-      const hx = 300 + side * 15 * u, fx = 300 + side * (mode === "stand" ? 30 : 22) * u, fy = sole - 4 * u - up;
+      const strideX = mode === "stand" ? 0 : Math.cos(two * (phase + ph)) * 11 * u; // kaki stance meluncur balik, swing maju (anti-selip front)
+      const hx = 300 + side * 15 * u, fx = 300 + side * (mode === "stand" ? 30 : 22) * u + strideX, fy = sole - 4 * u - up;
       const k: P2 = [(hx + fx) / 2 + side * (1.5 * u + up * 0.16), (hipY + fy) / 2 - up * 0.08];
       p.stroke(curve([hx, hipY], k, [fx, fy]), legW, legCol);
       if (mode === "stand") { // Gate3-v15: sepatu elips + sol terang, dua telapak napak terbaca
@@ -846,10 +847,14 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     // elips napak lantai (Bu Lastri/Pak Darma/warga tidak lagi tanpa kaki).
     const keepRot3 = p.rot; p.rot = null;
     const hemY = sole - 0.42 * HH;
-    for (const side of [-1, 1]) {
-      const top: P2 = [300 + side * 40, hemY - 8], ank: P2 = [300 + side * 52, sole - 24];
+    for (const [side, ph] of [[-1, 0], [1, 0.5]] as const) {
+      // anim-v3: betis rok/sarung ikut walk cycle (angkat bergantian + stride)
+      const up = mode === "stroll" || mode === "march" ? Math.max(0, Math.sin(two * (phase + ph))) * 30 : 0;
+      const sx = mode === "stroll" || mode === "march" ? Math.cos(two * (phase + ph)) * 13 : 0;
+      const top: P2 = [300 + side * 40 + sx * 0.4, hemY - 8], ank: P2 = [300 + side * 52 + sx, sole - 24 - up];
       p.stroke([top, ank], legW * 1.7, INK); p.stroke([top, ank], legW * 1.32, skin);
-      shoe(ank[0], side);
+      if (up > 2) footStroke(p, [ank[0] - 16, ank[1] + 16], [ank[0] + 26, ank[1] + 18], footW, footCol);
+      else shoe(ank[0], side);
     }
     p.rot = keepRot3;
   }
@@ -1034,11 +1039,13 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     p.poly(pts, null, ow * 0.9);
     // Gate3-v15 samping rok/sarung: dua betis kulit keluar hem (dekat+ jauh
     // terpisah) + sepatu elips napak, tidak berhenti di hem.
-    if (mode === "stand" || mode === "march") for (const [dx, col] of [[-20, shade(skin, 0.82)], [24, skin]] as const) {
-      const top: P2 = [300 + dx, hemY - 6], ank: P2 = [300 + dx + (mode === "march" ? dx * 0.9 : 4), sole - 22];
+    if (mode === "stand" || mode === "march") for (const [dx, col, ph] of [[-20, shade(skin, 0.82), 0.5], [24, skin, 0]] as const) {
+      const mUp = mode === "march" ? Math.max(0, Math.sin(two * (phase + ph))) * 34 : 0;
+      const mSx = mode === "march" ? Math.cos(two * (phase + ph)) * 46 : 0;
+      const top: P2 = [300 + dx + mSx * 0.35, hemY - 6], ank: P2 = [300 + dx + (mode === "march" ? dx * 0.9 : 4) + mSx, sole - 22 - mUp];
       p.stroke([top, ank], 12.5 * u, INK); p.stroke([top, ank], 9.5 * u, col);
-      p.ell(ank[0] + 10, sole - 12, 30, 13, footCol, 4.2 * u);
-      p.stroke([[ank[0] - 16, sole - 4], [ank[0] + 36, sole - 4]], 3.4 * u, "#e8dcc2");
+      p.ell(ank[0] + 10, ank[1] + 10, 30, 13, footCol, 4.2 * u);
+      p.stroke([[ank[0] - 16, ank[1] + 18], [ank[0] + 36, ank[1] + 18]], 3.4 * u, "#e8dcc2");
     }
   } else if (o.lower === "shorts" || o.lower === "threequarter") {
     const lc = o.lowerCol ?? o.pants, hemY = o.lower === "shorts" ? torsoBot + 0.34 * HH : sole - 0.34 * HH, topY = torsoBot - 0.16 * HH;
