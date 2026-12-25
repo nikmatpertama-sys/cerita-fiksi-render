@@ -113,7 +113,7 @@ def check_gcp_tts_service_account(name: str) -> dict[str, Any]:
     return result
 
 
-def check_elevenlabs(name: str) -> dict[str, Any]:
+def check_elevenlabs(name: str, fallback_voice_ids: dict[str, str]) -> dict[str, Any]:
     key = secret_env(name)
     result: dict[str, Any] = {
         "slot": name,
@@ -186,6 +186,15 @@ def check_elevenlabs(name: str) -> dict[str, Any]:
                 })
         result["voices"] = voice_rows
         result["voice_count"] = len(voice_rows)
+        available_ids = {
+            str(voice.get("voice_id"))
+            for voice in voices
+            if isinstance(voice, dict) and voice.get("voice_id")
+        } if isinstance(voices, list) else set()
+        result["fallback_voice_access"] = {
+            speaker: bool(voice_id and voice_id in available_ids)
+            for speaker, voice_id in fallback_voice_ids.items()
+        }
     return result
 
 
@@ -198,14 +207,12 @@ def render_markdown(report: dict[str, Any]) -> str:
         "",
         "## Gemini (secret GEMINI1–GEMINI3)",
         "",
-        "| Secret | Key valid | model tersedia | generateContent | Status |",
-        "|---|---:|---:|---:|---|",
+        "| Secret | Gemini Developer API key | Bisa autentikasi Gemini Enterprise TTS? | Status |",
+        "|---|---:|---:|---|",
     ]
     for row in report["gemini"]:
         lines.append(
-            f"| {row['slot']} | {'ya' if row.get('api_key_valid') else 'tidak'} | "
-            f"{'ya' if row.get('required_model_available') else 'tidak'} | "
-            f"{'tersedia' if row.get('generate_content_available') else 'tidak'} | {row['status']} |"
+            f"| {row['slot']} | {'valid' if row.get('api_key_valid') else 'tidak valid'} | tidak (butuh service account) | {row['status']} |"
         )
         if row.get("detail"):
             lines.append(f"\n{row['slot']}: {row['detail']}\n")
@@ -239,6 +246,9 @@ def render_markdown(report: dict[str, Any]) -> str:
             f"{'ya' if row.get('eleven_v4_available') else 'tidak'} | "
             f"{row.get('workspace_status', '—')} | {row['status']} |"
         )
+    lines += ["", "## Akses voice cadangan ElevenLabs", ""]
+    for speaker, slots in report.get("fallback_voice_access", {}).items():
+        lines.append(f"- {speaker}: " + (", ".join(slots) if slots else "belum tersedia di tiga akun"))
     duplicates = report.get("duplicate_workspace_groups", [])
     lines += ["", "## Catatan penting", ""]
     if duplicates:
@@ -284,13 +294,24 @@ def main() -> int:
     if not command.get("run", False):
         print("vo-command.json run=false; preflight dilewati.")
         return 0
+    voices_file = ROOT / "episodes" / "dontol2" / "vo" / "VOICES.json"
+    fallback_voice_ids: dict[str, str] = {}
+    if voices_file.exists():
+        try:
+            voices_config = json.loads(voices_file.read_text(encoding="utf-8"))
+            for speaker, recipe in (voices_config.get("groups") or {}).items():
+                fallback = recipe.get("fallback") if isinstance(recipe, dict) else None
+                if isinstance(fallback, dict) and fallback.get("voice_id"):
+                    fallback_voice_ids[speaker] = str(fallback["voice_id"])
+        except Exception:
+            fallback_voice_ids = {}
     report = {
         "checked_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "mode": "preflight_only",
         "audio_generated": False,
         "gemini": [check_gemini(f"GEMINI{i}") for i in range(1, 4)],
         "gcp_service_accounts": [check_gcp_tts_service_account(f"GCP_TTS_SA{i}_JSON") for i in range(1, 4)],
-        "elevenlabs": [check_elevenlabs(f"ELE{i}") for i in range(1, 4)],
+        "elevenlabs": [check_elevenlabs(f"ELE{i}", fallback_voice_ids) for i in range(1, 4)],
     }
     project_groups: dict[str, list[str]] = {}
     for row in report["gcp_service_accounts"]:
@@ -308,6 +329,13 @@ def main() -> int:
     duplicates = [slots for slots in fp_groups.values() if len(slots) > 1]
     duplicate_slots = {slot for group in duplicates for slot in group}
     report["duplicate_workspace_groups"] = duplicates
+    fallback_access: dict[str, list[str]] = {}
+    for speaker in fallback_voice_ids:
+        fallback_access[speaker] = [
+            row["slot"] for row in report["elevenlabs"]
+            if row.get("fallback_voice_access", {}).get(speaker)
+        ]
+    report["fallback_voice_access"] = fallback_access
     for row in report["elevenlabs"]:
         row["workspace_status"] = (
             "workspace sama" if row["slot"] in duplicate_slots else
@@ -315,6 +343,7 @@ def main() -> int:
         )
         row.pop("workspace_fingerprint", None)
         row.pop("voices", None)
+        row.pop("fallback_voice_access", None)
     OUT_JSON.write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
