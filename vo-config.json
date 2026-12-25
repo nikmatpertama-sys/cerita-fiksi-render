@@ -1,0 +1,28 @@
+{
+  "primary_provider": "gemini",
+  "fallback_provider": "elevenlabs",
+  "models": {
+    "gemini": "gemini-3.8-flash-tts",
+    "elevenlabs": "eleven_v4"
+  },
+  "elevenlabs_max_chars_per_request": 9000,
+  "extra_speaker_labels": [
+    "Orang-orang",
+    "Murid-murid",
+    "Kerumunan",
+    "Warga",
+    "Massa",
+    "Para penonton",
+    "Pengunjung",
+    "Orang-orang sekitar"
+  ],
+  "policies": {
+    "gemini_max_chars_per_request": 3500,
+    "test_max_chars_per_voice": 50,
+    "rotate_only_on_explicit_http": [429, 503],
+    "never_retry_ambiguous_request": true,
+    "fallback_scope": "whole_speaker_group",
+    "fallback_requires_approved_voice_sample": true,
+    "full_generation_requires_approved_voice_sample": true
+  }
+}
