@@ -324,7 +324,7 @@ const eyeKind = (k: EyeK, lid: number): EyeK =>
 const lidOf = (b: boolean | number | undefined) => (b === true ? 1 : Number(b) || 0);
 
 const eye = (p: Pen, kind: EyeK, x: number, ey: number, u: number, side: number, look: number, skin: string) => {
-  const lx = x + look * 7.5 * u, lw = 3.8 * u;
+  const lx = x + look * 11 * u, lw = 3.8 * u;
   switch (kind) {
     case "dot": p.ell(lx, ey, 3.8 * u, 5.5 * u, INK, 0); break;
     case "small": p.ell(lx, ey, 2.6 * u, 3.6 * u, INK, 0); p.arc(x, ey - 7 * u, 8 * u, 4 * u, 200, 340, 2.6 * u); break; // kelopak atas terangkat: mata nervous membelalak kecil
@@ -380,7 +380,7 @@ const mouth = (p: Pen, kind: MouthK, mx: number, my: number, u: number, k = 1) =
  *  down, everything slid toward the facing side. No blush, no catchlights. */
 const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing: number, look: number, lid: number, brim: boolean,
   skin: string, moustache?: string, stout = false, seed = 1, mouthOpen = false) => {
-  const u = W / 100, F = FACE[expr], fx = cx + 17 * u * facing; // v8: geser fitur wajah ke sisi hadap lebih besar, menoleh terbaca 640x360
+  const u = W / 100, F = FACE[expr], fx = cx + 24 * u * facing; // v8: geser fitur wajah ke sisi hadap lebih besar, menoleh terbaca 640x360
   const ex = ((F.eye[0] === "shock" ? 12 : 11.5 + 3 * rnd(seed, 31))) * u, ey = cy + (rnd(seed, 32) - 0.5) * 4 * u;
   for (const side of [-1, 1]) {
     const x = fx + side * ex;
@@ -390,7 +390,7 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
     if (kind === "shock" || kind === "shockHalf") p.arc(x, by - 6 * u, 9 * u, 3 * u, 200, 340, 4 * u);
     else taper(p, [x - side * (7 + 3 * rnd(seed, 33)) * u, by + dI * u], [x + side * (7 + 3 * rnd(seed, 33)) * u, by + dO * u], (3.5 + 3 * rnd(seed, 34)) * u, 2.5 * u);
   }
-  const mx = cx + 18 * u * facing, my = cy + 20 * u;
+  const mx = cx + 25 * u * facing, my = cy + 20 * u;
   mouth(p, mouthOpen ? "grin" : F.mouth, mx, my, u, 1.15);
   // v8: nose tick sisi hadap (seperti faceSide) supaya arah menoleh terbaca
   // di 640x360, bukan wajah frontal simetris.

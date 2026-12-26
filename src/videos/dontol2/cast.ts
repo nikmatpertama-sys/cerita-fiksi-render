@@ -284,6 +284,7 @@ export const placeChars = (root: THREE.Object3D, specs: CharSpec[], camPos: THRE
           const fo2: FrontOpts = { ...fo, mode: "stroll", phase: q / 16, facing: (dir < 0 ? -1 : 1) as -1 | 1,
             pose: hand === "down" ? undefined : fo.pose, mouthOpen: open };
           if (hand === "down") { delete fo2.handL; delete fo2.handR; }
+          if (hand === "pocket") { fo2.handR = [58, 448]; delete fo2.handL; } // v9: tangan kanan menekan buku masuk saku dada sambil jalan
           if (hand === "keepL") delete fo2.handR;
           if (hand === "keepR") delete fo2.handL;
           bodyFront(pen, c.o, fo2);

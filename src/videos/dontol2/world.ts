@@ -384,9 +384,9 @@ const setRapat = (r: G, cam: V3, mode: "senin" | "rabu") => {
     const bukuTertutup = d2Book(r, 1.22, 0.8, -1.05, -0.1, 0.04, { ...BOOK_SMALL, name: "buku-kecil-tertutup", title: "Catatan", lines: [] });
     bukuTertutup.visible = false; // toggle dinamis saat buku ditutup V006
     const bukuJumat = d2Book(r, 1.22, 0.81, -1.05, -0.1, 2.72, { ...BOOK_SMALL, w: 0.23, name: "buku-kecil-jumat", title: "Jumat", lines: ["JUMAT"], leftTitle: "Senin", leftLines: ["380?"] });
-    bukuJumat.rotation.x = 0.25; bukuJumat.scale.setScalar(1.2); bukuJumat.visible = false; // v8 kata Jumat tegak besar terbaca saat menulis V006
-    const jumatTex = d2Canvas(512, 192, (g) => { g.fillStyle = "#fdfaf0"; g.fillRect(0, 0, 512, 192); g.fillStyle = "#b03a2e"; g.font = "700 118px sans-serif"; g.textAlign = "center"; g.fillText("JUMAT", 256, 138); });
-    d2Face(bukuJumat, 0.24, 0.09, jumatTex, 0.03, 0.05, 0.16, -0.6); // v8 tulisan Jumat di halaman, terbaca close-up
+    bukuJumat.rotation.x = 0.14; bukuJumat.scale.setScalar(1.25); bukuJumat.visible = false; // v9 kata Jumat besar di halaman kanan, buku rata meja tidak morph
+    const jumatTex = d2Canvas(512, 256, (g) => { g.fillStyle = "#fdfaf0"; g.fillRect(0, 0, 512, 256); g.fillStyle = "#b03a2e"; g.font = "700 150px sans-serif"; g.textAlign = "center"; g.fillText("JUMAT", 256, 172); });
+    const jumatFace = d2Face(bukuJumat, 0.2, 0.1, jumatTex, 0.115, 0.058, 0, 1); jumatFace.rotation.x = -Math.PI / 2; // v9 JUMAT rata di halaman kanan terbaca dari atas
     pocketAt(r, dontol, [58, 440], "kosong"); // saku kemeja tujuan buku+pulpen V006
     pocketItem(r, dontol, "buku-dalam", "buku-di-saku");
     chars(r, cam, "interiorDay", [
@@ -669,15 +669,15 @@ const setAgen = (r: G, cam: V3) => {
   // tertutup badan foreground): label kiri bebas, paket baju di celah
   // beras-pemilik, buku agen terbuka di tengah, laptop di ujung kanan bebas.
   d2LabelStack(r, -2.92, 0.92, -0.98).scale.setScalar(2.0); // Gate3-v17: label bebas kepala warga beras, teks utuh // tumpukan label terbaca di wide, bebas warga beras
-  const agenTengah = d2Book(r, 0.42, 1.02, -1.18, -0.06, 2.72, { ...BOOK_AGEN, w: 0.5, name: "buku-catatan-agen-h01", title: "AGN-SKM-01", lines: ["Sep-2 Nov", "total 430 paket"], leftTitle: "Agen", leftLines: ["Sukamaju"], tilt: 0.5 });
+  const agenTengah = d2Book(r, 0.05, 1.02, -1.18, -0.06, 2.72, { ...BOOK_AGEN, w: 0.5, name: "buku-catatan-agen-h01", title: "AGN-SKM-01", lines: ["Sep-2 Nov", "total 430 paket"], leftTitle: "Agen", leftLines: ["Sukamaju"], tilt: 0.5 });
   agenTengah.visible = false; // buku masih tertutup di belakang meja sampai digeser+dibuka V033-V034
-  const agenTengah02 = d2Book(r, 0.42, 1.03, -1.18, -0.06, 2.72, { ...BOOK_AGEN, w: 0.5, name: "buku-catatan-agen-h02", title: "AGN-SKM-02", lines: ["3-30 Nov", "total 380 paket"], leftTitle: "Agen", leftLines: ["Sukamaju"], tilt: 0.5 });
+  const agenTengah02 = d2Book(r, 0.05, 1.03, -1.18, -0.06, 2.72, { ...BOOK_AGEN, w: 0.5, name: "buku-catatan-agen-h02", title: "AGN-SKM-02", lines: ["3-30 Nov", "total 380 paket"], leftTitle: "Agen", leftLines: ["Sukamaju"], tilt: 0.5 });
   agenTengah02.visible = false;
-  const agenTengahCat = d2Book(r, 0.42, 1.04, -1.18, -0.06, 2.72, { ...BOOK_AGEN, w: 0.5, name: "buku-catatan-agen-catatan", title: "Catatan pindah", lines: ["sebelah balai", "desa", "3 November"], leftTitle: "Pindah", leftLines: ["3 Nov"], tilt: 0.5 });
+  const agenTengahCat = d2Book(r, 0.05, 1.04, -1.18, -0.06, 2.72, { ...BOOK_AGEN, w: 0.5, name: "buku-catatan-agen-catatan", title: "Catatan pindah", lines: ["sebelah balai", "desa", "3 November"], leftTitle: "Pindah", leftLines: ["3 Nov"], tilt: 0.5 });
   agenTengahCat.visible = false;
   d2Package(r, -2.0, 0.92, -1.62, 0.12, 0.8, "SUKAMAJU", 3); // tumpukan paket belakang kiri
   d2Package(r, -1.98, 1.18, -1.6, -0.1, 0.65, "PAKET", 0);
-  const laptopAgen = d2Laptop(r, 1.78, 0.92, -1.05, 0, 1.85, LAPTOP_NADIA, "laptop-nadia"); laptopAgen.scale.setScalar(1.22);
+  const laptopAgen = d2Laptop(r, 2.1, 0.92, -1.05, 0, 1.85, LAPTOP_NADIA, "laptop-nadia"); laptopAgen.scale.setScalar(1.22);
   laptopAgen.visible = false; // dibawa Nadia masuk V031 tertutup, dibuka di ujung meja; bukan sudah terbuka prematur
   const labelSatuan = d2SingleLabel(r, -2.92, 1.06, -0.9); labelSatuan.scale.setScalar(1.5); labelSatuan.visible = false; // diambil dari tumpukan V033
   d2Package(r, -2.35, 0.92, -1.05, 0.1, 0.85, "PAKET", 2).name = "paket-terakhir"; // paket terakhir ditumpuk Dimas V035
@@ -698,8 +698,8 @@ const setAgen = (r: G, cam: V3) => {
   wargaTarif.handR = [90, 380];
   pointFinger(r, HW(wargaTarif, wargaTarif.handL), 2.1, "extra:23"); // ujung jari px1009,254 di dalam papan TARIF ONGKIR px953-1063,146-294, sumbu ke kiri-atas isi papan (5)
   const nadia: CharSpec = { who: "Nadia", x: 1.2, z: -0.5, expr: "smile", facing: -1 }; // kepala bebas layar laptop di kanannya
-  nadia.handL = handTo(cam, nadia, [1.92, 0.95, -0.85]); // satu tangan di tepi depan keyboard, lengan di bawah layar tidak menutup teks
-  contactArm(r, nadia, -1, [1.92, 0.96, -0.82]);
+  nadia.handL = handTo(cam, nadia, [2.24, 0.95, -0.85]); // satu tangan di tepi depan keyboard, lengan di bawah layar tidak menutup teks
+  contactArm(r, nadia, -1, [2.24, 0.96, -0.82]);
   nadia.handR = [95, 380]; penAt(r, HW(nadia, nadia.handR), "#e8a13a", "pulpen-nadia", -0.7, 0.02).visible = false; // pulpen Nadia tidak di agen (tidak di naskah Beat 5)
   const dontol: CharSpec = { who: "Dontol", x: 0.75, z: -0.48, expr: "pensive", facing: -1, headTilt: 5 }; // celah buku-laptop, halaman buku bebas torso
   holdBookOne(r, dontol, -1, 448, "Catatan", ["430 + 380"]);
@@ -712,7 +712,7 @@ const setAgen = (r: G, cam: V3) => {
   pocketAt(r, dontol, [58, 440], "kosong"); // pulpen di saku sampai dikeluarkan V034
   // v7 varian laptop agen satu baris besar bergantian sinkron buku (A164/A165)
   for (const [nm, ln] of [["laptop-agen-h01", "AGN-SKM-01|430 paket"], ["laptop-agen-h02", "AGN-SKM-02|380 paket"], ["laptop-agen-catatan", "Pindah|3 November"]] as const) {
-    const lv = d2Laptop(r, 1.78, 0.92, -1.05, 0, 1.85, [ln], nm); lv.scale.setScalar(1.22); lv.visible = false;
+    const lv = d2Laptop(r, 2.1, 0.92, -1.05, 0, 1.85, [ln], nm); lv.scale.setScalar(1.22); lv.visible = false;
   }
   chars(r, cam, "interiorSenja", [dimas, wargaBeras, wargaBaju, wargaTarif, nadia, dontol]);
 };
@@ -1164,8 +1164,8 @@ const setAgenGeser = (r: G, cam: V3) => {
   handDotAt(r, "extra:22", [px - 0.27, py - 0.06, pz + 0.3]); // jari menggenggam tepi luar paket
   handDotAt(r, "extra:22", [px + 0.27, py - 0.06, pz + 0.3]);
   const nadia: CharSpec = { who: "Nadia", x: 1.2, z: -0.45, expr: "smile", facing: -1 }; // Gate3-v19: kepala bebas layar laptop + warga tarif, tidak bertumpuk Dontol
-  nadia.handL = handTo(cam, nadia, [1.92, 0.95, -0.85]); // satu tangan di tepi depan keyboard, teks laptop bebas
-  contactArm(r, nadia, -1, [1.92, 0.96, -0.82]);
+  nadia.handL = handTo(cam, nadia, [2.24, 0.95, -0.85]); // satu tangan di tepi depan keyboard, teks laptop bebas
+  contactArm(r, nadia, -1, [2.24, 0.96, -0.82]);
   nadia.handR = [95, 380]; penAt(r, HW(nadia, nadia.handR), "#e8a13a", "pulpen-nadia", -0.7, 0.02);
   const dontol: CharSpec = { who: "Dontol", x: 0.75, z: -0.4, expr: "pensive", facing: -1, headTilt: 5 }; // celah buku-laptop, tidak menutup keduanya
   holdBookOne(r, dontol, -1, 448, "Catatan", ["430 + 380"]);
@@ -1848,7 +1848,7 @@ export class World {
     type PoseSt = { expr?: string; facing?: number; look?: number; head?: number;
       tilt?: number; mode?: string; handL?: [number, number]; handR?: [number, number];
       handAbsL?: [number, number]; handAbsR?: [number, number];
-      body: [number, number, number]; rotY: number; hide: boolean };
+      body: [number, number, number]; rotY: number; hide: boolean; prim?: string };
     type PropSt = { off: [number, number, number]; rotZ: number; rotY: number;
       scale: number; hide: boolean; show: boolean; hinge?: number; hingeKind?: string };
     const poseBy = new Map<string, PoseSt>();
@@ -1910,7 +1910,7 @@ export class World {
         if (isSwap) { if (u >= (mo.swapAt ?? 0.55)) { st.show = true; st.hide = false; if (mo.swapOff) st.off = [...mo.swapOff] as [number, number, number]; if (mo.swapScale) st.scale = mo.swapScale; } else st.hide = true; return; }
         if (mo.swap && u >= (mo.swapAt ?? 0.55) && (mo.prim === "openBook" || mo.prim === "closeBook")) st.hide = true;
         if (mo.hideAfter && u >= (mo.swapAt ?? (mo.prim === "pageflip" ? 0.08 : ["openBook","closeBook","openLaptop","closeLaptop"].includes(mo.prim) ? 0.55 : 0.85))) st.hide = true;
-        if (mo.showAfter && u >= (mo.showAt ?? 0.2)) { st.show = true; st.hide = false; }
+        if (mo.showAfter && !mo.hideAfter && u >= (mo.showAt ?? 0.2)) { st.show = true; st.hide = false; } // v9: showAfter hanya swap/prop tampil; prop hideAfter (masuk saku) tetap hilang
         if (active && hideBefore && mo.prim !== "pocketOut" && mo.prim !== "reach" && mo.prim !== "vibrate") st.hide = true;
         if (active && hideBefore && (mo.prim === "pocketOut" || mo.prim === "reach") && u < 0.3) st.hide = true;
         const pTo = isSecond && mo.prop2To ? mo.prop2To : mo.propTo;
@@ -1926,6 +1926,8 @@ export class World {
         if (mo.propRotZ) st.rotZ = mo.propRotZ * ss(u, 0.1, 0.9);
         if (mo.rotY && name === mo.prop) st.rotY = mo.rotY * ss(u, 0, 0.7);
         if (mo.propScale) st.scale = lerp(1, mo.propScale, ss(u, 0.1, 0.9));
+        if (mo.prim === "pocketIn" && !isSwap) st.scale *= lerp(1, 0.5, ss(u, 0.45, 0.85)); // v9: item menyusut masuk mulut saku, bukan hilang mendadak
+        if (mo.prim === "pocketOut" && !isSwap) st.scale *= lerp(0.5, 1, ss(u, 0.3, 0.8));
         if (mo.hinge && mo.hingeFrom != null && mo.hingeTo != null) {
           st.hinge = lerp(mo.hingeFrom, mo.hingeTo, ss(u, 0.15, 0.85)); st.hingeKind = mo.hinge;
         }
@@ -2001,8 +2003,8 @@ export class World {
           else setHand([dir[0] + (active ? Math.sin(u * cycles * Math.PI * 2) * 42 : 0), dir[1] + (active ? Math.cos(u * cycles * Math.PI * 2) * 20 : 0)]);
         }
         else if (prim === "spin") setHand([dir[0] + Math.cos(u * cycles * Math.PI * 2) * 58, dir[1] + Math.sin(u * cycles * Math.PI * 2) * 58]);
-        else if (prim === "eat") { const ph = (u * cycles) % 1; const k = ph < 0.45 ? ss(ph, 0, 0.45) : 1 - ss(ph, 0.55, 1); setHand(lerp2(dir, mm.abs ? dir2 : [dir[0] * 0.3, dir[1] + 330], k)); }
-        else if (prim === "nod") { st.head = (mm.headFrom ?? 0) + (active ? (1 - Math.cos(u * cycles * Math.PI * 2)) * 9 : 0); if (active) st.body = [st.body[0], st.body[1] - Math.abs(Math.sin(u * cycles * Math.PI)) * 0.035, st.body[2]]; }
+        else if (prim === "eat") { const ph = (u * cycles) % 1; const k = ph < 0.45 ? ss(ph, 0, 0.45) : 1 - ss(ph, 0.55, 1); setHand(lerp2(dir, mm.abs ? dir2 : [dir[0] * 0.3, dir[1] + 160], k)); st.head = 10 - k * 4; } // v9: sendok piring->mulut, kepala ikut
+        else if (prim === "nod") { st.head = (mm.headFrom ?? 0) + (active ? (1 - Math.cos(u * cycles * Math.PI * 2)) * 17 : 0); if (active) st.body = [st.body[0], st.body[1] - Math.abs(Math.sin(u * cycles * Math.PI)) * 0.06, st.body[2]]; } // v9: angguk 17 derajat + badan turun, terbaca 640x360
         else if (prim === "shake") { st.rotY = active ? Math.sin(u * cycles * Math.PI * 2) * 0.48 : 0; st.look = active ? Math.sin(u * cycles * Math.PI * 2) * 1.3 : 0; st.facing = active && Math.sin(u * cycles * Math.PI * 2) < 0 ? -1 : 1; }
         else if (prim === "turn" || prim === "gaze" || prim === "hold" || prim === "state" || prim === "expr" || prim === "camera" || prim === "establishing" || prim === "walk" || prim === "fade") {
           const k = ss(u, 0, 0.65);
@@ -2014,7 +2016,7 @@ export class World {
             st.look = lerp(mm.look ?? 0, g2.look, k2);
             if (g2.rotY != null) st.rotY = lerp(mm.rotY ?? 0, g2.rotY, k2);
             if (g2.head != null) st.head = lerp(mm.head ?? 0, g2.head, k2);
-          } else if (mm.rotY != null && (prim === "turn" || prim === "gaze")) st.rotY = mm.rotY * ss(u, 0, 0.65);
+          } else if (mm.rotY != null && (prim === "turn" || prim === "gaze")) st.rotY = Math.max(-0.72, Math.min(0.72, mm.rotY * 1.25)) * ss(u, 0, 0.65); // v9: menoleh tegas, kartu tidak edge-on
           if (prim === "hold" || prim === "gaze" || (prim === "walk" && mm.abs) || (mm.abs && (prim === "turn" || prim === "expr" || prim === "state"))) setHand(dir);
           if (mm.body) { const bf3 = mm.bodyFrom ?? mm.body; const bk3 = ss(u, 0, 0.65);
             st.body = [lerp(bf3[0], mm.body[0], bk3), lerp(bf3[1], mm.body[1], bk3), lerp(bf3[2], mm.body[2], bk3)]; }
@@ -2027,7 +2029,7 @@ export class World {
           setHand(mm.abs ? dir : [dir[0] * Math.sin(Math.min(1, u) * Math.PI), dir[1] * Math.sin(Math.min(1, u) * Math.PI)]);
         }
         else if (prim === "lean") { st.tilt = (mm.lean ?? 0.12) * ss(u, 0, 0.6); if (mm.body) st.body = [mm.body[0] * ss(u, 0, 0.6), 0, mm.body[2] * ss(u, 0, 0.6)]; setHand(dir); }
-        else if (prim === "fold") { const k = ss(u, 0, 0.6); st.handAbsL = [lerp(-95, 55, k), lerp(380, 635, k)]; st.handAbsR = [lerp(95, -55, k), lerp(380, 600, k)]; st.handL = undefined; st.handR = undefined; }
+        else if (prim === "fold") { const k = ss(u, 0, 0.6); st.handAbsL = [lerp(-95, 62, k), lerp(380, 492, k)]; st.handAbsR = [lerp(95, -62, k), lerp(380, 468, k)]; st.handL = undefined; st.handR = undefined; } // v9: silang di dada (y438-462), bukan di leher/akikimbo
         else if (prim === "grip") { const tr = Math.sin(f * 1.7) * 10; const sq = ss(u, 0, 0.5);
           // v8: dir = titik genggam tangan kiri buku satu tangan; tangan kanan
           // ikut menggenggam tepi kanan buku, keduanya mengerat ke dalam.
@@ -2036,7 +2038,7 @@ export class World {
           st.handL = undefined; st.handR = undefined; st.tilt = 0.09; st.body = [Math.sin(f * 2.1) * 0.01, st.body[1], st.body[2]]; }
         else if (prim === "tremble") { setHand([dir[0] + (active ? Math.sin(f * 1.9) * 17 : 0), dir[1] + (active ? Math.cos(f * 2.6) * 15 : 0)]); if (active) st.body = [Math.sin(f * 2.2) * 0.015, 0, 0]; }
         else if (prim === "breathe") { const bk = Math.sin(Math.min(1, u) * Math.PI); st.tilt = -0.07 * bk; st.head = (mm.headFrom ?? 0) - 6 * bk; st.body = [0, 0.035 * bk, 0]; }
-        else if (prim === "pageflip") setHand([dir[0] + Math.sin(u * cycles * Math.PI) * -150, dir[1] + Math.abs(Math.sin(u * cycles * Math.PI)) * 110]);
+        else if (prim === "pageflip") setHand([dir[0] + Math.sin(u * cycles * Math.PI) * -70, dir[1] + Math.abs(Math.sin(u * cycles * Math.PI)) * 55]); // v9: tangan tetap di halaman, bukan melayang jauh
         else if (prim === "openBook" || prim === "closeBook" || prim === "openLaptop" || prim === "closeLaptop")
           setHand(u < 0.6 ? lerp2(rest, dir, ss(u, 0, 0.4)) : lerp2(dir, dir2, ss(u, 0.6, 1)));
         else if (prim === "pocketIn") setHand(u < 0.8 ? lerp2(dir2, dir, ss(u, 0.1, 0.75)) : lerp2(dir, rest, ss(u, 0.85, 1)));
@@ -2045,14 +2047,16 @@ export class World {
         else if (prim === "vibrate") { if (active) st.body = [Math.sin(f * 2.4) * 0.01, 0, 0]; setHand(lerp2(rest, dir, ss(u, 0, 0.5))); }
         else if (prim === "move") { if (mm.body) { const bf = mm.bodyFrom ?? [0, 0, 0]; st.body = [lerp(bf[0], mm.body[0], ss(u, 0, 1)), Math.abs(Math.sin(u * cycles * Math.PI)) * 0.03, lerp(bf[2], mm.body[2], ss(u, 0, 1))]; } setHand(dir); }
         else if (prim === "thumb") setHand([dir[0] + Math.sin(u * cycles * Math.PI * 2) * 26, dir[1] + Math.abs(Math.sin(u * cycles * Math.PI)) * 30]);
-        if (mm.body && !["move","sit","stand","lean","state","hold","gaze","turn","expr"].includes(prim)) { const bf2 = mm.bodyFrom ?? mm.body; const bk2 = ss(u, 0, 0.6); st.body = [lerp(bf2[0], mm.body[0], bk2), lerp(bf2[1], mm.body[1], bk2), lerp(bf2[2], mm.body[2], bk2)]; }
+        if (mm.body && !["move","sit","stand","lean","state","hold","gaze","turn","expr"].includes(prim)) { const bf2 = mm.bodyFrom ?? mm.body; const bk2 = ss(u, 0, 0.6); st.body = [lerp(bf2[0], mm.body[0], bk2), lerp(bf2[1], mm.body[1], bk2), lerp(bf2[2], mm.body[2], bk2)];
+          if (active && Math.hypot(mm.body[0] - bf2[0], mm.body[2] - bf2[2]) > 0.45) { st.mode = "stroll"; st.body[1] += Math.abs(Math.sin(u * 9 * Math.PI)) * 0.025; } } // v9: pindah tempat sepanjang counter = jalan (kaki stroll+bob), bukan meluncur
+        st.prim = prim;
         if (mm.expr && (!mm.exprFrom || u >= contactU)) st.expr = mm.expr;
         else if (mm.exprFrom && u < contactU) st.expr = mm.exprFrom;
         if (mm.facing != null && prim !== "turn" && prim !== "gaze" && prim !== "hold" && prim !== "state" && prim !== "expr") st.facing = mm.facing;
         if (mm.look != null && prim !== "shake" && prim !== "turn" && prim !== "gaze") st.look = mm.look;
         if (mm.head != null && prim !== "nod" && prim !== "bow" && prim !== "breathe") st.head = mm.head;
         if (mm.mode && prim !== "sit" && prim !== "stand") st.mode = mm.mode;
-        if (mm.rotY && prim !== "shake" && !mm.prop) st.rotY = mm.rotY * ss(u, 0, 0.7);
+        if (mm.rotY && prim !== "shake" && !mm.prop) st.rotY = Math.max(-0.72, Math.min(0.72, mm.rotY * 1.25)) * ss(u, 0, 0.7);
         if (mm.hideAfter && !mm.prop && u >= 0.9) st.hide = true;
         if (mm.hideActorAfter != null && u >= mm.hideActorAfter) st.hide = true;
       }
@@ -2206,10 +2210,11 @@ export class World {
         m.rotation.z = b.rz + (ws.a.ride ? 0 : ws.dir.x * 0.025);
         if (m.userData.isSide && !ws.a.ride) m.scale.x = dirSign * Math.abs(b.sx);
         else m.scale.x = b.sx;
-        const texKey = `walk|${Math.round(ws.phase * 16)}|${dirSign}|${mouthOpen ? 1 : 0}|${ws.a.ride ? "ride" : ws.a.hand ?? "keep"}`;
+        const walkHand = pst?.prim === "pocketIn" ? "pocket" : ws.a.ride ? "ride" : ws.a.hand ?? "keep"; // v9 A250: memasukkan buku ke saku sambil tetap berjalan
+        const texKey = `walk|${Math.round(ws.phase * 16)}|${dirSign}|${mouthOpen ? 1 : 0}|${walkHand}`;
         if (m.userData.texKey !== texKey && m.userData.walkTex) {
           m.userData.texKey = texKey;
-          const tex = m.userData.walkTex(ws.phase, dirSign, mouthOpen, ws.a.ride ? "ride" : ws.a.hand ?? "keep");
+          const tex = m.userData.walkTex(ws.phase, dirSign, mouthOpen, walkHand);
           (m.material as THREE.MeshLambertMaterial).map = tex;
           if (m.customDepthMaterial) (m.customDepthMaterial as THREE.MeshDepthMaterial).map = tex;
         }
@@ -2235,6 +2240,7 @@ export class World {
           if (pst?.look != null) ov.look = q(pst.look, 0.25);
           if (pst?.head != null) ov.headTilt = q(pst.head, 2);
           if (pst?.mode) ov.mode = pst.mode;
+          if (pst?.mode === "stroll") ov.phase = (f / 16) % 1;
           if (pst?.handL) ov.handL = [q(defL[0] + pst.handL[0], 12), q(defL[1] + pst.handL[1], 12)];
           if (pst?.handR) ov.handR = [q(defR[0] + pst.handR[0], 12), q(defR[1] + pst.handR[1], 12)];
           if (pst?.handAbsL) ov.handL = [q(pst.handAbsL[0], 12), q(pst.handAbsL[1], 12)];
