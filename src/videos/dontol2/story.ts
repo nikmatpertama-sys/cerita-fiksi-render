@@ -194,6 +194,10 @@ export type MotionPrim = {
   attach2Hand?: "R" | "L" | "both"; attachSwap?: boolean; attach2Off?: [number, number, number]; attach2RotZ?: number;
   swapAt?: number; swapScale?: number; showAt?: number; hideActorAfter?: number;
   pageSeq2?: string[]; camWho2?: string; camProp2?: string;
+  /** animatic v8: prop pendahulu disembunyikan eksplisit saat state berganti
+   *  (swap tidak meninggalkan duplikat), ambang attach prop kedua. */
+  hideProps?: string[]; hideAt?: number;
+  attach2From?: number; attach2Until?: number;
   perWho?: Record<string, Partial<MotionPrim>>;
   gazeSeq?: { facing: number; look: number; rotY?: number; head?: number };
 };

@@ -277,7 +277,9 @@ export const placeChars = (root: THREE.Object3D, specs: CharSpec[], camPos: THRE
         const g = cv.getContext("2d")!; g.setTransform(1.2, 0, 0, 1.2, 0, 0);
         const pen = new Pen(g);
         if (sp.side) {
-          bodySide(pen, c.o, { ...so, mode: so.mode === "ride" ? "ride" : "march", phase: q / 16, mouthOpen: open });
+          // v8: ride hanya saat walk ride; jalan kaki aktor side = march
+          // (sebelumnya Dontol tetap pose duduk motor saat masuk rumah).
+          bodySide(pen, c.o, { ...so, mode: hand === "ride" ? "ride" : "march", phase: q / 16, mouthOpen: open });
         } else {
           const fo2: FrontOpts = { ...fo, mode: "stroll", phase: q / 16, facing: (dir < 0 ? -1 : 1) as -1 | 1,
             pose: hand === "down" ? undefined : fo.pose, mouthOpen: open };
