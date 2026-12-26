@@ -1850,7 +1850,7 @@ export class World {
       handAbsL?: [number, number]; handAbsR?: [number, number];
       body: [number, number, number]; rotY: number; hide: boolean; prim?: string };
     type PropSt = { off: [number, number, number]; rotZ: number; rotY: number;
-      scale: number; hide: boolean; show: boolean; hinge?: number; hingeKind?: string };
+      scale: number; scaleX?: number; hide: boolean; show: boolean; hinge?: number; hingeKind?: string };
     const poseBy = new Map<string, PoseSt>();
     const propBy = new Map<string, PropSt>();
     const ss = (u: number, a: number, b: number) => { const x = Math.max(0, Math.min(1, (u - a) / Math.max(0.001, b - a))); return x * x * (3 - 2 * x); };
@@ -1933,6 +1933,9 @@ export class World {
         if (mo.propRotZ) st.rotZ = mo.propRotZ * ss(u, 0.1, 0.9);
         if (mo.rotY && name === mo.prop) st.rotY = mo.rotY * ss(u, 0, 0.7);
         if (mo.propScale) st.scale = lerp(1, mo.propScale, ss(u, 0.1, 0.9));
+        // v13 A127: grip mengerat -> sampul buku menekuk (menyempit sumbu-x
+        // mengikuti genggaman dua tangan); prim grip hanya dipakai A127.
+        if (mo.prim === "grip" && !isSwap) st.scaleX = lerp(1, 0.68, ss(u, 0.1, 0.6));
         if (mo.prim === "pocketIn" && !isSwap) st.scale *= lerp(1, 0.26, ss(u, 0.45, 0.88)); // v9: item menyusut masuk mulut saku, bukan hilang mendadak
         if (mo.prim === "pocketOut" && !isSwap) st.scale *= lerp(0.26, 1, ss(u, 0.3, 0.8));
         if (mo.hinge && mo.hingeFrom != null && mo.hingeTo != null) {
@@ -2183,6 +2186,7 @@ export class World {
           o.position.x += st.off[0]; o.position.y += st.off[1]; o.position.z += st.off[2];
           o.rotation.z += st.rotZ; o.rotation.y += st.rotY;
           if (st.scale !== 1) o.scale.multiplyScalar(st.scale);
+          if (st.scaleX != null && st.scaleX !== 1) o.scale.x *= st.scaleX;
           if (st.show) o.visible = true;
           if (st.hide) o.visible = false; // v8 hide menang atas show lama (blank laptop, buku Jumat)
           if (st.hinge != null) {
