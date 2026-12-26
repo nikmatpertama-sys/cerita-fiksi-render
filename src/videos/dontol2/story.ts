@@ -204,6 +204,7 @@ export type MotionPrim = {
    *  per segmen frame (teks buku=laptop, dua aksi simultan), ambang halaman
    *  eksplisit, rentang hinge, tangan khusus prop swap. */
   dirL?: [number, number]; dirR?: [number, number];
+  camOff?: [number, number, number];
   camAlt?: { from: number; to: number; dist: number; who?: string; who2?: string;
     prop?: string; prop2?: string; y?: number }[];
   pageAt?: number[]; hingeSpan?: [number, number];

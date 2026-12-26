@@ -1856,6 +1856,11 @@ export class World {
     const ss = (u: number, a: number, b: number) => { const x = Math.max(0, Math.min(1, (u - a) / Math.max(0.001, b - a))); return x * x * (3 - 2 * x); };
     const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
     const lerp2 = (a: [number, number], b: [number, number], k: number): [number, number] => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
+    // v12: menoleh tegas |rotY|>=0,7 -> yaw kartu ~58 derajat (profil terbaca
+    // 640x360; 41 derajat lama masih frontal). Di bawah itu nilai lama persis.
+    const rotYOf = (v: number) => Math.abs(v) >= 0.7
+      ? Math.sign(v) * Math.min(1.02, Math.abs(v) * 1.45)
+      : Math.max(-0.72, Math.min(0.72, v * 1.25));
     let fadeOpacity = 0;
     const touchedActor = new Set<string>(); // state awal (pre) hanya sentuhan pertama aktor/prop
     const touchedProp = new Set<string>();
@@ -1935,7 +1940,7 @@ export class World {
         }
         if (active && mo.prim === "vibrate") st.off = [Math.sin(f * 2.4) * 0.03, Math.cos(f * 3.1) * 0.022, 0];
         if (active && mo.prim === "tremble") st.off = [Math.sin(f * 1.9) * 0.026, Math.sin(f * 2.7) * 0.02, 0];
-        if (active && (mo.prim === "tap" || mo.prim === "pat")) st.off = [st.off[0], st.off[1] + Math.abs(Math.cos(u * (mo.cycles ?? 3) * Math.PI)) * 0.055, st.off[2]];
+        if (active && (mo.prim === "tap" || mo.prim === "pat")) st.off = [st.off[0], st.off[1] + Math.abs(Math.cos(u * (mo.cycles ?? 3) * Math.PI)) * 0.07, st.off[2]];
       };
       applyProp(mo.prop, false);
       applyProp(mo.prop2, false, true);
@@ -1998,7 +2003,7 @@ export class World {
         else if (prim === "place" || prim === "attach" || prim === "stack" || prim === "gather" || prim === "serve" || prim === "slide")
           setHand(u < 0.86 ? lerp2(dir2, dir, ss(u, 0, 0.72)) : lerp2(dir, rest, ss(u, 0.88, 1)));
         else if (prim === "point") { const k = ss(u, 0, 0.3) * (mm.persist ? 1 : 1 - ss(u, 0.85, 1)); setHand(mm.abs ? [lerp(rest[0], dir[0], k), lerp(rest[1], dir[1], k) + Math.sin(u * cycles * Math.PI * 2) * 10 * k] : [dir[0] * k, dir[1] * k + Math.sin(u * cycles * Math.PI * 2) * 10 * k]); }
-        else if (prim === "tap" || prim === "pat") setHand([dir[0], dir[1] + (active ? Math.abs(Math.cos(u * cycles * Math.PI)) * 42 : 0)]);
+        else if (prim === "tap" || prim === "pat") setHand([dir[0], dir[1] + (active ? Math.abs(Math.cos(u * cycles * Math.PI)) * 58 : 0)]);
         else if (prim === "write" || prim === "type") {
           // v8: menulis yang pulpennya baru dikeluarkan dari saku (attachFrom>0)
           // mulai dari titik saku dada lalu ke halaman, bukan muncul di halaman.
@@ -2018,9 +2023,9 @@ export class World {
           if (mm.gazeSeq && u > 0.55) { const k2 = ss(u, 0.55, 0.82); const g2 = mm.gazeSeq;
             if (mm.facing != null) st.facing = Math.round(lerp(mm.facing, g2.facing, k2)) || (k2 > 0.5 ? g2.facing : mm.facing);
             st.look = lerp(mm.look ?? 0, g2.look, k2);
-            if (g2.rotY != null) st.rotY = lerp(mm.rotY ?? 0, g2.rotY, k2);
+            if (g2.rotY != null) st.rotY = lerp(rotYOf(mm.rotY ?? 0), rotYOf(g2.rotY), k2);
             if (g2.head != null) st.head = lerp(mm.head ?? 0, g2.head, k2);
-          } else if (mm.rotY != null && (prim === "turn" || prim === "gaze")) st.rotY = Math.max(-0.72, Math.min(0.72, mm.rotY * 1.25)) * ss(u, 0, 0.65); // v9: menoleh tegas, kartu tidak edge-on
+          } else if (mm.rotY != null && (prim === "turn" || prim === "gaze")) st.rotY = rotYOf(mm.rotY) * ss(u, 0, 0.65); // v12: profil menoleh terbaca
           if (prim === "hold" || prim === "gaze" || (prim === "walk" && mm.abs) || (mm.abs && (prim === "turn" || prim === "expr" || prim === "state"))) setHand(dir);
           if (mm.body) { const bf3 = mm.bodyFrom ?? mm.body; const bk3 = ss(u, 0, 0.65);
             st.body = [lerp(bf3[0], mm.body[0], bk3), lerp(bf3[1], mm.body[1], bk3), lerp(bf3[2], mm.body[2], bk3)]; }
@@ -2033,12 +2038,12 @@ export class World {
           setHand(mm.abs ? dir : [dir[0] * Math.sin(Math.min(1, u) * Math.PI), dir[1] * Math.sin(Math.min(1, u) * Math.PI)]);
         }
         else if (prim === "lean") { st.tilt = (mm.lean ?? 0.12) * ss(u, 0, 0.6); if (mm.body) st.body = [mm.body[0] * ss(u, 0, 0.6), 0, mm.body[2] * ss(u, 0, 0.6)]; setHand(dir); }
-        else if (prim === "fold") { const k = ss(u, 0, 0.6); st.handAbsL = [lerp(-95, 34, k), lerp(380, 505, k)]; st.handAbsR = [lerp(95, -34, k), lerp(380, 478, k)]; st.handL = undefined; st.handR = undefined; } // v9: silang di dada (y438-462), bukan di leher/akikimbo
-        else if (prim === "grip") { const tr = Math.sin(f * 1.7) * 10; const sq = ss(u, 0, 0.5);
+        else if (prim === "fold") { const k = ss(u, 0, 0.6); st.handAbsL = [lerp(-95, 52, k), lerp(380, 532, k)]; st.handAbsR = [lerp(95, -52, k), lerp(380, 505, k)]; st.handL = undefined; st.handR = undefined; } // v9: silang di dada (y438-462), bukan di leher/akikimbo
+        else if (prim === "grip") { const tr = Math.sin(f * 1.7) * 14; const sq = ss(u, 0, 0.5);
           // v8: dir = titik genggam tangan kiri buku satu tangan; tangan kanan
           // ikut menggenggam tepi kanan buku, keduanya mengerat ke dalam.
           const gx = mm.dir ? -Math.abs(mm.dir[0]) : -74, gy = mm.dir ? mm.dir[1] : 500;
-          st.handAbsL = [lerp(gx, gx + 34, sq) + tr, gy + 14 * sq]; st.handAbsR = [lerp(gx + 124, gx + 88, sq) - tr, gy + 14 * sq];
+          st.handAbsL = [lerp(gx, gx + 55, sq) + tr, gy + 22 * sq]; st.handAbsR = [lerp(gx + 124, gx + 70, sq) - tr, gy + 22 * sq];
           st.handL = undefined; st.handR = undefined; st.tilt = 0.09; st.body = [Math.sin(f * 2.1) * 0.01, st.body[1], st.body[2]]; }
         else if (prim === "tremble") { setHand([dir[0] + (active ? Math.sin(f * 1.9) * 17 : 0), dir[1] + (active ? Math.cos(f * 2.6) * 15 : 0)]); if (active) st.body = [Math.sin(f * 2.2) * 0.015, 0, 0]; }
         else if (prim === "breathe") { const bk = Math.sin(Math.min(1, u) * Math.PI); st.tilt = -0.07 * bk; st.head = (mm.headFrom ?? 0) - 6 * bk; st.body = [0, 0.035 * bk, 0]; }
@@ -2053,8 +2058,14 @@ export class World {
         else if (prim === "thumb") setHand([dir[0] + Math.sin(u * cycles * Math.PI * 2) * 26, dir[1] + Math.abs(Math.sin(u * cycles * Math.PI)) * 30]);
         if (mm.body && !["move","sit","stand","lean","state","hold","gaze","turn","expr"].includes(prim)) { const bf2 = mm.bodyFrom ?? mm.body; const bk2 = ss(u, 0, 0.6); st.body = [lerp(bf2[0], mm.body[0], bk2), lerp(bf2[1], mm.body[1], bk2), lerp(bf2[2], mm.body[2], bk2)];
           if (active && Math.hypot(mm.body[0] - bf2[0], mm.body[2] - bf2[2]) > 0.45) { st.mode = "stroll"; st.body[1] += Math.abs(Math.sin(u * 9 * Math.PI)) * 0.025; } } // v9: pindah tempat sepanjang counter = jalan (kaki stroll+bob), bukan meluncur
-        if (mm.dirL) { st.handAbsL = mm.dirL; st.handL = undefined; }
-        if (mm.dirR) { st.handAbsR = mm.dirR; st.handR = undefined; }
+        // v12: dirL/dirR eksplisit tetap ikut osilasi prim (ketuk/mengetik),
+        // bukan membekukan tangan di titik kontak.
+        const osc: [number, number] = !active ? [0, 0]
+          : prim === "tap" || prim === "pat" ? [0, Math.abs(Math.cos(u * cycles * Math.PI)) * 58]
+          : prim === "type" || prim === "write" ? [Math.sin(u * cycles * Math.PI * 2) * 30, Math.cos(u * cycles * Math.PI * 2) * 16]
+          : [0, 0];
+        if (mm.dirL) { st.handAbsL = [mm.dirL[0] + osc[0], mm.dirL[1] + osc[1]]; st.handL = undefined; }
+        if (mm.dirR) { st.handAbsR = [mm.dirR[0] - osc[0], mm.dirR[1] + osc[1]]; st.handR = undefined; }
         st.prim = prim;
         if (mm.expr && (!mm.exprFrom || u >= contactU)) st.expr = mm.expr;
         else if (mm.exprFrom && u < contactU) st.expr = mm.exprFrom;
@@ -2062,7 +2073,7 @@ export class World {
         if (mm.look != null && prim !== "shake" && prim !== "turn" && prim !== "gaze") st.look = mm.look;
         if (mm.head != null && prim !== "nod" && prim !== "bow" && prim !== "breathe") st.head = mm.head;
         if (mm.mode && prim !== "sit" && prim !== "stand") st.mode = mm.mode;
-        if (mm.rotY != null && prim !== "shake") st.rotY = Math.max(-0.72, Math.min(0.72, mm.rotY * 1.25)) * ss(u, 0, 0.7); // v10: rotY menoleh juga saat ada prop (gaze A125/A158/A171)
+        if (mm.rotY != null && prim !== "shake" && !(mm.gazeSeq && u > 0.55)) st.rotY = rotYOf(mm.rotY) * ss(u, 0, 0.7); // v12: fase kedua gazeSeq tidak ditimpa rotY awal
         if (mm.hideAfter && !mm.prop && u >= 0.9) st.hide = true;
         if (mm.hideActorAfter != null && u >= mm.hideActorAfter) st.hide = true;
       }
@@ -2303,7 +2314,7 @@ export class World {
     // berikutnya satu lokasi; establishing wide hanya di awal lokasi.
     // Jarak dipilih supaya tangan/prop/kontak/ekspresi/teks terbaca 640x360.
     {
-      type CamKey = { start: number; end: number; dist: number; who?: string; who2?: string; prop?: string; prop2?: string; y?: number; wide?: boolean };
+      type CamKey = { start: number; end: number; dist: number; who?: string; who2?: string; prop?: string; prop2?: string; y?: number; wide?: boolean; off?: [number, number, number] };
       const keys: CamKey[] = [];
       for (const act of CONTRACT_ACTIONS) {
         const mo = act.motion as MotionPrim | undefined;
@@ -2315,7 +2326,7 @@ export class World {
         }
         keys.push({ start: mo.camFrom ?? act.start_frame, end: mo.camTo ?? act.end_frame, dist: mo.camDist,
           who: mo.camWho ?? act.actor_who[0], who2: mo.camWho2, prop: mo.camPropName ?? (mo.camProp ? mo.prop : undefined),
-          prop2: mo.camProp2, y: mo.camY, wide: mo.prim === "establishing" });
+          prop2: mo.camProp2, y: mo.camY, wide: mo.prim === "establishing", off: mo.camOff });
       }
       keys.sort((a, b) => a.start - b.start || a.dist - b.dist);
       const focusOf = (k: CamKey): THREE.Vector3 => {
@@ -2341,6 +2352,7 @@ export class World {
         }
         if (!pts.length) return new THREE.Vector3(...still.look);
         const c = pts.reduce((a, b) => a.add(b), new THREE.Vector3()).multiplyScalar(1 / pts.length);
+        if (k.off) c.add(new THREE.Vector3(...k.off)); // v12: geser fokus (teks laptop bebas rambut)
         if (k.y != null && k.prop && !k.who) c.y = k.y;
         return c;
       };
