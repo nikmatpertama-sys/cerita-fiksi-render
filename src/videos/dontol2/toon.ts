@@ -361,7 +361,7 @@ const mouth = (p: Pen, kind: MouthK, mx: number, my: number, u: number, k = 1) =
     case "frownSmall": p.arc(mx, my + 2.5 * u, 4.5 * u * k, 2.6 * u, 205, 335, mw); break;
     case "smileSmall": p.arc(mx, my - 3 * u, 7.5 * u * k, 4.4 * u, 20, 160, mw); break;
     case "smirk": p.arc(mx + u, my - 3 * u, 7 * u * k, 4 * u, 10, 150, mw); break;
-    case "smile": p.arc(mx, my - 3 * u, 8 * u * k, 4.5 * u, 20, 160, mw); break;
+    case "smile": p.arc(mx, my - 4 * u, 10.5 * u * k, 6 * u, 15, 165, mw * 1.15); break; // v10 senyum terbaca
     case "smileWide": p.arc(mx, my - 4 * u, 11 * u * k, 6 * u, 15, 165, mw); break;
     case "grin": dmouth(p, mx, my - u, 12 * u * k, 8 * u, u); break;
     case "laugh": dmouth(p, mx, my, 16 * u * k, 11 * u, u, true); break;
@@ -386,7 +386,7 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
     const x = fx + side * ex;
     const kind = eyeKind(F.eye[(facing ? side === facing : side > 0) ? 1 : 0], lid);
     eye(p, kind, x, ey, u, side, look, skin);
-    const [dI0, dO0] = F.brow, dI = Math.max(-3.5, dI0 + (rnd(seed, 43) - 0.5) * 2), dO = Math.max(-3.5, dO0 + (rnd(seed, 44) - 0.5) * 2), by = ey - (brim ? 12 : 14) * u; // Gate3-v17: alis sad/nervous/touched tetap di wajah, tidak naik ke peci (30)
+    const [dI0, dO0] = F.brow, dI = Math.max(-6, dI0 + (rnd(seed, 43) - 0.5) * 2), dO = Math.max(-6, dO0 + (rnd(seed, 44) - 0.5) * 2), by = ey - (brim ? 12 : 14) * u; // Gate3-v17: alis sad/nervous/touched tetap di wajah, tidak naik ke peci (30)
     if (kind === "shock" || kind === "shockHalf") p.arc(x, by - 6 * u, 9 * u, 3 * u, 200, 340, 4 * u);
     else taper(p, [x - side * (7 + 3 * rnd(seed, 33)) * u, by + dI * u], [x + side * (7 + 3 * rnd(seed, 33)) * u, by + dO * u], (3.5 + 3 * rnd(seed, 34)) * u, 2.5 * u);
   }
