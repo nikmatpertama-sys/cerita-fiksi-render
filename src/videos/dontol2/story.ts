@@ -3,6 +3,9 @@
 // (skill Tahap 3a): day/golden preset CAS exact; interiorDay/interiorLamp/night
 // turunan tertulis; interiorSenja = golden dominan dari bukaan terlihat.
 // Animasi Tahap 5 nanti dibangun dari kode cast+world terkunci ini.
+import { interpolate, useCurrentFrame } from "remotion";
+import sceneSequenceJson from "./animation/scene-sequence.json";
+import actionEventsJson from "./animation/action-events.json";
 export const FPS = 30;
 export const D0 = 0;
 export type V3 = [number, number, number];
@@ -118,3 +121,244 @@ export const STILLS: StillDef[] = [
 ]
 export const TOTAL = STILLS.length;
 export const stillAt = (f: number): StillDef => STILLS[Math.min(TOTAL - 1, Math.max(0, Math.floor(f)))];
+
+// ---------------------------------------------------------------------------
+// Kontrak animasi fiksiGPT Tahap 5.0 (G/H): scene-sequence.json +
+// action-events.json adalah input runtime, bukan laporan. Salinan di
+// ./animation/ identik byte-for-byte dengan folder episode
+// (animation/scene-sequence.json + animation/action-events.json) dan
+// script_sha256 di dalamnya mengunci SCRIPT.md ending v2.
+// - Scene aktif (per baris VISUAL) menentukan still/framing lewat
+//   still_segments, yang diturunkan dari effectiveStillAt anim-v3
+//   (frasa VO + override walk) sehingga perilaku frame-per-frame identik.
+// - 22 aksi walk membawa motion_keyframes padat per frame (posisi/direction/
+//   travelled/u tiap aktor dari koordinat from/via/to WALKS asli); translasi
+//   tokoh di world.ts diambil dari keyframe ini, bukan WALKS hardcoded.
+// - Aksi non-walk membawa pose/state start/contact/end dari
+//   visual-execution-map; pose/state aksi aktif diteruskan ke world update
+//   (poseByWho) dan menggerakkan lean/bob aktor yang bersangkutan.
+// ---------------------------------------------------------------------------
+
+export type ContractStillSegment = {
+  start_frame: number; end_frame: number; still_id: number; still_scene: string;
+};
+export type ContractScene = {
+  id: string; beat_id: string; sequence_index: number;
+  start_frame: number; end_frame: number;
+  visual_ids: string[]; source_visual_ids: string[];
+  still_segments: ContractStillSegment[];
+};
+export type ContractWalkKeyframeActor = {
+  actor_id: string; who: string; position: number[]; direction: number[];
+  travelled: number; u: number;
+};
+export type ContractKeyframe = {
+  frame: number;
+  actor_transform: { position: number[]; pose: string };
+  target_transform: { position: number[]; state: string };
+  actors?: ContractWalkKeyframeActor[];
+  contact_state?: string;
+};
+export type ContractWalkActor = {
+  who: string; actor_id: string; from: number[]; via: number[][]; to: number[];
+  delay: number; dur: number; pre_frame: number | null;
+  items: string[]; items_from: string[]; hide_items: string[];
+  hand: string | null; ride: boolean;
+};
+export type ContractAction = {
+  id: string; source_visual_id: string; beat_id: string; scene_id: string;
+  sequence_index: number; subsequence_index: number;
+  actor: string; actor_id: string; actor_who: string[];
+  verb: string; target: string; target_id: string | null;
+  start_frame: number; contact_frame: number; requires_contact: boolean;
+  release_frame: number | null; end_frame: number;
+  simultaneous_group: string | null; implemented: boolean;
+  start_state: string; ordered_steps: string; contact_description: string;
+  end_state: string; continuity: string; voice_anchor: string;
+  visible_result: string;
+  motion_keyframes: ContractKeyframe[];
+  walk?: {
+    still_id: number; still_scene: string; hold_until_frame: number | null;
+    actors: ContractWalkActor[];
+  };
+};
+type SceneSequenceFile = {
+  schema_version: number; script_sha256: string; fps: number; total_frames: number;
+  beats: { id: string; sequence_index: number; start_frame: number; end_frame: number }[];
+  scenes: ContractScene[];
+  visuals: { id: string; beat_id: string; scene_id: string; sequence_index: number;
+    source_text: string; action_ids: string[]; start_frame: number; end_frame: number }[];
+  holds: unknown[];
+};
+type ActionEventsFile = {
+  schema_version: number; script_sha256: string; fps: number; total_frames: number;
+  actions: ContractAction[];
+};
+export const sceneSequence = sceneSequenceJson as unknown as SceneSequenceFile;
+export const actionEvents = actionEventsJson as unknown as ActionEventsFile;
+
+/** Scene aktif frame ini: scene terakhir (urutan naskah) yang rentangnya
+ *  memuat frame; rentang scene diperluas menutup gap VO antar-VISUAL. */
+export const contractSceneAt = (frame: number): ContractScene => {
+  const active = sceneSequence.scenes.filter(
+    (scene) => frame >= scene.start_frame && frame <= scene.end_frame);
+  if (active.length) return active[active.length - 1];
+  const before = sceneSequence.scenes.filter((scene) => scene.start_frame <= frame);
+  return before.length ? before[before.length - 1] : sceneSequence.scenes[0];
+};
+
+/** Still/framing yang dirender frame ini, ditentukan scene aktif. */
+export const contractStillAt = (frame: number): number => {
+  const scene = contractSceneAt(frame);
+  const seg = scene.still_segments.find(
+    (s) => frame >= s.start_frame && frame <= s.end_frame);
+  return seg ? seg.still_id : scene.still_segments[scene.still_segments.length - 1].still_id;
+};
+
+const bracket = (keyframes: ContractKeyframe[], frame: number) => {
+  if (frame <= keyframes[0].frame) return { a: keyframes[0], b: keyframes[0] };
+  for (let i = 1; i < keyframes.length; i++) {
+    if (frame <= keyframes[i].frame) return { a: keyframes[i - 1], b: keyframes[i] };
+  }
+  const last = keyframes[keyframes.length - 1];
+  return { a: last, b: last };
+};
+
+/** Evaluasi transform keyframe di frame absolut: posisi numerik
+ *  diinterpolasi deterministik, pose/state kategorikal diskret. */
+export const evaluateMotionKeyframes = (
+  keyframes: ContractKeyframe[], frame: number,
+  key: "actor_transform" | "target_transform",
+): { position: [number, number, number]; pose: string; state: string } => {
+  const { a, b } = bracket(keyframes, frame);
+  const pos = [0, 1, 2].map((axis) => (a.frame === b.frame
+    ? a[key].position[axis]
+    : interpolate(frame, [a.frame, b.frame],
+        [a[key].position[axis], b[key].position[axis]],
+        { extrapolateLeft: "clamp", extrapolateRight: "clamp" }))) as [number, number, number];
+  const cur = frame >= b.frame ? b : a;
+  return {
+    position: pos,
+    pose: cur.actor_transform.pose,
+    state: cur.target_transform.state,
+  };
+};
+
+export type EvaluatedContractAction = {
+  action: ContractAction;
+  sourceVisualId: string; actorId: string; targetId: string | null;
+  progress: number;
+  actorTransform: { position: [number, number, number]; pose: string; state: string };
+  targetTransform: { position: [number, number, number]; pose: string; state: string };
+};
+export type ContractWalkState = {
+  actionId: string; who: string;
+  position: [number, number, number]; direction: [number, number, number];
+  travelled: number; u: number; active: boolean;
+};
+export type ContractPoseState = {
+  actionId: string; sourceVisualId: string; actorId: string;
+  targetId: string | null; pose: string; targetState: string; progress: number;
+};
+export type AnimationContractEvaluation = {
+  frame: number;
+  scene: ContractScene;
+  stillId: number;
+  activeActions: EvaluatedContractAction[];
+  walkActors: Record<string, ContractWalkState>;
+  poseByWho: Record<string, ContractPoseState>;
+};
+
+export const evaluateAnimationContract = (frame: number): AnimationContractEvaluation => {
+  const scene = contractSceneAt(frame);
+  const stillId = contractStillAt(frame);
+  const activeActions = actionEvents.actions
+    .filter((action) => frame >= action.start_frame && frame <= action.end_frame)
+    .map((action): EvaluatedContractAction => ({
+      action,
+      sourceVisualId: action.source_visual_id,
+      actorId: action.actor_id,
+      targetId: action.target_id,
+      progress: interpolate(frame, [action.start_frame, action.end_frame], [0, 1],
+        { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+      actorTransform: evaluateMotionKeyframes(action.motion_keyframes, frame, "actor_transform"),
+      targetTransform: evaluateMotionKeyframes(action.motion_keyframes, frame, "target_transform"),
+    }));
+  // Translasi walk dari motion_keyframes JSON (padat per frame; frame
+  // pre/hold di luar start..end memakai keyframe pertama/terakhir, sama
+  // seperti clamp u di world anim-v3). Aksi walk yang lebih belakangan
+  // menimpa aktor yang sama, sama seperti urutan loop WALKS lama.
+  const walkActors: Record<string, ContractWalkState> = {};
+  for (const action of actionEvents.actions) {
+    if (!action.walk || action.walk.still_id !== stillId) continue;
+    const pre = Math.min(action.start_frame,
+      ...action.walk.actors.map((wa) => wa.pre_frame ?? action.start_frame));
+    const holdUntil = action.walk.hold_until_frame ?? action.end_frame;
+    if (frame < pre || frame > holdUntil) continue;
+    const clamped = Math.max(action.start_frame, Math.min(action.end_frame, frame));
+    const { a, b } = bracket(action.motion_keyframes, clamped);
+    for (let i = 0; i < action.walk.actors.length; i++) {
+      const wa = action.walk.actors[i];
+      const ka = a.actors?.[i], kb = b.actors?.[i];
+      if (!ka || !kb) continue;
+      const lerp3 = (va: number[], vb: number[]) => [0, 1, 2].map((axis) =>
+        (a.frame === b.frame ? va[axis]
+          : interpolate(clamped, [a.frame, b.frame], [va[axis], vb[axis]],
+              { extrapolateLeft: "clamp", extrapolateRight: "clamp" }))) as [number, number, number];
+      const u = a.frame === b.frame ? ka.u
+        : interpolate(clamped, [a.frame, b.frame], [ka.u, kb.u],
+            { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      walkActors[wa.who] = {
+        actionId: action.id, who: wa.who,
+        position: lerp3(ka.position, kb.position),
+        direction: lerp3(ka.direction, kb.direction),
+        travelled: a.frame === b.frame ? ka.travelled
+          : interpolate(clamped, [a.frame, b.frame], [ka.travelled, kb.travelled],
+              { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+        u, active: u > 0 && u < 1,
+      };
+    }
+  }
+  const poseByWho: Record<string, ContractPoseState> = {};
+  for (const ev of activeActions) {
+    for (const who of ev.action.actor_who) {
+      poseByWho[who] = {
+        actionId: ev.action.id, sourceVisualId: ev.sourceVisualId,
+        actorId: ev.actorId, targetId: ev.targetId,
+        pose: ev.actorTransform.pose, targetState: ev.targetTransform.state,
+        progress: ev.progress,
+      };
+    }
+  }
+  return { frame, scene, stillId, activeActions, walkActors, poseByWho };
+};
+
+/** Hook runtime: frame absolut komposisi -> evaluasi kontrak frame ini. */
+export const useAnimationContract = (): AnimationContractEvaluation => {
+  const frame = useCurrentFrame();
+  return evaluateAnimationContract(frame);
+};
+
+/** Daftar walk renderer diturunkan dari action-events.json (menggantikan
+ *  WALKS hardcoded lama di anim.ts; nilai from/via/to/still/hold/items
+ *  persis sama, sekarang bersumber dari JSON kontrak). */
+export const CONTRACT_WALKS = actionEvents.actions
+  .filter((action) => action.walk && action.motion_keyframes.length >= 3)
+  .map((action) => ({
+    id: action.id,
+    start: action.start_frame,
+    end: action.end_frame,
+    still: action.walk!.still_id,
+    holdUntil: action.walk!.hold_until_frame ?? undefined,
+    actors: action.walk!.actors.map((wa) => ({
+      who: wa.who,
+      from: wa.from as [number, number, number],
+      via: wa.via as [number, number, number][],
+      to: wa.to as [number, number, number],
+      delay: wa.delay, dur: wa.dur,
+      pre: wa.pre_frame ?? undefined,
+      items: wa.items, itemsFrom: wa.items_from, hideItems: wa.hide_items,
+      hand: (wa.hand ?? undefined) as "keep" | "down" | "keepL" | "keepR" | undefined,
+      ride: wa.ride,
+    })),
+  }));

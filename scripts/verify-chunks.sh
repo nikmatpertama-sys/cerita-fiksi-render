@@ -2,11 +2,12 @@
 # Verifikasi chunk hasil download artifact SEBELUM digabung:
 # - chunk terurut lengkap tanpa lubang nomor (000, 001, 002, ...)
 # - tiap chunk kecuali terakhir berisi persis CHUNK_FRAMES frame
-# - total frame = TOTAL_FRAMES (render full)
+# - total frame = TOTAL_FRAMES (render full atau animatic full-episode)
+# - prefix chunk: chunk untuk render, animatic untuk animatic
 # CHUNK_FRAMES wajib chunk efektif yang sama dengan yang dirender
 # (diteruskan job prepare workflow ke job merge; tanpa default 225
 # supaya chunk_frames yang dinaikkan tidak gagal verify palsu).
-# Usage: MODE=render TOTAL_FRAMES=<n> CHUNK_FRAMES=<chunk-efektif> \
+# Usage: MODE=render|animatic TOTAL_FRAMES=<n> CHUNK_FRAMES=<chunk-efektif> \
 #        bash scripts/verify-chunks.sh [dir]   (default dir: out/chunks)
 # Gagal = exit 1, merge tidak boleh jalan. Chunk yang kurang/rusak
 # di-retry chunk itu saja lewat input workflow only_chunk=<indeks>,
@@ -17,14 +18,17 @@ cd "$(dirname "$0")/.."
 DIR="${1:-out/chunks}"
 MODE="${MODE:-render}"
 CHUNK_FRAMES="${CHUNK_FRAMES:?CHUNK_FRAMES env required (chunk efektif dari workflow)}"
-[ "$MODE" = "render" ] || { echo "unknown mode: $MODE (render only)" >&2; exit 1; }
-WANT_TOTAL="${TOTAL_FRAMES:?TOTAL_FRAMES env required in render mode}"
-PREFIX="chunk"
+case "$MODE" in
+  render) PREFIX="chunk" ;;
+  animatic) PREFIX="animatic" ;;
+  *) echo "unknown mode: $MODE (render|animatic only)" >&2; exit 1 ;;
+esac
+WANT_TOTAL="${TOTAL_FRAMES:?TOTAL_FRAMES env required in render/animatic mode}"
 WANT_CHUNKS=$(( (WANT_TOTAL + CHUNK_FRAMES - 1) / CHUNK_FRAMES ))
 
 count_frames() {
   ffprobe -v error -select_streams v:0 -count_frames \
-    -show_entries stream=nb_read_frames -of default=noprint_wrappers=1:nokey=1 "$1" 2>/dev/null || echo 0
+    -show_entries stream=nb_read_frames -of csv=p=0 "$1" 2>/dev/null || echo 0
 }
 
 TOTAL=0

@@ -8,19 +8,24 @@
 #   REPO=<owner>/<repo-render> bash github-render.sh dispatch \
 #     <mode> <episode> <composition> [total_frames] [chunk_frames] \
 #     [still_frames] [merge_mode] [only_chunk]
+# mode: stills | animatic | render
+# merge_mode: animatic | animation | final
 #   REPO=<owner>/<repo-render> bash github-render.sh progress [run_id]
 #   REPO=<owner>/<repo-render> bash github-render.sh watch [run_id]
 #   REPO=<owner>/<repo-render> bash github-render.sh download [run_id] [dir]
 #
-# Progres dihitung dari job chunk matrix run itu sendiri: job work
-# ("render job <n>" / "stills job <n>") yang completed+success lawan
+# Progres dihitung dari job matrix run itu sendiri: job work
+# ("render job <n>" / "animatic job <n>" / "stills job <n>") completed+success lawan
 # total job work run itu. `gh run watch` saja BUKAN mekanisme progres —
 # ia tidak menghitung chunk selesai/total. `progress` mencetak hitungan
 # sekali; `watch` mengulang hitungan itu (tiap PROGRESS_INTERVAL detik,
 # default 20) dan mencetak tiap hitungannya berubah, sampai run selesai.
 #
 # Contoh:
-#   # Tahap 5: gabung animasi saja
+#   # Gate internal: animatic full episode 640x360 (bukan preview untuk user)
+#   REPO=someuser/cerita-fiksi-render bash github-render.sh dispatch \
+#     animatic episodeku EpisodeShort 3306 225 "0" animatic
+#   # Tahap 5: animasi full quality, gabung animasi saja
 #   REPO=someuser/cerita-fiksi-render bash github-render.sh dispatch \
 #     render episodeku EpisodeShort 3306 225 "0" animation
 #   # Tahap 8: gabung lengkap subtitle/watermark/VO/SFX/ambience
@@ -63,7 +68,7 @@ progress_line() {
   gh api "repos/$REPO/actions/runs/$run_id/jobs?per_page=100" --paginate \
     --jq '.jobs[] | [.name, .status, (.conclusion // "")] | @tsv' |
   awk -F '\t' -v run_id="$run_id" '
-    $1 ~ /^(render|stills) job [0-9]+$/ {
+    $1 ~ /^(render|animatic|stills) job [0-9]+$/ {
       total++
       split($1, parts, " ")
       mode = parts[1]
@@ -80,7 +85,7 @@ progress_line() {
     $1 == "Prepare matrix" { prepare_status = $2; next }
     $1 ~ /^Merge \(/ { merge_status = $2; merge_conclusion = $3; next }
     END {
-      unit = (mode == "stills" ? "still" : "chunk")
+      unit = (mode == "stills" ? "still" : (mode == "animatic" ? "animatic" : "chunk"))
       if (total == 0) {
         stage = "prepare (total " unit " belum terbentuk)"
         printf "progres run %s: %s selesai 0 dari total belum terbentuk; tahap: %s\n", \
@@ -88,7 +93,7 @@ progress_line() {
         exit
       }
       if (done + failed + skipped < total)
-        stage = (mode == "stills" ? "render still" : "render chunk")
+        stage = (mode == "stills" ? "render still" : (mode == "animatic" ? "render animatic" : "render chunk"))
       else if (merge_status == "in_progress") stage = "merge"
       else if (merge_status == "completed" && merge_conclusion == "success") stage = "merge selesai"
       else if (merge_status == "completed" && merge_conclusion == "skipped") stage = unit " selesai (merge dilewati)"
@@ -104,7 +109,7 @@ progress_line() {
 
 case "$cmd" in
   dispatch)
-    MODE="${1:?mode: stills|render}"
+    MODE="${1:?mode: stills|animatic|render}"
     EPISODE="${2:?episode}"
     COMPOSITION="${3:?composition id}"
     TOTAL_FRAMES="${4:-3306}"
@@ -113,9 +118,18 @@ case "$cmd" in
     MERGE_MODE="${7:-animation}"
     ONLY_CHUNK="${8:-}"
     case "$MERGE_MODE" in
-      animation|final) ;;
-      *) echo "unknown merge_mode: $MERGE_MODE (animation|final)" >&2; exit 1 ;;
+      animatic|animation|final) ;;
+      *) echo "unknown merge_mode: $MERGE_MODE (animatic|animation|final)" >&2; exit 1 ;;
     esac
+    case "$MODE:$MERGE_MODE" in
+      stills:*) ;;
+      animatic:animatic|render:animation|render:final) ;;
+      *) echo "kombinasi mode/merge_mode tidak valid: $MODE/$MERGE_MODE" >&2; exit 1 ;;
+    esac
+    # Branch main saja. only_chunk hanya untuk animatic/render; stills tidak punya retry chunk.
+    if [ -n "$ONLY_CHUNK" ] && [ "$MODE" = "stills" ]; then
+      echo "only_chunk tidak berlaku untuk mode stills" >&2; exit 1
+    fi
     # Branch main saja. Loop perbaikan QC jalan terus, termasuk render ulang tiap putaran,
     # tanpa menunggu perintah user tiap putaran; progres render dilaporkan apa adanya, tanpa estimasi durasi.
     gh workflow run "$WORKFLOW" --repo "$REPO" --ref main \

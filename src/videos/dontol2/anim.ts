@@ -2,6 +2,7 @@
 // Frasa = kalimat/klausa naskah, scene still v22 berganti per frasa (pose/ekspresi/item/close-up),
 // kamera glide antar framing satu lokasi, cut hanya pindah lokasi. ENERGY = RMS VO per frame (0-9)
 // untuk mulut sinkron kata + gestur pembicara. TRIGGERS = detik kata pemicu reaksi pendengar.
+import { CONTRACT_WALKS } from "./story";
 export const ANIM_FPS=30;
 export const ANIM_FRAMES=20014;
 export type AnimSeg={idx:number;start:number;end:number;role:string;still:number};
@@ -35,86 +36,11 @@ export type WalkActor = {
   ride?: boolean; // motor: translasi tanpa walk cycle kaki
 };
 export type Walk = { id: string; start: number; end: number; still: number; holdUntil?: number; actors: WalkActor[] };
-export const WALKS: Walk[] = [
-  // A031 Raka kembali ke kursi kosongnya (rapat-senin, base Raka -1.35,-2.02)
-  { id: "A031", start: 2891, end: 2911, still: 0, holdUntil: 2963, actors: [
-    { who: "Raka", from: [-1.35, 0, -2.02], via: [[-0.92, 0, -1.98]], to: [-1.0, 0, -1.56], items: ["pulpen-raka", "tangan-kontak"], hand: "keepR" } ] },
-  // A046 Dontol kecil berjalan menyusuri jejeran karung (halaman wide)
-  { id: "A046", start: 3626, end: 3708, still: 2, holdUntil: 3770, actors: [
-    { who: "DontolKid", from: [-1.95, 0, -0.38], to: [0.55, 0, -0.5], hand: "keep" } ] },
-  // A050 Dontol kecil kembali ke karung pertama
-  { id: "A050", start: 3770, end: 3831, still: 2, actors: [
-    { who: "DontolKid", from: [0.55, 0, -0.5], to: [-1.95, 0, -0.38], hand: "keep" } ] },
-  // A060 Pak Darma berjalan ke meja kecil teras (teras-sebelum, meja fg 1.62,0.42)
-  { id: "A060", start: 4336, end: 4380, still: 70, holdUntil: 4409, actors: [
-    { who: "PakDarma", from: [1.38, 0, -1.0], to: [1.32, 0, -0.02], hand: "down" } ] },
-  // A062 Pak Darma kembali membawa buku+pensil ke Dontol kecil
-  { id: "A062", start: 4409, end: 4453, still: 70, holdUntil: 4512, actors: [
-    { who: "PakDarma", from: [1.32, 0, -0.02], to: [-0.55, 0, -0.85], itemsFrom: ["buku-kecil-cokelat", "pensil-pendek"], hand: "keepR" } ] },
-  // A069 anak-anak kampung bubar dari balik pagar (serah-buku)
-  { id: "A069", start: 4826, end: 4967, still: 22, actors: [
-    { who: "extraKid:0", from: [-3.3, 0.24, -3.22], to: [-5.7, 0, -3.45], delay: 0, dur: 0.72, hand: "down" },
-    { who: "extraKid:1", from: [-2.6, 0.24, -3.22], to: [-5.1, 0, -3.1], delay: 0.14, dur: 0.72, hand: "down" },
-    { who: "extraKid:2", from: [-1.9, 0.24, -3.22], to: [-4.5, 0, -3.5], delay: 0.28, dur: 0.72, hand: "down" } ] },
-  // A071+A072 Dontol mengendarai motor masuk frame sampai posisi still perjalanan
-  { id: "A071", start: 4985, end: 5012, still: 42, actors: [
-    { who: "Dontol", from: [-3.6, 0, -0.7], to: [-2.97, 0, -0.7], items: ["motor", "helm"], ride: true } ] },
-  { id: "A072", start: 5012, end: 5111, still: 42, actors: [
-    { who: "Dontol", from: [-2.97, 0, -0.7], to: [-0.68, 0, -0.7], items: ["motor", "helm"], ride: true } ] },
-  // A076 Dontol masuk berjalan ke rumah membawa helm (motor-ambil)
-  { id: "A076", start: 5260, end: 5334, still: 19, holdUntil: 5384, actors: [
-    { who: "Dontol", from: [0.62, 0, -0.95], to: [1.95, 0, -2.65], items: ["helm", "tangan-kontak"], hand: "keep" } ] },
-  // A109+A110 Dontol masuk kantor melewati meja-meja ke meja Nadia (masuk-kantor)
-  { id: "A109", start: 8150, end: 8258, still: 43, actors: [
-    { who: "Dontol", from: [2.15, 0, 0.35], to: [1.55, 0, -0.3], items: ["buku-kecil-cokelat", "tangan-kontak"], hand: "keep" } ] },
-  { id: "A110", start: 8258, end: 8365, still: 43, actors: [
-    { who: "Dontol", from: [1.55, 0, -0.3], to: [0.95, 0, -0.75], items: ["buku-kecil-cokelat", "tangan-kontak"], hand: "keep" } ] },
-  // A143 Dontol berjalan kembali ke mejanya sendiri (nadia-pulpen-laptop, keluar kanan)
-  { id: "A143", start: 10798, end: 10856, still: 74, actors: [
-    { who: "Dontol", from: [0.22, 0, -1.15], via: [[1.15, 0, -0.45]], to: [2.3, 0, 0.65], items: ["buku-kecil-cokelat", "tangan-kontak"], hand: "keep" } ] },
-  // A153 warga penanya ongkir berbalik pulang tanpa paket (agen-sore)
-  { id: "A153", start: 11054, end: 11126, still: 5, actors: [
-    { who: "extra:23", from: [2.56, 0, -0.3], to: [4.7, 0, 1.05], hideItems: ["jari-menunjuk"], hand: "down" } ] },
-  // A154+A155 Dontol (buku) + Nadia (laptop) masuk agen dari pintu kiri
-  { id: "A154", start: 11126, end: 11234, still: 5, actors: [
-    { who: "Dontol", from: [-3.55, 0, 0.95], via: [[-1.7, 0, 0.55]], to: [0.75, 0, -0.48], pre: 11054,
-      items: ["buku-kecil-cokelat", "pulpen-dontol", "tangan-kontak"], hand: "keep" } ] },
-  { id: "A155", start: 11126, end: 11234, still: 5, actors: [
-    { who: "Nadia", from: [-3.95, 0, 0.15], via: [[-1.9, 0, -0.28]], delay: 0.25, dur: 0.75, to: [1.2, 0, -0.5], pre: 11054,
-      items: ["laptop-nadia", "pulpen-nadia", "tangan-kontak"], hand: "keep" } ] },
-  // A174 Bu Lastri keluar membawa segelas teh ke meja kecil samping Dontol (teh-antar)
-  { id: "A174", start: 13221, end: 13356, still: 25, holdUntil: 13541, actors: [
-    { who: "BuLastri", from: [3.05, 0, -2.75], via: [[2.4, 0, -2.3]], to: [1.52, 0, -1.92],
-      items: ["gelas-teh", "nampan-teh", "tangan-kontak"], hand: "keep" } ] },
-  // A218 Raka berjalan memutari ujung meja ke kursi Dontol (rapat-rabu -> tepuk-bahu)
-  { id: "A218", start: 16024, end: 16117, still: 1, actors: [
-    { who: "Raka", from: [-1.35, 0, -1.45], via: [[-0.35, 0, -0.02], [0.75, 0, -0.35]], to: [1.12, 0, -1.7],
-      items: ["pulpen-raka", "tangan-kontak"], hand: "keepR" } ] },
-  // A223 Raka kembali berjalan ke kursinya (tepuk-bahu)
-  { id: "A223", start: 16437, end: 16497, still: 24, actors: [
-    { who: "Raka", from: [1.12, 0, -1.7], via: [[0.55, 0, -0.3], [-0.5, 0, -0.05]], to: [-1.35, 0, -1.45],
-      items: ["pulpen-raka"], hideItems: ["tangan-kontak"], hand: "keepL" } ] },
-  // A224 rekan kantor mulai berdiri keluar ruangan (tepuk-bahu, menuju pintu kanan)
-  { id: "A224", start: 16497, end: 16557, still: 24, actors: [
-    { who: "extra:0", from: [-1.35, 0, -1.45], via: [[-0.4, 0, -0.1]], to: [1.55, 0, 0.45], delay: 0, dur: 0.92, hand: "down" },
-    { who: "extra:1", from: [-0.45, 0, -1.45], via: [[0.35, 0, -0.25]], to: [2.05, 0, 0.15], delay: 0.08, dur: 0.92, hand: "down" } ] },
-  // A243 rekan kantor keluar satu-satu (presentasi-sebulan)
-  { id: "A243", start: 17943, end: 18530, still: 44, actors: [
-    { who: "extra:0", from: [-0.45, 0, -1.45], via: [[0.55, 0, -0.05], [2.3, 0, 0.45]], to: [4.35, 0, 1.0], delay: 0.02, dur: 0.42, hand: "down" },
-    { who: "extra:1", from: [1.35, 0, -1.45], via: [[2.15, 0, -0.15], [3.1, 0, 0.35]], to: [4.6, 0, 0.8], delay: 0.42, dur: 0.42, hand: "down" } ] },
-  // A246 Raka berjalan ke samping Dontol di depan ruangan (tepuk-bahu)
-  { id: "A246", start: 18726, end: 19020, still: 24, actors: [
-    { who: "Raka", from: [-1.35, 0, -1.45], via: [[-0.3, 0, -0.02], [0.7, 0, -0.4]], to: [1.12, 0, -1.7],
-      delay: 0.22, dur: 0.78, items: ["pulpen-raka", "tangan-kontak"], hand: "keepL" } ] },
-  // A250 Dontol+Raka+Nadia berjalan keluar bareng (keluar-ruangan)
-  { id: "A250", start: 19411, end: 19999, still: 45, actors: [
-    { who: "Dontol", from: [0.55, 0, -0.9], via: [[2.0, 0, -0.05]], to: [4.55, 0, 1.25], delay: 0.3, dur: 0.7,
-      items: ["saku-kemeja"], hand: "keep" },
-    { who: "Raka", from: [-0.02, 0, -0.95], via: [[1.55, 0, -0.3]], to: [4.15, 0, 0.85], delay: 0.34, dur: 0.66,
-      items: ["tangan-kontak"], hand: "down" },
-    { who: "Nadia", from: [1.55, 0, -1.05], via: [[2.7, 0, -0.25]], to: [4.9, 0, 0.95], delay: 0.26, dur: 0.74,
-      items: ["laptop-nadia", "tangan-kontak"], hand: "keep" } ] },
-];
+// Sumber walk sekarang action-events.json kontrak fiksiGPT Tahap 5.0
+// (story.ts CONTRACT_WALKS): nilai from/via/to/still/holdUntil/items/hand/
+// ride persis WALKS hardcoded anim-v3, translasi per frame dievaluasi dari
+// motion_keyframes JSON di story.ts evaluateAnimationContract.
+export const WALKS: Walk[] = CONTRACT_WALKS;
 /** tokoh yang sudah keluar tidak muncul lagi di scene lokasi itu sampai
  *  pindah waktu/lokasi yang sah menurut naskah. */
 export type HideRule = { who: string; stills: number[]; from: number; to: number; items?: string[] };

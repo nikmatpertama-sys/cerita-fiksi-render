@@ -27,8 +27,8 @@ import { TONE, CHAR } from "./shade";
 import { CARD_K } from "./cardshade";
 import { NOINK } from "./ink";
 import { placeChars, handWorld, handYaw, handCamPos, setHandCam, scaleOf, SU, CharSpec } from "./cast";
-import { STILLS, stillAt, LightCond, V3, glide } from "./story";
-import { animSegAt, phraseAt, LOC, TRIGGERS, ENERGY, WALKS, HIDE, effectiveStillAt, WalkActor } from "./anim";
+import { STILLS, stillAt, LightCond, V3, glide, contractStillAt, AnimationContractEvaluation } from "./story";
+import { animSegAt, phraseAt, LOC, TRIGGERS, ENERGY, WALKS, HIDE, WalkActor } from "./anim";
 import { Expr } from "./toon";
 
 type C3 = [number, number, number];
@@ -1590,9 +1590,12 @@ export class World {
     return new THREE.Vector3(...still.look);
   }
 
-  updateAnim(f: number, camera: THREE.PerspectiveCamera, scene: THREE.Scene): THREE.Vector3 {
+  updateAnim(f: number, camera: THREE.PerspectiveCamera, scene: THREE.Scene,
+             contract?: AnimationContractEvaluation): THREE.Vector3 {
     const seg = animSegAt(f);
-    const effStill = effectiveStillAt(f);
+    // Still/framing ditentukan scene aktif kontrak (scene-sequence.json);
+    // still_segments diturunkan dari effectiveStillAt anim-v3, jadi identik.
+    const effStill = contract ? contract.stillId : contractStillAt(f);
     const target = this.update(effStill, camera, scene);
     if (stillLightIsInteriorDay(effStill)) TONE.uSat.value *= 1.18; // colour day animasi: saturasi dunia naik, karakter tidak kena twoTone
     const still = STILLS[effStill];
@@ -1618,10 +1621,10 @@ export class World {
     // cari frame perubahan still efektif terakhir (<=24 frame lalu)
     let changeF = -1;
     for (let k = Math.max(0, f - 24); k <= f; k++) {
-      if (effectiveStillAt(k) === effStill && (k === 0 || effectiveStillAt(k - 1) !== effStill)) changeF = k;
+      if (contractStillAt(k) === effStill && (k === 0 || contractStillAt(k - 1) !== effStill)) changeF = k;
     }
     if (changeF > 0 && f - changeF < 24) {
-      const prevStill = effectiveStillAt(changeF - 1);
+      const prevStill = contractStillAt(changeF - 1);
       if (prevStill !== effStill && LOC[prevStill] && LOC[prevStill] === LOC[effStill]) {
         const a = framing(STILLS[prevStill], changeF);
         const u = glide((f - changeF) / 24);
@@ -1706,7 +1709,15 @@ export class World {
         if (f < pre || f > (w.holdUntil ?? w.end)) continue;
         const delay = a.delay ?? 0, dur = a.dur ?? 1;
         const u = f <= w.start ? 0 : Math.min(1, Math.max(0, ((f - w.start) / Math.max(1, w.end - w.start) - delay) / dur));
-        const { pos, dir, travelled } = pathAt(a, u);
+        // Translasi walk dari motion_keyframes action-events.json yang
+        // dievaluasi story.ts; pathAt hanya fallback bila kontrak absen
+        // (from/via/to fallback pun bersumber JSON yang sama).
+        const kf = contract?.walkActors[a.who];
+        const { pos, dir, travelled } = kf && kf.actionId === w.id
+          ? { pos: new THREE.Vector3(...kf.position),
+              dir: new THREE.Vector3(...kf.direction),
+              travelled: kf.travelled }
+          : pathAt(a, u);
         const actorMesh = actors.find((m) => m.userData.who === a.who);
         const sc = (actorMesh?.userData.charScale as number) ?? 1;
         // phase anti-selip: 1 siklus = 2 langkah; side march CAS 1,6 m x scale,
@@ -1781,10 +1792,20 @@ export class World {
           (m.material as THREE.MeshLambertMaterial).map = tex;
           if (m.customDepthMaterial) (m.customDepthMaterial as THREE.MeshDepthMaterial).map = tex;
         }
-        const amp = speaker ? 1 + energy * 1.6 : 1;
+        // Pose/state aksi aktif dari action-events.json (poseByWho):
+        // aktor yang sedang menjalankan aksi atomik mendapat lean/bob
+        // mengikuti progress aksi; pose dasar tetap pose still scene.
+        const poseState = contract?.poseByWho[who];
+        const poseEnv = poseState ? Math.sin(poseState.progress * Math.PI) : 0;
+        if (poseState) {
+          m.userData.contractActionId = poseState.actionId;
+          m.userData.contractPose = poseState.pose;
+          m.userData.contractTargetState = poseState.targetState;
+        }
+        const amp = (speaker ? 1 + energy * 1.6 : 1) * (1 + poseEnv * 0.1);
         m.position.x = b.x + Math.sin(t * 2.1 + ph) * 0.005 * amp;
         m.position.y = b.y + Math.abs(Math.sin(t * 2.8 + ph)) * 0.007 * amp + (speaker ? energy * 0.006 : react * 0.02);
-        m.rotation.z = b.rz + Math.sin(t * 1.9 + ph) * 0.008 * amp + (speaker ? Math.sin(t * 5.2 + ph) * 0.012 * energy : react * 0.02 * Math.sin(ph));
+        m.rotation.z = b.rz + Math.sin(t * 1.9 + ph) * 0.008 * amp + poseEnv * 0.008 + (speaker ? Math.sin(t * 5.2 + ph) * 0.012 * energy : react * 0.02 * Math.sin(ph));
         const turn = speaker ? Math.sin(t * 1.4 + ph) * 0.02 : ((seg.idx + b.i) % 2 === 0 ? 0.05 : -0.04);
         m.rotation.y = b.ry + turn;
         for (const bl of blobs) if (bl.userData.blobFor === who) bl.visible = m.visible;

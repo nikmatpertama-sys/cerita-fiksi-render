@@ -12,8 +12,8 @@ import { World, PRESETS } from "./world";
 import { InkPass, noInkFallback } from "./ink";
 import { LensBlur, GrainEffect } from "./lensblur";
 import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "./grade";
-import { TOTAL, stillAt } from "./story";
-import { ANIM_FRAMES, effectiveStillAt } from "./anim";
+import { TOTAL, stillAt, useAnimationContract } from "./story";
+import { ANIM_FRAMES } from "./anim";
 export { ANIM_FRAMES };
 
 export const STILL_FRAMES = TOTAL;
@@ -59,7 +59,10 @@ const Inner: React.FC<{anim?: boolean}> = ({anim}) => {
     </EffectComposer>
   ), [fx, on]);
   const cam = camera as THREE.PerspectiveCamera;
-  const target = anim ? world.updateAnim(f, cam, scene) : world.update(f, cam, scene);
+  // Kontrak animasi fiksiGPT: scene aktif menentukan still/framing, aksi
+  // walk + pose/state aksi aktif dievaluasi dari JSON di story.ts.
+  const contract = useAnimationContract();
+  const target = anim ? world.updateAnim(f, cam, scene, contract) : world.update(f, cam, scene);
   noInkFallback(world.root);
   cam.getWorldDirection(fwd);
   fpt.copy(target);
@@ -68,7 +71,7 @@ const Inner: React.FC<{anim?: boolean}> = ({anim}) => {
   // v8 cInf 2,6 = 0,98 px_L untuk semua shot = DOF nyaris tidak ada (GATE3-v8).
   // Registry: CU 12-14 (4,5-5,3 px_L), MS 10-12 (3,8-4,5), menengah-jauh 7
   // (2,6), golden wide 5 (1,9). Fokus = titik look (mata/item scene kunci).
-  const eff = anim ? effectiveStillAt(f) : f;
+  const eff = anim ? contract.stillId : f;
   const sc = stillAt(eff).scene;
   fx.lens.cInf = /close|buku-|laptop-|catatan-|label-|ponsel|serah|pensil|saku|pulpen|layar|ketuk|tempel|teras-sebelum/.test(sc) ? (anim ? 16 : 13)
     : /ekspresi|pose-|skala|referensi/.test(sc) ? 7
