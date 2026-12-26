@@ -44,7 +44,7 @@ OUT="$(printf 'out/animatic-%03d.mp4' "$JOB")"
 
 count_frames() {
   ffprobe -v error -select_streams v:0 -count_frames \
-    -show_entries stream=nb_read_frames -of csv=p=0 "$1" 2>/dev/null || echo 0
+    -show_entries stream=nb_read_frames -of csv=p=0 "$1" 2>/dev/null | sed 's/,$//' || echo 0
 }
 
 for try in 1 2 3; do
@@ -56,11 +56,11 @@ for try in 1 2 3; do
     "${BROWSER_FLAG[@]}" --chromium-flags='{"disable-dev-shm-usage":true}' || true
   GOT="$(count_frames "$OUT")"
   DIMS="$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height \
-    -of csv=s=x:p=0 "$OUT" 2>/dev/null | sed 's/x$//' || true)"
+    -of csv=s=x:p=0 "$OUT" 2>/dev/null | sed 's/[,x]$//' || true)"
   AUDIO="$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_type \
-    -of csv=p=0 "$OUT" 2>/dev/null || true)"
+    -of csv=p=0 "$OUT" 2>/dev/null | sed 's/,$//' || true)"
   FPS="$(ffprobe -v error -select_streams v:0 -show_entries stream=avg_frame_rate \
-    -of csv=p=0 "$OUT" 2>/dev/null || true)"
+    -of csv=p=0 "$OUT" 2>/dev/null | sed 's/,$//' || true)"
   echo "animatic job $JOB rendered frames=$GOT want=$WANT dimensions=$DIMS fps=$FPS audio=${AUDIO:-none}"
   if [ "$GOT" = "$WANT" ] && [ "$DIMS" = "640x360" ] && [ "$FPS" = "30/1" ] && [ -z "$AUDIO" ]; then
     exit 0

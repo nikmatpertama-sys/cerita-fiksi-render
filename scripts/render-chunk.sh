@@ -37,7 +37,7 @@ OUT="$(printf 'out/%s-%03d.mp4' "$PREFIX" "$JOB")"
 
 count_frames() {
   ffprobe -v error -select_streams v:0 -count_frames \
-    -show_entries stream=nb_read_frames -of csv=p=0 "$1" 2>/dev/null || echo 0
+    -show_entries stream=nb_read_frames -of csv=p=0 "$1" 2>/dev/null | sed 's/,$//' || echo 0
 }
 
 for try in 1 2 3; do

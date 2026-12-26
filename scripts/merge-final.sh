@@ -63,7 +63,7 @@ for c in "${CHUNKS[@]}"; do echo "file '$PWD/$c'" >> "$LIST"; done
 ffmpeg -nostdin -v error -y -f concat -safe 0 -i "$LIST" -c copy out/video-silent.mp4
 
 FRAMES="$(ffprobe -v error -select_streams v:0 -count_frames \
-  -show_entries stream=nb_read_frames -of csv=p=0 out/video-silent.mp4)"
+  -show_entries stream=nb_read_frames -of csv=p=0 out/video-silent.mp4 | sed 's/,$//')"
 echo "concat frames=$FRAMES"
 if [ -n "${TOTAL_FRAMES:-}" ] && [ "$FRAMES" != "$TOTAL_FRAMES" ]; then
   echo "frame count mismatch: got $FRAMES, expected $TOTAL_FRAMES" >&2
@@ -118,14 +118,14 @@ ffprobe -v error -show_entries format=duration,size \
   -show_entries stream=codec_name,width,height,r_frame_rate \
   -of default=noprint_wrappers=1 "$OUTPUT"
 if [ "$MERGE_MODE" = "animatic" ]; then
-  DIMS="$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 "$OUTPUT" | sed 's/x$//')"
-  AUDIO="$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_type -of csv=p=0 "$OUTPUT" 2>/dev/null || true)"
+  DIMS="$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 "$OUTPUT" | sed 's/[,x]$//')"
+  AUDIO="$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_type -of csv=p=0 "$OUTPUT" 2>/dev/null | sed 's/,$//' || true)"
   [ "$DIMS" = "640x360" ] || { echo "animatic dimensions $DIMS, expected 640x360" >&2; exit 1; }
   [ -z "$AUDIO" ] || { echo "animatic must be silent" >&2; exit 1; }
-  FPS="$(ffprobe -v error -select_streams v:0 -show_entries stream=avg_frame_rate -of csv=p=0 "$OUTPUT")"
+  FPS="$(ffprobe -v error -select_streams v:0 -show_entries stream=avg_frame_rate -of csv=p=0 "$OUTPUT" | sed 's/,$//')"
   [ "$FPS" = "30/1" ] || { echo "animatic FPS $FPS, expected 30/1" >&2; exit 1; }
   OUT_FRAMES="$(ffprobe -v error -select_streams v:0 -count_frames \
-    -show_entries stream=nb_read_frames -of csv=p=0 "$OUTPUT")"
+    -show_entries stream=nb_read_frames -of csv=p=0 "$OUTPUT" | sed 's/,$//')"
   if [ -n "${TOTAL_FRAMES:-}" ] && [ "$OUT_FRAMES" != "$TOTAL_FRAMES" ]; then
     echo "animatic output frame count mismatch: got $OUT_FRAMES, expected $TOTAL_FRAMES" >&2
     exit 1
