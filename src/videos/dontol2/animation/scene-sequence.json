@@ -70,9 +70,21 @@
       "still_segments": [
         {
           "start_frame": 0,
+          "end_frame": 12,
+          "still_id": 0,
+          "still_scene": "rapat-senin"
+        },
+        {
+          "start_frame": 13,
+          "end_frame": 52,
+          "still_id": 53,
+          "still_scene": "layar-380-close"
+        },
+        {
+          "start_frame": 53,
           "end_frame": 120,
-          "still_id": 60,
-          "still_scene": "raka-laptop-ambil"
+          "still_id": 7,
+          "still_scene": "buku-ambil"
         }
       ]
     },
@@ -91,81 +103,9 @@
       "still_segments": [
         {
           "start_frame": 120,
-          "end_frame": 136,
-          "still_id": 60,
-          "still_scene": "raka-laptop-ambil"
-        },
-        {
-          "start_frame": 137,
-          "end_frame": 176,
-          "still_id": 0,
-          "still_scene": "rapat-senin"
-        },
-        {
-          "start_frame": 177,
-          "end_frame": 253,
-          "still_id": 48,
-          "still_scene": "pulpen-sari-ketuk"
-        },
-        {
-          "start_frame": 254,
-          "end_frame": 354,
-          "still_id": 0,
-          "still_scene": "rapat-senin"
-        },
-        {
-          "start_frame": 355,
-          "end_frame": 383,
-          "still_id": 45,
-          "still_scene": "keluar-ruangan"
-        },
-        {
-          "start_frame": 384,
-          "end_frame": 456,
-          "still_id": 0,
-          "still_scene": "rapat-senin"
-        },
-        {
-          "start_frame": 457,
-          "end_frame": 534,
-          "still_id": 45,
-          "still_scene": "keluar-ruangan"
-        },
-        {
-          "start_frame": 535,
-          "end_frame": 611,
-          "still_id": 0,
-          "still_scene": "rapat-senin"
-        },
-        {
-          "start_frame": 612,
-          "end_frame": 677,
-          "still_id": 57,
-          "still_scene": "buku-saku"
-        },
-        {
-          "start_frame": 678,
-          "end_frame": 783,
-          "still_id": 63,
-          "still_scene": "saku-sebelum"
-        },
-        {
-          "start_frame": 784,
-          "end_frame": 888,
-          "still_id": 64,
-          "still_scene": "saku-masuk"
-        },
-        {
-          "start_frame": 889,
-          "end_frame": 993,
-          "still_id": 65,
-          "still_scene": "saku-sesudah"
-        },
-        {
-          "start_frame": 994,
           "end_frame": 1006,
-          "still_id": 57,
-          "still_scene": "buku-saku"
+          "still_id": 0,
+          "still_scene": "rapat-senin"
         }
       ]
     },
@@ -184,36 +124,18 @@
       "still_segments": [
         {
           "start_frame": 1007,
-          "end_frame": 1020,
-          "still_id": 57,
-          "still_scene": "buku-saku"
+          "end_frame": 1056,
+          "still_id": 0,
+          "still_scene": "rapat-senin"
         },
         {
-          "start_frame": 1021,
-          "end_frame": 1062,
+          "start_frame": 1057,
+          "end_frame": 1108,
           "still_id": 48,
           "still_scene": "pulpen-sari-ketuk"
         },
         {
-          "start_frame": 1063,
-          "end_frame": 1174,
-          "still_id": 66,
-          "still_scene": "sari-pulpen-ambil"
-        },
-        {
-          "start_frame": 1175,
-          "end_frame": 1225,
-          "still_id": 75,
-          "still_scene": "sari-ketuk-kontak"
-        },
-        {
-          "start_frame": 1226,
-          "end_frame": 1349,
-          "still_id": 48,
-          "still_scene": "pulpen-sari-ketuk"
-        },
-        {
-          "start_frame": 1350,
+          "start_frame": 1109,
           "end_frame": 1395,
           "still_id": 0,
           "still_scene": "rapat-senin"
@@ -235,30 +157,6 @@
       "still_segments": [
         {
           "start_frame": 1396,
-          "end_frame": 1412,
-          "still_id": 0,
-          "still_scene": "rapat-senin"
-        },
-        {
-          "start_frame": 1413,
-          "end_frame": 1499,
-          "still_id": 57,
-          "still_scene": "buku-saku"
-        },
-        {
-          "start_frame": 1500,
-          "end_frame": 1578,
-          "still_id": 0,
-          "still_scene": "rapat-senin"
-        },
-        {
-          "start_frame": 1579,
-          "end_frame": 1622,
-          "still_id": 60,
-          "still_scene": "raka-laptop-ambil"
-        },
-        {
-          "start_frame": 1623,
           "end_frame": 1743,
           "still_id": 0,
           "still_scene": "rapat-senin"
@@ -280,87 +178,21 @@
       "still_segments": [
         {
           "start_frame": 1744,
-          "end_frame": 1744,
+          "end_frame": 1847,
           "still_id": 0,
           "still_scene": "rapat-senin"
         },
         {
-          "start_frame": 1745,
-          "end_frame": 1785,
-          "still_id": 73,
-          "still_scene": "raka-pulpen-layar"
-        },
-        {
-          "start_frame": 1786,
-          "end_frame": 1856,
-          "still_id": 60,
-          "still_scene": "raka-laptop-ambil"
-        },
-        {
-          "start_frame": 1857,
-          "end_frame": 1965,
-          "still_id": 73,
-          "still_scene": "raka-pulpen-layar"
-        },
-        {
-          "start_frame": 1966,
-          "end_frame": 2061,
-          "still_id": 60,
-          "still_scene": "raka-laptop-ambil"
-        },
-        {
-          "start_frame": 2062,
-          "end_frame": 2127,
+          "start_frame": 1848,
+          "end_frame": 2055,
           "still_id": 53,
           "still_scene": "layar-380-close"
         },
         {
-          "start_frame": 2128,
-          "end_frame": 2258,
-          "still_id": 73,
-          "still_scene": "raka-pulpen-layar"
-        },
-        {
-          "start_frame": 2259,
-          "end_frame": 2401,
-          "still_id": 0,
-          "still_scene": "rapat-senin"
-        },
-        {
-          "start_frame": 2402,
-          "end_frame": 2485,
-          "still_id": 51,
-          "still_scene": "agen-geser"
-        },
-        {
-          "start_frame": 2486,
-          "end_frame": 2554,
-          "still_id": 5,
-          "still_scene": "agen-sore"
-        },
-        {
-          "start_frame": 2555,
-          "end_frame": 2607,
-          "still_id": 0,
-          "still_scene": "rapat-senin"
-        },
-        {
-          "start_frame": 2608,
-          "end_frame": 2712,
-          "still_id": 57,
-          "still_scene": "buku-saku"
-        },
-        {
-          "start_frame": 2713,
-          "end_frame": 2835,
-          "still_id": 0,
-          "still_scene": "rapat-senin"
-        },
-        {
-          "start_frame": 2836,
+          "start_frame": 2056,
           "end_frame": 2864,
-          "still_id": 75,
-          "still_scene": "sari-ketuk-kontak"
+          "still_id": 0,
+          "still_scene": "rapat-senin"
         }
       ]
     },
@@ -379,12 +211,12 @@
       "still_segments": [
         {
           "start_frame": 2865,
-          "end_frame": 2877,
-          "still_id": 75,
-          "still_scene": "sari-ketuk-kontak"
+          "end_frame": 2891,
+          "still_id": 8,
+          "still_scene": "buku-pakai"
         },
         {
-          "start_frame": 2878,
+          "start_frame": 2892,
           "end_frame": 2963,
           "still_id": 0,
           "still_scene": "rapat-senin"
@@ -406,24 +238,12 @@
       "still_segments": [
         {
           "start_frame": 2963,
-          "end_frame": 3052,
+          "end_frame": 3060,
           "still_id": 0,
           "still_scene": "rapat-senin"
         },
         {
-          "start_frame": 3053,
-          "end_frame": 3106,
-          "still_id": 2,
-          "still_scene": "halaman-flashback"
-        },
-        {
-          "start_frame": 3107,
-          "end_frame": 3214,
-          "still_id": 50,
-          "still_scene": "karung-hitung"
-        },
-        {
-          "start_frame": 3215,
+          "start_frame": 3061,
           "end_frame": 3226,
           "still_id": 2,
           "still_scene": "halaman-flashback"
@@ -445,30 +265,6 @@
       "still_segments": [
         {
           "start_frame": 3226,
-          "end_frame": 3239,
-          "still_id": 2,
-          "still_scene": "halaman-flashback"
-        },
-        {
-          "start_frame": 3240,
-          "end_frame": 3289,
-          "still_id": 50,
-          "still_scene": "karung-hitung"
-        },
-        {
-          "start_frame": 3290,
-          "end_frame": 3396,
-          "still_id": 2,
-          "still_scene": "halaman-flashback"
-        },
-        {
-          "start_frame": 3397,
-          "end_frame": 3531,
-          "still_id": 50,
-          "still_scene": "karung-hitung"
-        },
-        {
-          "start_frame": 3532,
           "end_frame": 3625,
           "still_id": 2,
           "still_scene": "halaman-flashback"
@@ -490,18 +286,6 @@
       "still_segments": [
         {
           "start_frame": 3626,
-          "end_frame": 3831,
-          "still_id": 2,
-          "still_scene": "halaman-flashback"
-        },
-        {
-          "start_frame": 3832,
-          "end_frame": 3893,
-          "still_id": 59,
-          "still_scene": "pensil-tulis"
-        },
-        {
-          "start_frame": 3894,
           "end_frame": 3934,
           "still_id": 2,
           "still_scene": "halaman-flashback"
@@ -523,27 +307,9 @@
       "still_segments": [
         {
           "start_frame": 3935,
-          "end_frame": 4063,
-          "still_id": 2,
-          "still_scene": "halaman-flashback"
-        },
-        {
-          "start_frame": 4064,
-          "end_frame": 4118,
-          "still_id": 22,
-          "still_scene": "serah-buku"
-        },
-        {
-          "start_frame": 4119,
-          "end_frame": 4158,
-          "still_id": 2,
-          "still_scene": "halaman-flashback"
-        },
-        {
-          "start_frame": 4159,
           "end_frame": 4262,
-          "still_id": 70,
-          "still_scene": "teras-sebelum"
+          "still_id": 2,
+          "still_scene": "halaman-flashback"
         }
       ]
     },
@@ -562,15 +328,9 @@
       "still_segments": [
         {
           "start_frame": 4263,
-          "end_frame": 4279,
-          "still_id": 70,
-          "still_scene": "teras-sebelum"
-        },
-        {
-          "start_frame": 4280,
           "end_frame": 4335,
-          "still_id": 50,
-          "still_scene": "karung-hitung"
+          "still_id": 2,
+          "still_scene": "halaman-flashback"
         },
         {
           "start_frame": 4336,
@@ -580,15 +340,9 @@
         },
         {
           "start_frame": 4513,
-          "end_frame": 4624,
+          "end_frame": 4683,
           "still_id": 71,
           "still_scene": "serah-kontak"
-        },
-        {
-          "start_frame": 4625,
-          "end_frame": 4683,
-          "still_id": 22,
-          "still_scene": "serah-buku"
         }
       ]
     },
@@ -607,18 +361,6 @@
       "still_segments": [
         {
           "start_frame": 4684,
-          "end_frame": 4820,
-          "still_id": 22,
-          "still_scene": "serah-buku"
-        },
-        {
-          "start_frame": 4821,
-          "end_frame": 4825,
-          "still_id": 59,
-          "still_scene": "pensil-tulis"
-        },
-        {
-          "start_frame": 4826,
           "end_frame": 4967,
           "still_id": 22,
           "still_scene": "serah-buku"
@@ -667,27 +409,27 @@
       "still_segments": [
         {
           "start_frame": 5012,
-          "end_frame": 5111,
+          "end_frame": 5110,
           "still_id": 42,
           "still_scene": "perjalanan-motor"
         },
         {
-          "start_frame": 5112,
-          "end_frame": 5117,
-          "still_id": 22,
-          "still_scene": "serah-buku"
+          "start_frame": 5111,
+          "end_frame": 5259,
+          "still_id": 20,
+          "still_scene": "motor-pakai"
         },
         {
-          "start_frame": 5118,
-          "end_frame": 5194,
-          "still_id": 42,
-          "still_scene": "perjalanan-motor"
-        },
-        {
-          "start_frame": 5195,
-          "end_frame": 5384,
+          "start_frame": 5260,
+          "end_frame": 5333,
           "still_id": 19,
           "still_scene": "motor-ambil"
+        },
+        {
+          "start_frame": 5334,
+          "end_frame": 5384,
+          "still_id": 3,
+          "still_scene": "meja-makan"
         }
       ]
     },
@@ -706,96 +448,6 @@
       "still_segments": [
         {
           "start_frame": 5384,
-          "end_frame": 5384,
-          "still_id": 19,
-          "still_scene": "motor-ambil"
-        },
-        {
-          "start_frame": 5385,
-          "end_frame": 5397,
-          "still_id": 20,
-          "still_scene": "motor-pakai"
-        },
-        {
-          "start_frame": 5398,
-          "end_frame": 5500,
-          "still_id": 51,
-          "still_scene": "agen-geser"
-        },
-        {
-          "start_frame": 5501,
-          "end_frame": 5574,
-          "still_id": 5,
-          "still_scene": "agen-sore"
-        },
-        {
-          "start_frame": 5575,
-          "end_frame": 5681,
-          "still_id": 51,
-          "still_scene": "agen-geser"
-        },
-        {
-          "start_frame": 5682,
-          "end_frame": 5754,
-          "still_id": 5,
-          "still_scene": "agen-sore"
-        },
-        {
-          "start_frame": 5755,
-          "end_frame": 5861,
-          "still_id": 26,
-          "still_scene": "tarif-warga"
-        },
-        {
-          "start_frame": 5862,
-          "end_frame": 5970,
-          "still_id": 5,
-          "still_scene": "agen-sore"
-        },
-        {
-          "start_frame": 5971,
-          "end_frame": 6068,
-          "still_id": 26,
-          "still_scene": "tarif-warga"
-        },
-        {
-          "start_frame": 6069,
-          "end_frame": 6161,
-          "still_id": 3,
-          "still_scene": "meja-makan"
-        },
-        {
-          "start_frame": 6162,
-          "end_frame": 6203,
-          "still_id": 13,
-          "still_scene": "catatan-ambil"
-        },
-        {
-          "start_frame": 6204,
-          "end_frame": 6239,
-          "still_id": 3,
-          "still_scene": "meja-makan"
-        },
-        {
-          "start_frame": 6240,
-          "end_frame": 6374,
-          "still_id": 14,
-          "still_scene": "catatan-pakai"
-        },
-        {
-          "start_frame": 6375,
-          "end_frame": 6487,
-          "still_id": 3,
-          "still_scene": "meja-makan"
-        },
-        {
-          "start_frame": 6488,
-          "end_frame": 6501,
-          "still_id": 68,
-          "still_scene": "catatan-halaman-02"
-        },
-        {
-          "start_frame": 6502,
           "end_frame": 6523,
           "still_id": 3,
           "still_scene": "meja-makan"
@@ -817,27 +469,9 @@
       "still_segments": [
         {
           "start_frame": 6524,
-          "end_frame": 6637,
-          "still_id": 3,
-          "still_scene": "meja-makan"
-        },
-        {
-          "start_frame": 6638,
-          "end_frame": 6752,
-          "still_id": 15,
-          "still_scene": "catatan-parkir"
-        },
-        {
-          "start_frame": 6753,
-          "end_frame": 6822,
-          "still_id": 3,
-          "still_scene": "meja-makan"
-        },
-        {
-          "start_frame": 6823,
           "end_frame": 6895,
-          "still_id": 13,
-          "still_scene": "catatan-ambil"
+          "still_id": 3,
+          "still_scene": "meja-makan"
         }
       ]
     },
@@ -856,36 +490,6 @@
       "still_segments": [
         {
           "start_frame": 6896,
-          "end_frame": 6911,
-          "still_id": 13,
-          "still_scene": "catatan-ambil"
-        },
-        {
-          "start_frame": 6912,
-          "end_frame": 7033,
-          "still_id": 3,
-          "still_scene": "meja-makan"
-        },
-        {
-          "start_frame": 7034,
-          "end_frame": 7133,
-          "still_id": 68,
-          "still_scene": "catatan-halaman-02"
-        },
-        {
-          "start_frame": 7134,
-          "end_frame": 7179,
-          "still_id": 3,
-          "still_scene": "meja-makan"
-        },
-        {
-          "start_frame": 7180,
-          "end_frame": 7281,
-          "still_id": 14,
-          "still_scene": "catatan-pakai"
-        },
-        {
-          "start_frame": 7282,
           "end_frame": 7368,
           "still_id": 3,
           "still_scene": "meja-makan"
@@ -907,27 +511,9 @@
       "still_segments": [
         {
           "start_frame": 7369,
-          "end_frame": 7385,
-          "still_id": 3,
-          "still_scene": "meja-makan"
-        },
-        {
-          "start_frame": 7386,
-          "end_frame": 7488,
-          "still_id": 5,
-          "still_scene": "agen-sore"
-        },
-        {
-          "start_frame": 7489,
-          "end_frame": 7538,
-          "still_id": 51,
-          "still_scene": "agen-geser"
-        },
-        {
-          "start_frame": 7539,
           "end_frame": 7611,
-          "still_id": 16,
-          "still_scene": "label-ambil"
+          "still_id": 13,
+          "still_scene": "catatan-ambil"
         }
       ]
     },
@@ -946,15 +532,9 @@
       "still_segments": [
         {
           "start_frame": 7612,
-          "end_frame": 7628,
-          "still_id": 16,
-          "still_scene": "label-ambil"
-        },
-        {
-          "start_frame": 7629,
-          "end_frame": 7700,
-          "still_id": 5,
-          "still_scene": "agen-sore"
+          "end_frame": 7699,
+          "still_id": 14,
+          "still_scene": "catatan-pakai"
         }
       ]
     },
@@ -973,27 +553,15 @@
       "still_segments": [
         {
           "start_frame": 7700,
-          "end_frame": 7716,
-          "still_id": 5,
-          "still_scene": "agen-sore"
+          "end_frame": 7799,
+          "still_id": 14,
+          "still_scene": "catatan-pakai"
         },
         {
-          "start_frame": 7717,
-          "end_frame": 7744,
-          "still_id": 69,
-          "still_scene": "buku-agen-halaman-01"
-        },
-        {
-          "start_frame": 7745,
-          "end_frame": 7850,
-          "still_id": 52,
-          "still_scene": "buku-agen-close"
-        },
-        {
-          "start_frame": 7851,
+          "start_frame": 7800,
           "end_frame": 7866,
-          "still_id": 69,
-          "still_scene": "buku-agen-halaman-01"
+          "still_id": 68,
+          "still_scene": "catatan-halaman-02"
         }
       ]
     },
@@ -1012,33 +580,9 @@
       "still_segments": [
         {
           "start_frame": 7866,
-          "end_frame": 7882,
-          "still_id": 69,
-          "still_scene": "buku-agen-halaman-01"
-        },
-        {
-          "start_frame": 7883,
-          "end_frame": 7972,
-          "still_id": 6,
-          "still_scene": "teras-malam"
-        },
-        {
-          "start_frame": 7973,
-          "end_frame": 8063,
-          "still_id": 25,
-          "still_scene": "teh-antar"
-        },
-        {
-          "start_frame": 8064,
-          "end_frame": 8149,
-          "still_id": 6,
-          "still_scene": "teras-malam"
-        },
-        {
-          "start_frame": 8150,
           "end_frame": 8150,
-          "still_id": 43,
-          "still_scene": "masuk-kantor"
+          "still_id": 3,
+          "still_scene": "meja-makan"
         }
       ]
     },
@@ -1057,39 +601,15 @@
       "still_segments": [
         {
           "start_frame": 8150,
-          "end_frame": 8366,
+          "end_frame": 8400,
           "still_id": 43,
           "still_scene": "masuk-kantor"
         },
         {
-          "start_frame": 8367,
-          "end_frame": 8430,
-          "still_id": 4,
-          "still_scene": "meja-nadia"
-        },
-        {
-          "start_frame": 8431,
-          "end_frame": 8508,
-          "still_id": 43,
-          "still_scene": "masuk-kantor"
-        },
-        {
-          "start_frame": 8509,
-          "end_frame": 8578,
-          "still_id": 4,
-          "still_scene": "meja-nadia"
-        },
-        {
-          "start_frame": 8579,
-          "end_frame": 8682,
-          "still_id": 23,
-          "still_scene": "ponsel"
-        },
-        {
-          "start_frame": 8683,
+          "start_frame": 8401,
           "end_frame": 8765,
-          "still_id": 4,
-          "still_scene": "meja-nadia"
+          "still_id": 10,
+          "still_scene": "laptop-ambil"
         }
       ]
     },
@@ -1108,15 +628,9 @@
       "still_segments": [
         {
           "start_frame": 8766,
-          "end_frame": 8941,
+          "end_frame": 9041,
           "still_id": 4,
           "still_scene": "meja-nadia"
-        },
-        {
-          "start_frame": 8942,
-          "end_frame": 9041,
-          "still_id": 57,
-          "still_scene": "buku-saku"
         }
       ]
     },
@@ -1135,45 +649,15 @@
       "still_segments": [
         {
           "start_frame": 9042,
-          "end_frame": 9058,
-          "still_id": 57,
-          "still_scene": "buku-saku"
-        },
-        {
-          "start_frame": 9059,
-          "end_frame": 9067,
-          "still_id": 74,
-          "still_scene": "nadia-pulpen-laptop"
-        },
-        {
-          "start_frame": 9068,
-          "end_frame": 9167,
-          "still_id": 10,
-          "still_scene": "laptop-ambil"
-        },
-        {
-          "start_frame": 9168,
-          "end_frame": 9222,
-          "still_id": 11,
-          "still_scene": "laptop-pakai"
-        },
-        {
-          "start_frame": 9223,
-          "end_frame": 9336,
+          "end_frame": 9076,
           "still_id": 4,
           "still_scene": "meja-nadia"
         },
         {
-          "start_frame": 9337,
-          "end_frame": 9413,
-          "still_id": 74,
-          "still_scene": "nadia-pulpen-laptop"
-        },
-        {
-          "start_frame": 9414,
+          "start_frame": 9077,
           "end_frame": 9462,
-          "still_id": 4,
-          "still_scene": "meja-nadia"
+          "still_id": 74,
+          "still_scene": "nadia-pulpen-laptop"
         }
       ]
     },
@@ -1192,18 +676,6 @@
       "still_segments": [
         {
           "start_frame": 9463,
-          "end_frame": 9479,
-          "still_id": 4,
-          "still_scene": "meja-nadia"
-        },
-        {
-          "start_frame": 9480,
-          "end_frame": 9566,
-          "still_id": 53,
-          "still_scene": "layar-380-close"
-        },
-        {
-          "start_frame": 9567,
           "end_frame": 9673,
           "still_id": 74,
           "still_scene": "nadia-pulpen-laptop"
@@ -1225,27 +697,9 @@
       "still_segments": [
         {
           "start_frame": 9674,
-          "end_frame": 9689,
+          "end_frame": 9916,
           "still_id": 74,
           "still_scene": "nadia-pulpen-laptop"
-        },
-        {
-          "start_frame": 9690,
-          "end_frame": 9792,
-          "still_id": 23,
-          "still_scene": "ponsel"
-        },
-        {
-          "start_frame": 9793,
-          "end_frame": 9906,
-          "still_id": 46,
-          "still_scene": "ponsel-close"
-        },
-        {
-          "start_frame": 9907,
-          "end_frame": 9916,
-          "still_id": 23,
-          "still_scene": "ponsel"
         }
       ]
     },
@@ -1263,22 +717,10 @@
       ],
       "still_segments": [
         {
-          "start_frame": 9916,
-          "end_frame": 9932,
-          "still_id": 23,
-          "still_scene": "ponsel"
-        },
-        {
-          "start_frame": 9933,
-          "end_frame": 9996,
+          "start_frame": 9917,
+          "end_frame": 10079,
           "still_id": 4,
           "still_scene": "meja-nadia"
-        },
-        {
-          "start_frame": 9997,
-          "end_frame": 10079,
-          "still_id": 74,
-          "still_scene": "nadia-pulpen-laptop"
         }
       ]
     },
@@ -1286,7 +728,7 @@
       "id": "S028",
       "beat_id": "B04",
       "sequence_index": 27,
-      "start_frame": 10079,
+      "start_frame": 10080,
       "end_frame": 10309,
       "visual_ids": [
         "V028"
@@ -1296,22 +738,16 @@
       ],
       "still_segments": [
         {
-          "start_frame": 10079,
-          "end_frame": 10095,
-          "still_id": 74,
-          "still_scene": "nadia-pulpen-laptop"
+          "start_frame": 10080,
+          "end_frame": 10147,
+          "still_id": 4,
+          "still_scene": "meja-nadia"
         },
         {
-          "start_frame": 10096,
-          "end_frame": 10202,
-          "still_id": 0,
-          "still_scene": "rapat-senin"
-        },
-        {
-          "start_frame": 10203,
+          "start_frame": 10148,
           "end_frame": 10309,
-          "still_id": 60,
-          "still_scene": "raka-laptop-ambil"
+          "still_id": 46,
+          "still_scene": "ponsel-close"
         }
       ]
     },
@@ -1329,37 +765,7 @@
       ],
       "still_segments": [
         {
-          "start_frame": 10309,
-          "end_frame": 10325,
-          "still_id": 60,
-          "still_scene": "raka-laptop-ambil"
-        },
-        {
-          "start_frame": 10326,
-          "end_frame": 10432,
-          "still_id": 46,
-          "still_scene": "ponsel-close"
-        },
-        {
-          "start_frame": 10433,
-          "end_frame": 10489,
-          "still_id": 23,
-          "still_scene": "ponsel"
-        },
-        {
-          "start_frame": 10490,
-          "end_frame": 10600,
-          "still_id": 4,
-          "still_scene": "meja-nadia"
-        },
-        {
-          "start_frame": 10601,
-          "end_frame": 10710,
-          "still_id": 46,
-          "still_scene": "ponsel-close"
-        },
-        {
-          "start_frame": 10711,
+          "start_frame": 10310,
           "end_frame": 10741,
           "still_id": 23,
           "still_scene": "ponsel"
@@ -1380,19 +786,13 @@
       ],
       "still_segments": [
         {
-          "start_frame": 10741,
-          "end_frame": 10741,
+          "start_frame": 10742,
+          "end_frame": 10797,
           "still_id": 23,
           "still_scene": "ponsel"
         },
         {
-          "start_frame": 10742,
-          "end_frame": 10776,
-          "still_id": 4,
-          "still_scene": "meja-nadia"
-        },
-        {
-          "start_frame": 10777,
+          "start_frame": 10798,
           "end_frame": 10875,
           "still_id": 74,
           "still_scene": "nadia-pulpen-laptop"
@@ -1413,13 +813,7 @@
       ],
       "still_segments": [
         {
-          "start_frame": 10875,
-          "end_frame": 10994,
-          "still_id": 74,
-          "still_scene": "nadia-pulpen-laptop"
-        },
-        {
-          "start_frame": 10995,
+          "start_frame": 10876,
           "end_frame": 11428,
           "still_id": 5,
           "still_scene": "agen-sore"
@@ -1441,15 +835,9 @@
       "still_segments": [
         {
           "start_frame": 11429,
-          "end_frame": 11445,
+          "end_frame": 11537,
           "still_id": 5,
           "still_scene": "agen-sore"
-        },
-        {
-          "start_frame": 11446,
-          "end_frame": 11537,
-          "still_id": 26,
-          "still_scene": "tarif-warga"
         }
       ]
     },
@@ -1468,45 +856,27 @@
       "still_segments": [
         {
           "start_frame": 11538,
-          "end_frame": 11554,
-          "still_id": 26,
-          "still_scene": "tarif-warga"
+          "end_frame": 11657,
+          "still_id": 16,
+          "still_scene": "label-ambil"
         },
         {
-          "start_frame": 11555,
-          "end_frame": 11644,
-          "still_id": 5,
-          "still_scene": "agen-sore"
-        },
-        {
-          "start_frame": 11645,
-          "end_frame": 11747,
+          "start_frame": 11658,
+          "end_frame": 11738,
           "still_id": 17,
           "still_scene": "label-pakai"
         },
         {
-          "start_frame": 11748,
-          "end_frame": 11813,
-          "still_id": 72,
-          "still_scene": "label-tempel-kontak"
-        },
-        {
-          "start_frame": 11814,
-          "end_frame": 11938,
+          "start_frame": 11739,
+          "end_frame": 11818,
           "still_id": 18,
           "still_scene": "label-parkir"
         },
         {
-          "start_frame": 11939,
-          "end_frame": 12027,
+          "start_frame": 11819,
+          "end_frame": 12093,
           "still_id": 51,
           "still_scene": "agen-geser"
-        },
-        {
-          "start_frame": 12028,
-          "end_frame": 12093,
-          "still_id": 52,
-          "still_scene": "buku-agen-close"
         }
       ]
     },
@@ -1525,54 +895,18 @@
       "still_segments": [
         {
           "start_frame": 12094,
-          "end_frame": 12110,
-          "still_id": 52,
-          "still_scene": "buku-agen-close"
-        },
-        {
-          "start_frame": 12111,
-          "end_frame": 12122,
+          "end_frame": 12170,
           "still_id": 69,
           "still_scene": "buku-agen-halaman-01"
         },
         {
-          "start_frame": 12123,
-          "end_frame": 12166,
+          "start_frame": 12171,
+          "end_frame": 12449,
           "still_id": 52,
           "still_scene": "buku-agen-close"
         },
         {
-          "start_frame": 12167,
-          "end_frame": 12261,
-          "still_id": 69,
-          "still_scene": "buku-agen-halaman-01"
-        },
-        {
-          "start_frame": 12262,
-          "end_frame": 12350,
-          "still_id": 52,
-          "still_scene": "buku-agen-close"
-        },
-        {
-          "start_frame": 12351,
-          "end_frame": 12463,
-          "still_id": 69,
-          "still_scene": "buku-agen-halaman-01"
-        },
-        {
-          "start_frame": 12464,
-          "end_frame": 12547,
-          "still_id": 5,
-          "still_scene": "agen-sore"
-        },
-        {
-          "start_frame": 12548,
-          "end_frame": 12657,
-          "still_id": 51,
-          "still_scene": "agen-geser"
-        },
-        {
-          "start_frame": 12658,
+          "start_frame": 12450,
           "end_frame": 12667,
           "still_id": 5,
           "still_scene": "agen-sore"
@@ -1594,18 +928,6 @@
       "still_segments": [
         {
           "start_frame": 12668,
-          "end_frame": 12799,
-          "still_id": 5,
-          "still_scene": "agen-sore"
-        },
-        {
-          "start_frame": 12800,
-          "end_frame": 12885,
-          "still_id": 51,
-          "still_scene": "agen-geser"
-        },
-        {
-          "start_frame": 12886,
           "end_frame": 12949,
           "still_id": 5,
           "still_scene": "agen-sore"
@@ -1627,21 +949,9 @@
       "still_segments": [
         {
           "start_frame": 12950,
-          "end_frame": 13039,
-          "still_id": 5,
-          "still_scene": "agen-sore"
-        },
-        {
-          "start_frame": 13040,
-          "end_frame": 13143,
-          "still_id": 3,
-          "still_scene": "meja-makan"
-        },
-        {
-          "start_frame": 13144,
           "end_frame": 13220,
-          "still_id": 13,
-          "still_scene": "catatan-ambil"
+          "still_id": 6,
+          "still_scene": "teras-malam"
         },
         {
           "start_frame": 13221,
@@ -1665,7 +975,7 @@
       ],
       "still_segments": [
         {
-          "start_frame": 13447,
+          "start_frame": 13448,
           "end_frame": 13609,
           "still_id": 25,
           "still_scene": "teh-antar"
@@ -1686,34 +996,10 @@
       ],
       "still_segments": [
         {
-          "start_frame": 13609,
-          "end_frame": 13698,
-          "still_id": 25,
-          "still_scene": "teh-antar"
-        },
-        {
-          "start_frame": 13699,
-          "end_frame": 13776,
-          "still_id": 23,
-          "still_scene": "ponsel"
-        },
-        {
-          "start_frame": 13777,
-          "end_frame": 13862,
-          "still_id": 45,
-          "still_scene": "keluar-ruangan"
-        },
-        {
-          "start_frame": 13863,
-          "end_frame": 13946,
-          "still_id": 0,
-          "still_scene": "rapat-senin"
-        },
-        {
-          "start_frame": 13947,
+          "start_frame": 13610,
           "end_frame": 13965,
-          "still_id": 48,
-          "still_scene": "pulpen-sari-ketuk"
+          "still_id": 1,
+          "still_scene": "rapat-rabu"
         }
       ]
     },
@@ -1732,27 +1018,9 @@
       "still_segments": [
         {
           "start_frame": 13966,
-          "end_frame": 13982,
-          "still_id": 48,
-          "still_scene": "pulpen-sari-ketuk"
-        },
-        {
-          "start_frame": 13983,
-          "end_frame": 14050,
-          "still_id": 0,
-          "still_scene": "rapat-senin"
-        },
-        {
-          "start_frame": 14051,
-          "end_frame": 14177,
-          "still_id": 57,
-          "still_scene": "buku-saku"
-        },
-        {
-          "start_frame": 14178,
           "end_frame": 14257,
-          "still_id": 60,
-          "still_scene": "raka-laptop-ambil"
+          "still_id": 1,
+          "still_scene": "rapat-rabu"
         }
       ]
     },
@@ -1771,27 +1039,9 @@
       "still_segments": [
         {
           "start_frame": 14258,
-          "end_frame": 14274,
-          "still_id": 60,
-          "still_scene": "raka-laptop-ambil"
-        },
-        {
-          "start_frame": 14275,
-          "end_frame": 14331,
-          "still_id": 0,
-          "still_scene": "rapat-senin"
-        },
-        {
-          "start_frame": 14332,
-          "end_frame": 14448,
-          "still_id": 53,
-          "still_scene": "layar-380-close"
-        },
-        {
-          "start_frame": 14449,
           "end_frame": 14500,
-          "still_id": 0,
-          "still_scene": "rapat-senin"
+          "still_id": 1,
+          "still_scene": "rapat-rabu"
         }
       ]
     },
@@ -1810,21 +1060,15 @@
       "still_segments": [
         {
           "start_frame": 14501,
-          "end_frame": 14517,
-          "still_id": 0,
-          "still_scene": "rapat-senin"
-        },
-        {
-          "start_frame": 14518,
-          "end_frame": 14636,
+          "end_frame": 14608,
           "still_id": 47,
           "still_scene": "layar-810-close"
         },
         {
-          "start_frame": 14637,
+          "start_frame": 14609,
           "end_frame": 14739,
-          "still_id": 74,
-          "still_scene": "nadia-pulpen-laptop"
+          "still_id": 1,
+          "still_scene": "rapat-rabu"
         }
       ]
     },
@@ -1843,21 +1087,9 @@
       "still_segments": [
         {
           "start_frame": 14740,
-          "end_frame": 14756,
-          "still_id": 74,
-          "still_scene": "nadia-pulpen-laptop"
-        },
-        {
-          "start_frame": 14757,
-          "end_frame": 14843,
-          "still_id": 48,
-          "still_scene": "pulpen-sari-ketuk"
-        },
-        {
-          "start_frame": 14844,
           "end_frame": 14916,
-          "still_id": 75,
-          "still_scene": "sari-ketuk-kontak"
+          "still_id": 1,
+          "still_scene": "rapat-rabu"
         }
       ]
     },
@@ -1875,22 +1107,10 @@
       ],
       "still_segments": [
         {
-          "start_frame": 14916,
-          "end_frame": 14932,
-          "still_id": 75,
-          "still_scene": "sari-ketuk-kontak"
-        },
-        {
-          "start_frame": 14933,
-          "end_frame": 14991,
-          "still_id": 60,
-          "still_scene": "raka-laptop-ambil"
-        },
-        {
-          "start_frame": 14992,
+          "start_frame": 14917,
           "end_frame": 15051,
-          "still_id": 61,
-          "still_scene": "raka-laptop-tutup"
+          "still_id": 1,
+          "still_scene": "rapat-rabu"
         }
       ]
     },
@@ -1898,7 +1118,7 @@
       "id": "S044",
       "beat_id": "B06",
       "sequence_index": 43,
-      "start_frame": 15051,
+      "start_frame": 15052,
       "end_frame": 15540,
       "visual_ids": [
         "V044"
@@ -1908,34 +1128,10 @@
       ],
       "still_segments": [
         {
-          "start_frame": 15051,
-          "end_frame": 15067,
-          "still_id": 61,
-          "still_scene": "raka-laptop-tutup"
-        },
-        {
-          "start_frame": 15068,
-          "end_frame": 15114,
-          "still_id": 1,
-          "still_scene": "rapat-rabu"
-        },
-        {
-          "start_frame": 15115,
-          "end_frame": 15204,
-          "still_id": 48,
-          "still_scene": "pulpen-sari-ketuk"
-        },
-        {
-          "start_frame": 15205,
-          "end_frame": 15428,
-          "still_id": 1,
-          "still_scene": "rapat-rabu"
-        },
-        {
-          "start_frame": 15429,
+          "start_frame": 15052,
           "end_frame": 15540,
-          "still_id": 66,
-          "still_scene": "sari-pulpen-ambil"
+          "still_id": 1,
+          "still_scene": "rapat-rabu"
         }
       ]
     },
@@ -1954,27 +1150,9 @@
       "still_segments": [
         {
           "start_frame": 15541,
-          "end_frame": 15557,
-          "still_id": 66,
-          "still_scene": "sari-pulpen-ambil"
-        },
-        {
-          "start_frame": 15558,
-          "end_frame": 15663,
-          "still_id": 24,
-          "still_scene": "tepuk-bahu"
-        },
-        {
-          "start_frame": 15664,
-          "end_frame": 15782,
+          "end_frame": 15890,
           "still_id": 1,
           "still_scene": "rapat-rabu"
-        },
-        {
-          "start_frame": 15783,
-          "end_frame": 15890,
-          "still_id": 24,
-          "still_scene": "tepuk-bahu"
         }
       ]
     },
@@ -1982,8 +1160,8 @@
       "id": "S046",
       "beat_id": "B06",
       "sequence_index": 45,
-      "start_frame": 15890,
-      "end_frame": 16132,
+      "start_frame": 15891,
+      "end_frame": 16131,
       "visual_ids": [
         "V046"
       ],
@@ -1992,26 +1170,8 @@
       ],
       "still_segments": [
         {
-          "start_frame": 15890,
-          "end_frame": 15903,
-          "still_id": 24,
-          "still_scene": "tepuk-bahu"
-        },
-        {
-          "start_frame": 15904,
-          "end_frame": 15960,
-          "still_id": 1,
-          "still_scene": "rapat-rabu"
-        },
-        {
-          "start_frame": 15961,
-          "end_frame": 16008,
-          "still_id": 57,
-          "still_scene": "buku-saku"
-        },
-        {
-          "start_frame": 16009,
-          "end_frame": 16132,
+          "start_frame": 15891,
+          "end_frame": 16131,
           "still_id": 1,
           "still_scene": "rapat-rabu"
         }
@@ -2021,7 +1181,7 @@
       "id": "S047",
       "beat_id": "B06",
       "sequence_index": 46,
-      "start_frame": 16009,
+      "start_frame": 16132,
       "end_frame": 16417,
       "visual_ids": [
         "V047"
@@ -2031,31 +1191,13 @@
       ],
       "still_segments": [
         {
-          "start_frame": 16009,
-          "end_frame": 16148,
+          "start_frame": 16132,
+          "end_frame": 16279,
           "still_id": 1,
           "still_scene": "rapat-rabu"
         },
         {
-          "start_frame": 16149,
-          "end_frame": 16257,
-          "still_id": 24,
-          "still_scene": "tepuk-bahu"
-        },
-        {
-          "start_frame": 16258,
-          "end_frame": 16296,
-          "still_id": 60,
-          "still_scene": "raka-laptop-ambil"
-        },
-        {
-          "start_frame": 16297,
-          "end_frame": 16322,
-          "still_id": 1,
-          "still_scene": "rapat-rabu"
-        },
-        {
-          "start_frame": 16323,
+          "start_frame": 16280,
           "end_frame": 16417,
           "still_id": 24,
           "still_scene": "tepuk-bahu"
@@ -2077,33 +1219,9 @@
       "still_segments": [
         {
           "start_frame": 16418,
-          "end_frame": 16434,
-          "still_id": 24,
-          "still_scene": "tepuk-bahu"
-        },
-        {
-          "start_frame": 16435,
-          "end_frame": 16436,
-          "still_id": 57,
-          "still_scene": "buku-saku"
-        },
-        {
-          "start_frame": 16437,
-          "end_frame": 16557,
-          "still_id": 24,
-          "still_scene": "tepuk-bahu"
-        },
-        {
-          "start_frame": 16558,
-          "end_frame": 16622,
-          "still_id": 63,
-          "still_scene": "saku-sebelum"
-        },
-        {
-          "start_frame": 16623,
           "end_frame": 16636,
-          "still_id": 64,
-          "still_scene": "saku-masuk"
+          "still_id": 24,
+          "still_scene": "tepuk-bahu"
         }
       ]
     },
@@ -2121,28 +1239,10 @@
       ],
       "still_segments": [
         {
-          "start_frame": 16636,
-          "end_frame": 16725,
-          "still_id": 64,
-          "still_scene": "saku-masuk"
-        },
-        {
-          "start_frame": 16726,
-          "end_frame": 16836,
+          "start_frame": 16637,
+          "end_frame": 17037,
           "still_id": 44,
           "still_scene": "presentasi-sebulan"
-        },
-        {
-          "start_frame": 16837,
-          "end_frame": 16933,
-          "still_id": 1,
-          "still_scene": "rapat-rabu"
-        },
-        {
-          "start_frame": 16934,
-          "end_frame": 17037,
-          "still_id": 48,
-          "still_scene": "pulpen-sari-ketuk"
         }
       ]
     },
@@ -2161,30 +1261,6 @@
       "still_segments": [
         {
           "start_frame": 17038,
-          "end_frame": 17054,
-          "still_id": 48,
-          "still_scene": "pulpen-sari-ketuk"
-        },
-        {
-          "start_frame": 17055,
-          "end_frame": 17129,
-          "still_id": 44,
-          "still_scene": "presentasi-sebulan"
-        },
-        {
-          "start_frame": 17130,
-          "end_frame": 17226,
-          "still_id": 47,
-          "still_scene": "layar-810-close"
-        },
-        {
-          "start_frame": 17227,
-          "end_frame": 17321,
-          "still_id": 60,
-          "still_scene": "raka-laptop-ambil"
-        },
-        {
-          "start_frame": 17322,
           "end_frame": 17399,
           "still_id": 44,
           "still_scene": "presentasi-sebulan"
@@ -2206,30 +1282,6 @@
       "still_segments": [
         {
           "start_frame": 17400,
-          "end_frame": 17505,
-          "still_id": 44,
-          "still_scene": "presentasi-sebulan"
-        },
-        {
-          "start_frame": 17506,
-          "end_frame": 17607,
-          "still_id": 24,
-          "still_scene": "tepuk-bahu"
-        },
-        {
-          "start_frame": 17608,
-          "end_frame": 17700,
-          "still_id": 44,
-          "still_scene": "presentasi-sebulan"
-        },
-        {
-          "start_frame": 17701,
-          "end_frame": 17773,
-          "still_id": 57,
-          "still_scene": "buku-saku"
-        },
-        {
-          "start_frame": 17774,
           "end_frame": 17943,
           "still_id": 44,
           "still_scene": "presentasi-sebulan"
@@ -2250,82 +1302,22 @@
       ],
       "still_segments": [
         {
-          "start_frame": 17943,
-          "end_frame": 18530,
-          "still_id": 44,
-          "still_scene": "presentasi-sebulan"
-        },
-        {
-          "start_frame": 18531,
-          "end_frame": 18543,
-          "still_id": 1,
-          "still_scene": "rapat-rabu"
-        },
-        {
-          "start_frame": 18544,
-          "end_frame": 18601,
-          "still_id": 44,
-          "still_scene": "presentasi-sebulan"
-        },
-        {
-          "start_frame": 18602,
-          "end_frame": 18656,
-          "still_id": 1,
-          "still_scene": "rapat-rabu"
-        },
-        {
-          "start_frame": 18657,
+          "start_frame": 17944,
           "end_frame": 18725,
           "still_id": 44,
           "still_scene": "presentasi-sebulan"
         },
         {
           "start_frame": 18726,
-          "end_frame": 19020,
-          "still_id": 24,
-          "still_scene": "tepuk-bahu"
-        },
-        {
-          "start_frame": 19021,
-          "end_frame": 19107,
-          "still_id": 44,
-          "still_scene": "presentasi-sebulan"
-        },
-        {
-          "start_frame": 19108,
-          "end_frame": 19176,
-          "still_id": 24,
-          "still_scene": "tepuk-bahu"
-        },
-        {
-          "start_frame": 19177,
-          "end_frame": 19249,
-          "still_id": 44,
-          "still_scene": "presentasi-sebulan"
-        },
-        {
-          "start_frame": 19250,
-          "end_frame": 19357,
-          "still_id": 24,
-          "still_scene": "tepuk-bahu"
-        },
-        {
-          "start_frame": 19358,
           "end_frame": 19410,
-          "still_id": 44,
-          "still_scene": "presentasi-sebulan"
+          "still_id": 24,
+          "still_scene": "tepuk-bahu"
         },
         {
           "start_frame": 19411,
-          "end_frame": 19999,
+          "end_frame": 20013,
           "still_id": 45,
           "still_scene": "keluar-ruangan"
-        },
-        {
-          "start_frame": 20000,
-          "end_frame": 20013,
-          "still_id": 24,
-          "still_scene": "tepuk-bahu"
         }
       ]
     }
@@ -2504,7 +1496,7 @@
         "A056"
       ],
       "start_frame": 3935,
-      "end_frame": 4118,
+      "end_frame": 4160,
       "voice_anchor": "sesudah seruan L018; L019 perkenalan Bu Lastri di atasnya"
     },
     {
@@ -2524,7 +1516,7 @@
         "A064"
       ],
       "start_frame": 4263,
-      "end_frame": 4512,
+      "end_frame": 4650,
       "voice_anchor": "L021 narasi hasil hitungan; penyerahan buku selesai sebelum L022"
     },
     {
@@ -2640,7 +1632,7 @@
         "A096"
       ],
       "start_frame": 7369,
-      "end_frame": 7445,
+      "end_frame": 7611,
       "voice_anchor": "visual-only sebelum dialog Dimas L034"
     },
     {
@@ -2721,7 +1713,7 @@
         "A117"
       ],
       "start_frame": 8766,
-      "end_frame": 8842,
+      "end_frame": 8920,
       "voice_anchor": "dialog Nadia L040 di atas reaksi ini"
     },
     {
@@ -2737,7 +1729,7 @@
         "A121"
       ],
       "start_frame": 9042,
-      "end_frame": 9148,
+      "end_frame": 9200,
       "voice_anchor": "visual-only; dua baris terbaca sebelum Nadia menyebutnya L042"
     },
     {
@@ -2800,7 +1792,7 @@
         "A136",
         "A137"
       ],
-      "start_frame": 10079,
+      "start_frame": 10080,
       "end_frame": 10309,
       "voice_anchor": "pesan Raka L047 terdengar/terbaca; teks ponsel terbaca sebelum reaksi penuh"
     },
@@ -2870,7 +1862,7 @@
         "A158"
       ],
       "start_frame": 11429,
-      "end_frame": 11476,
+      "end_frame": 11537,
       "voice_anchor": "visual-only; warga bicara L052 sesudah mengangkat paket"
     },
     {
@@ -2903,7 +1895,7 @@
         "A167"
       ],
       "start_frame": 12094,
-      "end_frame": 12171,
+      "end_frame": 12667,
       "voice_anchor": "teks buku/laptop terbaca bergantian sebelum kesimpulan L055-L056"
     },
     {
@@ -2919,7 +1911,7 @@
         "A171"
       ],
       "start_frame": 12668,
-      "end_frame": 12714,
+      "end_frame": 12949,
       "voice_anchor": "visual-only sebelum dialog Dontol L058"
     },
     {
@@ -2988,7 +1980,7 @@
         "A192"
       ],
       "start_frame": 13966,
-      "end_frame": 14042,
+      "end_frame": 14257,
       "voice_anchor": "visual-only; Dontol bicara L064 sesudah berdiri/menatap Bu Sari"
     },
     {
@@ -3003,7 +1995,7 @@
         "A195"
       ],
       "start_frame": 14258,
-      "end_frame": 14305,
+      "end_frame": 14420,
       "voice_anchor": "visual-only di antara interupsi Raka L065 dan jawaban Dontol L066"
     },
     {
@@ -3020,7 +2012,7 @@
         "A200"
       ],
       "start_frame": 14501,
-      "end_frame": 14608,
+      "end_frame": 14680,
       "voice_anchor": "grafik gabungan terbaca sebelum Nadia menjelaskan L067"
     },
     {
@@ -3065,8 +2057,8 @@
         "A209",
         "A210"
       ],
-      "start_frame": 15051,
-      "end_frame": 15127,
+      "start_frame": 15052,
+      "end_frame": 15340,
       "voice_anchor": "visual-only sebelum keputusan Bu Sari L070"
     },
     {
@@ -3095,8 +2087,8 @@
         "A215",
         "A216"
       ],
-      "start_frame": 15890,
-      "end_frame": 16132,
+      "start_frame": 15891,
+      "end_frame": 16131,
       "voice_anchor": "L073 narasi duduk lagi di atas aksi duduk"
     },
     {
@@ -3112,8 +2104,8 @@
         "A220",
         "A221"
       ],
-      "start_frame": 16009,
-      "end_frame": 16178,
+      "start_frame": 16132,
+      "end_frame": 16417,
       "voice_anchor": "visual-only; Raka minta maaf L074 sesudah menepuk bahu/berhenti di samping Dontol"
     },
     {
@@ -3166,7 +2158,7 @@
         "A238"
       ],
       "start_frame": 17038,
-      "end_frame": 17114,
+      "end_frame": 17399,
       "voice_anchor": "visual-only; Dontol menjawab L079 sesudah menulis/mengangkat kepala"
     },
     {

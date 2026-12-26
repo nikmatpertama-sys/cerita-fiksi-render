@@ -165,6 +165,21 @@ export type ContractWalkActor = {
   items: string[]; items_from: string[]; hide_items: string[];
   hand: string | null; ride: boolean;
 };
+/** Primitive gerak animatic v5 (data-driven dari action-events.json):
+ * renderer menginterpretasikan prim ini per frame; motion_keyframes
+ * mencatat pose/transform hasil interpretasi pada start/contact/end. */
+export type MotionPrim = {
+  prim: string; hand?: "R" | "L" | "both"; dir?: [number, number]; abs?: boolean;
+  dir2?: [number, number]; cycles?: number; expr?: string; exprFrom?: string;
+  facing?: number; facingFrom?: number; look?: number; head?: number;
+  headFrom?: number; lean?: number; mode?: "sit" | "stand"; body?: [number, number, number]; bodyFrom?: [number, number, number];
+  prop?: string; prop2?: string; propTo?: [number, number, number];
+  propFrom?: [number, number, number]; propRotZ?: number; propScale?: number;
+  hideBefore?: boolean; hideAfter?: boolean; showAfter?: boolean; actorHideBefore?: boolean;
+  swap?: string; hinge?: "laptop" | "book"; hingeFrom?: number; hingeTo?: number;
+  cam?: number; camProp?: boolean; persist?: boolean; persistUntil?: number;
+  stills?: number[]; fade?: number;
+};
 export type ContractAction = {
   id: string; source_visual_id: string; beat_id: string; scene_id: string;
   sequence_index: number; subsequence_index: number;
@@ -181,6 +196,7 @@ export type ContractAction = {
     still_id: number; still_scene: string; hold_until_frame: number | null;
     actors: ContractWalkActor[];
   };
+  motion?: MotionPrim;
 };
 type SceneSequenceFile = {
   schema_version: number; script_sha256: string; fps: number; total_frames: number;
@@ -196,6 +212,12 @@ type ActionEventsFile = {
 };
 export const sceneSequence = sceneSequenceJson as unknown as SceneSequenceFile;
 export const actionEvents = actionEventsJson as unknown as ActionEventsFile;
+/** Rentang scene per VISUAL + daftar aksi untuk lapisan gerak dinamis. */
+export const SCENE_RANGE_BY_VISUAL: Record<string, [number, number]> = {};
+for (const scene of sceneSequence.scenes) {
+  for (const vid of scene.visual_ids) SCENE_RANGE_BY_VISUAL[vid] = [scene.start_frame, scene.end_frame];
+}
+export const CONTRACT_ACTIONS = actionEvents.actions;
 
 /** Scene aktif frame ini: scene terakhir (urutan naskah) yang rentangnya
  *  memuat frame; rentang scene diperluas menutup gap VO antar-VISUAL. */

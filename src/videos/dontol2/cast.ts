@@ -291,6 +291,30 @@ export const placeChars = (root: THREE.Object3D, specs: CharSpec[], camPos: THRE
       }
       return cache[k];
     };
+    // Animatic v5: tekstur pose dinamis per frame dari motion primitive
+    // action-events.json (tangan/ekspresi/facing/headTilt/mode duduk-berdiri).
+    // Override digabung ke FrontOpts base builder; cache per kombinasi
+    // terkuantisasi supaya render chunk deterministik dan tidak meledak.
+    a.mesh.userData.baseSpec = { x: sp.x, y, z: sp.z, mode: sp.mode ?? "stand",
+      expr: sp.expr ?? "neutral", facing: sp.facing ?? 0, headTilt: sp.headTilt ?? 0,
+      handL: sp.handL, handR: sp.handR };
+    a.mesh.userData.poseTex = (ov: Partial<FrontOpts>) => {
+      const cache = (a.mesh.userData._pt ??= {}) as Record<string, THREE.CanvasTexture>;
+      const k = JSON.stringify(ov);
+      if (!cache[k]) {
+        if (Object.keys(cache).length > 240) { // batasi memori tekstur per aktor
+          for (const key of Object.keys(cache)) { cache[key].dispose(); delete cache[key]; }
+        }
+        const cv = document.createElement("canvas"); cv.width = 720; cv.height = 1200;
+        const g = cv.getContext("2d")!; g.setTransform(1.2, 0, 0, 1.2, 0, 0);
+        const pen = new Pen(g);
+        if (sp.side) bodySide(pen, c.o, { ...so, expr: ov.expr ?? so.expr, mouthOpen: ov.mouthOpen });
+        else bodyFront(pen, c.o, { ...fo, ...ov });
+        const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+        cache[k] = tex;
+      }
+      return cache[k];
+    };
     a.mesh.userData.charScale = c.scale;
     a.mesh.userData.isSide = !!sp.side;
     a.mesh.position.set(sp.x, y, sp.z);

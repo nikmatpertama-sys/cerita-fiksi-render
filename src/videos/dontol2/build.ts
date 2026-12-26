@@ -1253,7 +1253,7 @@ export const d2ScreenTex = (mode: "380" | "810") => d2Canvas(1280, 800, (g) => {
 export const d2Screen = (p: THREE.Object3D, mode: "380" | "810" | "blank", x: number, y: number, z: number, w = 3.0) => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.name = "layar-presentasi"; p.add(grp);
   d2Box(grp, w + 0.16, w * 0.625 + 0.16, 0.09, 0, 0, -0.05, "#2a2438");
-  if (mode === "blank") d2Box(grp, w, w * 0.625, 0.02, 0, 0, 0.005, "#eef2f4"); else d2Face(grp, w, w * 0.625, d2ScreenTex(mode), 0, 0, 0.005);
+  const muka = mode === "blank" ? d2Box(grp, w, w * 0.625, 0.02, 0, 0, 0.005, "#eef2f4") : d2Face(grp, w, w * 0.625, d2ScreenTex(mode), 0, 0, 0.005); muka.name = "layar-muka";
   d2Cyl(grp, 0.035, 0.035, 0.5, 0, -w * 0.3125 - 0.3, -0.05, "#2a2438", 8);
   return grp;
 };
