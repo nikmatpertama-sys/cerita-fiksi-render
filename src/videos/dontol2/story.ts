@@ -186,6 +186,16 @@ export type MotionPrim = {
   camDist?: number; camY?: number; pageSeq?: string[]; rotY?: number; swapOff?: [number, number, number];
   camFrom?: number; camTo?: number;
   sideMode?: string; camWho?: string; camPropName?: string;
+  /** animatic v7: prop menempel titik tangan aktor (kontak terbaca),
+   *  override per aktor, gaze dua fase, halaman laptop bergantian,
+   *  fokus kamera aktor/prop kedua, ambang swap/show/hide aktor. */
+  attachHand?: "R" | "L" | "both"; attachWho?: string; attachFrom?: number; attachUntil?: number;
+  attachOff?: [number, number, number]; attachRotZ?: number; attachScale?: number;
+  attach2Hand?: "R" | "L" | "both"; attachSwap?: boolean; attach2Off?: [number, number, number]; attach2RotZ?: number;
+  swapAt?: number; swapScale?: number; showAt?: number; hideActorAfter?: number;
+  pageSeq2?: string[]; camWho2?: string; camProp2?: string;
+  perWho?: Record<string, Partial<MotionPrim>>;
+  gazeSeq?: { facing: number; look: number; rotY?: number; head?: number };
 };
 export type ContractAction = {
   id: string; source_visual_id: string; beat_id: string; scene_id: string;

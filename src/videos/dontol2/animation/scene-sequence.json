@@ -196,6 +196,12 @@
    "still_segments": [
     {
      "start_frame": 2963,
+     "end_frame": 3060,
+     "still_id": 0,
+     "still_scene": "rapat-senin"
+    },
+    {
+     "start_frame": 3061,
      "end_frame": 3226,
      "still_id": 2,
      "still_scene": "halaman-flashback"
