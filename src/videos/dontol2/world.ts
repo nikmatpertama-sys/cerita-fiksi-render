@@ -531,7 +531,7 @@ const setMejaMakan = (r: G, cam: V3) => {
   agenH02.rotation.x = 0.52; agenH02.visible = false;
   const agenCatatan = d2Book(r, 0.8, 0.82, -1.14, 0.1, 2.72, { ...BOOK_AGEN, w: 0.42, name: "buku-catatan-agen-catatan", title: "Catatan pindah", lines: ["sebelah balai", "desa", "3 November"], leftTitle: "Pindah", leftLines: ["3 Nov"] });
   agenCatatan.rotation.x = 0.52; agenCatatan.visible = false;
-  const agenTerbuka = d2Book(r, 0.8, 0.8, -1.14, 0.1, 2.72, { ...BOOK_AGEN, name: "buku-catatan-agen-terbuka", title: "Agen Sukamaju\nAGN-SKM-02", lines: ["total 380 paket"] });
+  const agenTerbuka = d2Book(r, 0.8, 0.8, -1.14, 0.1, 2.72, { ...BOOK_AGEN, w: 0.42, name: "buku-catatan-agen-terbuka", title: "Agen Sukamaju\nAGN-SKM-02", lines: ["total 380 paket"] });
   agenTerbuka.visible = false;
   chars(r, cam, "interiorLamp", [darma, lastri, dimas, dontol]);
 };
@@ -669,11 +669,11 @@ const setAgen = (r: G, cam: V3) => {
   // tertutup badan foreground): label kiri bebas, paket baju di celah
   // beras-pemilik, buku agen terbuka di tengah, laptop di ujung kanan bebas.
   d2LabelStack(r, -2.92, 0.92, -0.98).scale.setScalar(2.0); // Gate3-v17: label bebas kepala warga beras, teks utuh // tumpukan label terbaca di wide, bebas warga beras
-  const agenTengah = d2Book(r, 0.05, 1.02, -1.18, -0.06, 2.72, { ...BOOK_AGEN, w: 0.5, name: "buku-catatan-agen-h01", title: "AGN-SKM-01", lines: ["Sep-2 Nov", "total 430 paket"], leftTitle: "Agen", leftLines: ["Sukamaju"], tilt: 0.5 });
+  const agenTengah = d2Book(r, 0.85, 1.02, -1.18, -0.06, 2.72, { ...BOOK_AGEN, w: 0.5, name: "buku-catatan-agen-h01", title: "AGN-SKM-01", lines: ["Sep-2 Nov", "total 430 paket"], leftTitle: "Agen", leftLines: ["Sukamaju"], tilt: 0.5 });
   agenTengah.visible = false; // buku masih tertutup di belakang meja sampai digeser+dibuka V033-V034
-  const agenTengah02 = d2Book(r, 0.05, 1.03, -1.18, -0.06, 2.72, { ...BOOK_AGEN, w: 0.5, name: "buku-catatan-agen-h02", title: "AGN-SKM-02", lines: ["3-30 Nov", "total 380 paket"], leftTitle: "Agen", leftLines: ["Sukamaju"], tilt: 0.5 });
+  const agenTengah02 = d2Book(r, 0.85, 1.03, -1.18, -0.06, 2.72, { ...BOOK_AGEN, w: 0.5, name: "buku-catatan-agen-h02", title: "AGN-SKM-02", lines: ["3-30 Nov", "total 380 paket"], leftTitle: "Agen", leftLines: ["Sukamaju"], tilt: 0.5 });
   agenTengah02.visible = false;
-  const agenTengahCat = d2Book(r, 0.05, 1.04, -1.18, -0.06, 2.72, { ...BOOK_AGEN, w: 0.5, name: "buku-catatan-agen-catatan", title: "Catatan pindah", lines: ["sebelah balai", "desa", "3 November"], leftTitle: "Pindah", leftLines: ["3 Nov"], tilt: 0.5 });
+  const agenTengahCat = d2Book(r, 0.85, 1.04, -1.18, -0.06, 2.72, { ...BOOK_AGEN, w: 0.5, name: "buku-catatan-agen-catatan", title: "Catatan pindah", lines: ["sebelah balai", "desa", "3 November"], leftTitle: "Pindah", leftLines: ["3 Nov"], tilt: 0.5 });
   agenTengahCat.visible = false;
   d2Package(r, -2.0, 0.92, -1.62, 0.12, 0.8, "SUKAMAJU", 3); // tumpukan paket belakang kiri
   d2Package(r, -1.98, 1.18, -1.6, -0.1, 0.65, "PAKET", 0);
@@ -712,7 +712,7 @@ const setAgen = (r: G, cam: V3) => {
   pocketAt(r, dontol, [58, 440], "kosong"); // pulpen di saku sampai dikeluarkan V034
   // v7 varian laptop agen satu baris besar bergantian sinkron buku (A164/A165)
   for (const [nm, ln] of [["laptop-agen-h01", "AGN-SKM-01|430 paket"], ["laptop-agen-h02", "AGN-SKM-02|380 paket"], ["laptop-agen-catatan", "Pindah|3 November"]] as const) {
-    const lv = d2Laptop(r, 2.1, 0.92, -1.05, 0, 1.85, [ln], nm); lv.scale.setScalar(1.22); lv.visible = false;
+    const lv = d2Laptop(r, 1.98, 0.92, -1.05, 0, 1.85, [ln], nm); lv.scale.setScalar(1.3); lv.visible = false; // v11 segaris laptop Nadia hasil walk+open (x1,78), teks satu baris lebih besar
   }
   chars(r, cam, "interiorSenja", [dimas, wargaBeras, wargaBaju, wargaTarif, nadia, dontol]);
 };
@@ -1919,6 +1919,8 @@ export class World {
           const k = mo.prim === "reach" || mo.prim === "lift" ? ss(u, 0.2, 0.9)
             : mo.prim === "pocketIn" ? ss(u, 0.15, 0.85)
             : mo.prim === "pocketOut" || mo.prim === "handOver" || mo.prim === "receive" ? ss(u, 0.2, 0.85)
+            : mo.attachHand && ["attach", "slide", "stack", "place", "gather", "serve"].includes(mo.prim)
+              ? ss(u, mo.attachFrom ?? 0, mo.attachUntil ?? 0.92) // v11: prop bergerak hanya selama tangan menempel
             : ss(u, 0, 0.72);
           const from = pFrom ?? [0, 0, 0];
           st.off = [lerp(from[0], pTo[0], k), lerp(from[1], pTo[1], k), lerp(from[2], pTo[2], k)];
@@ -1929,7 +1931,7 @@ export class World {
         if (mo.prim === "pocketIn" && !isSwap) st.scale *= lerp(1, 0.26, ss(u, 0.45, 0.88)); // v9: item menyusut masuk mulut saku, bukan hilang mendadak
         if (mo.prim === "pocketOut" && !isSwap) st.scale *= lerp(0.26, 1, ss(u, 0.3, 0.8));
         if (mo.hinge && mo.hingeFrom != null && mo.hingeTo != null) {
-          st.hinge = lerp(mo.hingeFrom, mo.hingeTo, ss(u, 0.15, 0.85)); st.hingeKind = mo.hinge;
+          st.hinge = lerp(mo.hingeFrom, mo.hingeTo, ss(u, mo.hingeSpan?.[0] ?? 0.15, mo.hingeSpan?.[1] ?? 0.85)); st.hingeKind = mo.hinge;
         }
         if (active && mo.prim === "vibrate") st.off = [Math.sin(f * 2.4) * 0.03, Math.cos(f * 3.1) * 0.022, 0];
         if (active && mo.prim === "tremble") st.off = [Math.sin(f * 1.9) * 0.026, Math.sin(f * 2.7) * 0.02, 0];
@@ -1947,7 +1949,8 @@ export class World {
         else { hst.show = true; hst.hide = false; }
       }
       if (mo.pageSeq?.length) { // halaman bergantian terbaca: 01/430 -> 02/380 -> catatan pindah
-        const idx = pre ? -1 : Math.min(mo.pageSeq.length - 1, Math.floor(u * mo.pageSeq.length));
+        const idx = pre ? -1 : mo.pageAt ? Math.max(0, mo.pageAt.filter((t) => u >= t).length - 1)
+          : Math.min(mo.pageSeq.length - 1, Math.floor(u * mo.pageSeq.length));
         mo.pageSeq.forEach((pn, i) => {
           if (pre && touchedProp.has(pn)) return;
           const pst2 = propOf(pn);
@@ -1955,7 +1958,8 @@ export class World {
         });
       }
       if (mo.pageSeq2?.length) { // halaman laptop bergantian sinkron buku (A164/A165)
-        const idx2 = pre ? -1 : Math.min(mo.pageSeq2.length - 1, Math.floor(u * mo.pageSeq2.length));
+        const idx2 = pre ? -1 : mo.pageAt ? Math.max(0, mo.pageAt.filter((t) => u >= t).length - 1)
+          : Math.min(mo.pageSeq2.length - 1, Math.floor(u * mo.pageSeq2.length));
         mo.pageSeq2.forEach((pn, i) => {
           if (pre && touchedProp.has(pn)) return;
           const pst3 = propOf(pn);
@@ -2049,6 +2053,8 @@ export class World {
         else if (prim === "thumb") setHand([dir[0] + Math.sin(u * cycles * Math.PI * 2) * 26, dir[1] + Math.abs(Math.sin(u * cycles * Math.PI)) * 30]);
         if (mm.body && !["move","sit","stand","lean","state","hold","gaze","turn","expr"].includes(prim)) { const bf2 = mm.bodyFrom ?? mm.body; const bk2 = ss(u, 0, 0.6); st.body = [lerp(bf2[0], mm.body[0], bk2), lerp(bf2[1], mm.body[1], bk2), lerp(bf2[2], mm.body[2], bk2)];
           if (active && Math.hypot(mm.body[0] - bf2[0], mm.body[2] - bf2[2]) > 0.45) { st.mode = "stroll"; st.body[1] += Math.abs(Math.sin(u * 9 * Math.PI)) * 0.025; } } // v9: pindah tempat sepanjang counter = jalan (kaki stroll+bob), bukan meluncur
+        if (mm.dirL) { st.handAbsL = mm.dirL; st.handL = undefined; }
+        if (mm.dirR) { st.handAbsR = mm.dirR; st.handR = undefined; }
         st.prim = prim;
         if (mm.expr && (!mm.exprFrom || u >= contactU)) st.expr = mm.expr;
         else if (mm.exprFrom && u < contactU) st.expr = mm.exprFrom;
@@ -2128,7 +2134,8 @@ export class World {
         };
         if (u >= (mo.attachFrom ?? 0) && u <= (mo.attachUntil ?? 1.01)) {
           put(mo.prop, mo.attachHand, mo.attachOff, mo.attachRotZ, mo.attachScale);
-          if (mo.swap && mo.attachSwap !== false) put(mo.swap, mo.attachHand, mo.attachOff, mo.attachRotZ, mo.attachScale);
+          if (mo.swap && mo.attachSwap !== false) put(mo.swap, mo.swapHand ?? mo.attachHand,
+            mo.swapHand ? mo.swapOff : mo.attachOff, mo.attachRotZ, mo.attachScale);
         }
         if (u >= (mo.attach2From ?? mo.attachFrom ?? 0) && u <= (mo.attach2Until ?? mo.attachUntil ?? 1.01))
           put(mo.prop2, mo.attach2Hand, mo.attach2Off, mo.attach2RotZ, mo.attachScale);
@@ -2175,6 +2182,10 @@ export class World {
           }
           const at = attachBy.get(name);
           if (at) { o.position.copy(at.pos); o.rotation.z += at.rotZ; if (at.scale !== 1) o.scale.multiplyScalar(at.scale); if (!st.hide) o.visible = true; }
+        }
+        if (["saku-kemeja", "buku-di-saku", "ponsel-di-saku"].includes(name)) {
+          const pb = poseBy.get("Dontol")?.body; // v11: saku dada ikut badan saat aktor bergeser
+          if (pb) { o.position.x += pb[0]; o.position.y += pb[1]; o.position.z += pb[2]; }
         }
       }
     }
@@ -2297,6 +2308,11 @@ export class World {
       for (const act of CONTRACT_ACTIONS) {
         const mo = act.motion as MotionPrim | undefined;
         if (!mo?.camDist) continue;
+        if (mo.camAlt?.length) {
+          for (const seg of mo.camAlt) keys.push({ start: seg.from, end: seg.to, dist: seg.dist,
+            who: seg.who, who2: seg.who2, prop: seg.prop, prop2: seg.prop2, y: seg.y ?? mo.camY });
+          continue;
+        }
         keys.push({ start: mo.camFrom ?? act.start_frame, end: mo.camTo ?? act.end_frame, dist: mo.camDist,
           who: mo.camWho ?? act.actor_who[0], who2: mo.camWho2, prop: mo.camPropName ?? (mo.camProp ? mo.prop : undefined),
           prop2: mo.camProp2, y: mo.camY, wide: mo.prim === "establishing" });
@@ -2333,11 +2349,12 @@ export class World {
       // ditahan sampai glide ke kunci berikutnya mulai 42 frame sebelum kontak.
       let cur: CamKey | undefined, prev: CamKey | undefined, next: CamKey | undefined;
       for (const k of keys) {
-        if (f >= k.start && f <= k.end) { if (!cur || k.dist < cur.dist) cur = k; }
+        if (f >= k.start && f <= k.end) { // v11: di frame batas, aksi yang sedang berjalan selesai dulu di kamera
+          if (!cur || (cur.start === f && k.start < f) || (cur.start === f) === (k.start === f) && k.dist < cur.dist) cur = k; }
         else if (k.end < f) { if (!prev || k.end > prev.end || (k.end === prev.end && k.dist < prev.dist)) prev = k; }
         else if (k.start > f) { if (!next || k.start < next.start) next = k; }
       }
-      const LEAD = 42;
+      const LEAD = 24;
       let focus: THREE.Vector3, dist: number;
       if (cur) {
         // glide masuk dari kunci sebelumnya yang berakhir sebelum cur mulai

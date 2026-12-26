@@ -1966,23 +1966,33 @@
     "persist": false,
     "abs": true,
     "dir": [
-     150,
-     430
+     265,
+     410
     ],
     "cycles": 4,
     "prop": "pulpen-bu-sari",
     "expr": "stern",
-    "camDist": 1.7,
+    "camDist": 1.55,
     "camWho": "BuSari",
     "camPropName": "pulpen-bu-sari",
     "camY": 0.92,
     "attachHand": "R",
     "attachFrom": 0,
-    "attachRotZ": -1.2,
+    "attachRotZ": -1.35,
     "attachOff": [
-     0.02,
-     -0.04,
-     0.08
+     0.03,
+     -0.1,
+     0.1
+    ],
+    "body": [
+     0.18,
+     0,
+     0
+    ],
+    "bodyFrom": [
+     0,
+     0,
+     0
     ]
    },
    "walk": null
@@ -2200,58 +2210,59 @@
     "look": 0.7,
     "head": 2,
     "expr": "neutral",
-    "camDist": 4.3,
-    "camWho": "extra:1",
+    "camDist": 3.6,
+    "camWho": "Raka",
     "camY": 1.08,
     "persistUntil": 2963,
     "perWho": {
      "BuSari": {
       "facing": 1,
       "look": 1.6,
-      "rotY": 0.4
+      "rotY": 0.65
      },
      "Raka": {
       "facing": -1,
       "look": -1.6,
-      "rotY": -0.58,
+      "rotY": -0.65,
       "gazeSeq": {
        "facing": 1,
        "look": 1.6,
-       "rotY": 0.58
+       "rotY": 0.65
       }
      },
      "Dontol": {
       "facing": -1,
       "look": -1.6,
-      "rotY": -0.58,
+      "rotY": -0.65,
       "gazeSeq": {
        "facing": -1,
        "look": -1.2,
-       "rotY": -0.3,
+       "rotY": -0.65,
        "head": 16
       }
      },
      "extra:0": {
       "facing": -1,
       "look": -1.6,
-      "rotY": -0.58,
+      "rotY": -0.65,
       "gazeSeq": {
        "facing": 1,
        "look": 1.6,
-       "rotY": 0.58
+       "rotY": 0.65
       }
      },
      "extra:1": {
       "facing": -1,
       "look": -1.6,
-      "rotY": -0.58,
+      "rotY": -0.65,
       "gazeSeq": {
        "facing": 1,
        "look": 1.6,
-       "rotY": 0.58
+       "rotY": 0.65
       }
      }
-    }
+    },
+    "camWho2": "extra:1"
    },
    "walk": null
   },
@@ -2676,15 +2687,15 @@
    "motion": {
     "prim": "turn",
     "persist": true,
-    "facingFrom": 1,
+    "facingFrom": 0,
     "facing": 1,
     "look": 1.6,
     "head": 2,
     "expr": "neutral",
-    "camDist": 3.1,
+    "camDist": 2.2,
     "camWho": "extra:1",
     "persistUntil": 2963,
-    "rotY": 0.58,
+    "rotY": 0.65,
     "camWho2": "Dontol",
     "camY": 1.05,
     "camFrom": 1538,
@@ -2790,12 +2801,20 @@
     "persist": true,
     "expr": "stern",
     "facing": 1,
-    "camDist": 1.95,
+    "camDist": 1.6,
     "camWho": "Raka",
     "persistUntil": 2963,
-    "camY": 1.08,
+    "camY": 1.15,
     "camFrom": 1551,
-    "camTo": 1562
+    "camTo": 1562,
+    "dirL": [
+     -30,
+     500
+    ],
+    "dirR": [
+     30,
+     475
+    ]
    },
    "walk": null
   },
@@ -3335,12 +3354,12 @@
     "persist": true,
     "abs": true,
     "dir": [
-     100,
-     382
+     85,
+     445
     ],
     "expr": "pensive",
     "head": 16,
-    "camDist": 1.45,
+    "camDist": 1.25,
     "camWho": "Dontol",
     "camPropName": "buku-kecil-jumat",
     "camY": 0.95,
@@ -3349,9 +3368,9 @@
     "attachFrom": 0,
     "attachRotZ": -0.95,
     "attachOff": [
-     -0.06,
-     0.06,
-     0.22
+     -0.04,
+     0.02,
+     0.2
     ]
    },
    "walk": null
@@ -4689,7 +4708,7 @@
     "swap": "buku-kecil-tertutup",
     "prop2": "pulpen-dontol",
     "head": 14,
-    "camDist": 1.9,
+    "camDist": 1.35,
     "camWho": "Dontol",
     "camPropName": "buku-kecil-jumat",
     "camY": 0.98,
@@ -4817,25 +4836,25 @@
      448
     ],
     "dir2": [
-     95,
-     382
+     125,
+     435
     ],
     "prop": "buku-kecil-tertutup",
     "hideAfter": true,
     "prop2": "pulpen-dontol",
     "expr": "pensive",
-    "camDist": 1.4,
+    "camDist": 1.2,
     "camWho": "Dontol",
     "camY": 1.0,
     "persistUntil": 2963,
     "hand": "R",
     "swap": "buku-di-saku",
-    "swapAt": 0.88,
+    "swapAt": 0.65,
     "showAfter": true,
-    "showAt": 0.88,
+    "showAt": 0.65,
     "attachHand": "R",
     "attachFrom": 0.15,
-    "attachUntil": 0.88,
+    "attachUntil": 0.8,
     "attach2Hand": "R",
     "attach2Until": 0.88,
     "camPropName": "saku-kemeja",
@@ -4849,12 +4868,13 @@
      0.08
     ],
     "attach2Off": [
-     0.0,
-     0.03,
-     0.1
+     0.06,
+     0.05,
+     0.12
     ],
     "attachSwap": false,
-    "attach2From": 0.15
+    "attach2From": 0.15,
+    "swapScale": 1.7
    },
    "walk": null
   },
@@ -5816,18 +5836,18 @@
     "headFrom": 10,
     "head": 0,
     "expr": "neutral",
-    "camDist": 2.6,
+    "camDist": 2.3,
     "camWho": "DontolKid",
     "camY": 0.92,
     "persistUntil": 5012,
-    "rotY": 0.58,
-    "camWho2": "PakDarma",
+    "rotY": 0.7,
     "abs": true,
     "dir": [
      80,
      340
     ],
-    "hand": "R"
+    "hand": "R",
+    "camWho2": "PakDarma"
    },
    "walk": null
   },
@@ -17059,18 +17079,15 @@
    "motion": {
     "prim": "expr",
     "persist": true,
-    "expr": "smile_closed",
+    "expr": "smile",
     "facing": -1,
     "look": -1.6,
-    "camDist": 2.9,
+    "camDist": 1.9,
     "camWho": "BuLastri",
     "camY": 0.95,
     "persistUntil": 5012,
-    "rotY": -0.58,
+    "rotY": -0.65,
     "exprFrom": "neutral",
-    "camFrom": 4861,
-    "camTo": 4902,
-    "camWho2": "DontolKid",
     "abs": true,
     "dir": [
      55,
@@ -35951,8 +35968,8 @@
     "cycles": 6,
     "prop": "sendok-pakdarma",
     "expr": "neutral",
-    "camDist": 2.35,
-    "camWho": "BuLastri",
+    "camDist": 2.3,
+    "camWho": "PakDarma",
     "camY": 0.98,
     "persistUntil": 8150,
     "attachHand": "R",
@@ -35962,7 +35979,7 @@
      0,
      0.05
     ],
-    "camWho2": "Dontol"
+    "camWho2": "BuLastri"
    },
    "walk": null
   },
@@ -36554,12 +36571,12 @@
     "persist": true,
     "facing": 1,
     "look": 1.6,
-    "head": 6,
-    "expr": "nervous",
-    "camDist": 1.95,
+    "head": 8,
+    "expr": "sad",
+    "camDist": 2.2,
     "camWho": "BuLastri",
     "persistUntil": 8150,
-    "rotY": 0.58,
+    "rotY": 0.65,
     "camWho2": "Dontol",
     "camY": 1.0
    },
@@ -38953,20 +38970,28 @@
     "camWho": "BuLastri",
     "camY": 1.0,
     "persistUntil": 8150,
-    "camWho2": "Dimas",
     "perWho": {
      "PakDarma": {
       "facing": 1,
       "look": 1.6,
-      "rotY": 0.58
+      "rotY": 0.65
      },
      "BuLastri": {
       "facing": -1,
       "look": -1.6,
-      "rotY": -0.58
+      "rotY": -0.65
      }
     },
-    "camPropName": "buku-catatan-agen"
+    "camAlt": [
+     {
+      "from": 8043,
+      "to": 8096,
+      "dist": 2.0,
+      "who": "PakDarma",
+      "who2": "BuLastri",
+      "y": 1.0
+     }
+    ]
    },
    "walk": null
   },
@@ -39104,7 +39129,8 @@
      0.12,
      0.0,
      0.1
-    ]
+    ],
+    "camFrom": 8097
    },
    "walk": null
   },
@@ -48096,7 +48122,7 @@
     "facing": -1,
     "look": -0.4,
     "head": 14,
-    "camDist": 1.55,
+    "camDist": 1.35,
     "camWho": "Nadia",
     "camPropName": "laptop-nadia-blank",
     "camY": 0.98,
@@ -48104,14 +48130,22 @@
     "body": [
      0,
      0,
-     0.32
+     0.5
     ],
     "bodyFrom": [
      0,
      0,
      0.32
     ],
-    "rotY": 0
+    "rotY": 0,
+    "dirL": [
+     -105,
+     375
+    ],
+    "dirR": [
+     35,
+     375
+    ]
    },
    "walk": null
   },
@@ -48232,7 +48266,7 @@
     "bodyFrom": [
      0,
      0,
-     0.32
+     0.5
     ],
     "pageSeq": [
      "laptop-nadia-blank",
@@ -48682,22 +48716,22 @@
     "persist": true,
     "abs": true,
     "dir": [
-     175,
-     345
+     80,
+     385
     ],
     "dir2": [
-     110,
-     445
+     60,
+     470
     ],
     "prop": "pulpen-nadia",
     "expr": "neutral",
-    "camDist": 1.5,
+    "camDist": 1.25,
     "camWho": "Nadia",
     "camPropName": "pulpen-nadia",
     "camY": 0.96,
     "persistUntil": 10875,
     "attachHand": "R",
-    "attachFrom": 0.5,
+    "attachFrom": 0.42,
     "attachRotZ": -0.7,
     "body": [
      0,
@@ -48710,9 +48744,9 @@
      0.32
     ],
     "attachOff": [
-     -0.05,
-     0.02,
-     0.14
+     0,
+     0,
+     0.12
     ],
     "hand": "R",
     "rotY": 0
@@ -49079,18 +49113,18 @@
     "persist": true,
     "facing": -1,
     "look": -1.6,
-    "head": 10,
+    "head": 12,
     "expr": "shock",
-    "camDist": 2.3,
+    "camDist": 2.0,
     "camWho": "Dontol",
     "persistUntil": 10875,
-    "rotY": -0.58,
+    "rotY": -0.7,
     "camPropName": "laptop-nadia",
     "camY": 1.02,
     "abs": true,
     "dir": [
-     -110,
-     410
+     -60,
+     400
     ],
     "hand": "L"
    },
@@ -49296,10 +49330,10 @@
     "prim": "grip",
     "persist": true,
     "prop": "buku-kecil-cokelat",
-    "propScale": 0.85,
+    "propScale": 0.72,
     "expr": "nervous",
     "head": 10,
-    "camDist": 1.3,
+    "camDist": 1.15,
     "camWho": "Dontol",
     "persistUntil": 10079,
     "attachHand": "both",
@@ -49318,7 +49352,8 @@
     "attachRotZ": 0.14,
     "rotY": 0,
     "facing": 0,
-    "look": 0
+    "look": 0,
+    "propRotZ": 0.12
    },
    "walk": null
   },
@@ -49544,12 +49579,12 @@
     "persist": true,
     "abs": true,
     "dir": [
-     175,
-     345
+     80,
+     385
     ],
     "dir2": [
-     110,
-     445
+     60,
+     470
     ],
     "prop": "pulpen-nadia",
     "propTo": [
@@ -49558,14 +49593,14 @@
      0
     ],
     "expr": "neutral",
-    "camDist": 1.5,
+    "camDist": 1.25,
     "camWho": "Nadia",
     "camPropName": "pulpen-nadia",
     "camY": 0.96,
     "persistUntil": 10875,
     "attachHand": "R",
     "attachFrom": 0,
-    "attachUntil": 0.9,
+    "attachUntil": 0.82,
     "attachRotZ": -0.7,
     "body": [
      0,
@@ -49578,9 +49613,9 @@
      0.32
     ],
     "attachOff": [
-     -0.05,
-     0.02,
-     0.14
+     0,
+     0,
+     0.12
     ],
     "hand": "R",
     "rotY": 0
@@ -50705,32 +50740,32 @@
     "persist": false,
     "abs": true,
     "dir": [
-     86,
-     470
+     70,
+     455
     ],
-    "cycles": 2,
+    "cycles": 0,
     "prop": "ponsel",
     "expr": "nervous",
     "head": 14,
-    "camDist": 1.25,
+    "camDist": 1.0,
     "camWho": "Dontol",
     "camPropName": "ponsel",
     "camY": 1.02,
     "attachHand": "R",
     "attachFrom": 0,
     "attachOff": [
-     -0.02,
+     0,
      0.02,
-     0.03
+     0.1
     ],
     "prop2": "jempol-ponsel",
     "showAfter": true,
     "showAt": 0,
     "attach2Hand": "R",
     "attach2Off": [
-     -0.04,
-     0.0,
-     0.14
+     -0.02,
+     -0.06,
+     0.16
     ]
    },
    "walk": null
@@ -54359,22 +54394,21 @@
     "persist": true,
     "abs": true,
     "dir": [
-     175,
-     715
+     -170,
+     720
     ],
-    "hand": "R",
+    "hand": "L",
     "cycles": 2,
     "expr": "neutral",
     "facing": -1,
-    "camDist": 4.6,
-    "camWho": "extra:21",
-    "camY": 1.08,
+    "camDist": 2.6,
+    "camWho": "extra:23",
+    "camY": 1.25,
     "persistUntil": 13609,
     "look": -1.6,
-    "rotY": -0.5,
+    "rotY": -0.65,
     "camFrom": 10983,
-    "camTo": 11054,
-    "camWho2": "extra:23"
+    "camTo": 11054
    },
    "walk": null
   },
@@ -65650,12 +65684,12 @@
     "camY": 1.02,
     "rotY": 0.6,
     "body": [
-     0.5,
+     0.45,
      0,
      0.32
     ],
     "bodyFrom": [
-     0.5,
+     0.45,
      0,
      0.32
     ],
@@ -65760,12 +65794,12 @@
     "prim": "turn",
     "persist": true,
     "facingFrom": 0,
-    "facing": 1,
-    "look": 1.6,
+    "facing": -1,
+    "look": -1.6,
     "abs": true,
     "dir": [
      132,
-     395
+     430
     ],
     "hand": "both",
     "prop": "paket-baju",
@@ -65776,16 +65810,16 @@
     ],
     "propTo": [
      0,
-     0.09,
-     0
+     0.14,
+     -0.05
     ],
     "expr": "smile",
-    "camDist": 2.6,
+    "camDist": 2.3,
     "camWho": "extra:22",
     "camPropName": "paket-baju",
     "camY": 1.02,
     "persistUntil": 12667,
-    "rotY": 0.58,
+    "rotY": -0.65,
     "attachHand": "both",
     "attachFrom": 0,
     "attachOff": [
@@ -65795,9 +65829,9 @@
     ],
     "camWho2": "Dimas",
     "body": [
-     1.05,
      0,
-     0.4
+     0,
+     -0.05
     ],
     "bodyFrom": [
      0,
@@ -65912,12 +65946,12 @@
     "camY": 1.05,
     "rotY": -0.6,
     "body": [
-     0.5,
+     0.45,
      0,
      0.32
     ],
     "bodyFrom": [
-     0.5,
+     0.45,
      0,
      0.32
     ]
@@ -66045,9 +66079,9 @@
     "camY": 1.02,
     "persistUntil": 13609,
     "bodyFrom": [
-     -0.35,
+     0.45,
      0,
-     0.1
+     0.32
     ],
     "attachHand": "L",
     "attachFrom": 0.5,
@@ -66159,32 +66193,32 @@
     "persist": true,
     "abs": true,
     "dir": [
-     70,
-     430
+     -120,
+     475
     ],
     "dir2": [
-     95,
-     470
+     -90,
+     480
     ],
     "prop": "label",
     "propFrom": [
-     0.07,
-     -0.08,
-     -0.2
+     0.28,
+     -0.02,
+     -0.14
     ],
     "propTo": [
-     3.55,
-     -0.05,
-     0.95
+     2.5,
+     -0.06,
+     0.4
     ],
     "expr": "neutral",
     "facing": -1,
     "body": [
-     0.1,
+     0.45,
      0,
-     0.75
+     0.55
     ],
-    "camDist": 2.6,
+    "camDist": 2.0,
     "camWho": "Dimas",
     "camPropName": "paket-baju",
     "camY": 1.02,
@@ -66194,14 +66228,16 @@
      0,
      0.55
     ],
-    "attachHand": "R",
-    "attachFrom": 0.1,
-    "attachUntil": 0.85,
+    "attachHand": "L",
+    "attachFrom": 0.05,
+    "attachUntil": 0.88,
     "attachOff": [
-     -0.04,
      0,
-     0.1
-    ]
+     0.03,
+     0.75
+    ],
+    "hand": "L",
+    "attachScale": 0.8
    },
    "walk": null
   },
@@ -66303,13 +66339,13 @@
     "persist": true,
     "abs": true,
     "dir": [
-     -130,
-     420
+     0,
+     470
     ],
     "hand": "L",
     "dir2": [
-     -50,
-     420
+     -170,
+     460
     ],
     "prop": "karung-beras-warga",
     "propFrom": [
@@ -66318,34 +66354,34 @@
      -0.7
     ],
     "propTo": [
-     -0.9,
-     0.42,
+     -0.88,
+     0.43,
      -0.85
     ],
     "expr": "neutral",
     "facing": -1,
     "body": [
-     -1.15,
+     -1.95,
      0,
      0.45
     ],
-    "camDist": 2.7,
+    "camDist": 2.6,
     "camWho": "Dimas",
     "camPropName": "karung-beras-warga",
     "camY": 1.02,
     "persistUntil": 13609,
     "bodyFrom": [
-     0.1,
+     0.45,
      0,
-     0.75
+     0.55
     ],
     "attachHand": "L",
-    "attachFrom": 0.3,
+    "attachFrom": 0.38,
     "attachUntil": 0.92,
     "attachOff": [
-     0.08,
-     0.05,
-     0.08
+     0,
+     -0.05,
+     0.05
     ]
    },
    "walk": null
@@ -66448,13 +66484,13 @@
     "persist": true,
     "abs": true,
     "dir": [
-     -70,
-     500
+     180,
+     460
     ],
     "hand": "L",
     "dir2": [
-     110,
-     500
+     -40,
+     460
     ],
     "prop": "buku-catatan-agen-tertutup",
     "propFrom": [
@@ -66463,7 +66499,7 @@
      0
     ],
     "propTo": [
-     1.97,
+     2.4,
      0.06,
      0
     ],
@@ -66472,26 +66508,26 @@
     "body": [
      0.75,
      0,
-     0.3
+     0.35
     ],
-    "camDist": 2.3,
+    "camDist": 2.1,
     "camPropName": "buku-catatan-agen-tertutup",
     "camY": 1.05,
     "persistUntil": 13609,
     "bodyFrom": [
-     -1.15,
+     -1.95,
      0,
      0.45
     ],
     "attachHand": "L",
-    "attachFrom": 0.25,
+    "attachFrom": 0.3,
     "attachUntil": 0.92,
     "attachOff": [
-     0.12,
-     0.03,
-     0.05
+     0.1,
+     0,
+     0
     ],
-    "camWho": "Dimas"
+    "camWho": ""
    },
    "walk": null
   },
@@ -66593,8 +66629,8 @@
     "persist": true,
     "abs": true,
     "dir": [
-     -60,
-     470
+     -260,
+     465
     ],
     "hand": "L",
     "cycles": 3,
@@ -66603,7 +66639,7 @@
     "expr": "neutral",
     "head": 16,
     "facing": -1,
-    "camDist": 2.15,
+    "camDist": 2.3,
     "camPropName": "buku-catatan-agen-h01",
     "camY": 1.05,
     "persistUntil": 13609,
@@ -66612,16 +66648,24 @@
     "camProp2": "laptop-agen-h01",
     "attachFrom": 0,
     "body": [
-     -0.85,
+     0.25,
      0,
-     -0.15
+     -0.2
     ],
     "bodyFrom": [
-     -0.85,
      0,
-     -0.15
+     0,
+     0
     ],
-    "look": -1.2
+    "look": -1.2,
+    "dirR": [
+     95,
+     380
+    ],
+    "hideProps": [
+     "laptop-nadia"
+    ],
+    "hideAt": 0
    },
    "walk": null
   },
@@ -66724,7 +66768,7 @@
      "buku-catatan-agen-h02",
      "buku-catatan-agen-catatan"
     ],
-    "camDist": 2.15,
+    "camDist": 1.12,
     "camPropName": "buku-catatan-agen-h01",
     "camY": 1.05,
     "persistUntil": 12950,
@@ -66734,7 +66778,59 @@
      "laptop-agen-catatan"
     ],
     "camProp2": "laptop-agen-h01",
-    "swapAt": 0.02
+    "swapAt": 0.02,
+    "pageAt": [
+     0,
+     0.673,
+     0.893
+    ],
+    "camAlt": [
+     {
+      "from": 12094,
+      "to": 12230,
+      "dist": 2.2,
+      "who": "Nadia",
+      "who2": "Dontol",
+      "prop": "buku-catatan-agen-h01",
+      "y": 1.02
+     },
+     {
+      "from": 12231,
+      "to": 12281,
+      "dist": 1.6,
+      "prop": "buku-catatan-agen-h01",
+      "y": 1.05
+     },
+     {
+      "from": 12282,
+      "to": 12332,
+      "dist": 1.3,
+      "prop": "laptop-agen-h01",
+      "y": 1.05
+     },
+     {
+      "from": 12333,
+      "to": 12371,
+      "dist": 1.6,
+      "prop": "buku-catatan-agen-h02",
+      "y": 1.05
+     },
+     {
+      "from": 12372,
+      "to": 12410,
+      "dist": 1.3,
+      "prop": "laptop-agen-h02",
+      "y": 1.05
+     },
+     {
+      "from": 12411,
+      "to": 12449,
+      "dist": 1.9,
+      "prop": "buku-catatan-agen-catatan",
+      "prop2": "laptop-agen-catatan",
+      "y": 1.05
+     }
+    ]
    },
    "walk": null
   },
@@ -66836,30 +66932,30 @@
     "persist": true,
     "abs": true,
     "dir": [
-     60,
-     500
+     55,
+     475
     ],
     "cycles": 6,
     "prop": "pulpen-dontol",
     "showAfter": true,
     "swap": "buku-kecil-terbuka",
     "swapOff": [
+     -0.02,
      0,
-     0,
-     0
+     0.12
     ],
     "expr": "pensive",
     "head": 14,
-    "camDist": 2.15,
+    "camDist": 2.3,
     "camPropName": "buku-catatan-agen-h01",
     "camY": 1.05,
     "persistUntil": 13609,
-    "showAt": 0.18,
-    "swapAt": 0.2,
+    "showAt": 0.15,
+    "swapAt": 0.18,
     "attachHand": "R",
-    "attachFrom": 0.18,
+    "attachFrom": 0.15,
     "attachRotZ": -0.95,
-    "attachSwap": false,
+    "attachSwap": true,
     "hideProps": [
      "buku-kecil-cokelat"
     ],
@@ -66871,15 +66967,20 @@
      0.18
     ],
     "body": [
-     0.5,
+     -0.75,
      0,
-     0.15
+     0.08
     ],
     "bodyFrom": [
-     0.5,
      0,
-     0.15
-    ]
+     0,
+     0
+    ],
+    "dirL": [
+     -85,
+     455
+    ],
+    "swapHand": "L"
    },
    "walk": null
   },
@@ -66981,32 +67082,32 @@
     "persist": true,
     "abs": true,
     "dir": [
-     120,
-     500
+     -120,
+     470
     ],
     "dir2": [
-     70,
-     520
+     60,
+     500
     ],
     "expr": "smile",
     "facing": -1,
     "body": [
-     0.55,
+     -0.9,
      0,
-     0.4
+     0.45
     ],
     "camDist": 2.6,
     "camWho": "Dimas",
     "camY": 1.02,
     "persistUntil": 13609,
     "look": -1.6,
-    "rotY": -0.5,
+    "rotY": -0.65,
     "bodyFrom": [
      0.75,
      0,
-     0.3
+     0.35
     ],
-    "camWho2": "extra:22"
+    "camWho2": "extra:21"
    },
    "walk": null
   },
@@ -72160,13 +72261,13 @@
     "persist": true,
     "abs": true,
     "dir": [
-     -150,
-     500
+     -40,
+     520
     ],
     "hand": "L",
     "dir2": [
      -120,
-     420
+     460
     ],
     "prop": "paket-terakhir",
     "propFrom": [
@@ -72175,35 +72276,36 @@
      0
     ],
     "propTo": [
-     -0.3,
-     0.5,
-     -0.3
+     0.35,
+     0.45,
+     -0.55
     ],
     "expr": "neutral",
     "facing": -1,
     "body": [
-     -1.45,
+     -1.6,
      0,
      0.5
     ],
-    "camDist": 2.3,
+    "camDist": 2.0,
     "camWho": "Dimas",
     "camPropName": "paket-terakhir",
     "camY": 1.22,
     "persistUntil": 13609,
     "bodyFrom": [
-     0.85,
+     -0.9,
      0,
-     0.15
+     0.45
     ],
     "attachHand": "L",
-    "attachFrom": 0.12,
+    "attachFrom": 0.15,
     "attachUntil": 0.88,
     "attachOff": [
-     0.18,
-     -0.08,
-     0.06
-    ]
+     0.05,
+     -0.05,
+     0
+    ],
+    "camTo": 12844
    },
    "walk": null
   },
@@ -72306,40 +72408,41 @@
     "abs": true,
     "dir": [
      58,
-     500
+     448
     ],
     "dir2": [
-     90,
-     500
+     70,
+     475
     ],
     "prop": "pulpen-dontol",
     "hideAfter": true,
     "expr": "pensive",
-    "camDist": 1.6,
+    "camDist": 1.25,
     "camWho": "Dontol",
     "camPropName": "saku-kemeja",
     "camY": 1.02,
     "persistUntil": 13609,
     "attachHand": "R",
     "attachFrom": 0.08,
-    "attachUntil": 0.88,
+    "attachUntil": 0.85,
     "attachRotZ": -0.95,
     "attachOff": [
-     -0.02,
-     0.02,
+     0,
+     0,
      0.12
     ],
     "hand": "R",
     "body": [
-     0.5,
+     -0.75,
      0,
-     0.15
+     0.08
     ],
     "bodyFrom": [
-     0.5,
+     -0.75,
      0,
-     0.15
-    ]
+     0.08
+    ],
+    "attachScale": 1.6
    },
    "walk": null
   },
@@ -72452,10 +72555,10 @@
     "prop": "buku-kecil-terbuka",
     "swap": "buku-kecil-cokelat",
     "expr": "nervous",
-    "facing": -1,
-    "look": -1.6,
+    "facing": 1,
+    "look": 1.6,
     "head": 6,
-    "camDist": 1.9,
+    "camDist": 1.7,
     "camWho": "Dontol",
     "camPropName": "buku-kecil-cokelat",
     "camY": 1.02,
@@ -72469,16 +72572,16 @@
     ],
     "swapAt": 0.55,
     "camWho2": "Nadia",
-    "rotY": -0.58,
+    "rotY": 0.65,
     "body": [
-     0.5,
+     -0.75,
      0,
-     0.15
+     0.08
     ],
     "bodyFrom": [
-     0.5,
+     -0.75,
      0,
-     0.15
+     0.08
     ]
    },
    "walk": null
@@ -79179,14 +79282,14 @@
     ],
     "head": 12,
     "prop": "buku-kecil-cokelat",
-    "camDist": 2.4,
+    "camDist": 1.7,
     "camWho": "Dontol",
     "camPropName": "buku-kecil-cokelat",
-    "camY": 1.05,
+    "camY": 0.98,
     "persistUntil": 16636,
     "dir": [
-     72,
-     340
+     60,
+     405
     ],
     "hand": "both",
     "abs": true,
@@ -79194,10 +79297,9 @@
     "attachFrom": 0,
     "attachOff": [
      0,
-     -0.04,
-     0.16
-    ],
-    "camWho2": "Nadia"
+     -0.02,
+     0.18
+    ]
    },
    "walk": null
   },
@@ -80020,12 +80122,11 @@
     "look": -1.3,
     "head": 2,
     "expr": "nervous",
-    "camDist": 2.0,
+    "camDist": 2.2,
     "camWho": "Dontol",
     "camY": 1.08,
     "persistUntil": 16636,
-    "rotY": -0.65,
-    "camWho2": "Raka"
+    "rotY": -0.7
    },
    "walk": null
   },
@@ -80353,7 +80454,7 @@
     "prop": "laptop-nadia",
     "expr": "neutral",
     "head": 12,
-    "camDist": 1.55,
+    "camDist": 1.3,
     "camWho": "Nadia",
     "camPropName": "laptop-nadia",
     "camY": 0.98,
@@ -80372,7 +80473,15 @@
      55,
      460
     ],
-    "rotY": 0
+    "rotY": 0,
+    "dirL": [
+     -105,
+     385
+    ],
+    "dirR": [
+     25,
+     385
+    ]
    },
    "walk": null
   },
@@ -80790,13 +80899,13 @@
     "persist": true,
     "facing": 1,
     "look": 1.6,
-    "head": -8,
+    "head": -6,
     "expr": "shock",
-    "camDist": 2.7,
+    "camDist": 2.1,
     "camWho": "Raka",
-    "camY": 1.02,
+    "camY": 1.2,
     "persistUntil": 16636,
-    "rotY": 0.58
+    "rotY": 0.7
    },
    "walk": null
   },
@@ -81125,7 +81234,7 @@
     "look": 0.8,
     "head": 2,
     "expr": "shock",
-    "camDist": 2.45,
+    "camDist": 1.95,
     "camWho": "extra:0",
     "camY": 1.1,
     "persistUntil": 16636,
@@ -81134,12 +81243,12 @@
      "extra:0": {
       "facing": 1,
       "look": 1.6,
-      "rotY": 0.58
+      "rotY": 0.7
      },
      "extra:1": {
       "facing": -1,
       "look": -1.6,
-      "rotY": -0.58
+      "rotY": -0.7
      }
     }
    },
@@ -81811,11 +81920,11 @@
     "look": 1.6,
     "head": 0,
     "expr": "smile",
-    "camDist": 4.6,
-    "camWho": "extra:1",
+    "camDist": 1.7,
+    "camWho": "BuSari",
     "camY": 1.08,
     "persistUntil": 16636,
-    "rotY": 0.58
+    "rotY": 0.7
    },
    "walk": null
   },
@@ -81916,17 +82025,17 @@
     "prim": "gaze",
     "persist": true,
     "facing": 1,
-    "look": 0.9,
+    "look": 0.8,
     "head": 2,
     "expr": "smile",
-    "camDist": 4.6,
-    "camWho": "extra:1",
+    "camDist": 1.7,
+    "camWho": "BuSari",
     "persistUntil": 16636,
-    "rotY": 0.35,
+    "rotY": 0.3,
     "gazeSeq": {
      "facing": 1,
      "look": 1.6,
-     "rotY": 0.58
+     "rotY": 0.7
     },
     "camY": 1.08
    },
@@ -82051,7 +82160,30 @@
       "rotY": 0.58,
       "expr": "shock"
      }
-    }
+    },
+    "camAlt": [
+     {
+      "from": 15541,
+      "to": 15660,
+      "dist": 1.7,
+      "who": "Raka",
+      "y": 1.08
+     },
+     {
+      "from": 15661,
+      "to": 15780,
+      "dist": 1.7,
+      "who": "Dontol",
+      "y": 1.08
+     },
+     {
+      "from": 15781,
+      "to": 15890,
+      "dist": 1.7,
+      "who": "Nadia",
+      "y": 1.08
+     }
+    ]
    },
    "walk": null
   },
@@ -93455,7 +93587,7 @@
     "persistUntil": 16636,
     "camWho2": "Dontol",
     "camFrom": 16497,
-    "camTo": 16557
+    "camTo": 16526
    }
   },
   {
@@ -93557,7 +93689,7 @@
     "abs": true,
     "dir": [
      80,
-     530
+     470
     ],
     "hand": "both",
     "dir2": [
@@ -93573,7 +93705,7 @@
     "camY": 1.1,
     "persistUntil": 16636,
     "swap": "buku-kecil-cokelat",
-    "swapAt": 0.7,
+    "swapAt": 0.55,
     "hinge": "book",
     "hingeFrom": -0.42,
     "hingeTo": -3.1,
@@ -93601,7 +93733,29 @@
     "attachUntil": 0.95,
     "camWho2": "Dontol",
     "camFrom": 16497,
-    "camTo": 16557
+    "camTo": 16557,
+    "camAlt": [
+     {
+      "from": 16497,
+      "to": 16526,
+      "dist": 3.2,
+      "who": "extra:1",
+      "who2": "Dontol",
+      "y": 1.1
+     },
+     {
+      "from": 16527,
+      "to": 16557,
+      "dist": 1.6,
+      "who": "Dontol",
+      "prop": "buku-kecil-meja",
+      "y": 1.0
+     }
+    ],
+    "hingeSpan": [
+     0.1,
+     0.6
+    ]
    },
    "walk": null
   },
@@ -94534,21 +94688,21 @@
     "look": 0.85,
     "head": 0,
     "expr": "neutral",
-    "camDist": 4.1,
+    "camDist": 3.1,
     "camWho": "extra:1",
-    "camY": 1.18,
+    "camY": 1.1,
     "persistUntil": 20013,
     "camWho2": "Dontol",
     "perWho": {
      "BuSari": {
       "facing": 1,
       "look": 1.6,
-      "rotY": 0.58
+      "rotY": 0.7
      },
      "Raka": {
       "facing": 1,
       "look": 1.6,
-      "rotY": 0.58
+      "rotY": 0.7
      },
      "Dontol": {
       "facing": -1,
@@ -94558,17 +94712,17 @@
      "Nadia": {
       "facing": 1,
       "look": 1.6,
-      "rotY": 0.58
+      "rotY": 0.7
      },
      "extra:0": {
       "facing": 1,
       "look": 1.6,
-      "rotY": 0.58
+      "rotY": 0.7
      },
      "extra:1": {
       "facing": 1,
       "look": 1.6,
-      "rotY": 0.58
+      "rotY": 0.7
      }
     }
    },
@@ -127003,14 +127157,14 @@
     "hingeTo": 0.02,
     "expr": "smile",
     "head": 8,
-    "camDist": 2.05,
+    "camDist": 1.6,
     "camWho": "Nadia",
     "camPropName": "laptop-nadia",
     "camY": 1.12,
     "persistUntil": 20013,
     "hand": "both",
     "camFrom": 18530,
-    "camTo": 18628,
+    "camTo": 18655,
     "body": [
      0,
      0.16,
@@ -127021,7 +127175,19 @@
      0,
      0
     ],
-    "rotY": 0
+    "rotY": 0,
+    "hingeSpan": [
+     0.08,
+     0.45
+    ],
+    "dirL": [
+     -40,
+     430
+    ],
+    "dirR": [
+     40,
+     430
+    ]
    },
    "walk": null
   },
@@ -127156,7 +127322,7 @@
      0,
      0.05
     ],
-    "camFrom": 18629,
+    "camFrom": 18656,
     "camTo": 18726
    },
    "walk": null
@@ -179304,26 +179470,28 @@
     "prop": "buku-kecil-cokelat",
     "hideAfter": true,
     "expr": "relief",
-    "camDist": 3.6,
+    "camDist": 2.4,
     "camWho": "Dontol",
     "camY": 1.08,
     "persistUntil": 20013,
     "hand": "R",
     "attachHand": "R",
-    "attachFrom": 0.05,
-    "attachUntil": 0.82,
+    "attachFrom": 0.08,
+    "attachUntil": 0.75,
     "attachOff": [
      -0.08,
      -0.02,
      0.08
     ],
     "swap": "buku-di-saku",
-    "swapAt": 0.85,
+    "swapAt": 0.78,
     "showAfter": true,
-    "showAt": 0.85,
+    "showAt": 0.78,
     "camWho2": "Raka",
     "camPropName": "saku-kemeja",
-    "attachSwap": false
+    "attachSwap": false,
+    "swapScale": 1.6,
+    "attachScale": 1.15
    }
   }
  ]

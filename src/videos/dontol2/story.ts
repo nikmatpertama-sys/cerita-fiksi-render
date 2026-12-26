@@ -200,6 +200,14 @@ export type MotionPrim = {
   attach2From?: number; attach2Until?: number;
   perWho?: Record<string, Partial<MotionPrim>>;
   gazeSeq?: { facing: number; look: number; rotY?: number; head?: number };
+  /** animatic v11: tangan kiri/kanan eksplisit terpisah, kamera bergantian
+   *  per segmen frame (teks buku=laptop, dua aksi simultan), ambang halaman
+   *  eksplisit, rentang hinge, tangan khusus prop swap. */
+  dirL?: [number, number]; dirR?: [number, number];
+  camAlt?: { from: number; to: number; dist: number; who?: string; who2?: string;
+    prop?: string; prop2?: string; y?: number }[];
+  pageAt?: number[]; hingeSpan?: [number, number];
+  swapHand?: "R" | "L" | "both";
 };
 export type ContractAction = {
   id: string; source_visual_id: string; beat_id: string; scene_id: string;
