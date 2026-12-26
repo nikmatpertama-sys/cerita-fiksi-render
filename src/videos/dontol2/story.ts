@@ -206,9 +206,13 @@ export type MotionPrim = {
   dirL?: [number, number]; dirR?: [number, number];
   camOff?: [number, number, number];
   camAlt?: { from: number; to: number; dist: number; who?: string; who2?: string;
-    prop?: string; prop2?: string; y?: number }[];
+    prop?: string; prop2?: string; y?: number; off?: [number, number, number] }[];
   pageAt?: number[]; hingeSpan?: [number, number];
   swapHand?: "R" | "L" | "both";
+  /** v14 batch2: dot tangan di permukaan prop/keyboard, ter-parent ke prop
+   *  selama perpindahan (prop) atau titik dunia tetap (at); hanya aksi FAIL. */
+  gripDots?: { who: string; prop?: string; off?: [number, number, number];
+    at?: [number, number, number]; from?: number; until?: number; r?: number; bob?: number }[];
 };
 export type ContractAction = {
   id: string; source_visual_id: string; beat_id: string; scene_id: string;

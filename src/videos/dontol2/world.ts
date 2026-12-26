@@ -2166,6 +2166,7 @@ export class World {
     // reset prop dinamis ke base (walk item delta diterapkan ulang di bawah
     // lewat posisi saat ini untuk item pegangan)
     for (const [name, arr] of propsAll) {
+      if (name === "grip-dot-v14") continue; // v14: pool dot kontak dinamis, diposisikan sesudah loop prop
       if (name === "tangan-kontak" || name === "lengan-kontak") {
         for (const o of arr) o.visible = false; // dot/lengan statis still: tangan kartu dinamis menggantikan
         continue;
@@ -2203,6 +2204,43 @@ export class World {
           if (pb) { o.position.x += pb[0]; o.position.y += pb[1]; o.position.z += pb[2]; }
         }
       }
+    }
+    // v14 batch2: dot tangan kontak di permukaan prop/keyboard. Prop yang
+    // berpindah (label/karung/buku agen/paket/buku kecil) membawa dot-nya
+    // (parenting posisi prop + offset tepi), keyboard memakai titik dunia
+    // tetap + bob ketuk/mengetik. Hanya aksi dengan gripDots (FAIL v13).
+    {
+      type GripDot = THREE.Group & { userData: { gripKey?: string } };
+      const pool = (grp.userData.gripPool ??= []) as GripDot[];
+      const specs: { who: string; pos: THREE.Vector3; r: number }[] = [];
+      for (const act of CONTRACT_ACTIONS) {
+        const mo = act.motion as MotionPrim | undefined;
+        if (!mo?.gripDots?.length || f < act.start_frame || f > act.end_frame) continue;
+        const u = (f - act.start_frame) / Math.max(1, act.end_frame - act.start_frame);
+        for (const gd of mo.gripDots) {
+          if (u < (gd.from ?? 0) || u > (gd.until ?? 1)) continue;
+          let pos: THREE.Vector3 | null = null;
+          if (gd.prop) {
+            const vis = propsAll.get(gd.prop)?.find((o) => o.visible);
+            if (vis) pos = vis.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(...(gd.off ?? [0, 0, 0])));
+          } else if (gd.at) pos = new THREE.Vector3(...gd.at);
+          if (!pos) continue;
+          if (gd.bob) pos.y += Math.abs(Math.sin(u * (mo.cycles ?? 3) * Math.PI * 2)) * gd.bob;
+          specs.push({ who: gd.who, pos, r: gd.r ?? 0.032 });
+        }
+      }
+      const used = new Set<GripDot>();
+      for (const sp of specs) {
+        const key = `${sp.who}|${sp.r}`;
+        let dot = pool.find((p) => p.userData.gripKey === key && !used.has(p));
+        if (!dot) {
+          dot = handDotAt(grp, sp.who, [0, -10, 0], 0, sp.r) as GripDot;
+          dot.name = "grip-dot-v14"; dot.userData.gripKey = key; pool.push(dot);
+        }
+        used.add(dot);
+        dot.position.copy(sp.pos); dot.visible = true;
+      }
+      for (const dot of pool) if (!used.has(dot)) dot.visible = false;
     }
     // layar presentasi: kosong Rabu pagi sampai tombol Nadia, 380 Senin,
     // 810 sesudahnya + sebulan kemudian (state persisten antar-builder).
@@ -2325,7 +2363,7 @@ export class World {
         if (!mo?.camDist) continue;
         if (mo.camAlt?.length) {
           for (const seg of mo.camAlt) keys.push({ start: seg.from, end: seg.to, dist: seg.dist,
-            who: seg.who, who2: seg.who2, prop: seg.prop, prop2: seg.prop2, y: seg.y ?? mo.camY });
+            who: seg.who, who2: seg.who2, prop: seg.prop, prop2: seg.prop2, y: seg.y ?? mo.camY, off: seg.off });
           continue;
         }
         keys.push({ start: mo.camFrom ?? act.start_frame, end: mo.camTo ?? act.end_frame, dist: mo.camDist,
