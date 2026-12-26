@@ -308,7 +308,8 @@ export const placeChars = (root: THREE.Object3D, specs: CharSpec[], camPos: THRE
         const cv = document.createElement("canvas"); cv.width = 720; cv.height = 1200;
         const g = cv.getContext("2d")!; g.setTransform(1.2, 0, 0, 1.2, 0, 0);
         const pen = new Pen(g);
-        if (sp.side) bodySide(pen, c.o, { ...so, expr: ov.expr ?? so.expr, mouthOpen: ov.mouthOpen });
+        if (sp.side) bodySide(pen, c.o, { ...so, expr: ov.expr ?? so.expr, mouthOpen: ov.mouthOpen,
+          mode: ((ov.mode as string) === "stand" || (ov.mode as string) === "march" || (ov.mode as string) === "ride" ? ov.mode : so.mode) as SideOpts["mode"] });
         else bodyFront(pen, c.o, { ...fo, ...ov });
         const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
         cache[k] = tex;

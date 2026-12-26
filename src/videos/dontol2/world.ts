@@ -352,7 +352,7 @@ const rapatShell = (r: G, screen: "380" | "810" | "blank") => {
   d2Box(r, 0.38, 0.025, 0.27, 1.66, 0.83, -0.36, "#e8eef4", -0.1);
   d2Cyl(r, 0.05, 0.042, 0.11, -1.98, 0.84, -0.98, "#2e6b7a", 14);
   d2Cyl(r, 0.045, 0.04, 0.1, 2.02, 0.83, -0.95, "#b03a2e", 14);
-  for (const cx of [-1.35, -0.45, 0.45, 1.35]) d2Chair(r, cx, -1.55, 0);
+  for (const cx of [-1.35, -0.45, 0.45, 1.35, 1.78]) d2Chair(r, cx, -1.55, 0); // kursi Dontol ujung kanan: relasi duduk->berdiri terbaca
 };
 const setRapat = (r: G, cam: V3, mode: "senin" | "rabu") => {
   rapatShell(r, mode === "senin" ? "380" : "810");
@@ -369,13 +369,16 @@ const setRapat = (r: G, cam: V3, mode: "senin" | "rabu") => {
     sari.handR = handTo(cam, sari, [-1.98, 0.84, -0.34]); // tangan kontak pulpen parkir itu
     sari.handL = [-70, 345];
     const dontol: CharSpec = { who: "Dontol", x: 1.35, z: -1.42, mode: "sit", expr: "pensive", facing: -1, headTilt: 7 }; // Gate3-v15: tanpa keringat tak bersumber di rapat Senin
-    d2Book(r, 1.22, 0.78, -1.05, -0.1, 2.72, { ...BOOK_SMALL, title: "Catatan\nDontol", lines: ["cek lagi..."], leftTitle: "Senin", leftLines: ["380?"] });
+    d2Book(r, 1.22, 0.8, -1.05, -0.1, 2.72, { ...BOOK_SMALL, title: "Catatan\nDontol", lines: ["cek lagi..."], leftTitle: "Senin", leftLines: ["380?"] }).rotation.x = 0.4; // halaman miring menghadap kamera, terbuka terbaca
     dontol.handR = penTipHand(cam, dontol, [1.28, 0.84, -1.08], -0.95); // ujung pulpen kontak halaman kanan
     contactArm(r, dontol, 1, penTipAt(r, [1.28, 0.84, -1.08], "#2a3a8c", "pulpen-dontol", -0.95));
     dontol.handL = handTo(cam, dontol, [1.1, 0.83, -1.08]); // tangan lain menahan halaman kiri
     handDotAt(r, "Dontol", [1.08, 0.86, -0.98]); // genggaman terlihat di tepi halaman kiri buku
     const bukuTertutup = d2Book(r, 1.22, 0.8, -1.05, -0.1, 0.04, { ...BOOK_SMALL, name: "buku-kecil-tertutup", title: "Catatan", lines: [] });
     bukuTertutup.visible = false; // toggle dinamis saat buku ditutup V006
+    const bukuJumat = d2Book(r, 1.22, 0.81, -1.05, -0.1, 2.72, { ...BOOK_SMALL, name: "buku-kecil-jumat", title: "Catatan\nDontol", lines: ["Jumat"], leftTitle: "Senin", leftLines: ["380?"] });
+    bukuJumat.rotation.x = 0.4; bukuJumat.visible = false; // tulisan Jumat muncul saat menulis V006, bukan state akhir prematur
+    pocketAt(r, dontol, [58, 440], "kosong"); // saku kemeja tujuan buku+pulpen V006
     chars(r, cam, "interiorDay", [
       sari, raka, dontol,
       { who: "extra:0", x: -0.5, z: -1.62, mode: "sit", expr: "laugh", facing: 1 },
@@ -391,6 +394,7 @@ const setRapat = (r: G, cam: V3, mode: "senin" | "rabu") => {
     holdBook(r, dontol, 448, "Catatan", ["810 paket"], false); // Gate3-v15: sampul cokelat tertutup terbaca, bukan lembar putih
     const bukuTerbukaRabu = holdBook(r, { ...dontol, handL: undefined, handR: undefined }, 448, "Catatan", ["430 + 380"], true, "810", ["paket"]);
     bukuTerbukaRabu.name = "buku-kecil-terbuka"; bukuTerbukaRabu.visible = false; // toggle dinamis buka/tutup V039-V048
+    pocketAt(r, dontol, [58, 440], "kosong"); // saku tujuan buku V048
     const raka: CharSpec = { who: "Raka", x: -1.35, z: -1.45, mode: "sit", expr: "shock", facing: 1, handL: [-70, 350], handR: [95, 385] };
     penAt(r, HW(raka, raka.handR!), "#b03a2e", "pulpen-raka", -0.55, 0); // pulpen tetap tergenggam di tangan duduk
     d2Pen(r, -1.98, 0.8, -0.36, 0.35, "#d92b2b", "pulpen-bu-sari", 1.45);
@@ -440,7 +444,7 @@ const mejaKecilFlashback = (r: G, withBook: boolean, tx = 1.62, tz = -0.18) => {
   d2Table(r, 0.9, 0.62, tx, tz, "#8a5f3d", 0.55); // tz foreground: meja turun di frame, label PADI + kaki Bu Lastri bebas tertutup meja (2/50/70)
   if (withBook) {
     d2Book(r, tx - 0.14, 0.56, tz - 0.1, 0.18, 0.05, { ...BOOK_SMALL, w: 0.24, title: "Catatan", lines: [] });
-    const pen = d2Pencil(r, tx + 0.2, 0.575, tz + 0.16, 0.7); pen.scale.setScalar(1.45); // pensil kuning+penghapus pink diagonal di meja samping buku, terbaca
+    const pen = d2Pencil(r, tx + 0.2, 0.575, tz + 0.16, 0.7); pen.scale.setScalar(1.22); // pensil kuning+penghapus pink diagonal di meja samping buku, terbaca
   }
 };
 const setHalaman = (r: G, cam: V3) => {
@@ -454,6 +458,8 @@ const setHalaman = (r: G, cam: V3) => {
   const darma: CharSpec = { who: "PakDarma", x: 1.32, z: -0.7, expr: "neutral", facing: -1 }; // di samping karung terakhir, label bebas
   darma.handR = handTo(cam, darma, [0.95, 0.82, -0.85]); // menepuk karung terakhir
   darma.handL = [-90, 300];
+  const bukuKidTerbuka = holdBook(r, { ...kid, handL: undefined, handR: undefined }, 392, "Catatan", ["1, 2, 3..."], true, "karung", ["padi"]);
+  bukuKidTerbuka.name = "buku-kecil-terbuka"; bukuKidTerbuka.visible = false; // dibuka Dontol kecil V012
   chars(r, cam, "golden", [
     kid, darma,
     { who: "BuLastri", x: 2.78, z: -2.08, mode: "sit", expr: "smile", facing: -1 }, // Gate3-v22: ikut bangku maju 0,20, dua sepatu menapak px917-1011 di atas meja foreground (back edge y468), tangan pangkuan toon sit tidak berubah (2)
@@ -483,7 +489,7 @@ const setMejaMakan = (r: G, cam: V3) => {
   d2TeaGlass(r, 1.05, 0.79, -0.22); d2TeaGlass(r, -1.55, 0.79, -0.25);
   d2ShelfBooks(r, 4.05, -2.2, -Math.PI / 2, 1.7, 2.0);
   const spoonHand = (sp: CharSpec, px: number) => { // tangan di tepi kanan piring, mangkuk sendok di atas piringnya
-    sp.handR = handTo(cam, sp, [px + 0.1, 0.96, -0.88]); spoonAt(r, HW(sp, sp.handR), "sendok-" + sp.who.toLowerCase()); sp.handL = [-80, 340];
+    sp.handR = handTo(cam, sp, [px + 0.1, 0.96, -0.88]); spoonAt(r, HW(sp, sp.handR), "sendok-" + sp.who.toLowerCase()).scale.setScalar(1.22); sp.handL = [-80, 340];
   };
   const dontol: CharSpec = { who: "Dontol", x: 1.35, z: -1.48, mode: "sit", expr: "pensive", facing: -1, headTilt: 7 };
   spoonHand(dontol, 1.35);
@@ -496,8 +502,20 @@ const setMejaMakan = (r: G, cam: V3) => {
   spoonHand(lastri, -0.48); // sendok tergenggam di atas piringnya sendiri yang kini bebas bakul
   // Animatic v5: buku kecil+pulpen Dontol di meja (disembunyikan dinamis
   // sampai dikeluarkan dari saku V019) + buku agen terbuka toggle V021.
-  d2Book(r, 1.72, 0.78, -1.02, -0.08, 2.72, { ...BOOK_SMALL, title: "Catatan", lines: ["kode lama?"], leftTitle: "01", leftLines: ["430?"] });
-  d2Pen(r, 1.86, 0.84, -0.98, 0.9, "#2a3a8c", "pulpen-dontol");
+  const bukuKecilMakan = d2Book(r, 1.58, 0.8, -1.02, -0.08, 2.72, { ...BOOK_SMALL, title: "Catatan", lines: ["kode lama?"], leftTitle: "01", leftLines: ["430?"] });
+  bukuKecilMakan.rotation.x = 0.4; bukuKecilMakan.visible = false; // di saku kemeja sampai dikeluarkan V019
+  const bukuKecilTertutupMakan = d2Book(r, 1.58, 0.82, -1.02, -0.08, 0.04, { ...BOOK_SMALL, name: "buku-kecil-tertutup", title: "Catatan", lines: [] });
+  bukuKecilTertutupMakan.visible = false;
+  const pulpenMakan = d2Pen(r, 1.72, 0.86, -0.98, 0.9, "#2a3a8c", "pulpen-dontol", 1.5);
+  pulpenMakan.visible = false;
+  pocketAt(r, dontol, [58, 440], "kosong");
+  // varian halaman buku agen bergantian terbaca V020: 01/430 -> 02/380 -> catatan pindah
+  const agenH01 = d2Book(r, 0.8, 0.8, -1.14, 0.1, 2.72, { ...BOOK_AGEN, w: 0.34, name: "buku-catatan-agen-h01", title: "AGN-SKM-01", lines: ["Sep-2 Nov", "total 430 paket"], leftTitle: "Agen", leftLines: ["Sukamaju"] });
+  agenH01.rotation.x = 0.52; agenH01.visible = false;
+  const agenH02 = d2Book(r, 0.8, 0.81, -1.14, 0.1, 2.72, { ...BOOK_AGEN, w: 0.34, name: "buku-catatan-agen-h02", title: "AGN-SKM-02", lines: ["3-30 Nov", "total 380 paket"], leftTitle: "Agen", leftLines: ["Sukamaju"] });
+  agenH02.rotation.x = 0.52; agenH02.visible = false;
+  const agenCatatan = d2Book(r, 0.8, 0.82, -1.14, 0.1, 2.72, { ...BOOK_AGEN, w: 0.34, name: "buku-catatan-agen-catatan", title: "Catatan pindah", lines: ["sebelah balai", "desa", "3 November"], leftTitle: "Pindah", leftLines: ["3 Nov"] });
+  agenCatatan.rotation.x = 0.52; agenCatatan.visible = false;
   const agenTerbuka = d2Book(r, 0.8, 0.8, -1.14, 0.1, 2.72, { ...BOOK_AGEN, name: "buku-catatan-agen-terbuka", title: "Agen Sukamaju\nAGN-SKM-02", lines: ["total 380 paket"] });
   agenTerbuka.visible = false;
   chars(r, cam, "interiorLamp", [darma, lastri, dimas, dontol]);
@@ -548,7 +566,7 @@ const nadiaShell = (r: G) => {
   d2Chair(r, -2.15, 1.7, Math.PI - 0.35, "#5a6f8c"); // kursi fg kiri membelakangi kamera
   d2Plant(r, 3.3, 0.3, 1.15);
   d2Table(r, 1.9, 0.95, -0.95, -0.92, "#8a5f3d");
-  d2Chair(r, -0.68, -1.68, 0, "#7b5ac9");
+  const kursiNadia = d2Chair(r, -0.68, -1.68, 0, "#7b5ac9"); kursiNadia.name = "kursi-nadia"; // diputar menghadap Dontol V023
   d2Table(r, 1.8, 0.9, 2.7, -2.3, "#7a6a58");
   d2Chair(r, 2.7, -3.0, 0);
   d2Laptop(r, 2.7, 0.78, -2.35, 0, 1.8, null, "laptop-extra");
@@ -567,7 +585,9 @@ const setMejaNadia = (r: G, cam: V3) => {
   holdBookOne(r, dontol, -1, 448, "Catatan", ["AGN-SKM-01"]);
   dontol.handR = [148, 432]; // tangan di sudut bawah ponsel, teks pesan bebas
   { const [phx, phy, phz] = HW(dontol, dontol.handR), yaw = handYaw(dontol.x, dontol.z);
-    phoneAt(r, [phx - Math.cos(yaw) * 0.062, phy + 0.032, phz + Math.sin(yaw) * 0.062], yaw, 1.58); // Gate3-v19: layar sebesar shot baca 23, teks pesan terbaca di wide 4 // ponsel naik-kiri dari genggaman: dot di bawah kolom balasan
+    const ph = phoneAt(r, [phx - Math.cos(yaw) * 0.062, phy + 0.032, phz + Math.sin(yaw) * 0.062], yaw, 1.9);
+    ph.visible = false; // di saku kemeja sampai bergetar+ dikeluarkan V028; layar besar terbaca close-up
+    pocketAt(r, dontol, [58, 440], "kosong");
     handDotAligned(r, dontol, dontol.handR); }
   chars(r, cam, "interiorDay", [
     nadia, dontol,
@@ -632,13 +652,20 @@ const setAgen = (r: G, cam: V3) => {
   // tertutup badan foreground): label kiri bebas, paket baju di celah
   // beras-pemilik, buku agen terbuka di tengah, laptop di ujung kanan bebas.
   d2LabelStack(r, -2.92, 0.92, -0.98).scale.setScalar(1.7); // Gate3-v17: label bebas kepala warga beras, teks utuh // tumpukan label terbaca di wide, bebas warga beras
-  d2Book(r, -0.12, 1.02, -1.18, -0.06, 2.72, { ...BOOK_AGEN, w: 0.5, title: "Agen Sukamaju\nAGN-SKM-01", lines: ["total 430 paket"], tilt: 0.5 }); // Gate3-v20: halaman kanan berteks px566-646, bebas kepala Dontol (px667+) dan warga baju (px550-) di wide rapat fov43 (5)
+  const agenTengah = d2Book(r, 0.42, 1.02, -1.18, -0.06, 2.72, { ...BOOK_AGEN, w: 0.5, name: "buku-catatan-agen-h01", title: "AGN-SKM-01", lines: ["Sep-2 Nov", "total 430 paket"], leftTitle: "Agen", leftLines: ["Sukamaju"], tilt: 0.5 });
+  agenTengah.visible = false; // buku masih tertutup di belakang meja sampai digeser+dibuka V033-V034
+  const agenTengah02 = d2Book(r, 0.42, 1.03, -1.18, -0.06, 2.72, { ...BOOK_AGEN, w: 0.5, name: "buku-catatan-agen-h02", title: "AGN-SKM-02", lines: ["3-30 Nov", "total 380 paket"], leftTitle: "Agen", leftLines: ["Sukamaju"], tilt: 0.5 });
+  agenTengah02.visible = false;
+  const agenTengahCat = d2Book(r, 0.42, 1.04, -1.18, -0.06, 2.72, { ...BOOK_AGEN, w: 0.5, name: "buku-catatan-agen-catatan", title: "Catatan pindah", lines: ["sebelah balai", "desa", "3 November"], leftTitle: "Pindah", leftLines: ["3 Nov"], tilt: 0.5 });
+  agenTengahCat.visible = false;
   d2Package(r, -2.0, 0.92, -1.62, 0.12, 0.8, "SUKAMAJU", 3); // tumpukan paket belakang kiri
   d2Package(r, -1.98, 1.18, -1.6, -0.1, 0.65, "PAKET", 0);
-  d2Laptop(r, 2.05, 0.92, -1.05, 0, 1.85, LAPTOP_NADIA, "laptop-nadia").scale.setScalar(1.45); // Gate3-v20: layar px895-977 bebas kepala Nadia (px863-) dan torso/siku warga tarif (px989+) (5)
+  const laptopAgen = d2Laptop(r, 1.78, 0.92, -1.05, 0, 1.85, LAPTOP_NADIA, "laptop-nadia"); laptopAgen.scale.setScalar(1.22);
+  laptopAgen.visible = false; // dibawa Nadia masuk V031 tertutup, dibuka di ujung meja; bukan sudah terbuka prematur
+  const labelSatuan = d2SingleLabel(r, -2.92, 1.06, -0.9); labelSatuan.visible = false; // diambil dari tumpukan V033
+  d2Package(r, -2.35, 0.92, -1.05, 0.1, 0.85, "PAKET", 2).name = "paket-terakhir"; // paket terakhir ditumpuk Dimas V035
   const dimas: CharSpec = { who: "Dimas", x: -0.55, z: -1.74, expr: "smile", facing: -1 };
-  dimas.handR = handTo(cam, dimas, [-0.32, 1.0, -1.16]); dimas.handL = [-95, 440]; // tangan Dimas menyentuh tepi halaman kiri buku agen terbuka
-  handDotAt(r, "Dimas", [-0.34, 1.01, -1.06]);
+  dimas.handR = handTo(cam, dimas, [-0.32, 1.0, -1.16]); dimas.handL = [-95, 440]; // tangan Dimas di counter siap melayani antrean
   const wargaBeras: CharSpec = { who: "extra:21", x: -1.62, z: -0.34, expr: "neutral", facing: 1 }; // warga desa (Gate3-v9: beda dari extra kantor)
   wargaBeras.handL = [-118, 405]; wargaBeras.handR = [118, 405]; // dua tangan di sisi luar karung, tidak menembus
   const [sx, sy, sz] = HW(wargaBeras, [0, 405]);
@@ -656,15 +683,16 @@ const setAgen = (r: G, cam: V3) => {
   const nadia: CharSpec = { who: "Nadia", x: 1.2, z: -0.5, expr: "smile", facing: -1 }; // kepala bebas layar laptop di kanannya
   nadia.handL = handTo(cam, nadia, [1.92, 0.95, -0.85]); // satu tangan di tepi depan keyboard, lengan di bawah layar tidak menutup teks
   contactArm(r, nadia, -1, [1.92, 0.96, -0.82]);
-  nadia.handR = [95, 380]; penAt(r, HW(nadia, nadia.handR), "#e8a13a", "pulpen-nadia", -0.7, 0.02);
+  nadia.handR = [95, 380]; penAt(r, HW(nadia, nadia.handR), "#e8a13a", "pulpen-nadia", -0.7, 0.02).visible = false; // pulpen Nadia tidak di agen (tidak di naskah Beat 5)
   const dontol: CharSpec = { who: "Dontol", x: 0.75, z: -0.48, expr: "pensive", facing: -1, headTilt: 5 }; // celah buku-laptop, halaman buku bebas torso
   holdBookOne(r, dontol, -1, 448, "Catatan", ["430 + 380"]);
   dontol.handR = [28, 478]; // Gate3-v13: tangan kanan di tepi kanan buku kecilnya, tidak melintasi badan
-  penAt(r, HW(dontol, dontol.handR), "#2a3a8c", "pulpen-dontol", -0.95);
-  const agenTertutup = d2Book(r, -1.95, 0.94, -1.62, 0.15, 0.04, { ...BOOK_AGEN, name: "buku-catatan-agen-tertutup", title: "Agen Sukamaju", lines: [] });
-  agenTertutup.visible = false; // toggle dinamis: buku tertutup belakang meja sampai digeser V033
-  const bukuTerbukaDontol = holdBook(r, { ...dontol, handL: undefined, handR: undefined }, 448, "Catatan", ["430 + 380"], true, "810", ["paket"]);
-  bukuTerbukaDontol.name = "buku-kecil-terbuka"; bukuTerbukaDontol.visible = false;
+  penAt(r, HW(dontol, dontol.handR), "#2a3a8c", "pulpen-dontol", -0.95).visible = false; // di saku sampai V034
+  const bukuKecilTerbukaAgen = holdBook(r, { ...dontol, handL: undefined, handR: undefined }, 448, "Catatan", ["430 + 380"], true, "810", ["paket"]);
+  bukuKecilTerbukaAgen.name = "buku-kecil-terbuka"; bukuKecilTerbukaAgen.visible = false; // dibuka saat mencatat V034
+  const agenTertutup = d2Book(r, -1.95, 0.94, -1.62, 0.15, 0.04, { ...BOOK_AGEN, w: 0.42, name: "buku-catatan-agen-tertutup", title: "Agen Sukamaju", lines: [] });
+  void agenTertutup; // tergeletak belakang meja samping tumpukan paket sejak awal V031, digeser ke tengah V033
+  pocketAt(r, dontol, [58, 440], "kosong"); // pulpen di saku sampai dikeluarkan V034
   chars(r, cam, "interiorSenja", [dimas, wargaBeras, wargaBaju, wargaTarif, nadia, dontol]);
 };
 
@@ -690,9 +718,9 @@ const setTeras = (r: G, cam: V3, antar = false) => {
   } else {
     const lastri: CharSpec = { who: "BuLastri", x: 1.52, z: -1.92, expr: "smile", facing: -1, handL: [-54, 428], handR: [54, 428] };
     const [tx, ty, tz] = HW(lastri, [0, 432]);
-    const tray = d2Cyl(r, 0.17, 0.15, 0.02, tx, ty - 0.014, tz + 0.06, "#8a5f3d", 22); tray.name = "nampan-teh"; // v16 nampan kayu di depan badan
-    const trayRim = d2Cyl(r, 0.175, 0.175, 0.012, tx, ty - 0.002, tz + 0.06, "#a8724a", 22); trayRim.name = "nampan-teh"; // bibir nampan
-    d2TeaGlass(r, tx, ty - 0.002, tz + 0.06); // gelas di tengah nampan
+    const tray = d2Cyl(r, 0.17, 0.15, 0.02, tx, ty - 0.014, tz + 0.06, "#8a5f3d", 22); tray.name = "nampan-teh"; tray.visible = false; // v16 nampan kayu di depan badan
+    const trayRim = d2Cyl(r, 0.175, 0.175, 0.012, tx, ty - 0.002, tz + 0.06, "#a8724a", 22); trayRim.name = "nampan-teh"; trayRim.visible = false; // bibir nampan
+    const tehAntar = d2TeaGlass(r, tx, ty - 0.002, tz + 0.06); tehAntar.visible = false; // gelas di tengah nampan, tampil saat diantar
     handDotAt(r, "BuLastri", [tx - 0.15, ty - 0.03, tz + 0.1]); // dua tangan simetris menggenggam tepi nampan
     handDotAt(r, "BuLastri", [tx + 0.15, ty - 0.03, tz + 0.1]);
     chars(r, cam, "night", [dontol, lastri]);
@@ -976,12 +1004,13 @@ const setMasukKantor = (r: G, cam: V3) => {
   nadiaShell(r);
   d2Table(r, 1.8, 0.9, -3.1, -0.4, "#7a6a58");
   d2Chair(r, -3.1, -1.15, 0);
-  d2Laptop(r, -1.0, 0.78, -1.0, 0, 1.2, LAPTOP_NADIA, "laptop-nadia").scale.setScalar(1.22); // Nadia sedang membuka laptop
-  d2Pen(r, -0.62, 0.8, -0.7, 0.8, "#e8a13a", "pulpen-nadia");
-  const nadia: CharSpec = { who: "Nadia", x: -0.85, z: -1.5, mode: "sit", expr: "smile", facing: 1 };
+  d2Laptop(r, -1.02, 0.78, -1.0, 0, 1.2, LAPTOP_NADIA, "laptop-nadia").scale.setScalar(1.12); // Nadia sedang membuka laptop; staging sama persis meja-nadia, tanpa morph
+  d2Pen(r, -0.62, 0.8, -0.7, 0.8, "#e8a13a", "pulpen-nadia", 1.5); // pulpen parkir samping laptop sejak awal V022
+  const nadia: CharSpec = { who: "Nadia", x: -0.68, z: -1.5, mode: "sit", expr: "smile", facing: 1 };
   nadia.handL = handTo(cam, nadia, [-0.86, 0.97, -1.0]); nadia.handR = [-35, 345]; // tangan kontak tepi tutup laptop
-  const dontol: CharSpec = { who: "Dontol", x: 0.95, z: -0.75, expr: "neutral", facing: -1, mode: "stroll", phase: 0.22 };
-  holdBook(r, dontol, 448, "Catatan", ["cek data"], false); // Gate3-v15: buku sampul cokelat dua tangan di depan dada, kontak jelas
+  const dontol: CharSpec = { who: "Dontol", x: 0.58, z: -0.62, expr: "neutral", facing: -1, mode: "stroll", phase: 0.22 };
+  holdBookOne(r, dontol, -1, 448, "Catatan", ["AGN-SKM-01"]); // buku satu tangan sama seperti meja-nadia
+  pocketAt(r, dontol, [58, 440], "kosong");
   chars(r, cam, "interiorDay", [
     nadia, dontol,
     { who: "extra:5", x: 2.7, z: -2.92, mode: "sit", expr: "neutral", facing: -1 },
@@ -989,16 +1018,17 @@ const setMasukKantor = (r: G, cam: V3) => {
   ]);
 };
 const setPresentasiSebulan = (r: G, cam: V3) => {
-  rapatShell(r, "810"); // layar data hasil sebulan, bukan bidang putih kosong (frame 44)
+  rapatShell(r, "blank"); // grafik Rabu tidak boleh masih tampil sebulan kemudian
   d2Pen(r, -1.98, 0.8, -0.36, 0.35, "#d92b2b", "pulpen-bu-sari", 1.45); // pulpen Bu Sari di sudut meja depannya
   const berkasSari = d2Box(r, 0.42, 0.035, 0.3, -2.25, 0.8, -0.95, "#fdfaf0", 0.15); berkasSari.name = "berkas-busari"; // berkas di depan Bu Sari
   d2Laptop(r, -1.35, 0.78, -0.85, 0, 0.04, null, "laptop-raka");
   d2Laptop(r, 0.3, 0.78, -0.85, 0, 1.85, LAPTOP_NADIA, "laptop-nadia").scale.setScalar(1.22);
-  const dontol: CharSpec = { who: "Dontol", x: 2.02, z: -2.55, expr: "smile", facing: 0 }; // ujung kanan bebas extra, jauh dari batang 430/380 layar: Dontol utuh + angka utuh (Gate3-v11 frame 44, proyeksi kepala x955-1037)
+  const dontol: CharSpec = { who: "Dontol", x: 2.45, z: -1.9, expr: "smile", facing: 0 }; // BERDIRI di depan ruangan samping ujung meja: badan utuh terbaca, bukan duduk di balik meja
+  pocketAt(r, dontol, [58, 440], "kosong");
   holdBook(r, dontol, 448, "Catatan", ["sebulan kemudian"], false); // sampul cokelat terbaca
   const bukuTerbukaSebulan = holdBook(r, { ...dontol, handL: undefined, handR: undefined }, 448, "Catatan", ["gabungan"], true, "810", ["paket"]);
   bukuTerbukaSebulan.name = "buku-kecil-terbuka"; bukuTerbukaSebulan.visible = false;
-  penAt(r, HW(dontol, [86, 470]), "#2a3a8c", "pulpen-dontol", -0.95); // pulpen menulis sebentar V050
+  penAt(r, HW(dontol, [86, 470]), "#2a3a8c", "pulpen-dontol", -0.95).visible = false; // pulpen menulis sebentar V050, tampil saat menulis
   const sariSebulan: CharSpec = { who: "BuSari", x: -2.58, z: -0.24, mode: "sit", expr: "smile", facing: 1 };
   sariSebulan.handR = handTo(cam, sariSebulan, [-1.98, 0.82, -0.36]); sariSebulan.handL = [-70, 345];
   chars(r, cam, "interiorDay", [
@@ -1096,7 +1126,7 @@ const setAgenGeser = (r: G, cam: V3) => {
   const agenTertutupGeser = d2Book(r, -1.95, 0.94, -1.62, 0.15, 0.04, { ...BOOK_AGEN, name: "buku-catatan-agen-tertutup", title: "Agen Sukamaju", lines: [] });
   agenTertutupGeser.visible = false; // toggle dinamis slide buku V033
   d2Package(r, 2.15, 0.92, -1.62, 0.12, 0.8, "SUKAMAJU", 3); // tumpukan paket belakang kanan bebas laptop/tarif
-  d2Laptop(r, 2.05, 0.92, -1.05, 0, 1.85, LAPTOP_NADIA, "laptop-nadia").scale.setScalar(1.45); // Gate3-v20: layar px879-961 bebas kepala Nadia (px852-) dan torso/siku warga tarif (px965+) (51)
+  d2Laptop(r, 2.05, 0.92, -1.05, 0, 1.85, LAPTOP_NADIA, "laptop-nadia").scale.setScalar(1.22); // Gate3-v20: layar px879-961 bebas kepala Nadia (px852-) dan torso/siku warga tarif (px965+) (51)
   const dimas: CharSpec = { who: "Dimas", x: -0.45, z: -1.78, expr: "smile", facing: 1 }; // Gate3-v20: kepala bebas halaman kanan buku agen (51)
   dimas.handR = handTo(cam, dimas, [-0.08, 1.02, -1.22]); // tangan di punggung buku yang digeser ke tengah
   dimas.handL = handTo(cam, dimas, [-0.42, 0.98, -1.2]);
@@ -1645,23 +1675,13 @@ export class World {
       pos.y += Math.sin((ff / 30) * 0.27 + 1.3) * 0.02;
       return { pos, look, fov: st.fov };
     };
-    let fr = framing(still, f);
-    // cari frame perubahan still efektif terakhir (<=24 frame lalu)
-    let changeF = -1;
-    for (let k = Math.max(0, f - 24); k <= f; k++) {
-      if (contractStillAt(k) === effStill && (k === 0 || contractStillAt(k - 1) !== effStill)) changeF = k;
-    }
-    if (changeF > 0 && f - changeF < 24) {
-      const prevStill = contractStillAt(changeF - 1);
-      if (prevStill !== effStill && LOC[prevStill] && LOC[prevStill] === LOC[effStill]) {
-        const a = framing(STILLS[prevStill], changeF);
-        const u = glide((f - changeF) / 24);
-        fr = { pos: a.pos.clone().lerp(fr.pos, u), look: a.look.clone().lerp(fr.look, u), fov: a.fov + (fr.fov - a.fov) * u };
-      }
-    }
+    const fr = framing(still, f);
     camera.position.copy(fr.pos);
     camera.lookAt(fr.look);
     camera.fov = fr.fov; camera.updateProjectionMatrix();
+    // Kamera director per aksi (animatic v6) diterapkan di akhir updateAnim
+    // sesudah posisi aktor/prop final: framing dekat aktor+target saat
+    // kontak/puncak, glide antar aksi satu lokasi, cut hanya pindah lokasi.
     // Akting per frasa: pembicara mulut buka/tutup sinkron energi kata VO +
     // gestur bob/tilt mengikuti energi; pendengar sway + reaksi kata pemicu.
     // anim-v3: 22 aksi jalan WALKS bertranslasi from->to (phase anti-selip,
@@ -1684,9 +1704,11 @@ export class World {
     const actors: THREE.Mesh[] = [];
     const blobs: THREE.Mesh[] = [];
     const items: THREE.Object3D[] = [];
-    const ITEM_NAMES = new Set(["buku-kecil-cokelat", "pulpen-dontol", "pulpen-raka", "pulpen-nadia",
-      "laptop-nadia", "helm", "motor", "gelas-teh", "nampan-teh", "saku-kemeja", "pensil-pendek",
-      "tangan-kontak", "jari-menunjuk", "ponsel"]);
+    const ITEM_NAMES = new Set(["buku-kecil-cokelat", "buku-kecil-terbuka", "buku-kecil-tertutup",
+      "pulpen-dontol", "pulpen-raka", "pulpen-nadia", "pulpen-bu-sari",
+      "laptop-nadia", "laptop-raka", "helm", "motor", "gelas-teh", "nampan-teh", "saku-kemeja", "pensil-pendek",
+      "tangan-kontak", "jari-menunjuk", "ponsel", "karung-beras-warga", "paket-baju", "label",
+      "buku-catatan-agen", "buku-catatan-agen-tertutup", "berkas-busari", "paket-terakhir"]);
     let idx = 0;
     grp.traverse((o) => {
       const m = o as THREE.Mesh;
@@ -1700,7 +1722,7 @@ export class World {
     });
     for (const o of grp.children) {
       if (ITEM_NAMES.has(o.name)) {
-        if (!o.userData.walkBase) o.userData.walkBase = { x: o.position.x, y: o.position.y, z: o.position.z };
+        if (!o.userData.walkBase) o.userData.walkBase = { x: o.position.x, y: o.position.y, z: o.position.z, vis: o.visible };
         items.push(o);
       }
     }
@@ -1773,6 +1795,8 @@ export class World {
           if (a.itemsFrom?.includes(o.name)) {
             o.position.set(b.x + deltaFrom.x, b.y + deltaFrom.y, b.z + deltaFrom.z);
           }
+          const anchor = a.itemAnchors?.[o.name];
+          if (anchor) o.position.set(anchor[0] + deltaFrom.x, anchor[1] + deltaFrom.y, anchor[2] + deltaFrom.z);
         }
       }
     }
@@ -1803,8 +1827,9 @@ export class World {
     const ss = (u: number, a: number, b: number) => { const x = Math.max(0, Math.min(1, (u - a) / Math.max(0.001, b - a))); return x * x * (3 - 2 * x); };
     const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
     const lerp2 = (a: [number, number], b: [number, number], k: number): [number, number] => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
-    let camFocus: { who?: string; prop?: string; zoom: number } | null = null;
     let fadeOpacity = 0;
+    const touchedActor = new Set<string>(); // state awal (pre) hanya sentuhan pertama aktor/prop
+    const touchedProp = new Set<string>();
     const poseOf = (who: string): PoseSt => {
       let st = poseBy.get(who);
       if (!st) { st = { body: [0, 0, 0], rotY: 0, hide: false }; poseBy.set(who, st); }
@@ -1825,7 +1850,13 @@ export class World {
       const persistUntil = mo.persistUntil ?? sceneRange[1];
       const persisted = !active && mo.persist && f > act.end_frame && f <= persistUntil;
       const pre = !active && !persisted && inScene && f < act.start_frame;
-      if (!active && !persisted && !pre) continue;
+      if (!active && !persisted && !pre) {
+        if (f > act.end_frame) { // aksi sudah lewat: sentuhannya tercatat untuk pre aksi berikut
+          for (const who of act.actor_who) touchedActor.add(who);
+          for (const pn of [mo.prop, mo.prop2, mo.swap, ...(mo.pageSeq ?? [])]) if (pn) touchedProp.add(pn);
+        }
+        continue;
+      }
       const u = active ? (f - act.start_frame) / Math.max(1, act.end_frame - act.start_frame) : persisted ? 1 : 0;
       const contactU = Math.max(0, Math.min(1, (act.contact_frame - act.start_frame) / Math.max(1, act.end_frame - act.start_frame)));
       const dir = mo.dir ?? [70, -30];
@@ -1838,49 +1869,57 @@ export class World {
         const hideBefore = mo.hideBefore && (isSecond || !mo.prop2);
         if (!name) return;
         const st = propOf(name);
+        if (pre && touchedProp.has(name)) return; // state aksi sebelumnya menang, bukan reset prematur
         if (pre) {
           if (hideBefore && !isSwap) st.hide = true;
           if (isSwap) st.hide = true;
-          if (mo.propFrom && !isSwap) st.off = [...mo.propFrom] as [number, number, number];
+          const pf = isSecond && mo.prop2From ? mo.prop2From : mo.propFrom;
+          if (pf && !isSwap) st.off = [...pf] as [number, number, number];
           if (mo.hinge && mo.hingeFrom != null && !isSwap) { st.hinge = mo.hingeFrom; st.hingeKind = mo.hinge; }
           return;
         }
-        if (isSwap) { if (u >= 0.55) { st.show = true; st.hide = false; } else st.hide = true; return; }
-        if (mo.swap && u >= 0.55) st.hide = true;
-        if (mo.hideAfter && u >= 0.85) st.hide = true;
+        if (isSwap) { if (u >= 0.55) { st.show = true; st.hide = false; if (mo.swapOff) st.off = [...mo.swapOff] as [number, number, number]; } else st.hide = true; return; }
+        if (mo.swap && u >= 0.55 && (mo.prim === "openBook" || mo.prim === "closeBook")) st.hide = true;
+        if (mo.hideAfter && u >= (mo.prim === "pageflip" ? 0.08 : ["openBook","closeBook","openLaptop","closeLaptop"].includes(mo.prim) ? 0.55 : 0.85)) st.hide = true;
         if (mo.showAfter && u >= 0.2) { st.show = true; st.hide = false; }
-        if (hideBefore && mo.prim !== "pocketOut" && mo.prim !== "reach") st.hide = true;
-        if (hideBefore && (mo.prim === "pocketOut" || mo.prim === "reach") && u < 0.3) st.hide = true;
-        if (mo.propTo) {
+        if (active && hideBefore && mo.prim !== "pocketOut" && mo.prim !== "reach" && mo.prim !== "vibrate") st.hide = true;
+        if (active && hideBefore && (mo.prim === "pocketOut" || mo.prim === "reach") && u < 0.3) st.hide = true;
+        const pTo = isSecond && mo.prop2To ? mo.prop2To : mo.propTo;
+        const pFrom = isSecond && mo.prop2From ? mo.prop2From : mo.propFrom;
+        if (pTo) {
           const k = mo.prim === "reach" || mo.prim === "lift" ? ss(u, 0.5, 1)
             : mo.prim === "pocketIn" ? ss(u, 0.15, 0.85)
             : mo.prim === "pocketOut" || mo.prim === "handOver" || mo.prim === "receive" ? ss(u, 0.2, 0.85)
             : ss(u, 0, 0.72);
-          const from = mo.propFrom ?? [0, 0, 0];
-          st.off = [lerp(from[0], mo.propTo[0], k), lerp(from[1], mo.propTo[1], k), lerp(from[2], mo.propTo[2], k)];
+          const from = pFrom ?? [0, 0, 0];
+          st.off = [lerp(from[0], pTo[0], k), lerp(from[1], pTo[1], k), lerp(from[2], pTo[2], k)];
         }
         if (mo.propRotZ) st.rotZ = mo.propRotZ * ss(u, 0.1, 0.9);
+        if (mo.rotY && name === mo.prop) st.rotY = mo.rotY * ss(u, 0, 0.7);
         if (mo.propScale) st.scale = lerp(1, mo.propScale, ss(u, 0.1, 0.9));
         if (mo.hinge && mo.hingeFrom != null && mo.hingeTo != null) {
           st.hinge = lerp(mo.hingeFrom, mo.hingeTo, ss(u, 0.15, 0.85)); st.hingeKind = mo.hinge;
         }
-        if (mo.prim === "vibrate") st.off = [Math.sin(f * 2.4) * 0.008, Math.cos(f * 3.1) * 0.006, 0];
-        if (mo.prim === "tremble") st.off = [Math.sin(f * 1.9) * 0.01, Math.sin(f * 2.7) * 0.008, 0];
-        if (mo.prim === "tap" || mo.prim === "pat") st.off = [st.off[0], st.off[1] + Math.abs(Math.sin(u * (mo.cycles ?? 3) * Math.PI)) * 0.055, st.off[2]];
+        if (active && mo.prim === "vibrate") st.off = [Math.sin(f * 2.4) * 0.012, Math.cos(f * 3.1) * 0.009, 0];
+        if (active && mo.prim === "tremble") st.off = [Math.sin(f * 1.9) * 0.014, Math.sin(f * 2.7) * 0.011, 0];
+        if (active && (mo.prim === "tap" || mo.prim === "pat")) st.off = [st.off[0], st.off[1] + Math.abs(Math.cos(u * (mo.cycles ?? 3) * Math.PI)) * 0.055, st.off[2]];
       };
       applyProp(mo.prop, false);
       applyProp(mo.prop2, false, true);
       applyProp(mo.swap, true);
-      // --- kamera + fade ---
-      if (active && mo.cam) {
-        const env = ss(u, 0, 0.25) * (1 - ss(u, 0.9, 1));
-        const zoom = mo.cam * env;
-        if (!camFocus || zoom > camFocus.zoom) camFocus = { who: act.actor_who[0], prop: mo.camProp ? mo.prop : undefined, zoom };
+      if (mo.pageSeq?.length) { // halaman bergantian terbaca: 01/430 -> 02/380 -> catatan pindah
+        const idx = pre ? 0 : Math.min(mo.pageSeq.length - 1, Math.floor(u * mo.pageSeq.length));
+        mo.pageSeq.forEach((pn, i) => {
+          if (pre && touchedProp.has(pn)) return;
+          const pst2 = propOf(pn);
+          if (i === idx) { pst2.show = true; pst2.hide = false; } else pst2.hide = true;
+        });
       }
       if (active && mo.prim === "fade") fadeOpacity = Math.max(fadeOpacity, Math.sin(Math.min(1, u) * Math.PI) * (mo.fade ?? 0.92));
       // --- aktor ---
       for (const who of act.actor_who) {
         const st = poseOf(who);
+        if (pre && touchedActor.has(who)) continue;
         if (pre) {
           if ((mo.hideBefore && !mo.prop) || mo.actorHideBefore) st.hide = true;
           if (mo.exprFrom) st.expr = mo.exprFrom;
@@ -1891,12 +1930,12 @@ export class World {
         const hand = mo.hand ?? "R";
         const setHand = (off: [number, number]) => {
           if (mo.abs) {
-            if (hand === "R" || hand === "both") st.handAbsR = off;
-            if (hand === "L" || hand === "both") st.handAbsL = hand === "both" ? [-off[0], off[1]] : off;
+            if (hand === "R" || hand === "both") { st.handAbsR = off; st.handR = undefined; }
+            if (hand === "L" || hand === "both") { st.handAbsL = hand === "both" ? [-off[0], off[1]] : off; st.handL = undefined; }
             return;
           }
-          if (hand === "R" || hand === "both") st.handR = off;
-          if (hand === "L" || hand === "both") st.handL = hand === "both" ? [-off[0], off[1]] : off;
+          if (hand === "R" || hand === "both") { st.handR = off; st.handAbsR = undefined; }
+          if (hand === "L" || hand === "both") { st.handL = hand === "both" ? [-off[0], off[1]] : off; st.handAbsL = undefined; }
         };
         const prim = mo.prim;
         const rest: [number, number] = mo.abs ? [hand === "L" ? -95 : 95, 380] : [0, 0];
@@ -1904,12 +1943,12 @@ export class World {
         else if (prim === "place" || prim === "attach" || prim === "stack" || prim === "gather" || prim === "serve" || prim === "slide")
           setHand(u < 0.72 ? lerp2(dir2, dir, ss(u, 0, 0.65)) : lerp2(dir, rest, ss(u, 0.78, 1)));
         else if (prim === "point") { const k = ss(u, 0, 0.3) * (mo.persist ? 1 : 1 - ss(u, 0.85, 1)); setHand(mo.abs ? [lerp(rest[0], dir[0], k), lerp(rest[1], dir[1], k) + Math.sin(u * cycles * Math.PI * 2) * 10 * k] : [dir[0] * k, dir[1] * k + Math.sin(u * cycles * Math.PI * 2) * 10 * k]); }
-        else if (prim === "tap" || prim === "pat") setHand([dir[0], dir[1] + Math.abs(Math.sin(u * cycles * Math.PI)) * 95]);
-        else if (prim === "write" || prim === "type") setHand([dir[0] + Math.sin(u * cycles * Math.PI * 2) * 30, dir[1] + Math.cos(u * cycles * Math.PI * 2) * 15]);
+        else if (prim === "tap" || prim === "pat") setHand([dir[0], dir[1] + (active ? Math.abs(Math.cos(u * cycles * Math.PI)) * 95 : 0)]);
+        else if (prim === "write" || prim === "type") setHand([dir[0] + (active ? Math.sin(u * cycles * Math.PI * 2) * 42 : 0), dir[1] + (active ? Math.cos(u * cycles * Math.PI * 2) * 20 : 0)]);
         else if (prim === "spin") setHand([dir[0] + Math.cos(u * cycles * Math.PI * 2) * 58, dir[1] + Math.sin(u * cycles * Math.PI * 2) * 58]);
         else if (prim === "eat") { const ph = (u * cycles) % 1; const k = ph < 0.45 ? ss(ph, 0, 0.45) : 1 - ss(ph, 0.55, 1); setHand(lerp2(dir, mo.abs ? dir2 : [dir[0] * 0.3, dir[1] + 330], k)); }
-        else if (prim === "nod") st.head = (mo.headFrom ?? 0) + (1 - Math.cos(u * cycles * Math.PI * 2)) * 5;
-        else if (prim === "shake") { st.rotY = Math.sin(u * cycles * Math.PI * 2) * 0.22; st.look = Math.sin(u * cycles * Math.PI * 2) * 0.8; }
+        else if (prim === "nod") st.head = (mo.headFrom ?? 0) + (active ? (1 - Math.cos(u * cycles * Math.PI * 2)) * 9 : 0);
+        else if (prim === "shake") { st.rotY = active ? Math.sin(u * cycles * Math.PI * 2) * 0.3 : 0; st.look = active ? Math.sin(u * cycles * Math.PI * 2) * 0.9 : 0; }
         else if (prim === "turn" || prim === "gaze" || prim === "hold" || prim === "state" || prim === "expr" || prim === "camera" || prim === "establishing" || prim === "walk" || prim === "fade") {
           const k = ss(u, 0, 0.65);
           if (mo.facing != null) st.facing = Math.round(lerp(mo.facingFrom ?? mo.facing, mo.facing, k));
@@ -1926,9 +1965,9 @@ export class World {
           setHand(mo.abs ? dir : [dir[0] * Math.sin(Math.min(1, u) * Math.PI), dir[1] * Math.sin(Math.min(1, u) * Math.PI)]);
         }
         else if (prim === "lean") { st.tilt = (mo.lean ?? 0.12) * ss(u, 0, 0.6); if (mo.body) st.body = [mo.body[0] * ss(u, 0, 0.6), 0, mo.body[2] * ss(u, 0, 0.6)]; setHand(dir); }
-        else if (prim === "fold") { const k = ss(u, 0, 0.6); st.handAbsL = [lerp(-95, 45, k), lerp(380, 545, k)]; st.handAbsR = [lerp(95, -45, k), lerp(380, 545, k)]; }
-        else if (prim === "grip") { const tr = Math.sin(f * 1.7) * 5; st.handAbsL = [-62 + tr, 500]; st.handAbsR = [62 - tr, 500]; st.tilt = 0.05; }
-        else if (prim === "tremble") { setHand([dir[0] + Math.sin(f * 1.9) * 7, dir[1] + Math.cos(f * 2.6) * 6]); st.body = [Math.sin(f * 2.2) * 0.006, 0, 0]; }
+        else if (prim === "fold") { const k = ss(u, 0, 0.6); st.handAbsL = [lerp(-95, 45, k), lerp(380, 545, k)]; st.handAbsR = [lerp(95, -45, k), lerp(380, 545, k)]; st.handL = undefined; st.handR = undefined; }
+        else if (prim === "grip") { const tr = Math.sin(f * 1.7) * 5; st.handAbsL = [-62 + tr, 500]; st.handAbsR = [62 - tr, 500]; st.handL = undefined; st.handR = undefined; st.tilt = 0.05; }
+        else if (prim === "tremble") { setHand([dir[0] + (active ? Math.sin(f * 1.9) * 9 : 0), dir[1] + (active ? Math.cos(f * 2.6) * 8 : 0)]); if (active) st.body = [Math.sin(f * 2.2) * 0.008, 0, 0]; }
         else if (prim === "breathe") { st.tilt = Math.sin(u * Math.PI * 2) * 0.045; st.head = (mo.headFrom ?? 0) + Math.sin(u * Math.PI * 2) * 3; }
         else if (prim === "pageflip") setHand([dir[0] + Math.sin(u * cycles * Math.PI) * -120, dir[1] + Math.abs(Math.sin(u * cycles * Math.PI)) * 90]);
         else if (prim === "openBook" || prim === "closeBook" || prim === "openLaptop" || prim === "closeLaptop")
@@ -1936,18 +1975,22 @@ export class World {
         else if (prim === "pocketIn") setHand(u < 0.8 ? lerp2(dir2, dir, ss(u, 0.1, 0.75)) : lerp2(dir, rest, ss(u, 0.85, 1)));
         else if (prim === "pocketOut") setHand(u < 0.45 ? lerp2(rest, dir, ss(u, 0, 0.4)) : lerp2(dir, dir2, ss(u, 0.5, 1)));
         else if (prim === "handOver" || prim === "receive") setHand(lerp2(rest, dir, ss(u, 0, 0.35) * (1 - ss(u, 0.85, 1) * 0.6)));
-        else if (prim === "vibrate") { st.body = [Math.sin(f * 2.4) * 0.008, 0, 0]; setHand(lerp2(rest, dir, ss(u, 0, 0.5))); }
+        else if (prim === "vibrate") { if (active) st.body = [Math.sin(f * 2.4) * 0.01, 0, 0]; setHand(lerp2(rest, dir, ss(u, 0, 0.5))); }
         else if (prim === "move") { if (mo.body) { const bf = mo.bodyFrom ?? [0, 0, 0]; st.body = [lerp(bf[0], mo.body[0], ss(u, 0, 1)), Math.abs(Math.sin(u * cycles * Math.PI)) * 0.03, lerp(bf[2], mo.body[2], ss(u, 0, 1))]; } setHand(dir); }
         else if (prim === "thumb") setHand([dir[0] + Math.sin(u * cycles * Math.PI * 2) * 8, dir[1]]);
         if (mo.body && !["move","sit","stand","lean","state","hold","gaze"].includes(prim)) st.body = [...mo.body] as [number, number, number];
-        if (mo.expr && u >= contactU) st.expr = mo.expr;
+        if (mo.expr && (!mo.exprFrom || u >= contactU)) st.expr = mo.expr;
         else if (mo.exprFrom && u < contactU) st.expr = mo.exprFrom;
         if (mo.facing != null && prim !== "turn" && prim !== "gaze" && prim !== "hold" && prim !== "state" && prim !== "expr") st.facing = mo.facing;
         if (mo.look != null && prim !== "shake" && prim !== "turn" && prim !== "gaze") st.look = mo.look;
         if (mo.head != null && prim !== "nod" && prim !== "bow" && prim !== "breathe") st.head = mo.head;
         if (mo.mode && prim !== "sit" && prim !== "stand") st.mode = mo.mode;
+        if (mo.rotY && prim !== "shake" && !mo.prop) st.rotY = mo.rotY * ss(u, 0, 0.7);
         if (mo.hideAfter && !mo.prop && u >= 0.9) st.hide = true;
-        if (mo.actorHideBefore) st.hide = true;
+      }
+      if (!pre) {
+        for (const who of act.actor_who) touchedActor.add(who);
+        for (const pn of [mo.prop, mo.prop2, mo.swap, ...(mo.pageSeq ?? [])]) if (pn) touchedProp.add(pn);
       }
     }
     // prop bernama (descendant) + base transform
@@ -1955,7 +1998,7 @@ export class World {
     grp.traverse((o) => {
       if (!o.name || o === grp) return;
       if (!o.userData.dynBase) o.userData.dynBase = { x: o.position.x, y: o.position.y, z: o.position.z,
-        rx: o.rotation.x, ry: o.rotation.y, rz: o.rotation.z, sx: o.scale.x, sy: o.scale.y, sz: o.scale.z, vis: o.visible };
+        rx: o.rotation.x, ry: o.rotation.y, rz: o.rotation.z, sx: o.scale.x, sy: o.scale.y, sz: o.scale.z, vis: o.userData.walkBase?.vis ?? o.visible };
       const arr = propsAll.get(o.name) ?? []; arr.push(o); propsAll.set(o.name, arr);
     });
     // reset prop dinamis ke base (walk item delta diterapkan ulang di bawah
@@ -1991,7 +2034,7 @@ export class World {
     }
     // layar presentasi: kosong Rabu pagi sampai tombol Nadia, 380 Senin,
     // 810 sesudahnya + sebulan kemudian (state persisten antar-builder).
-    const screenMode = f < 2963 ? "380" : f < 13609 ? "380" : f < 14507 ? "blank" : "810";
+    const screenMode = f < 2963 ? "380" : f < 14520 ? "blank" : f < 16636 ? "810" : "blank"; // grafik 810 tidak tampil lagi sebulan kemudian
     for (const scr of propsAll.get("layar-presentasi") ?? []) {
       scr.traverse((c) => {
         if (c.name !== "layar-muka") return;
@@ -2095,26 +2138,74 @@ export class World {
         }
       }
     }
-    // Fokus kamera aksi: zoom ke aktor/prop pemicu (ekspresi/kontak/teks
-    // terbaca 640x360) — gerak fisiknya sendiri dari primitive di atas.
-    if (camFocus && camFocus.zoom > 0.01) {
-      let focus: THREE.Vector3 | null = null;
-      if (camFocus.prop) {
-        const arr = propsAll.get(camFocus.prop);
-        if (arr?.length) focus = arr[0].getWorldPosition(new THREE.Vector3());
+    // ===== Kamera director per aksi (animatic v6) =====
+    // Setiap aksi membawa camDist + fokus aktor/prop dari action-events.json.
+    // Kamera tiba sebelum kontak, tahan sampai akhir aksi, glide ke aksi
+    // berikutnya satu lokasi; establishing wide hanya di awal lokasi.
+    // Jarak dipilih supaya tangan/prop/kontak/ekspresi/teks terbaca 640x360.
+    {
+      type CamKey = { start: number; end: number; dist: number; who?: string; prop?: string; y?: number; wide?: boolean };
+      const keys: CamKey[] = [];
+      for (const act of CONTRACT_ACTIONS) {
+        const mo = act.motion as MotionPrim | undefined;
+        if (!mo?.camDist) continue;
+        keys.push({ start: mo.camFrom ?? act.start_frame, end: mo.camTo ?? act.end_frame, dist: mo.camDist,
+          who: mo.camWho ?? act.actor_who[0], prop: mo.camPropName ?? (mo.camProp ? mo.prop : undefined),
+          y: mo.camY, wide: mo.prim === "establishing" });
       }
-      if (!focus && camFocus.who) {
-        const m = actors.find((x) => x.userData.who === camFocus!.who && x.visible);
-        if (m) focus = m.position.clone().add(new THREE.Vector3(0, 1.05, 0));
+      keys.sort((a, b) => a.start - b.start || a.dist - b.dist);
+      const focusOf = (k: CamKey): THREE.Vector3 => {
+        if (k.wide) return new THREE.Vector3(...still.look);
+        const pts: THREE.Vector3[] = [];
+        if (k.who) {
+          const m = actors.find((x) => x.userData.who === k.who);
+          if (m) pts.push(m.position.clone().add(new THREE.Vector3(0, k.y ?? 1.02, 0)));
+        }
+        if (k.prop) {
+          const arr = propsAll.get(k.prop);
+          const vis = arr?.find((o) => o.visible) ?? arr?.[0];
+          if (vis) pts.push(vis.getWorldPosition(new THREE.Vector3()));
+        }
+        if (!pts.length) return new THREE.Vector3(...still.look);
+        const c = pts.reduce((a, b) => a.add(b), new THREE.Vector3()).multiplyScalar(1 / pts.length);
+        if (k.y != null && k.prop && !k.who) c.y = k.y;
+        return c;
+      };
+      // kunci aktif: yang mencakup frame ini dengan dist terkecil (klaster
+      // simultan sudah disamakan di data); bila tidak ada, kunci terakhir
+      // ditahan sampai glide ke kunci berikutnya mulai 42 frame sebelum kontak.
+      let cur: CamKey | undefined, prev: CamKey | undefined, next: CamKey | undefined;
+      for (const k of keys) {
+        if (f >= k.start && f <= k.end) { if (!cur || k.dist < cur.dist) cur = k; }
+        else if (k.end < f) { if (!prev || k.end > prev.end || (k.end === prev.end && k.dist < prev.dist)) prev = k; }
+        else if (k.start > f) { if (!next || k.start < next.start) next = k; }
       }
-      if (focus) {
-        const k = Math.min(0.62, camFocus.zoom * 0.62);
-        camera.position.lerp(focus, k * 0.55);
-        const lookNow = new THREE.Vector3();
-        camera.getWorldDirection(lookNow);
-        const curLook = camera.position.clone().add(lookNow.multiplyScalar(4));
-        camera.lookAt(curLook.lerp(focus, k));
-      }
+      const LEAD = 42;
+      let focus: THREE.Vector3, dist: number;
+      if (cur) {
+        // glide masuk dari kunci sebelumnya yang berakhir sebelum cur mulai
+        const p = keys.filter((k) => k.end < cur!.start).sort((a, b) => b.end - a.end || a.dist - b.dist)[0];
+        const glideU = p && cur.start - p.end < 400 ? glide((f - (cur.start - LEAD)) / (LEAD + 12)) : 1;
+        if (p && glideU < 1 && f >= cur.start - LEAD) {
+          focus = focusOf(p).lerp(focusOf(cur), glideU);
+          dist = p.dist + (cur.dist - p.dist) * glideU;
+        } else { focus = focusOf(cur); dist = cur.dist; }
+        dist *= 1 - 0.035 * Math.min(1, (f - cur.start) / 90); // push-in pelan CAS
+      } else if (next && prev && f >= next.start - LEAD) {
+        const u = glide((f - (next.start - LEAD)) / (LEAD + 12));
+        focus = focusOf(prev).lerp(focusOf(next), u);
+        dist = prev.dist + (next.dist - prev.dist) * u;
+      } else if (prev) { focus = focusOf(prev); dist = prev.dist; }
+      else if (next) { focus = focusOf(next); dist = next.dist; }
+      else { focus = new THREE.Vector3(...still.look); dist = 6; }
+      const dirV = new THREE.Vector3(...still.cam).sub(new THREE.Vector3(...still.look)).normalize();
+      dirV.y = Math.max(dirV.y, 0.22); dirV.normalize();
+      camera.position.copy(focus).add(dirV.multiplyScalar(dist));
+      camera.position.y = Math.min(2.75, Math.max(0.55, camera.position.y));
+      camera.position.x = Math.min(4.55, Math.max(-4.55, camera.position.x)); // kamera tidak menembus dinding saat tokoh keluar ruangan
+      camera.position.z = Math.min(3.35, camera.position.z);
+      camera.lookAt(focus);
+      camera.fov = still.fov; camera.updateProjectionMatrix();
     }
     // Fade transisi naskah (V007/V013): quad hitam depan kamera.
     let fadeMesh = grp.userData.fadeMesh as THREE.Mesh | undefined;

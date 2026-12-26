@@ -163,6 +163,7 @@ export type ContractWalkActor = {
   who: string; actor_id: string; from: number[]; via: number[][]; to: number[];
   delay: number; dur: number; pre_frame: number | null;
   items: string[]; items_from: string[]; hide_items: string[];
+  item_anchors?: Record<string, [number, number, number]>;
   hand: string | null; ride: boolean;
 };
 /** Primitive gerak animatic v5 (data-driven dari action-events.json):
@@ -174,11 +175,17 @@ export type MotionPrim = {
   facing?: number; facingFrom?: number; look?: number; head?: number;
   headFrom?: number; lean?: number; mode?: "sit" | "stand"; body?: [number, number, number]; bodyFrom?: [number, number, number];
   prop?: string; prop2?: string; propTo?: [number, number, number];
-  propFrom?: [number, number, number]; propRotZ?: number; propScale?: number;
+  propFrom?: [number, number, number]; prop2From?: [number, number, number]; prop2To?: [number, number, number]; propRotZ?: number; propScale?: number;
   hideBefore?: boolean; hideAfter?: boolean; showAfter?: boolean; actorHideBefore?: boolean;
   swap?: string; hinge?: "laptop" | "book"; hingeFrom?: number; hingeTo?: number;
   cam?: number; camProp?: boolean; persist?: boolean; persistUntil?: number;
   stills?: number[]; fade?: number;
+  /** animatic v6: jarak kamera director ke fokus aksi (m), tinggi fokus,
+   *  urutan halaman buku yang ditukar bergantian selama jendela aksi,
+   *  putaran badan/kursi, mode samping rig. */
+  camDist?: number; camY?: number; pageSeq?: string[]; rotY?: number; swapOff?: [number, number, number];
+  camFrom?: number; camTo?: number;
+  sideMode?: string; camWho?: string; camPropName?: string;
 };
 export type ContractAction = {
   id: string; source_visual_id: string; beat_id: string; scene_id: string;
@@ -380,6 +387,7 @@ export const CONTRACT_WALKS = actionEvents.actions
       delay: wa.delay, dur: wa.dur,
       pre: wa.pre_frame ?? undefined,
       items: wa.items, itemsFrom: wa.items_from, hideItems: wa.hide_items,
+      itemAnchors: wa.item_anchors,
       hand: (wa.hand ?? undefined) as "keep" | "down" | "keepL" | "keepR" | undefined,
       ride: wa.ride,
     })),

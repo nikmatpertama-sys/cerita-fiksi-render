@@ -31,6 +31,7 @@ export type WalkActor = {
   pre?: number; // frame mulai ditahan di posisi from (belum masuk frame)
   items?: string[]; // item pegangan ikut delta tokoh dari posisi base scene
   itemsFrom?: string[]; // item yang diambil di titik from (ikut delta dari from)
+  itemAnchors?: Record<string, [number, number, number]>; // posisi absolut item di titik from; ikut translasi tokoh persis (kontak tangan tidak teleport)
   hideItems?: string[]; // nama objek yang disembunyikan selama walk/hold
   hand?: "keep" | "down" | "keepL" | "keepR";
   ride?: boolean; // motor: translasi tanpa walk cycle kaki
@@ -46,14 +47,16 @@ export const WALKS: Walk[] = CONTRACT_WALKS;
 export type HideRule = { who: string; stills: number[]; from: number; to: number; items?: string[] };
 export const HIDE: HideRule[] = [
   // warga penanya sudah pulang A153: tidak ada lagi di agen
-  { who: "extra:23", stills: [5, 51, 26, 16, 17, 18, 52, 69, 72], from: 11126, to: 12950, items: ["jari-menunjuk"] },
-  // rekan kantor keluar A224 di builder tepuk; sebulan kemudian (44)
-  // mereka sah hadir lagi sejak establishing V049.
-  { who: "extra:0", stills: [24], from: 16557, to: 16636 },
-  { who: "extra:1", stills: [24], from: 16557, to: 16636 },
+  { who: "extra:23", stills: [5], from: 11126, to: 12950, items: ["jari-menunjuk"] },
+  // antrean berkurang A168: warga beras+baju keluar agen, tidak kembali
+  { who: "extra:21", stills: [5], from: 12760, to: 12950 },
+  { who: "extra:22", stills: [5], from: 12760, to: 12950, items: ["paket-baju", "label"] },
+  // rekan kantor keluar A224 rapat Rabu; sebulan kemudian sah hadir lagi
+  { who: "extra:0", stills: [1], from: 16557, to: 16636 },
+  { who: "extra:1", stills: [1], from: 16557, to: 16636 },
   // rekan kantor keluar satu-satu A243: tidak kembali di rapat akhir
-  { who: "extra:0", stills: [0, 1, 24, 44, 45], from: 18530, to: 20014 },
-  { who: "extra:1", stills: [0, 1, 24, 44, 45], from: 18530, to: 20014 },
+  { who: "extra:0", stills: [44], from: 18530, to: 20014 },
+  { who: "extra:1", stills: [44], from: 18530, to: 20014 },
 ];
 /** still efektif frame ini: override walk/hold menang atas frasa */
 export const effectiveStillAt = (f: number): number => {

@@ -1,2202 +1,2046 @@
 {
-  "schema_version": 1,
-  "script_sha256": "c5c31e9303d457eab8540d892bd17c978548661ad80cd8b76218826df9afbec4",
-  "fps": 30,
-  "total_frames": 20014,
-  "beats": [
+ "schema_version": 1,
+ "script_sha256": "c5c31e9303d457eab8540d892bd17c978548661ad80cd8b76218826df9afbec4",
+ "fps": 30,
+ "total_frames": 20014,
+ "beats": [
+  {
+   "id": "B01",
+   "title": "Kantor pengiriman, ruang rapat, Senin pagi",
+   "sequence_index": 0,
+   "start_frame": 0,
+   "end_frame": 2963
+  },
+  {
+   "id": "B02",
+   "title": "Halaman rumah di kampung, masa kecil Dontol",
+   "sequence_index": 1,
+   "start_frame": 2963,
+   "end_frame": 5012
+  },
+  {
+   "id": "B03",
+   "title": "Rumah orang tua di kampung, Senin malam",
+   "sequence_index": 2,
+   "start_frame": 5012,
+   "end_frame": 8150
+  },
+  {
+   "id": "B04",
+   "title": "Kantor pengiriman, meja Nadia, Selasa pagi",
+   "sequence_index": 3,
+   "start_frame": 8150,
+   "end_frame": 10875
+  },
+  {
+   "id": "B05",
+   "title": "Agen pengiriman di kampung, Selasa sore",
+   "sequence_index": 4,
+   "start_frame": 10875,
+   "end_frame": 13609
+  },
+  {
+   "id": "B06",
+   "title": "Kantor pengiriman, ruang rapat, Rabu pagi",
+   "sequence_index": 5,
+   "start_frame": 13609,
+   "end_frame": 16636
+  },
+  {
+   "id": "B07",
+   "title": "Kantor pengiriman, ruang rapat, sebulan kemudian",
+   "sequence_index": 6,
+   "start_frame": 16636,
+   "end_frame": 20013
+  }
+ ],
+ "scenes": [
+  {
+   "id": "S001",
+   "beat_id": "B01",
+   "sequence_index": 0,
+   "start_frame": 0,
+   "end_frame": 120,
+   "visual_ids": [
+    "V001"
+   ],
+   "source_visual_ids": [
+    "V001"
+   ],
+   "still_segments": [
     {
-      "id": "B01",
-      "title": "Kantor pengiriman, ruang rapat, Senin pagi",
-      "sequence_index": 0,
-      "start_frame": 0,
-      "end_frame": 2963
-    },
-    {
-      "id": "B02",
-      "title": "Halaman rumah di kampung, masa kecil Dontol",
-      "sequence_index": 1,
-      "start_frame": 2963,
-      "end_frame": 5012
-    },
-    {
-      "id": "B03",
-      "title": "Rumah orang tua di kampung, Senin malam",
-      "sequence_index": 2,
-      "start_frame": 5012,
-      "end_frame": 8150
-    },
-    {
-      "id": "B04",
-      "title": "Kantor pengiriman, meja Nadia, Selasa pagi",
-      "sequence_index": 3,
-      "start_frame": 8150,
-      "end_frame": 10875
-    },
-    {
-      "id": "B05",
-      "title": "Agen pengiriman di kampung, Selasa sore",
-      "sequence_index": 4,
-      "start_frame": 10875,
-      "end_frame": 13609
-    },
-    {
-      "id": "B06",
-      "title": "Kantor pengiriman, ruang rapat, Rabu pagi",
-      "sequence_index": 5,
-      "start_frame": 13609,
-      "end_frame": 16636
-    },
-    {
-      "id": "B07",
-      "title": "Kantor pengiriman, ruang rapat, sebulan kemudian",
-      "sequence_index": 6,
-      "start_frame": 16636,
-      "end_frame": 20013
+     "start_frame": 0,
+     "end_frame": 120,
+     "still_id": 0,
+     "still_scene": "rapat-senin"
     }
-  ],
-  "scenes": [
+   ]
+  },
+  {
+   "id": "S002",
+   "beat_id": "B01",
+   "sequence_index": 1,
+   "start_frame": 120,
+   "end_frame": 1006,
+   "visual_ids": [
+    "V002"
+   ],
+   "source_visual_ids": [
+    "V002"
+   ],
+   "still_segments": [
     {
-      "id": "S001",
-      "beat_id": "B01",
-      "sequence_index": 0,
-      "start_frame": 0,
-      "end_frame": 120,
-      "visual_ids": [
-        "V001"
-      ],
-      "source_visual_ids": [
-        "V001"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 0,
-          "end_frame": 12,
-          "still_id": 0,
-          "still_scene": "rapat-senin"
-        },
-        {
-          "start_frame": 13,
-          "end_frame": 52,
-          "still_id": 53,
-          "still_scene": "layar-380-close"
-        },
-        {
-          "start_frame": 53,
-          "end_frame": 120,
-          "still_id": 7,
-          "still_scene": "buku-ambil"
-        }
-      ]
-    },
-    {
-      "id": "S002",
-      "beat_id": "B01",
-      "sequence_index": 1,
-      "start_frame": 120,
-      "end_frame": 1006,
-      "visual_ids": [
-        "V002"
-      ],
-      "source_visual_ids": [
-        "V002"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 120,
-          "end_frame": 1006,
-          "still_id": 0,
-          "still_scene": "rapat-senin"
-        }
-      ]
-    },
-    {
-      "id": "S003",
-      "beat_id": "B01",
-      "sequence_index": 2,
-      "start_frame": 1007,
-      "end_frame": 1395,
-      "visual_ids": [
-        "V003"
-      ],
-      "source_visual_ids": [
-        "V003"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 1007,
-          "end_frame": 1056,
-          "still_id": 0,
-          "still_scene": "rapat-senin"
-        },
-        {
-          "start_frame": 1057,
-          "end_frame": 1108,
-          "still_id": 48,
-          "still_scene": "pulpen-sari-ketuk"
-        },
-        {
-          "start_frame": 1109,
-          "end_frame": 1395,
-          "still_id": 0,
-          "still_scene": "rapat-senin"
-        }
-      ]
-    },
-    {
-      "id": "S004",
-      "beat_id": "B01",
-      "sequence_index": 3,
-      "start_frame": 1396,
-      "end_frame": 1743,
-      "visual_ids": [
-        "V004"
-      ],
-      "source_visual_ids": [
-        "V004"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 1396,
-          "end_frame": 1743,
-          "still_id": 0,
-          "still_scene": "rapat-senin"
-        }
-      ]
-    },
-    {
-      "id": "S005",
-      "beat_id": "B01",
-      "sequence_index": 4,
-      "start_frame": 1744,
-      "end_frame": 2864,
-      "visual_ids": [
-        "V005"
-      ],
-      "source_visual_ids": [
-        "V005"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 1744,
-          "end_frame": 1847,
-          "still_id": 0,
-          "still_scene": "rapat-senin"
-        },
-        {
-          "start_frame": 1848,
-          "end_frame": 2055,
-          "still_id": 53,
-          "still_scene": "layar-380-close"
-        },
-        {
-          "start_frame": 2056,
-          "end_frame": 2864,
-          "still_id": 0,
-          "still_scene": "rapat-senin"
-        }
-      ]
-    },
-    {
-      "id": "S006",
-      "beat_id": "B01",
-      "sequence_index": 5,
-      "start_frame": 2865,
-      "end_frame": 2963,
-      "visual_ids": [
-        "V006"
-      ],
-      "source_visual_ids": [
-        "V006"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 2865,
-          "end_frame": 2891,
-          "still_id": 8,
-          "still_scene": "buku-pakai"
-        },
-        {
-          "start_frame": 2892,
-          "end_frame": 2963,
-          "still_id": 0,
-          "still_scene": "rapat-senin"
-        }
-      ]
-    },
-    {
-      "id": "S007",
-      "beat_id": "B02",
-      "sequence_index": 6,
-      "start_frame": 2963,
-      "end_frame": 3226,
-      "visual_ids": [
-        "V007"
-      ],
-      "source_visual_ids": [
-        "V007"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 2963,
-          "end_frame": 3060,
-          "still_id": 0,
-          "still_scene": "rapat-senin"
-        },
-        {
-          "start_frame": 3061,
-          "end_frame": 3226,
-          "still_id": 2,
-          "still_scene": "halaman-flashback"
-        }
-      ]
-    },
-    {
-      "id": "S008",
-      "beat_id": "B02",
-      "sequence_index": 7,
-      "start_frame": 3226,
-      "end_frame": 3625,
-      "visual_ids": [
-        "V008"
-      ],
-      "source_visual_ids": [
-        "V008"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 3226,
-          "end_frame": 3625,
-          "still_id": 2,
-          "still_scene": "halaman-flashback"
-        }
-      ]
-    },
-    {
-      "id": "S009",
-      "beat_id": "B02",
-      "sequence_index": 8,
-      "start_frame": 3626,
-      "end_frame": 3934,
-      "visual_ids": [
-        "V009"
-      ],
-      "source_visual_ids": [
-        "V009"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 3626,
-          "end_frame": 3934,
-          "still_id": 2,
-          "still_scene": "halaman-flashback"
-        }
-      ]
-    },
-    {
-      "id": "S010",
-      "beat_id": "B02",
-      "sequence_index": 9,
-      "start_frame": 3935,
-      "end_frame": 4262,
-      "visual_ids": [
-        "V010"
-      ],
-      "source_visual_ids": [
-        "V010"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 3935,
-          "end_frame": 4262,
-          "still_id": 2,
-          "still_scene": "halaman-flashback"
-        }
-      ]
-    },
-    {
-      "id": "S011",
-      "beat_id": "B02",
-      "sequence_index": 10,
-      "start_frame": 4263,
-      "end_frame": 4683,
-      "visual_ids": [
-        "V011"
-      ],
-      "source_visual_ids": [
-        "V011"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 4263,
-          "end_frame": 4335,
-          "still_id": 2,
-          "still_scene": "halaman-flashback"
-        },
-        {
-          "start_frame": 4336,
-          "end_frame": 4512,
-          "still_id": 70,
-          "still_scene": "teras-sebelum"
-        },
-        {
-          "start_frame": 4513,
-          "end_frame": 4683,
-          "still_id": 71,
-          "still_scene": "serah-kontak"
-        }
-      ]
-    },
-    {
-      "id": "S012",
-      "beat_id": "B02",
-      "sequence_index": 11,
-      "start_frame": 4684,
-      "end_frame": 4967,
-      "visual_ids": [
-        "V012"
-      ],
-      "source_visual_ids": [
-        "V012"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 4684,
-          "end_frame": 4967,
-          "still_id": 22,
-          "still_scene": "serah-buku"
-        }
-      ]
-    },
-    {
-      "id": "S013",
-      "beat_id": "B02",
-      "sequence_index": 12,
-      "start_frame": 4967,
-      "end_frame": 5012,
-      "visual_ids": [
-        "V013"
-      ],
-      "source_visual_ids": [
-        "V013"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 4967,
-          "end_frame": 4984,
-          "still_id": 22,
-          "still_scene": "serah-buku"
-        },
-        {
-          "start_frame": 4985,
-          "end_frame": 5012,
-          "still_id": 42,
-          "still_scene": "perjalanan-motor"
-        }
-      ]
-    },
-    {
-      "id": "S014",
-      "beat_id": "B03",
-      "sequence_index": 13,
-      "start_frame": 5012,
-      "end_frame": 5384,
-      "visual_ids": [
-        "V014"
-      ],
-      "source_visual_ids": [
-        "V014"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 5012,
-          "end_frame": 5110,
-          "still_id": 42,
-          "still_scene": "perjalanan-motor"
-        },
-        {
-          "start_frame": 5111,
-          "end_frame": 5259,
-          "still_id": 20,
-          "still_scene": "motor-pakai"
-        },
-        {
-          "start_frame": 5260,
-          "end_frame": 5333,
-          "still_id": 19,
-          "still_scene": "motor-ambil"
-        },
-        {
-          "start_frame": 5334,
-          "end_frame": 5384,
-          "still_id": 3,
-          "still_scene": "meja-makan"
-        }
-      ]
-    },
-    {
-      "id": "S015",
-      "beat_id": "B03",
-      "sequence_index": 14,
-      "start_frame": 5384,
-      "end_frame": 6523,
-      "visual_ids": [
-        "V015"
-      ],
-      "source_visual_ids": [
-        "V015"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 5384,
-          "end_frame": 6523,
-          "still_id": 3,
-          "still_scene": "meja-makan"
-        }
-      ]
-    },
-    {
-      "id": "S016",
-      "beat_id": "B03",
-      "sequence_index": 15,
-      "start_frame": 6524,
-      "end_frame": 6895,
-      "visual_ids": [
-        "V016"
-      ],
-      "source_visual_ids": [
-        "V016"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 6524,
-          "end_frame": 6895,
-          "still_id": 3,
-          "still_scene": "meja-makan"
-        }
-      ]
-    },
-    {
-      "id": "S017",
-      "beat_id": "B03",
-      "sequence_index": 16,
-      "start_frame": 6896,
-      "end_frame": 7368,
-      "visual_ids": [
-        "V017"
-      ],
-      "source_visual_ids": [
-        "V017"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 6896,
-          "end_frame": 7368,
-          "still_id": 3,
-          "still_scene": "meja-makan"
-        }
-      ]
-    },
-    {
-      "id": "S018",
-      "beat_id": "B03",
-      "sequence_index": 17,
-      "start_frame": 7369,
-      "end_frame": 7611,
-      "visual_ids": [
-        "V018"
-      ],
-      "source_visual_ids": [
-        "V018"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 7369,
-          "end_frame": 7611,
-          "still_id": 13,
-          "still_scene": "catatan-ambil"
-        }
-      ]
-    },
-    {
-      "id": "S019",
-      "beat_id": "B03",
-      "sequence_index": 18,
-      "start_frame": 7612,
-      "end_frame": 7700,
-      "visual_ids": [
-        "V019"
-      ],
-      "source_visual_ids": [
-        "V019"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 7612,
-          "end_frame": 7699,
-          "still_id": 14,
-          "still_scene": "catatan-pakai"
-        }
-      ]
-    },
-    {
-      "id": "S020",
-      "beat_id": "B03",
-      "sequence_index": 19,
-      "start_frame": 7700,
-      "end_frame": 7866,
-      "visual_ids": [
-        "V020"
-      ],
-      "source_visual_ids": [
-        "V020"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 7700,
-          "end_frame": 7799,
-          "still_id": 14,
-          "still_scene": "catatan-pakai"
-        },
-        {
-          "start_frame": 7800,
-          "end_frame": 7866,
-          "still_id": 68,
-          "still_scene": "catatan-halaman-02"
-        }
-      ]
-    },
-    {
-      "id": "S021",
-      "beat_id": "B03",
-      "sequence_index": 20,
-      "start_frame": 7866,
-      "end_frame": 8150,
-      "visual_ids": [
-        "V021"
-      ],
-      "source_visual_ids": [
-        "V021"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 7866,
-          "end_frame": 8150,
-          "still_id": 3,
-          "still_scene": "meja-makan"
-        }
-      ]
-    },
-    {
-      "id": "S022",
-      "beat_id": "B04",
-      "sequence_index": 21,
-      "start_frame": 8150,
-      "end_frame": 8765,
-      "visual_ids": [
-        "V022"
-      ],
-      "source_visual_ids": [
-        "V022"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 8150,
-          "end_frame": 8400,
-          "still_id": 43,
-          "still_scene": "masuk-kantor"
-        },
-        {
-          "start_frame": 8401,
-          "end_frame": 8765,
-          "still_id": 10,
-          "still_scene": "laptop-ambil"
-        }
-      ]
-    },
-    {
-      "id": "S023",
-      "beat_id": "B04",
-      "sequence_index": 22,
-      "start_frame": 8766,
-      "end_frame": 9041,
-      "visual_ids": [
-        "V023"
-      ],
-      "source_visual_ids": [
-        "V023"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 8766,
-          "end_frame": 9041,
-          "still_id": 4,
-          "still_scene": "meja-nadia"
-        }
-      ]
-    },
-    {
-      "id": "S024",
-      "beat_id": "B04",
-      "sequence_index": 23,
-      "start_frame": 9042,
-      "end_frame": 9462,
-      "visual_ids": [
-        "V024"
-      ],
-      "source_visual_ids": [
-        "V024"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 9042,
-          "end_frame": 9076,
-          "still_id": 4,
-          "still_scene": "meja-nadia"
-        },
-        {
-          "start_frame": 9077,
-          "end_frame": 9462,
-          "still_id": 74,
-          "still_scene": "nadia-pulpen-laptop"
-        }
-      ]
-    },
-    {
-      "id": "S025",
-      "beat_id": "B04",
-      "sequence_index": 24,
-      "start_frame": 9463,
-      "end_frame": 9673,
-      "visual_ids": [
-        "V025"
-      ],
-      "source_visual_ids": [
-        "V025"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 9463,
-          "end_frame": 9673,
-          "still_id": 74,
-          "still_scene": "nadia-pulpen-laptop"
-        }
-      ]
-    },
-    {
-      "id": "S026",
-      "beat_id": "B04",
-      "sequence_index": 25,
-      "start_frame": 9674,
-      "end_frame": 9916,
-      "visual_ids": [
-        "V026"
-      ],
-      "source_visual_ids": [
-        "V026"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 9674,
-          "end_frame": 9916,
-          "still_id": 74,
-          "still_scene": "nadia-pulpen-laptop"
-        }
-      ]
-    },
-    {
-      "id": "S027",
-      "beat_id": "B04",
-      "sequence_index": 26,
-      "start_frame": 9916,
-      "end_frame": 10079,
-      "visual_ids": [
-        "V027"
-      ],
-      "source_visual_ids": [
-        "V027"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 9917,
-          "end_frame": 10079,
-          "still_id": 4,
-          "still_scene": "meja-nadia"
-        }
-      ]
-    },
-    {
-      "id": "S028",
-      "beat_id": "B04",
-      "sequence_index": 27,
-      "start_frame": 10080,
-      "end_frame": 10309,
-      "visual_ids": [
-        "V028"
-      ],
-      "source_visual_ids": [
-        "V028"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 10080,
-          "end_frame": 10147,
-          "still_id": 4,
-          "still_scene": "meja-nadia"
-        },
-        {
-          "start_frame": 10148,
-          "end_frame": 10309,
-          "still_id": 46,
-          "still_scene": "ponsel-close"
-        }
-      ]
-    },
-    {
-      "id": "S029",
-      "beat_id": "B04",
-      "sequence_index": 28,
-      "start_frame": 10309,
-      "end_frame": 10741,
-      "visual_ids": [
-        "V029"
-      ],
-      "source_visual_ids": [
-        "V029"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 10310,
-          "end_frame": 10741,
-          "still_id": 23,
-          "still_scene": "ponsel"
-        }
-      ]
-    },
-    {
-      "id": "S030",
-      "beat_id": "B04",
-      "sequence_index": 29,
-      "start_frame": 10741,
-      "end_frame": 10875,
-      "visual_ids": [
-        "V030"
-      ],
-      "source_visual_ids": [
-        "V030"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 10742,
-          "end_frame": 10797,
-          "still_id": 23,
-          "still_scene": "ponsel"
-        },
-        {
-          "start_frame": 10798,
-          "end_frame": 10875,
-          "still_id": 74,
-          "still_scene": "nadia-pulpen-laptop"
-        }
-      ]
-    },
-    {
-      "id": "S031",
-      "beat_id": "B05",
-      "sequence_index": 30,
-      "start_frame": 10875,
-      "end_frame": 11428,
-      "visual_ids": [
-        "V031"
-      ],
-      "source_visual_ids": [
-        "V031"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 10876,
-          "end_frame": 11428,
-          "still_id": 5,
-          "still_scene": "agen-sore"
-        }
-      ]
-    },
-    {
-      "id": "S032",
-      "beat_id": "B05",
-      "sequence_index": 31,
-      "start_frame": 11429,
-      "end_frame": 11537,
-      "visual_ids": [
-        "V032"
-      ],
-      "source_visual_ids": [
-        "V032"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 11429,
-          "end_frame": 11537,
-          "still_id": 5,
-          "still_scene": "agen-sore"
-        }
-      ]
-    },
-    {
-      "id": "S033",
-      "beat_id": "B05",
-      "sequence_index": 32,
-      "start_frame": 11538,
-      "end_frame": 12093,
-      "visual_ids": [
-        "V033"
-      ],
-      "source_visual_ids": [
-        "V033"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 11538,
-          "end_frame": 11657,
-          "still_id": 16,
-          "still_scene": "label-ambil"
-        },
-        {
-          "start_frame": 11658,
-          "end_frame": 11738,
-          "still_id": 17,
-          "still_scene": "label-pakai"
-        },
-        {
-          "start_frame": 11739,
-          "end_frame": 11818,
-          "still_id": 18,
-          "still_scene": "label-parkir"
-        },
-        {
-          "start_frame": 11819,
-          "end_frame": 12093,
-          "still_id": 51,
-          "still_scene": "agen-geser"
-        }
-      ]
-    },
-    {
-      "id": "S034",
-      "beat_id": "B05",
-      "sequence_index": 33,
-      "start_frame": 12094,
-      "end_frame": 12667,
-      "visual_ids": [
-        "V034"
-      ],
-      "source_visual_ids": [
-        "V034"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 12094,
-          "end_frame": 12170,
-          "still_id": 69,
-          "still_scene": "buku-agen-halaman-01"
-        },
-        {
-          "start_frame": 12171,
-          "end_frame": 12449,
-          "still_id": 52,
-          "still_scene": "buku-agen-close"
-        },
-        {
-          "start_frame": 12450,
-          "end_frame": 12667,
-          "still_id": 5,
-          "still_scene": "agen-sore"
-        }
-      ]
-    },
-    {
-      "id": "S035",
-      "beat_id": "B05",
-      "sequence_index": 34,
-      "start_frame": 12668,
-      "end_frame": 12949,
-      "visual_ids": [
-        "V035"
-      ],
-      "source_visual_ids": [
-        "V035"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 12668,
-          "end_frame": 12949,
-          "still_id": 5,
-          "still_scene": "agen-sore"
-        }
-      ]
-    },
-    {
-      "id": "S036",
-      "beat_id": "B05",
-      "sequence_index": 35,
-      "start_frame": 12950,
-      "end_frame": 13447,
-      "visual_ids": [
-        "V036"
-      ],
-      "source_visual_ids": [
-        "V036"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 12950,
-          "end_frame": 13220,
-          "still_id": 6,
-          "still_scene": "teras-malam"
-        },
-        {
-          "start_frame": 13221,
-          "end_frame": 13447,
-          "still_id": 25,
-          "still_scene": "teh-antar"
-        }
-      ]
-    },
-    {
-      "id": "S037",
-      "beat_id": "B05",
-      "sequence_index": 36,
-      "start_frame": 13447,
-      "end_frame": 13609,
-      "visual_ids": [
-        "V037"
-      ],
-      "source_visual_ids": [
-        "V037"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 13448,
-          "end_frame": 13609,
-          "still_id": 25,
-          "still_scene": "teh-antar"
-        }
-      ]
-    },
-    {
-      "id": "S038",
-      "beat_id": "B06",
-      "sequence_index": 37,
-      "start_frame": 13609,
-      "end_frame": 13965,
-      "visual_ids": [
-        "V038"
-      ],
-      "source_visual_ids": [
-        "V038"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 13610,
-          "end_frame": 13965,
-          "still_id": 1,
-          "still_scene": "rapat-rabu"
-        }
-      ]
-    },
-    {
-      "id": "S039",
-      "beat_id": "B06",
-      "sequence_index": 38,
-      "start_frame": 13966,
-      "end_frame": 14257,
-      "visual_ids": [
-        "V039"
-      ],
-      "source_visual_ids": [
-        "V039"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 13966,
-          "end_frame": 14257,
-          "still_id": 1,
-          "still_scene": "rapat-rabu"
-        }
-      ]
-    },
-    {
-      "id": "S040",
-      "beat_id": "B06",
-      "sequence_index": 39,
-      "start_frame": 14258,
-      "end_frame": 14500,
-      "visual_ids": [
-        "V040"
-      ],
-      "source_visual_ids": [
-        "V040"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 14258,
-          "end_frame": 14500,
-          "still_id": 1,
-          "still_scene": "rapat-rabu"
-        }
-      ]
-    },
-    {
-      "id": "S041",
-      "beat_id": "B06",
-      "sequence_index": 40,
-      "start_frame": 14501,
-      "end_frame": 14739,
-      "visual_ids": [
-        "V041"
-      ],
-      "source_visual_ids": [
-        "V041"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 14501,
-          "end_frame": 14608,
-          "still_id": 47,
-          "still_scene": "layar-810-close"
-        },
-        {
-          "start_frame": 14609,
-          "end_frame": 14739,
-          "still_id": 1,
-          "still_scene": "rapat-rabu"
-        }
-      ]
-    },
-    {
-      "id": "S042",
-      "beat_id": "B06",
-      "sequence_index": 41,
-      "start_frame": 14740,
-      "end_frame": 14916,
-      "visual_ids": [
-        "V042"
-      ],
-      "source_visual_ids": [
-        "V042"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 14740,
-          "end_frame": 14916,
-          "still_id": 1,
-          "still_scene": "rapat-rabu"
-        }
-      ]
-    },
-    {
-      "id": "S043",
-      "beat_id": "B06",
-      "sequence_index": 42,
-      "start_frame": 14916,
-      "end_frame": 15051,
-      "visual_ids": [
-        "V043"
-      ],
-      "source_visual_ids": [
-        "V043"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 14917,
-          "end_frame": 15051,
-          "still_id": 1,
-          "still_scene": "rapat-rabu"
-        }
-      ]
-    },
-    {
-      "id": "S044",
-      "beat_id": "B06",
-      "sequence_index": 43,
-      "start_frame": 15052,
-      "end_frame": 15540,
-      "visual_ids": [
-        "V044"
-      ],
-      "source_visual_ids": [
-        "V044"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 15052,
-          "end_frame": 15540,
-          "still_id": 1,
-          "still_scene": "rapat-rabu"
-        }
-      ]
-    },
-    {
-      "id": "S045",
-      "beat_id": "B06",
-      "sequence_index": 44,
-      "start_frame": 15541,
-      "end_frame": 15890,
-      "visual_ids": [
-        "V045"
-      ],
-      "source_visual_ids": [
-        "V045"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 15541,
-          "end_frame": 15890,
-          "still_id": 1,
-          "still_scene": "rapat-rabu"
-        }
-      ]
-    },
-    {
-      "id": "S046",
-      "beat_id": "B06",
-      "sequence_index": 45,
-      "start_frame": 15891,
-      "end_frame": 16131,
-      "visual_ids": [
-        "V046"
-      ],
-      "source_visual_ids": [
-        "V046"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 15891,
-          "end_frame": 16131,
-          "still_id": 1,
-          "still_scene": "rapat-rabu"
-        }
-      ]
-    },
-    {
-      "id": "S047",
-      "beat_id": "B06",
-      "sequence_index": 46,
-      "start_frame": 16132,
-      "end_frame": 16417,
-      "visual_ids": [
-        "V047"
-      ],
-      "source_visual_ids": [
-        "V047"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 16132,
-          "end_frame": 16279,
-          "still_id": 1,
-          "still_scene": "rapat-rabu"
-        },
-        {
-          "start_frame": 16280,
-          "end_frame": 16417,
-          "still_id": 24,
-          "still_scene": "tepuk-bahu"
-        }
-      ]
-    },
-    {
-      "id": "S048",
-      "beat_id": "B06",
-      "sequence_index": 47,
-      "start_frame": 16418,
-      "end_frame": 16636,
-      "visual_ids": [
-        "V048"
-      ],
-      "source_visual_ids": [
-        "V048"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 16418,
-          "end_frame": 16636,
-          "still_id": 24,
-          "still_scene": "tepuk-bahu"
-        }
-      ]
-    },
-    {
-      "id": "S049",
-      "beat_id": "B07",
-      "sequence_index": 48,
-      "start_frame": 16636,
-      "end_frame": 17037,
-      "visual_ids": [
-        "V049"
-      ],
-      "source_visual_ids": [
-        "V049"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 16637,
-          "end_frame": 17037,
-          "still_id": 44,
-          "still_scene": "presentasi-sebulan"
-        }
-      ]
-    },
-    {
-      "id": "S050",
-      "beat_id": "B07",
-      "sequence_index": 49,
-      "start_frame": 17038,
-      "end_frame": 17399,
-      "visual_ids": [
-        "V050"
-      ],
-      "source_visual_ids": [
-        "V050"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 17038,
-          "end_frame": 17399,
-          "still_id": 44,
-          "still_scene": "presentasi-sebulan"
-        }
-      ]
-    },
-    {
-      "id": "S051",
-      "beat_id": "B07",
-      "sequence_index": 50,
-      "start_frame": 17400,
-      "end_frame": 17943,
-      "visual_ids": [
-        "V051"
-      ],
-      "source_visual_ids": [
-        "V051"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 17400,
-          "end_frame": 17943,
-          "still_id": 44,
-          "still_scene": "presentasi-sebulan"
-        }
-      ]
-    },
-    {
-      "id": "S052",
-      "beat_id": "B07",
-      "sequence_index": 51,
-      "start_frame": 17943,
-      "end_frame": 20013,
-      "visual_ids": [
-        "V052"
-      ],
-      "source_visual_ids": [
-        "V052"
-      ],
-      "still_segments": [
-        {
-          "start_frame": 17944,
-          "end_frame": 18725,
-          "still_id": 44,
-          "still_scene": "presentasi-sebulan"
-        },
-        {
-          "start_frame": 18726,
-          "end_frame": 19410,
-          "still_id": 24,
-          "still_scene": "tepuk-bahu"
-        },
-        {
-          "start_frame": 19411,
-          "end_frame": 20013,
-          "still_id": 45,
-          "still_scene": "keluar-ruangan"
-        }
-      ]
+     "start_frame": 120,
+     "end_frame": 1006,
+     "still_id": 0,
+     "still_scene": "rapat-senin"
     }
-  ],
-  "visuals": [
+   ]
+  },
+  {
+   "id": "S003",
+   "beat_id": "B01",
+   "sequence_index": 2,
+   "start_frame": 1007,
+   "end_frame": 1395,
+   "visual_ids": [
+    "V003"
+   ],
+   "source_visual_ids": [
+    "V003"
+   ],
+   "still_segments": [
     {
-      "id": "V001",
-      "beat_id": "B01",
-      "scene_id": "S001",
-      "sequence_index": 0,
-      "source_text": "Ruang rapat kantor pengiriman, pagi hari. Bu Sari duduk di kepala meja dengan pulpennya tergeletak di meja di depannya, Raka berdiri di sisi kiri layar presentasi memegang pulpennya di tangan kanan, laptop Raka terbuka di meja di depan kursi kosongnya di sisi kiri meja, dekat tempat Raka berdiri, Dontol duduk di ujung kanan meja dengan buku tulis kecil sampul cokelat terbuka di depannya dan pulpennya tergeletak di atas buku kecil itu, rekan-rekan kantor lain duduk mengelilingi meja sebagai extra kelompok. Di layar terbaca judul \"Agen Sukamaju\", kode \"AGN-SKM-02\", rentang \"September-November\", batang total \"380 paket\" yang jauh di bawah garis bertuliskan \"batas sewa 750 paket\", kamera menahan tulisan-tulisan itu terbaca jelas sebelum pindah ke wajah Dontol yang menunduk ke buku kecilnya.",
-      "action_ids": [
-        "A001",
-        "A002",
-        "A003",
-        "A004",
-        "A005",
-        "A006",
-        "A007",
-        "A008",
-        "A009",
-        "A010",
-        "A011"
-      ],
-      "start_frame": 0,
-      "end_frame": 120,
-      "voice_anchor": "L001 (dialog Raka berjalan di atas establishing; lihat Blocker B-01)"
-    },
-    {
-      "id": "V002",
-      "beat_id": "B01",
-      "scene_id": "S002",
-      "sequence_index": 1,
-      "source_text": "Rekan-rekan kantor tertawa, Dontol ikut tersenyum sebentar lalu senyumnya hilang, tangannya mengambil pulpen yang tergeletak di atas buku kecilnya lalu memutar-mutar pulpen itu di atas buku kecilnya.",
-      "action_ids": [
-        "A012",
-        "A013",
-        "A014",
-        "A015",
-        "A016"
-      ],
-      "start_frame": 120,
-      "end_frame": 341,
-      "voice_anchor": "L002 (narasi tawa); putaran pulpen berlanjut sebagai hold L003-L004"
-    },
-    {
-      "id": "V003",
-      "beat_id": "B01",
-      "scene_id": "S003",
-      "sequence_index": 2,
-      "source_text": "Bu Sari mengambil pulpen yang sejak awal rapat tergeletak di meja di depannya, lalu mengetuk meja pelan dengan ujung pulpen itu, tawa di ruangan berhenti, semua menoleh ke Bu Sari lalu ke Dontol.",
-      "action_ids": [
-        "A017",
-        "A018",
-        "A019",
-        "A020"
-      ],
-      "start_frame": 1007,
-      "end_frame": 1209,
-      "voice_anchor": "visual-only pemicu L006; berjalan di bawah L005 (perkenalan Bu Sari)"
-    },
-    {
-      "id": "V004",
-      "beat_id": "B01",
-      "scene_id": "S004",
-      "sequence_index": 3,
-      "source_text": "Dontol diam, melihat grafik di layar, lalu melihat catatan di buku kecilnya. rekan di sebelah Dontol meliriknya, Raka melipat tangan menunggu.",
-      "action_ids": [
-        "A021",
-        "A022",
-        "A023",
-        "A024",
-        "A025"
-      ],
-      "start_frame": 1396,
-      "end_frame": 1562,
-      "voice_anchor": "visual-only sesudah L006; Dontol menjawab L007 sesudahnya"
-    },
-    {
-      "id": "V005",
-      "beat_id": "B01",
-      "scene_id": "S005",
-      "sequence_index": 4,
-      "source_text": "Raka menunjuk grafik batang yang rendah di layar dengan pulpen yang sejak awal rapat dipegangnya di tangan kanan, kamera mendekat sampai tulisan \"Agen Sukamaju\", kode \"AGN-SKM-02\", rentang \"September-November\", nilai \"380 paket\", dan garis \"batas sewa 750 paket\" di layar terbaca jelas, baru kembali ke Raka.",
-      "action_ids": [
-        "A026",
-        "A027",
-        "A028"
-      ],
-      "start_frame": 1744,
-      "end_frame": 2055,
-      "voice_anchor": "L009 (perkenalan Raka) -> L010 (angka 380/750); teks terbaca sebelum/sejalan angka disebut"
-    },
-    {
-      "id": "V006",
-      "beat_id": "B01",
-      "scene_id": "S006",
-      "sequence_index": 5,
-      "source_text": "Dontol menulis kata Jumat di buku kecilnya dengan pulpen yang sejak tadi di tangannya, lalu tangannya berhenti di atas kertas. Raka kembali ke kursi kosongnya di sisi kiri meja lalu menutup laptopnya yang sejak awal rapat terbuka di meja depannya, dengan bunyi keras, rekan-rekan mulai berdiri, Dontol tetap duduk menatap tulisannya, lalu menutup buku kecilnya dan memasukkan buku itu ke saku kemejanya bersama pulpennya.",
-      "action_ids": [
-        "A029",
-        "A030",
-        "A031",
-        "A032",
-        "A033",
-        "A034",
-        "A035",
-        "A036"
-      ],
-      "start_frame": 2865,
-      "end_frame": 2963,
-      "voice_anchor": "L013 kata \"Jumat\" pemicu menulis; sisa aksi sesudah rapat, sebelum transisi V007 (lihat Blocker B-03)"
-    },
-    {
-      "id": "V007",
-      "beat_id": "B02",
-      "scene_id": "S007",
-      "sequence_index": 6,
-      "source_text": "Transisi masuk: pindah waktu, ruang 3 detik — flashback ke masa Dontol masih sekolah dasar, gambar ruang rapat memudar ke halaman rumah di kampung pada sore hari, karung-karung padi berjejer di tanah, Dontol kecil berdiri di depan karung, Pak Darma berdiri di samping karung terakhir, Bu Lastri duduk di bangku teras, di samping bangku itu ada meja kecil teras dengan buku tulis kecil sampul cokelat dan pensil pendek tergeletak di atasnya, anak-anak kampung menonton dari balik pagar sebagai extra kelompok.",
-      "action_ids": [
-        "A037",
-        "A038",
-        "A039",
-        "A040",
-        "A041",
-        "A042",
-        "A043"
-      ],
-      "start_frame": 2963,
-      "end_frame": 3226,
-      "voice_anchor": "transisi ruang 3 detik di gap sebelum L014; establishing berlanjut di bawah L014"
-    },
-    {
-      "id": "V008",
-      "beat_id": "B02",
-      "scene_id": "S008",
-      "sequence_index": 7,
-      "source_text": "Pak Darma menepuk karung padi paling ujung, Dontol kecil menoleh ke bapaknya.",
-      "action_ids": [
-        "A044",
-        "A045"
-      ],
-      "start_frame": 3226,
-      "end_frame": 3425,
-      "voice_anchor": "visual-only; L015 perkenalan Pak Darma di atasnya"
-    },
-    {
-      "id": "V009",
-      "beat_id": "B02",
-      "scene_id": "S009",
-      "sequence_index": 8,
-      "source_text": "Dontol kecil berjalan pelan menyusuri jejeran karung, menunjuk satu-satu dengan jarinya, berhenti di tengah, menggeleng kecil, lalu kembali ke karung pertama dan mulai lagi dari awal. Pak Darma menunggu tanpa menyela.",
-      "action_ids": [
-        "A046",
-        "A047",
-        "A052",
-        "A048",
-        "A049",
-        "A050",
-        "A051"
-      ],
-      "start_frame": 3626,
-      "end_frame": 3893,
-      "voice_anchor": "L017 narasi menghitung; selesai sebelum seruan L018"
-    },
-    {
-      "id": "V010",
-      "beat_id": "B02",
-      "scene_id": "S010",
-      "sequence_index": 9,
-      "source_text": "Anak-anak di balik pagar tertawa, Dontol kecil menunduk, Bu Lastri berdiri dari bangku teras dan menoleh ke arah pagar.",
-      "action_ids": [
-        "A053",
-        "A054",
-        "A055",
-        "A056"
-      ],
-      "start_frame": 3935,
-      "end_frame": 4160,
-      "voice_anchor": "sesudah seruan L018; L019 perkenalan Bu Lastri di atasnya"
-    },
-    {
-      "id": "V011",
-      "beat_id": "B02",
-      "scene_id": "S011",
-      "sequence_index": 10,
-      "source_text": "Dontol kecil menyelesaikan hitungannya di karung terakhir, menoleh ke Pak Darma dan mengangguk. Pak Darma mengangguk balik, berjalan ke meja kecil teras di samping bangku Bu Lastri, mengambil buku tulis kecil sampul cokelat beserta pensil pendek yang tergeletak di atas meja itu, kembali ke Dontol kecil, lalu menyerahkan buku itu dengan pensil pendek terjepit di atas sampulnya, Dontol menerimanya dengan dua tangan.",
-      "action_ids": [
-        "A057",
-        "A058",
-        "A059",
-        "A060",
-        "A061",
-        "A062",
-        "A063",
-        "A064"
-      ],
-      "start_frame": 4263,
-      "end_frame": 4650,
-      "voice_anchor": "L021 narasi hasil hitungan; penyerahan buku selesai sebelum L022"
-    },
-    {
-      "id": "V012",
-      "beat_id": "B02",
-      "scene_id": "S012",
-      "sequence_index": 11,
-      "source_text": "Dontol kecil membuka buku tulis kecil itu, mengambil pensil pendek yang tadi diserahkan Pak Darma bersama buku itu, lalu menulis dengan pensil pendek tersebut, Bu Lastri tersenyum dari teras, anak-anak di pagar bubar berjalan pergi.",
-      "action_ids": [
-        "A065",
-        "A066",
-        "A067",
-        "A068",
-        "A069"
-      ],
-      "start_frame": 4684,
-      "end_frame": 4967,
-      "voice_anchor": "L023 narasi kebiasaan buku; aksi menulis di bawahnya"
-    },
-    {
-      "id": "V013",
-      "beat_id": "B02",
-      "scene_id": "S013",
-      "sequence_index": 12,
-      "source_text": "Transisi masuk: pindah waktu, ruang 2 detik — kembali ke masa kini, halaman rumah kampung memudar, Dontol dewasa terlihat mengendarai motor meninggalkan kota pada sore hari.",
-      "action_ids": [
-        "A070",
-        "A071"
-      ],
-      "start_frame": 4967,
-      "end_frame": 5012,
-      "voice_anchor": "transisi ruang 2 detik tertulis, tetapi gap VO gabungan hanya 5 detik untuk V013+V014 (Blocker B-02)"
-    },
-    {
-      "id": "V014",
-      "beat_id": "B03",
-      "scene_id": "S014",
-      "sequence_index": 13,
-      "source_text": "Transisi masuk: pindah tempat dan pindah waktu, ruang 5 detik — Dontol mengendarai motor di jalan antar-kecamatan sampai berhenti di depan rumah orang tuanya di kampung, ia turun, melepas helm, lalu masuk dan duduk di meja makan. Di meja sudah ada Pak Darma, Bu Lastri, dan Dimas, di depan Pak Darma, Bu Lastri, Dimas, dan kursi yang diduduki Dontol masing-masing ada piring makan dengan sendok tergeletak di samping piring itu, nasi dan lauk ada di tengah meja, dan di samping piring Dimas tergeletak buku tulis besar catatan agen yang baru ia bawa pulang dari agen.",
-      "action_ids": [
-        "A072",
-        "A073",
-        "A074",
-        "A075",
-        "A076",
-        "A077",
-        "A078",
-        "A079"
-      ],
-      "start_frame": 5012,
-      "end_frame": 5384,
-      "voice_anchor": "gap transisi 5 detik + L024 narasi pulang kampung; duduk di meja makan sebelum V015"
-    },
-    {
-      "id": "V015",
-      "beat_id": "B03",
-      "scene_id": "S015",
-      "sequence_index": 14,
-      "source_text": "Dontol mengambil sendok yang tergeletak di samping piringnya dan mulai makan, Pak Darma dan Bu Lastri juga makan dari piring masing-masing dengan sendok masing-masing, Dimas mencondongkan badan ke arah Dontol, Pak Darma dan Bu Lastri ikut menoleh menunggu jawaban.",
-      "action_ids": [
-        "A080",
-        "A081",
-        "A082",
-        "A083",
-        "A084",
-        "A085"
-      ],
-      "start_frame": 5384,
-      "end_frame": 6069,
-      "voice_anchor": "L025-L026 narasi perkenalan Dimas/anak pertama di atas makan; selesai sebelum dialog L027"
-    },
-    {
-      "id": "V016",
-      "beat_id": "B03",
-      "scene_id": "S016",
-      "sequence_index": 15,
-      "source_text": "Bu Lastri meletakkan sendok yang tadi di tangannya ke samping piringnya, menatap Dontol dengan khawatir, Dimas menunduk ke buku catatan agen yang tergeletak di samping piringnya.",
-      "action_ids": [
-        "A086",
-        "A087",
-        "A088"
-      ],
-      "start_frame": 6524,
-      "end_frame": 6600,
-      "voice_anchor": "visual-only sebelum dialog Bu Lastri L030"
-    },
-    {
-      "id": "V017",
-      "beat_id": "B03",
-      "scene_id": "S017",
-      "sequence_index": 16,
-      "source_text": "Pak Darma menyandarkan punggungnya, bicara tenang sambil menatap Dontol, Bu Lastri dan Dimas mendengarkan.",
-      "action_ids": [
-        "A089",
-        "A090",
-        "A091"
-      ],
-      "start_frame": 6896,
-      "end_frame": 7117,
-      "voice_anchor": "dialog Pak Darma L032 di atas aksi ini"
-    },
-    {
-      "id": "V018",
-      "beat_id": "B03",
-      "scene_id": "S018",
-      "sequence_index": 17,
-      "source_text": "Dimas mengambil buku catatan agen yang tergeletak di samping piringnya, membuka buku itu di meja di depannya dan membalik halaman-halamannya, Dontol berhenti makan dengan sendoknya berhenti di atas piringnya dan menoleh ke buku itu.",
-      "action_ids": [
-        "A092",
-        "A093",
-        "A094",
-        "A095",
-        "A096"
-      ],
-      "start_frame": 7369,
-      "end_frame": 7611,
-      "voice_anchor": "visual-only sebelum dialog Dimas L034"
-    },
-    {
-      "id": "V019",
-      "beat_id": "B03",
-      "scene_id": "S019",
-      "sequence_index": 18,
-      "source_text": "Dontol meletakkan sendoknya di samping piringnya, mengeluarkan buku tulis kecil sampul cokelat dan pulpennya dari saku kemejanya, membuka buku itu di meja dan menulis dengan pulpen itu sambil menatap Dimas.",
-      "action_ids": [
-        "A097",
-        "A098",
-        "A099",
-        "A100"
-      ],
-      "start_frame": 7612,
-      "end_frame": 7700,
-      "voice_anchor": "dialog Dontol L035 di akhir aksi menulis/menatap Dimas"
-    },
-    {
-      "id": "V020",
-      "beat_id": "B03",
-      "scene_id": "S020",
-      "sequence_index": 19,
-      "source_text": "Dimas membalik buku catatan agen ke halaman-halaman depan, kamera mendekat sampai tulisan di halaman depan \"Agen Sukamaju - AGN-SKM-01\", tulisan di halaman belakang \"Agen Sukamaju - AGN-SKM-02\", dan catatan di atas halaman kode baru \"Pindah ke sebelah balai desa, 3 November\" terbaca bergantian, baru Dimas menjawab.",
-      "action_ids": [
-        "A101",
-        "A102",
-        "A103"
-      ],
-      "start_frame": 7700,
-      "end_frame": 7866,
-      "voice_anchor": "teks buku terbaca bergantian SEBELUM Dimas menjawab L036 (Blocker B-04: ruang sempit)"
-    },
-    {
-      "id": "V021",
-      "beat_id": "B03",
-      "scene_id": "S021",
-      "sequence_index": 20,
-      "source_text": "Dontol menatap tulisannya sendiri di buku kecil, lalu menutup buku itu dan memasukkannya ke saku kemejanya bersama pulpennya, Pak Darma dan Bu Lastri saling pandang, Dimas menutup buku catatan agennya pelan dan meletakkannya kembali di samping piringnya.",
-      "action_ids": [
-        "A104",
-        "A105",
-        "A106",
-        "A107",
-        "A108"
-      ],
-      "start_frame": 7866,
-      "end_frame": 8150,
-      "voice_anchor": "L037 narasi malam itu di atas penutupan buku"
-    },
-    {
-      "id": "V022",
-      "beat_id": "B04",
-      "scene_id": "S022",
-      "sequence_index": 21,
-      "source_text": "Transisi masuk: pindah tempat dan pindah waktu, ruang 4 detik — pagi berikutnya Dontol berjalan masuk kantor membawa buku kecilnya, melewati meja-meja kerja, lalu berhenti di samping meja Nadia yang sedang membuka laptop, pulpen Nadia tergeletak di meja di samping laptopnya, Nadia menoleh ke Dontol.",
-      "action_ids": [
-        "A109",
-        "A110",
-        "A111",
-        "A112",
-        "A113",
-        "A114"
-      ],
-      "start_frame": 8150,
-      "end_frame": 8509,
-      "voice_anchor": "transisi ruang 4 detik gap sebelum L038 + L038 narasi Nadia; berhenti di meja Nadia sebelum L039"
-    },
-    {
-      "id": "V023",
-      "beat_id": "B04",
-      "scene_id": "S023",
-      "sequence_index": 22,
-      "source_text": "Nadia mengangkat alis, memutar kursinya menghadap Dontol, tangan berhenti di atas keyboard.",
-      "action_ids": [
-        "A115",
-        "A116",
-        "A117"
-      ],
-      "start_frame": 8766,
-      "end_frame": 8920,
-      "voice_anchor": "dialog Nadia L040 di atas reaksi ini"
-    },
-    {
-      "id": "V024",
-      "beat_id": "B04",
-      "scene_id": "S024",
-      "sequence_index": 23,
-      "source_text": "Nadia mengetik di laptopnya, Dontol berdiri di samping mejanya memegang buku kecil di satu tangan. Kamera mendekat ke layar laptop sampai dua baris terbaca jelas: baris atas \"Agen Sukamaju - AGN-SKM-01, September-2 November, 430 paket\", baris bawah \"Agen Sukamaju - AGN-SKM-02, 3 November-30 November, 380 paket\", Nadia berhenti mengetik dan menatap layar.",
-      "action_ids": [
-        "A118",
-        "A119",
-        "A120",
-        "A121"
-      ],
-      "start_frame": 9042,
-      "end_frame": 9200,
-      "voice_anchor": "visual-only; dua baris terbaca sebelum Nadia menyebutnya L042"
-    },
-    {
-      "id": "V025",
-      "beat_id": "B04",
-      "scene_id": "S025",
-      "sequence_index": 24,
-      "source_text": "Nadia mengambil pulpen yang sejak tadi tergeletak di meja di samping laptopnya, lalu menunjuk baris \"AGN-SKM-02, 380 paket\" di layar dengan ujung pulpen itu, lalu menunjuk baris \"AGN-SKM-01, 430 paket\" di atasnya.",
-      "action_ids": [
-        "A122",
-        "A123",
-        "A124"
-      ],
-      "start_frame": 9463,
-      "end_frame": 9673,
-      "voice_anchor": "dialog Nadia L044 menjelaskan sambil menunjuk"
-    },
-    {
-      "id": "V026",
-      "beat_id": "B04",
-      "scene_id": "S026",
-      "sequence_index": 25,
-      "source_text": "Dontol diam menatap dua baris di layar laptop Nadia, napasnya tertahan, tangannya menggenggam buku kecilnya lebih erat sampai sampul cokelatnya menekuk sedikit, bahunya terangkat tegang.",
-      "action_ids": [
-        "A125",
-        "A126",
-        "A127",
-        "A128"
-      ],
-      "start_frame": 9674,
-      "end_frame": 9916,
-      "voice_anchor": "L045 narasi jantung berisik di atas reaksi Dontol"
-    },
-    {
-      "id": "V027",
-      "beat_id": "B04",
-      "scene_id": "S027",
-      "sequence_index": 26,
-      "source_text": "Nadia meletakkan pulpennya kembali di meja di samping laptopnya, tetap duduk di kursinya dan kembali menghadap laptopnya yang masih terbuka di depannya, Dontol mengangguk sambil tetap memegang buku kecilnya di satu tangan, keduanya belum berangkat karena rencana mencocokkan buku Dimas baru sore nanti.",
-      "action_ids": [
-        "A129",
-        "A130",
-        "A131",
-        "A132"
-      ],
-      "start_frame": 9916,
-      "end_frame": 10079,
-      "voice_anchor": "dialog Nadia L046 rencana sore; keduanya belum berangkat"
-    },
-    {
-      "id": "V028",
-      "beat_id": "B04",
-      "scene_id": "S028",
-      "sequence_index": 27,
-      "source_text": "Ponsel Dontol bergetar di saku kemejanya, ia mengeluarkannya dengan tangan yang bebas sementara buku kecilnya tetap tergenggam di tangan satunya, kamera mendekat ke layar ponsel sampai pesan grup kantor dari Raka yang ditujukan ke Dontol terbaca jelas, Nadia mencondongkan badan dari kursinya ikut membaca dari samping Dontol, wajah Dontol berubah tegang.",
-      "action_ids": [
-        "A133",
-        "A134",
-        "A135",
-        "A136",
-        "A137"
-      ],
-      "start_frame": 10080,
-      "end_frame": 10309,
-      "voice_anchor": "pesan Raka L047 terdengar/terbaca; teks ponsel terbaca sebelum reaksi penuh"
-    },
-    {
-      "id": "V029",
-      "beat_id": "B04",
-      "scene_id": "S029",
-      "sequence_index": 28,
-      "source_text": "Dontol menatap layar ponselnya lama, jempolnya berhenti di atas kolom balasan tanpa mengetik apa-apa, Nadia menatap Dontol menunggu.",
-      "action_ids": [
-        "A138",
-        "A139",
-        "A140"
-      ],
-      "start_frame": 10309,
-      "end_frame": 10741,
-      "voice_anchor": "L048 narasi mau membalas di atas tatapan ponsel"
-    },
-    {
-      "id": "V030",
-      "beat_id": "B04",
-      "scene_id": "S030",
-      "sequence_index": 29,
-      "source_text": "Dontol mengangguk, memasukkan ponselnya kembali ke saku, buku kecilnya tetap tergenggam di tangan satunya, lalu berjalan kembali ke mejanya sendiri, sementara Nadia tetap duduk bekerja di mejanya dengan laptop yang masih terbuka sampai waktu berangkat ke agen sore nanti.",
-      "action_ids": [
-        "A141",
-        "A142",
-        "A143",
-        "A144"
-      ],
-      "start_frame": 10741,
-      "end_frame": 10875,
-      "voice_anchor": "dialog Nadia L049; jalan kembali harus selesai sebelum transisi V031 (Blocker B-03)"
-    },
-    {
-      "id": "V031",
-      "beat_id": "B05",
-      "scene_id": "S031",
-      "sequence_index": 30,
-      "source_text": "Transisi masuk: pindah tempat dan pindah waktu, ruang 4 detik — sore hari di agen pengiriman sebelah balai desa, Dimas berdiri di belakang meja agen, buku tulis besar catatan agennya yang pagi tadi ia bawa kembali dari rumah tergeletak di belakang meja di samping tumpukan paket, tumpukan label kosong tergeletak di meja di dekat rak paket, paket-paket bertumpuk di sisi meja, warga antre di depan meja sebagai extra kelompok: warga paling depan meletakkan karung beras kecil di atas meja di depan Dimas, warga berikutnya memegang baju anak terlipat di atas paketnya yang belum ditutup, warga berikutnya lagi berdiri di samping papan tarif ongkir di dinding samping meja sambil menunjuk papan itu ke arah Dimas lalu berbalik pulang tanpa membawa paket. Dontol masuk dari pintu memegang buku kecilnya dan Nadia masuk membawa laptopnya, keduanya berhenti di sisi meja yang kosong, Nadia membuka laptopnya di ujung meja.",
-      "action_ids": [
-        "A145",
-        "A146",
-        "A147",
-        "A148",
-        "A149",
-        "A150",
-        "A151",
-        "A152",
-        "A153",
-        "A154",
-        "A155",
-        "A156"
-      ],
-      "start_frame": 10875,
-      "end_frame": 11306,
-      "voice_anchor": "transisi ruang 4 detik gap sebelum L050 + L050 narasi antrean; masuk agen selesai sebelum L051"
-    },
-    {
-      "id": "V032",
-      "beat_id": "B05",
-      "scene_id": "S032",
-      "sequence_index": 31,
-      "source_text": "Dimas mengangguk ke Nadia dari belakang meja agen, lalu warga berikutnya yang memegang baju anak terlipat di atas paketnya yang belum ditutup menoleh ke Dimas sambil mengangkat paket bajunya sedikit.",
-      "action_ids": [
-        "A157",
-        "A158"
-      ],
-      "start_frame": 11429,
-      "end_frame": 11537,
-      "voice_anchor": "visual-only; warga bicara L052 sesudah mengangkat paket"
-    },
-    {
-      "id": "V033",
-      "beat_id": "B05",
-      "scene_id": "S033",
-      "sequence_index": 32,
-      "source_text": "Dimas mengangguk ke warga pemilik paket baju itu, mengambil satu label dari tumpukan label kosong yang tergeletak di meja di dekat rak paket, lalu menempel label itu ke paket bajunya, lalu Dimas menggeser karung beras warga paling depan ke sisi meja dekat rak paket, sesudah itu Dimas menggeser buku catatan agennya dari belakang meja di samping tumpukan paket ke tengah meja menghadap Nadia dan Dontol.",
-      "action_ids": [
-        "A159",
-        "A160",
-        "A161",
-        "A162",
-        "A163"
-      ],
-      "start_frame": 11538,
-      "end_frame": 11939,
-      "voice_anchor": "L053 narasi Dimas mengenal warga di atas pelayanan; buku di tengah sebelum L054"
-    },
-    {
-      "id": "V034",
-      "beat_id": "B05",
-      "scene_id": "S034",
-      "sequence_index": 33,
-      "source_text": "Nadia membalik halaman buku catatan agen pelan-pelan sambil mencocokkan dengan layar laptopnya, kamera mendekat sampai tulisan di buku itu terbaca bergantian dengan angka yang sama di layar laptop: halaman depan \"Agen Sukamaju - AGN-SKM-01, September-2 November, total 430 paket\", halaman berikutnya \"Agen Sukamaju - AGN-SKM-02, 3 November-30 November, total 380 paket\", dan catatan \"Pindah ke sebelah balai desa, 3 November\", Dontol mengeluarkan pulpennya dari saku kemejanya dan mencatat dengan pulpen itu di buku kecilnya di samping Nadia, Dimas melayani warga berikutnya di ujung meja.",
-      "action_ids": [
-        "A164",
-        "A165",
-        "A166",
-        "A167"
-      ],
-      "start_frame": 12094,
-      "end_frame": 12667,
-      "voice_anchor": "teks buku/laptop terbaca bergantian sebelum kesimpulan L055-L056"
-    },
-    {
-      "id": "V035",
-      "beat_id": "B05",
-      "scene_id": "S035",
-      "sequence_index": 34,
-      "source_text": "Antrean warga mulai berkurang, Dimas menumpuk paket terakhir ke rak, Dontol memasukkan pulpennya kembali ke saku kemejanya, menutup buku kecilnya dan menatap Nadia dengan ragu.",
-      "action_ids": [
-        "A168",
-        "A169",
-        "A170",
-        "A171"
-      ],
-      "start_frame": 12668,
-      "end_frame": 12949,
-      "voice_anchor": "visual-only sebelum dialog Dontol L058"
-    },
-    {
-      "id": "V036",
-      "beat_id": "B05",
-      "scene_id": "S036",
-      "sequence_index": 35,
-      "source_text": "Transisi masuk: pindah tempat dan pindah waktu, ruang 3 detik — malam harinya di teras rumah orang tua, Dontol duduk sendiri membaca buku kecilnya yang sudah ia keluarkan dari saku kemejanya berulang-ulang, Bu Lastri keluar dari pintu membawa segelas teh dan meletakkannya di meja kecil di samping Dontol.",
-      "action_ids": [
-        "A172",
-        "A173",
-        "A174",
-        "A175"
-      ],
-      "start_frame": 12950,
-      "end_frame": 13447,
-      "voice_anchor": "transisi ruang 3 detik gap sebelum L060 + L060 narasi membaca berulang"
-    },
-    {
-      "id": "V037",
-      "beat_id": "B05",
-      "scene_id": "S037",
-      "sequence_index": 36,
-      "source_text": "Bu Lastri duduk di bangku sebelah Dontol, menatap anaknya yang masih memegang buku kecil itu dengan dua tangan.",
-      "action_ids": [
-        "A176",
-        "A177",
-        "A178"
-      ],
-      "start_frame": 13447,
-      "end_frame": 13609,
-      "voice_anchor": "dialog Bu Lastri L061 di atas duduk di samping"
-    },
-    {
-      "id": "V038",
-      "beat_id": "B06",
-      "scene_id": "S038",
-      "sequence_index": 37,
-      "source_text": "Transisi masuk: pindah tempat dan pindah waktu, ruang 3 detik — Rabu pagi di ruang rapat yang sama, Bu Sari duduk di kepala meja, Raka duduk di sisi kiri meja dengan laptopnya yang masih tertutup tergeletak di meja depannya, Nadia duduk di sebelah Dontol dengan laptop terbuka, rekan-rekan kantor duduk mengelilingi meja sebagai extra kelompok, layar presentasi masih kosong, Dontol duduk memegang buku kecilnya di pangkuan.",
-      "action_ids": [
-        "A179",
-        "A180",
-        "A181",
-        "A182",
-        "A183",
-        "A184",
-        "A185",
-        "A186"
-      ],
-      "start_frame": 13609,
-      "end_frame": 13863,
-      "voice_anchor": "transisi ruang 3 detik gap sebelum L062 + L062 narasi; semua duduk sebelum L063"
-    },
-    {
-      "id": "V039",
-      "beat_id": "B06",
-      "scene_id": "S039",
-      "sequence_index": 38,
-      "source_text": "Dontol berdiri pelan, buku kecilnya gemetar sedikit di tangannya, ia membuka halaman catatannya dan menatap Bu Sari, Nadia siap dengan laptopnya, Raka melipat tangan.",
-      "action_ids": [
-        "A187",
-        "A188",
-        "A189",
-        "A190",
-        "A191",
-        "A192"
-      ],
-      "start_frame": 13966,
-      "end_frame": 14257,
-      "voice_anchor": "visual-only; Dontol bicara L064 sesudah berdiri/menatap Bu Sari"
-    },
-    {
-      "id": "V040",
-      "beat_id": "B06",
-      "scene_id": "S040",
-      "sequence_index": 39,
-      "source_text": "Dontol menoleh ke Raka, menarik napas, lalu kembali menatap Bu Sari tanpa duduk lagi.",
-      "action_ids": [
-        "A193",
-        "A194",
-        "A195"
-      ],
-      "start_frame": 14258,
-      "end_frame": 14420,
-      "voice_anchor": "visual-only di antara interupsi Raka L065 dan jawaban Dontol L066"
-    },
-    {
-      "id": "V041",
-      "beat_id": "B06",
-      "scene_id": "S041",
-      "sequence_index": 40,
-      "source_text": "Nadia menekan tombol di laptopnya, layar presentasi menampilkan grafik gabungan dengan tulisan terbaca jelas: judul \"Agen Sukamaju, September-November\", dua bagian batang \"AGN-SKM-01: 430 paket\" dan \"AGN-SKM-02: 380 paket\", total \"810 paket\" yang melewati garis \"batas sewa 750 paket\", kamera menahan tulisan-tulisan itu sampai terbaca jelas, Bu Sari mencondongkan badan membaca layar, Raka terdiam menatap grafik itu.",
-      "action_ids": [
-        "A196",
-        "A197",
-        "A198",
-        "A199",
-        "A200"
-      ],
-      "start_frame": 14501,
-      "end_frame": 14680,
-      "voice_anchor": "grafik gabungan terbaca sebelum Nadia menjelaskan L067"
-    },
-    {
-      "id": "V042",
-      "beat_id": "B06",
-      "scene_id": "S042",
-      "sequence_index": 41,
-      "source_text": "Bu Sari membaca layar sekali lagi, lalu menoleh ke Raka, rekan-rekan kantor saling pandang tanpa bicara.",
-      "action_ids": [
-        "A201",
-        "A202",
-        "A203"
-      ],
-      "start_frame": 14740,
-      "end_frame": 14916,
-      "voice_anchor": "dialog Bu Sari L068 di atas pembacaan ulang/ menoleh Raka"
-    },
-    {
-      "id": "V043",
-      "beat_id": "B06",
-      "scene_id": "S043",
-      "sequence_index": 42,
-      "source_text": "Raka membuka laptopnya yang sejak awal rapat tergeletak tertutup di meja depannya, melihat layar sebentar, lalu menutupnya lagi dan menatap Bu Sari dengan canggung.",
-      "action_ids": [
-        "A204",
-        "A205",
-        "A206",
-        "A207"
-      ],
-      "start_frame": 14916,
-      "end_frame": 15051,
-      "voice_anchor": "dialog Raka L069 sesudah menutup laptop lagi/menatap Bu Sari canggung"
-    },
-    {
-      "id": "V044",
-      "beat_id": "B06",
-      "scene_id": "S044",
-      "sequence_index": 43,
-      "source_text": "Bu Sari mengangguk pelan, menatap Dontol yang masih berdiri memegang buku kecilnya, lalu menatap Raka dan Nadia bergantian.",
-      "action_ids": [
-        "A208",
-        "A209",
-        "A210"
-      ],
-      "start_frame": 15052,
-      "end_frame": 15340,
-      "voice_anchor": "visual-only sebelum keputusan Bu Sari L070"
-    },
-    {
-      "id": "V045",
-      "beat_id": "B06",
-      "scene_id": "S045",
-      "sequence_index": 44,
-      "source_text": "Dontol dan Raka saling pandang kaget, Nadia menahan senyum di sebelah Dontol.",
-      "action_ids": [
-        "A211",
-        "A212"
-      ],
-      "start_frame": 15541,
-      "end_frame": 15890,
-      "voice_anchor": "L072 narasi agen selamat di atas reaksi kaget"
-    },
-    {
-      "id": "V046",
-      "beat_id": "B06",
-      "scene_id": "S046",
-      "sequence_index": 45,
-      "source_text": "Dontol duduk lagi pelan-pelan, meletakkan buku kecilnya di meja, tangannya masih gemetar sedikit, Nadia tersenyum kecil di sebelahnya.",
-      "action_ids": [
-        "A213",
-        "A214",
-        "A215",
-        "A216"
-      ],
-      "start_frame": 15891,
-      "end_frame": 16131,
-      "voice_anchor": "L073 narasi duduk lagi di atas aksi duduk"
-    },
-    {
-      "id": "V047",
-      "beat_id": "B06",
-      "scene_id": "S047",
-      "sequence_index": 46,
-      "source_text": "Raka berdiri, berjalan memutari ujung meja dan berhenti di samping kursi Dontol, menepuk bahu Dontol sekali dengan canggung, Dontol menoleh ke Raka.",
-      "action_ids": [
-        "A217",
-        "A218",
-        "A219",
-        "A220",
-        "A221"
-      ],
-      "start_frame": 16132,
-      "end_frame": 16417,
-      "voice_anchor": "visual-only; Raka minta maaf L074 sesudah menepuk bahu/berhenti di samping Dontol"
-    },
-    {
-      "id": "V048",
-      "beat_id": "B06",
-      "scene_id": "S048",
-      "sequence_index": 47,
-      "source_text": "Raka tertawa kecil dan kembali ke kursinya, rekan-rekan kantor mulai berdiri dan keluar ruangan, Dontol menutup buku tulis kecil sampul cokelatnya dan memasukkannya ke saku kemeja, Nadia menutup laptopnya di sebelahnya.",
-      "action_ids": [
-        "A222",
-        "A223",
-        "A224",
-        "A225",
-        "A226",
-        "A227"
-      ],
-      "start_frame": 16418,
-      "end_frame": 16636,
-      "voice_anchor": "L076 narasi Raka cepat/Dontol menulis di atas pembubaran rapat"
-    },
-    {
-      "id": "V049",
-      "beat_id": "B07",
-      "scene_id": "S049",
-      "sequence_index": 48,
-      "source_text": "Transisi masuk: pindah waktu, ruang 3 detik — sebulan kemudian di ruang rapat yang sama, Bu Sari duduk di kepala meja, Raka dan Nadia duduk di sisi meja, rekan-rekan kantor duduk mengelilingi meja sebagai extra kelompok, Dontol berdiri di depan ruangan memegang buku tulis kecil sampul cokelatnya, semua menoleh ke Dontol dan menunggu tanpa bicara.",
-      "action_ids": [
-        "A228",
-        "A229",
-        "A230",
-        "A231",
-        "A232",
-        "A233"
-      ],
-      "start_frame": 16636,
-      "end_frame": 16933,
-      "voice_anchor": "transisi ruang 3 detik gap sebelum L077 + L077 narasi sebulan kemudian; semua menunggu sebelum L078"
-    },
-    {
-      "id": "V050",
-      "beat_id": "B07",
-      "scene_id": "S050",
-      "sequence_index": 49,
-      "source_text": "Dontol membuka buku kecilnya, menulis sebentar, lalu mengangkat kepala dan menatap Bu Sari. Raka diam menunggu di kursinya, tidak menyela, dan rekan-rekan kantor ikut diam mendengarkan.",
-      "action_ids": [
-        "A234",
-        "A235",
-        "A236",
-        "A237",
-        "A238"
-      ],
-      "start_frame": 17038,
-      "end_frame": 17399,
-      "voice_anchor": "visual-only; Dontol menjawab L079 sesudah menulis/mengangkat kepala"
-    },
-    {
-      "id": "V051",
-      "beat_id": "B07",
-      "scene_id": "S051",
-      "sequence_index": 50,
-      "source_text": "Bu Sari mengangguk, Raka menoleh ke Dontol dan mengangguk sekali, Dontol menutup buku kecilnya pelan-pelan dan tersenyum lega.",
-      "action_ids": [
-        "A239",
-        "A240",
-        "A241",
-        "A242"
-      ],
-      "start_frame": 17400,
-      "end_frame": 17943,
-      "voice_anchor": "L081-L083 narasi menunggu + pepatah \"Tong kosong nyaring bunyinya\" di atas reaksi lega"
-    },
-    {
-      "id": "V052",
-      "beat_id": "B07",
-      "scene_id": "S052",
-      "sequence_index": 51,
-      "source_text": "Rapat selesai, rekan-rekan kantor berdiri dan keluar ruangan satu-satu, Nadia menutup laptopnya, Bu Sari mengumpulkan berkas di depannya, Raka berjalan ke samping Dontol dan menepuk bahunya sekali, Dontol tersenyum, menutup buku tulis kecil sampul cokelatnya, lalu memasukkan buku itu ke saku kemejanya sambil tetap berjalan keluar ruangan bareng Raka dan Nadia, tokoh-tokoh tetap beraksi kontinu selama narasi penutup.",
-      "action_ids": [
-        "A243",
-        "A244",
-        "A245",
-        "A246",
-        "A247",
-        "A248",
-        "A249",
-        "A250"
-      ],
-      "start_frame": 17943,
-      "end_frame": 19999,
-      "voice_anchor": "L084-L089 narasi penutup+CTA; tokoh beraksi kontinu selama narasi penutup (Blocker B-05: rentang 68,07 detik)"
+     "start_frame": 1007,
+     "end_frame": 1395,
+     "still_id": 0,
+     "still_scene": "rapat-senin"
     }
-  ],
-  "holds": []
+   ]
+  },
+  {
+   "id": "S004",
+   "beat_id": "B01",
+   "sequence_index": 3,
+   "start_frame": 1396,
+   "end_frame": 1743,
+   "visual_ids": [
+    "V004"
+   ],
+   "source_visual_ids": [
+    "V004"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 1396,
+     "end_frame": 1743,
+     "still_id": 0,
+     "still_scene": "rapat-senin"
+    }
+   ]
+  },
+  {
+   "id": "S005",
+   "beat_id": "B01",
+   "sequence_index": 4,
+   "start_frame": 1744,
+   "end_frame": 2864,
+   "visual_ids": [
+    "V005"
+   ],
+   "source_visual_ids": [
+    "V005"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 1744,
+     "end_frame": 2864,
+     "still_id": 0,
+     "still_scene": "rapat-senin"
+    }
+   ]
+  },
+  {
+   "id": "S006",
+   "beat_id": "B01",
+   "sequence_index": 5,
+   "start_frame": 2865,
+   "end_frame": 2963,
+   "visual_ids": [
+    "V006"
+   ],
+   "source_visual_ids": [
+    "V006"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 2865,
+     "end_frame": 2963,
+     "still_id": 0,
+     "still_scene": "rapat-senin"
+    }
+   ]
+  },
+  {
+   "id": "S007",
+   "beat_id": "B02",
+   "sequence_index": 6,
+   "start_frame": 2963,
+   "end_frame": 3226,
+   "visual_ids": [
+    "V007"
+   ],
+   "source_visual_ids": [
+    "V007"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 2963,
+     "end_frame": 3226,
+     "still_id": 2,
+     "still_scene": "halaman-flashback"
+    }
+   ]
+  },
+  {
+   "id": "S008",
+   "beat_id": "B02",
+   "sequence_index": 7,
+   "start_frame": 3226,
+   "end_frame": 3625,
+   "visual_ids": [
+    "V008"
+   ],
+   "source_visual_ids": [
+    "V008"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 3226,
+     "end_frame": 3625,
+     "still_id": 2,
+     "still_scene": "halaman-flashback"
+    }
+   ]
+  },
+  {
+   "id": "S009",
+   "beat_id": "B02",
+   "sequence_index": 8,
+   "start_frame": 3626,
+   "end_frame": 3934,
+   "visual_ids": [
+    "V009"
+   ],
+   "source_visual_ids": [
+    "V009"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 3626,
+     "end_frame": 3934,
+     "still_id": 2,
+     "still_scene": "halaman-flashback"
+    }
+   ]
+  },
+  {
+   "id": "S010",
+   "beat_id": "B02",
+   "sequence_index": 9,
+   "start_frame": 3935,
+   "end_frame": 4262,
+   "visual_ids": [
+    "V010"
+   ],
+   "source_visual_ids": [
+    "V010"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 3935,
+     "end_frame": 4262,
+     "still_id": 2,
+     "still_scene": "halaman-flashback"
+    }
+   ]
+  },
+  {
+   "id": "S011",
+   "beat_id": "B02",
+   "sequence_index": 10,
+   "start_frame": 4263,
+   "end_frame": 4683,
+   "visual_ids": [
+    "V011"
+   ],
+   "source_visual_ids": [
+    "V011"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 4263,
+     "end_frame": 4683,
+     "still_id": 2,
+     "still_scene": "halaman-flashback"
+    }
+   ]
+  },
+  {
+   "id": "S012",
+   "beat_id": "B02",
+   "sequence_index": 11,
+   "start_frame": 4684,
+   "end_frame": 4967,
+   "visual_ids": [
+    "V012"
+   ],
+   "source_visual_ids": [
+    "V012"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 4684,
+     "end_frame": 4967,
+     "still_id": 2,
+     "still_scene": "halaman-flashback"
+    }
+   ]
+  },
+  {
+   "id": "S013",
+   "beat_id": "B02",
+   "sequence_index": 12,
+   "start_frame": 4967,
+   "end_frame": 5012,
+   "visual_ids": [
+    "V013"
+   ],
+   "source_visual_ids": [
+    "V013"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 4967,
+     "end_frame": 4984,
+     "still_id": 2,
+     "still_scene": "halaman-flashback"
+    },
+    {
+     "start_frame": 4985,
+     "end_frame": 5012,
+     "still_id": 42,
+     "still_scene": "perjalanan-motor"
+    }
+   ]
+  },
+  {
+   "id": "S014",
+   "beat_id": "B03",
+   "sequence_index": 13,
+   "start_frame": 5012,
+   "end_frame": 5384,
+   "visual_ids": [
+    "V014"
+   ],
+   "source_visual_ids": [
+    "V014"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 5012,
+     "end_frame": 5334,
+     "still_id": 42,
+     "still_scene": "perjalanan-motor"
+    },
+    {
+     "start_frame": 5335,
+     "end_frame": 5384,
+     "still_id": 3,
+     "still_scene": "meja-makan"
+    }
+   ]
+  },
+  {
+   "id": "S015",
+   "beat_id": "B03",
+   "sequence_index": 14,
+   "start_frame": 5384,
+   "end_frame": 6523,
+   "visual_ids": [
+    "V015"
+   ],
+   "source_visual_ids": [
+    "V015"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 5384,
+     "end_frame": 6523,
+     "still_id": 3,
+     "still_scene": "meja-makan"
+    }
+   ]
+  },
+  {
+   "id": "S016",
+   "beat_id": "B03",
+   "sequence_index": 15,
+   "start_frame": 6524,
+   "end_frame": 6895,
+   "visual_ids": [
+    "V016"
+   ],
+   "source_visual_ids": [
+    "V016"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 6524,
+     "end_frame": 6895,
+     "still_id": 3,
+     "still_scene": "meja-makan"
+    }
+   ]
+  },
+  {
+   "id": "S017",
+   "beat_id": "B03",
+   "sequence_index": 16,
+   "start_frame": 6896,
+   "end_frame": 7368,
+   "visual_ids": [
+    "V017"
+   ],
+   "source_visual_ids": [
+    "V017"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 6896,
+     "end_frame": 7368,
+     "still_id": 3,
+     "still_scene": "meja-makan"
+    }
+   ]
+  },
+  {
+   "id": "S018",
+   "beat_id": "B03",
+   "sequence_index": 17,
+   "start_frame": 7369,
+   "end_frame": 7611,
+   "visual_ids": [
+    "V018"
+   ],
+   "source_visual_ids": [
+    "V018"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 7369,
+     "end_frame": 7611,
+     "still_id": 3,
+     "still_scene": "meja-makan"
+    }
+   ]
+  },
+  {
+   "id": "S019",
+   "beat_id": "B03",
+   "sequence_index": 18,
+   "start_frame": 7612,
+   "end_frame": 7700,
+   "visual_ids": [
+    "V019"
+   ],
+   "source_visual_ids": [
+    "V019"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 7612,
+     "end_frame": 7700,
+     "still_id": 3,
+     "still_scene": "meja-makan"
+    }
+   ]
+  },
+  {
+   "id": "S020",
+   "beat_id": "B03",
+   "sequence_index": 19,
+   "start_frame": 7700,
+   "end_frame": 7866,
+   "visual_ids": [
+    "V020"
+   ],
+   "source_visual_ids": [
+    "V020"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 7700,
+     "end_frame": 7866,
+     "still_id": 3,
+     "still_scene": "meja-makan"
+    }
+   ]
+  },
+  {
+   "id": "S021",
+   "beat_id": "B03",
+   "sequence_index": 20,
+   "start_frame": 7866,
+   "end_frame": 8150,
+   "visual_ids": [
+    "V021"
+   ],
+   "source_visual_ids": [
+    "V021"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 7866,
+     "end_frame": 8150,
+     "still_id": 3,
+     "still_scene": "meja-makan"
+    }
+   ]
+  },
+  {
+   "id": "S022",
+   "beat_id": "B04",
+   "sequence_index": 21,
+   "start_frame": 8150,
+   "end_frame": 8765,
+   "visual_ids": [
+    "V022"
+   ],
+   "source_visual_ids": [
+    "V022"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 8150,
+     "end_frame": 8365,
+     "still_id": 43,
+     "still_scene": "masuk-kantor"
+    },
+    {
+     "start_frame": 8366,
+     "end_frame": 8765,
+     "still_id": 4,
+     "still_scene": "meja-nadia"
+    }
+   ]
+  },
+  {
+   "id": "S023",
+   "beat_id": "B04",
+   "sequence_index": 22,
+   "start_frame": 8766,
+   "end_frame": 9041,
+   "visual_ids": [
+    "V023"
+   ],
+   "source_visual_ids": [
+    "V023"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 8766,
+     "end_frame": 9041,
+     "still_id": 4,
+     "still_scene": "meja-nadia"
+    }
+   ]
+  },
+  {
+   "id": "S024",
+   "beat_id": "B04",
+   "sequence_index": 23,
+   "start_frame": 9042,
+   "end_frame": 9462,
+   "visual_ids": [
+    "V024"
+   ],
+   "source_visual_ids": [
+    "V024"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 9042,
+     "end_frame": 9462,
+     "still_id": 4,
+     "still_scene": "meja-nadia"
+    }
+   ]
+  },
+  {
+   "id": "S025",
+   "beat_id": "B04",
+   "sequence_index": 24,
+   "start_frame": 9463,
+   "end_frame": 9673,
+   "visual_ids": [
+    "V025"
+   ],
+   "source_visual_ids": [
+    "V025"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 9463,
+     "end_frame": 9673,
+     "still_id": 4,
+     "still_scene": "meja-nadia"
+    }
+   ]
+  },
+  {
+   "id": "S026",
+   "beat_id": "B04",
+   "sequence_index": 25,
+   "start_frame": 9674,
+   "end_frame": 9916,
+   "visual_ids": [
+    "V026"
+   ],
+   "source_visual_ids": [
+    "V026"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 9674,
+     "end_frame": 9916,
+     "still_id": 4,
+     "still_scene": "meja-nadia"
+    }
+   ]
+  },
+  {
+   "id": "S027",
+   "beat_id": "B04",
+   "sequence_index": 26,
+   "start_frame": 9916,
+   "end_frame": 10079,
+   "visual_ids": [
+    "V027"
+   ],
+   "source_visual_ids": [
+    "V027"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 9916,
+     "end_frame": 10079,
+     "still_id": 4,
+     "still_scene": "meja-nadia"
+    }
+   ]
+  },
+  {
+   "id": "S028",
+   "beat_id": "B04",
+   "sequence_index": 27,
+   "start_frame": 10080,
+   "end_frame": 10309,
+   "visual_ids": [
+    "V028"
+   ],
+   "source_visual_ids": [
+    "V028"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 10080,
+     "end_frame": 10309,
+     "still_id": 4,
+     "still_scene": "meja-nadia"
+    }
+   ]
+  },
+  {
+   "id": "S029",
+   "beat_id": "B04",
+   "sequence_index": 28,
+   "start_frame": 10309,
+   "end_frame": 10741,
+   "visual_ids": [
+    "V029"
+   ],
+   "source_visual_ids": [
+    "V029"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 10309,
+     "end_frame": 10741,
+     "still_id": 4,
+     "still_scene": "meja-nadia"
+    }
+   ]
+  },
+  {
+   "id": "S030",
+   "beat_id": "B04",
+   "sequence_index": 29,
+   "start_frame": 10741,
+   "end_frame": 10875,
+   "visual_ids": [
+    "V030"
+   ],
+   "source_visual_ids": [
+    "V030"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 10741,
+     "end_frame": 10875,
+     "still_id": 4,
+     "still_scene": "meja-nadia"
+    }
+   ]
+  },
+  {
+   "id": "S031",
+   "beat_id": "B05",
+   "sequence_index": 30,
+   "start_frame": 10875,
+   "end_frame": 11428,
+   "visual_ids": [
+    "V031"
+   ],
+   "source_visual_ids": [
+    "V031"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 10875,
+     "end_frame": 11428,
+     "still_id": 5,
+     "still_scene": "agen-sore"
+    }
+   ]
+  },
+  {
+   "id": "S032",
+   "beat_id": "B05",
+   "sequence_index": 31,
+   "start_frame": 11429,
+   "end_frame": 11537,
+   "visual_ids": [
+    "V032"
+   ],
+   "source_visual_ids": [
+    "V032"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 11429,
+     "end_frame": 11537,
+     "still_id": 5,
+     "still_scene": "agen-sore"
+    }
+   ]
+  },
+  {
+   "id": "S033",
+   "beat_id": "B05",
+   "sequence_index": 32,
+   "start_frame": 11538,
+   "end_frame": 12093,
+   "visual_ids": [
+    "V033"
+   ],
+   "source_visual_ids": [
+    "V033"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 11538,
+     "end_frame": 12093,
+     "still_id": 5,
+     "still_scene": "agen-sore"
+    }
+   ]
+  },
+  {
+   "id": "S034",
+   "beat_id": "B05",
+   "sequence_index": 33,
+   "start_frame": 12094,
+   "end_frame": 12667,
+   "visual_ids": [
+    "V034"
+   ],
+   "source_visual_ids": [
+    "V034"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 12094,
+     "end_frame": 12667,
+     "still_id": 5,
+     "still_scene": "agen-sore"
+    }
+   ]
+  },
+  {
+   "id": "S035",
+   "beat_id": "B05",
+   "sequence_index": 34,
+   "start_frame": 12668,
+   "end_frame": 12949,
+   "visual_ids": [
+    "V035"
+   ],
+   "source_visual_ids": [
+    "V035"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 12668,
+     "end_frame": 12949,
+     "still_id": 5,
+     "still_scene": "agen-sore"
+    }
+   ]
+  },
+  {
+   "id": "S036",
+   "beat_id": "B05",
+   "sequence_index": 35,
+   "start_frame": 12950,
+   "end_frame": 13447,
+   "visual_ids": [
+    "V036"
+   ],
+   "source_visual_ids": [
+    "V036"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 12950,
+     "end_frame": 13447,
+     "still_id": 25,
+     "still_scene": "teh-antar"
+    }
+   ]
+  },
+  {
+   "id": "S037",
+   "beat_id": "B05",
+   "sequence_index": 36,
+   "start_frame": 13447,
+   "end_frame": 13609,
+   "visual_ids": [
+    "V037"
+   ],
+   "source_visual_ids": [
+    "V037"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 13447,
+     "end_frame": 13609,
+     "still_id": 25,
+     "still_scene": "teh-antar"
+    }
+   ]
+  },
+  {
+   "id": "S038",
+   "beat_id": "B06",
+   "sequence_index": 37,
+   "start_frame": 13609,
+   "end_frame": 13965,
+   "visual_ids": [
+    "V038"
+   ],
+   "source_visual_ids": [
+    "V038"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 13609,
+     "end_frame": 13965,
+     "still_id": 1,
+     "still_scene": "rapat-rabu"
+    }
+   ]
+  },
+  {
+   "id": "S039",
+   "beat_id": "B06",
+   "sequence_index": 38,
+   "start_frame": 13966,
+   "end_frame": 14257,
+   "visual_ids": [
+    "V039"
+   ],
+   "source_visual_ids": [
+    "V039"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 13966,
+     "end_frame": 14257,
+     "still_id": 1,
+     "still_scene": "rapat-rabu"
+    }
+   ]
+  },
+  {
+   "id": "S040",
+   "beat_id": "B06",
+   "sequence_index": 39,
+   "start_frame": 14258,
+   "end_frame": 14500,
+   "visual_ids": [
+    "V040"
+   ],
+   "source_visual_ids": [
+    "V040"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 14258,
+     "end_frame": 14500,
+     "still_id": 1,
+     "still_scene": "rapat-rabu"
+    }
+   ]
+  },
+  {
+   "id": "S041",
+   "beat_id": "B06",
+   "sequence_index": 40,
+   "start_frame": 14501,
+   "end_frame": 14739,
+   "visual_ids": [
+    "V041"
+   ],
+   "source_visual_ids": [
+    "V041"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 14501,
+     "end_frame": 14739,
+     "still_id": 1,
+     "still_scene": "rapat-rabu"
+    }
+   ]
+  },
+  {
+   "id": "S042",
+   "beat_id": "B06",
+   "sequence_index": 41,
+   "start_frame": 14740,
+   "end_frame": 14916,
+   "visual_ids": [
+    "V042"
+   ],
+   "source_visual_ids": [
+    "V042"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 14740,
+     "end_frame": 14916,
+     "still_id": 1,
+     "still_scene": "rapat-rabu"
+    }
+   ]
+  },
+  {
+   "id": "S043",
+   "beat_id": "B06",
+   "sequence_index": 42,
+   "start_frame": 14916,
+   "end_frame": 15051,
+   "visual_ids": [
+    "V043"
+   ],
+   "source_visual_ids": [
+    "V043"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 14916,
+     "end_frame": 15051,
+     "still_id": 1,
+     "still_scene": "rapat-rabu"
+    }
+   ]
+  },
+  {
+   "id": "S044",
+   "beat_id": "B06",
+   "sequence_index": 43,
+   "start_frame": 15052,
+   "end_frame": 15540,
+   "visual_ids": [
+    "V044"
+   ],
+   "source_visual_ids": [
+    "V044"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 15052,
+     "end_frame": 15540,
+     "still_id": 1,
+     "still_scene": "rapat-rabu"
+    }
+   ]
+  },
+  {
+   "id": "S045",
+   "beat_id": "B06",
+   "sequence_index": 44,
+   "start_frame": 15541,
+   "end_frame": 15890,
+   "visual_ids": [
+    "V045"
+   ],
+   "source_visual_ids": [
+    "V045"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 15541,
+     "end_frame": 15890,
+     "still_id": 1,
+     "still_scene": "rapat-rabu"
+    }
+   ]
+  },
+  {
+   "id": "S046",
+   "beat_id": "B06",
+   "sequence_index": 45,
+   "start_frame": 15891,
+   "end_frame": 16131,
+   "visual_ids": [
+    "V046"
+   ],
+   "source_visual_ids": [
+    "V046"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 15891,
+     "end_frame": 16131,
+     "still_id": 1,
+     "still_scene": "rapat-rabu"
+    }
+   ]
+  },
+  {
+   "id": "S047",
+   "beat_id": "B06",
+   "sequence_index": 46,
+   "start_frame": 16132,
+   "end_frame": 16417,
+   "visual_ids": [
+    "V047"
+   ],
+   "source_visual_ids": [
+    "V047"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 16132,
+     "end_frame": 16417,
+     "still_id": 1,
+     "still_scene": "rapat-rabu"
+    }
+   ]
+  },
+  {
+   "id": "S048",
+   "beat_id": "B06",
+   "sequence_index": 47,
+   "start_frame": 16418,
+   "end_frame": 16636,
+   "visual_ids": [
+    "V048"
+   ],
+   "source_visual_ids": [
+    "V048"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 16418,
+     "end_frame": 16636,
+     "still_id": 1,
+     "still_scene": "rapat-rabu"
+    }
+   ]
+  },
+  {
+   "id": "S049",
+   "beat_id": "B07",
+   "sequence_index": 48,
+   "start_frame": 16636,
+   "end_frame": 17037,
+   "visual_ids": [
+    "V049"
+   ],
+   "source_visual_ids": [
+    "V049"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 16636,
+     "end_frame": 17037,
+     "still_id": 44,
+     "still_scene": "presentasi-sebulan"
+    }
+   ]
+  },
+  {
+   "id": "S050",
+   "beat_id": "B07",
+   "sequence_index": 49,
+   "start_frame": 17038,
+   "end_frame": 17399,
+   "visual_ids": [
+    "V050"
+   ],
+   "source_visual_ids": [
+    "V050"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 17038,
+     "end_frame": 17399,
+     "still_id": 44,
+     "still_scene": "presentasi-sebulan"
+    }
+   ]
+  },
+  {
+   "id": "S051",
+   "beat_id": "B07",
+   "sequence_index": 50,
+   "start_frame": 17400,
+   "end_frame": 17943,
+   "visual_ids": [
+    "V051"
+   ],
+   "source_visual_ids": [
+    "V051"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 17400,
+     "end_frame": 17943,
+     "still_id": 44,
+     "still_scene": "presentasi-sebulan"
+    }
+   ]
+  },
+  {
+   "id": "S052",
+   "beat_id": "B07",
+   "sequence_index": 51,
+   "start_frame": 17943,
+   "end_frame": 20013,
+   "visual_ids": [
+    "V052"
+   ],
+   "source_visual_ids": [
+    "V052"
+   ],
+   "still_segments": [
+    {
+     "start_frame": 17943,
+     "end_frame": 20013,
+     "still_id": 44,
+     "still_scene": "presentasi-sebulan"
+    }
+   ]
+  }
+ ],
+ "visuals": [
+  {
+   "id": "V001",
+   "beat_id": "B01",
+   "scene_id": "S001",
+   "sequence_index": 0,
+   "source_text": "Ruang rapat kantor pengiriman, pagi hari. Bu Sari duduk di kepala meja dengan pulpennya tergeletak di meja di depannya, Raka berdiri di sisi kiri layar presentasi memegang pulpennya di tangan kanan, laptop Raka terbuka di meja di depan kursi kosongnya di sisi kiri meja, dekat tempat Raka berdiri, Dontol duduk di ujung kanan meja dengan buku tulis kecil sampul cokelat terbuka di depannya dan pulpennya tergeletak di atas buku kecil itu, rekan-rekan kantor lain duduk mengelilingi meja sebagai extra kelompok. Di layar terbaca judul \"Agen Sukamaju\", kode \"AGN-SKM-02\", rentang \"September-November\", batang total \"380 paket\" yang jauh di bawah garis bertuliskan \"batas sewa 750 paket\", kamera menahan tulisan-tulisan itu terbaca jelas sebelum pindah ke wajah Dontol yang menunduk ke buku kecilnya.",
+   "action_ids": [
+    "A001",
+    "A002",
+    "A003",
+    "A004",
+    "A005",
+    "A006",
+    "A007",
+    "A008",
+    "A009",
+    "A010",
+    "A011"
+   ],
+   "start_frame": 0,
+   "end_frame": 120,
+   "voice_anchor": "L001 (dialog Raka berjalan di atas establishing; lihat Blocker B-01)"
+  },
+  {
+   "id": "V002",
+   "beat_id": "B01",
+   "scene_id": "S002",
+   "sequence_index": 1,
+   "source_text": "Rekan-rekan kantor tertawa, Dontol ikut tersenyum sebentar lalu senyumnya hilang, tangannya mengambil pulpen yang tergeletak di atas buku kecilnya lalu memutar-mutar pulpen itu di atas buku kecilnya.",
+   "action_ids": [
+    "A012",
+    "A013",
+    "A014",
+    "A015",
+    "A016"
+   ],
+   "start_frame": 120,
+   "end_frame": 341,
+   "voice_anchor": "L002 (narasi tawa); putaran pulpen berlanjut sebagai hold L003-L004"
+  },
+  {
+   "id": "V003",
+   "beat_id": "B01",
+   "scene_id": "S003",
+   "sequence_index": 2,
+   "source_text": "Bu Sari mengambil pulpen yang sejak awal rapat tergeletak di meja di depannya, lalu mengetuk meja pelan dengan ujung pulpen itu, tawa di ruangan berhenti, semua menoleh ke Bu Sari lalu ke Dontol.",
+   "action_ids": [
+    "A017",
+    "A018",
+    "A019",
+    "A020"
+   ],
+   "start_frame": 1007,
+   "end_frame": 1209,
+   "voice_anchor": "visual-only pemicu L006; berjalan di bawah L005 (perkenalan Bu Sari)"
+  },
+  {
+   "id": "V004",
+   "beat_id": "B01",
+   "scene_id": "S004",
+   "sequence_index": 3,
+   "source_text": "Dontol diam, melihat grafik di layar, lalu melihat catatan di buku kecilnya. rekan di sebelah Dontol meliriknya, Raka melipat tangan menunggu.",
+   "action_ids": [
+    "A021",
+    "A022",
+    "A023",
+    "A024",
+    "A025"
+   ],
+   "start_frame": 1396,
+   "end_frame": 1562,
+   "voice_anchor": "visual-only sesudah L006; Dontol menjawab L007 sesudahnya"
+  },
+  {
+   "id": "V005",
+   "beat_id": "B01",
+   "scene_id": "S005",
+   "sequence_index": 4,
+   "source_text": "Raka menunjuk grafik batang yang rendah di layar dengan pulpen yang sejak awal rapat dipegangnya di tangan kanan, kamera mendekat sampai tulisan \"Agen Sukamaju\", kode \"AGN-SKM-02\", rentang \"September-November\", nilai \"380 paket\", dan garis \"batas sewa 750 paket\" di layar terbaca jelas, baru kembali ke Raka.",
+   "action_ids": [
+    "A026",
+    "A027",
+    "A028"
+   ],
+   "start_frame": 1744,
+   "end_frame": 2055,
+   "voice_anchor": "L009 (perkenalan Raka) -> L010 (angka 380/750); teks terbaca sebelum/sejalan angka disebut"
+  },
+  {
+   "id": "V006",
+   "beat_id": "B01",
+   "scene_id": "S006",
+   "sequence_index": 5,
+   "source_text": "Dontol menulis kata Jumat di buku kecilnya dengan pulpen yang sejak tadi di tangannya, lalu tangannya berhenti di atas kertas. Raka kembali ke kursi kosongnya di sisi kiri meja lalu menutup laptopnya yang sejak awal rapat terbuka di meja depannya, dengan bunyi keras, rekan-rekan mulai berdiri, Dontol tetap duduk menatap tulisannya, lalu menutup buku kecilnya dan memasukkan buku itu ke saku kemejanya bersama pulpennya.",
+   "action_ids": [
+    "A029",
+    "A030",
+    "A031",
+    "A032",
+    "A033",
+    "A034",
+    "A035",
+    "A036"
+   ],
+   "start_frame": 2865,
+   "end_frame": 2963,
+   "voice_anchor": "L013 kata \"Jumat\" pemicu menulis; sisa aksi sesudah rapat, sebelum transisi V007 (lihat Blocker B-03)"
+  },
+  {
+   "id": "V007",
+   "beat_id": "B02",
+   "scene_id": "S007",
+   "sequence_index": 6,
+   "source_text": "Transisi masuk: pindah waktu, ruang 3 detik — flashback ke masa Dontol masih sekolah dasar, gambar ruang rapat memudar ke halaman rumah di kampung pada sore hari, karung-karung padi berjejer di tanah, Dontol kecil berdiri di depan karung, Pak Darma berdiri di samping karung terakhir, Bu Lastri duduk di bangku teras, di samping bangku itu ada meja kecil teras dengan buku tulis kecil sampul cokelat dan pensil pendek tergeletak di atasnya, anak-anak kampung menonton dari balik pagar sebagai extra kelompok.",
+   "action_ids": [
+    "A037",
+    "A038",
+    "A039",
+    "A040",
+    "A041",
+    "A042",
+    "A043"
+   ],
+   "start_frame": 2963,
+   "end_frame": 3226,
+   "voice_anchor": "transisi ruang 3 detik di gap sebelum L014; establishing berlanjut di bawah L014"
+  },
+  {
+   "id": "V008",
+   "beat_id": "B02",
+   "scene_id": "S008",
+   "sequence_index": 7,
+   "source_text": "Pak Darma menepuk karung padi paling ujung, Dontol kecil menoleh ke bapaknya.",
+   "action_ids": [
+    "A044",
+    "A045"
+   ],
+   "start_frame": 3226,
+   "end_frame": 3425,
+   "voice_anchor": "visual-only; L015 perkenalan Pak Darma di atasnya"
+  },
+  {
+   "id": "V009",
+   "beat_id": "B02",
+   "scene_id": "S009",
+   "sequence_index": 8,
+   "source_text": "Dontol kecil berjalan pelan menyusuri jejeran karung, menunjuk satu-satu dengan jarinya, berhenti di tengah, menggeleng kecil, lalu kembali ke karung pertama dan mulai lagi dari awal. Pak Darma menunggu tanpa menyela.",
+   "action_ids": [
+    "A046",
+    "A047",
+    "A052",
+    "A048",
+    "A049",
+    "A050",
+    "A051"
+   ],
+   "start_frame": 3626,
+   "end_frame": 3893,
+   "voice_anchor": "L017 narasi menghitung; selesai sebelum seruan L018"
+  },
+  {
+   "id": "V010",
+   "beat_id": "B02",
+   "scene_id": "S010",
+   "sequence_index": 9,
+   "source_text": "Anak-anak di balik pagar tertawa, Dontol kecil menunduk, Bu Lastri berdiri dari bangku teras dan menoleh ke arah pagar.",
+   "action_ids": [
+    "A053",
+    "A054",
+    "A055",
+    "A056"
+   ],
+   "start_frame": 3935,
+   "end_frame": 4160,
+   "voice_anchor": "sesudah seruan L018; L019 perkenalan Bu Lastri di atasnya"
+  },
+  {
+   "id": "V011",
+   "beat_id": "B02",
+   "scene_id": "S011",
+   "sequence_index": 10,
+   "source_text": "Dontol kecil menyelesaikan hitungannya di karung terakhir, menoleh ke Pak Darma dan mengangguk. Pak Darma mengangguk balik, berjalan ke meja kecil teras di samping bangku Bu Lastri, mengambil buku tulis kecil sampul cokelat beserta pensil pendek yang tergeletak di atas meja itu, kembali ke Dontol kecil, lalu menyerahkan buku itu dengan pensil pendek terjepit di atas sampulnya, Dontol menerimanya dengan dua tangan.",
+   "action_ids": [
+    "A057",
+    "A058",
+    "A059",
+    "A060",
+    "A061",
+    "A062",
+    "A063",
+    "A064"
+   ],
+   "start_frame": 4263,
+   "end_frame": 4650,
+   "voice_anchor": "L021 narasi hasil hitungan; penyerahan buku selesai sebelum L022"
+  },
+  {
+   "id": "V012",
+   "beat_id": "B02",
+   "scene_id": "S012",
+   "sequence_index": 11,
+   "source_text": "Dontol kecil membuka buku tulis kecil itu, mengambil pensil pendek yang tadi diserahkan Pak Darma bersama buku itu, lalu menulis dengan pensil pendek tersebut, Bu Lastri tersenyum dari teras, anak-anak di pagar bubar berjalan pergi.",
+   "action_ids": [
+    "A065",
+    "A066",
+    "A067",
+    "A068",
+    "A069"
+   ],
+   "start_frame": 4684,
+   "end_frame": 4967,
+   "voice_anchor": "L023 narasi kebiasaan buku; aksi menulis di bawahnya"
+  },
+  {
+   "id": "V013",
+   "beat_id": "B02",
+   "scene_id": "S013",
+   "sequence_index": 12,
+   "source_text": "Transisi masuk: pindah waktu, ruang 2 detik — kembali ke masa kini, halaman rumah kampung memudar, Dontol dewasa terlihat mengendarai motor meninggalkan kota pada sore hari.",
+   "action_ids": [
+    "A070",
+    "A071"
+   ],
+   "start_frame": 4967,
+   "end_frame": 5012,
+   "voice_anchor": "transisi ruang 2 detik tertulis, tetapi gap VO gabungan hanya 5 detik untuk V013+V014 (Blocker B-02)"
+  },
+  {
+   "id": "V014",
+   "beat_id": "B03",
+   "scene_id": "S014",
+   "sequence_index": 13,
+   "source_text": "Transisi masuk: pindah tempat dan pindah waktu, ruang 5 detik — Dontol mengendarai motor di jalan antar-kecamatan sampai berhenti di depan rumah orang tuanya di kampung, ia turun, melepas helm, lalu masuk dan duduk di meja makan. Di meja sudah ada Pak Darma, Bu Lastri, dan Dimas, di depan Pak Darma, Bu Lastri, Dimas, dan kursi yang diduduki Dontol masing-masing ada piring makan dengan sendok tergeletak di samping piring itu, nasi dan lauk ada di tengah meja, dan di samping piring Dimas tergeletak buku tulis besar catatan agen yang baru ia bawa pulang dari agen.",
+   "action_ids": [
+    "A072",
+    "A073",
+    "A074",
+    "A075",
+    "A076",
+    "A077",
+    "A078",
+    "A079"
+   ],
+   "start_frame": 5012,
+   "end_frame": 5384,
+   "voice_anchor": "gap transisi 5 detik + L024 narasi pulang kampung; duduk di meja makan sebelum V015"
+  },
+  {
+   "id": "V015",
+   "beat_id": "B03",
+   "scene_id": "S015",
+   "sequence_index": 14,
+   "source_text": "Dontol mengambil sendok yang tergeletak di samping piringnya dan mulai makan, Pak Darma dan Bu Lastri juga makan dari piring masing-masing dengan sendok masing-masing, Dimas mencondongkan badan ke arah Dontol, Pak Darma dan Bu Lastri ikut menoleh menunggu jawaban.",
+   "action_ids": [
+    "A080",
+    "A081",
+    "A082",
+    "A083",
+    "A084",
+    "A085"
+   ],
+   "start_frame": 5384,
+   "end_frame": 6069,
+   "voice_anchor": "L025-L026 narasi perkenalan Dimas/anak pertama di atas makan; selesai sebelum dialog L027"
+  },
+  {
+   "id": "V016",
+   "beat_id": "B03",
+   "scene_id": "S016",
+   "sequence_index": 15,
+   "source_text": "Bu Lastri meletakkan sendok yang tadi di tangannya ke samping piringnya, menatap Dontol dengan khawatir, Dimas menunduk ke buku catatan agen yang tergeletak di samping piringnya.",
+   "action_ids": [
+    "A086",
+    "A087",
+    "A088"
+   ],
+   "start_frame": 6524,
+   "end_frame": 6600,
+   "voice_anchor": "visual-only sebelum dialog Bu Lastri L030"
+  },
+  {
+   "id": "V017",
+   "beat_id": "B03",
+   "scene_id": "S017",
+   "sequence_index": 16,
+   "source_text": "Pak Darma menyandarkan punggungnya, bicara tenang sambil menatap Dontol, Bu Lastri dan Dimas mendengarkan.",
+   "action_ids": [
+    "A089",
+    "A090",
+    "A091"
+   ],
+   "start_frame": 6896,
+   "end_frame": 7117,
+   "voice_anchor": "dialog Pak Darma L032 di atas aksi ini"
+  },
+  {
+   "id": "V018",
+   "beat_id": "B03",
+   "scene_id": "S018",
+   "sequence_index": 17,
+   "source_text": "Dimas mengambil buku catatan agen yang tergeletak di samping piringnya, membuka buku itu di meja di depannya dan membalik halaman-halamannya, Dontol berhenti makan dengan sendoknya berhenti di atas piringnya dan menoleh ke buku itu.",
+   "action_ids": [
+    "A092",
+    "A093",
+    "A094",
+    "A095",
+    "A096"
+   ],
+   "start_frame": 7369,
+   "end_frame": 7611,
+   "voice_anchor": "visual-only sebelum dialog Dimas L034"
+  },
+  {
+   "id": "V019",
+   "beat_id": "B03",
+   "scene_id": "S019",
+   "sequence_index": 18,
+   "source_text": "Dontol meletakkan sendoknya di samping piringnya, mengeluarkan buku tulis kecil sampul cokelat dan pulpennya dari saku kemejanya, membuka buku itu di meja dan menulis dengan pulpen itu sambil menatap Dimas.",
+   "action_ids": [
+    "A097",
+    "A098",
+    "A099",
+    "A100"
+   ],
+   "start_frame": 7612,
+   "end_frame": 7700,
+   "voice_anchor": "dialog Dontol L035 di akhir aksi menulis/menatap Dimas"
+  },
+  {
+   "id": "V020",
+   "beat_id": "B03",
+   "scene_id": "S020",
+   "sequence_index": 19,
+   "source_text": "Dimas membalik buku catatan agen ke halaman-halaman depan, kamera mendekat sampai tulisan di halaman depan \"Agen Sukamaju - AGN-SKM-01\", tulisan di halaman belakang \"Agen Sukamaju - AGN-SKM-02\", dan catatan di atas halaman kode baru \"Pindah ke sebelah balai desa, 3 November\" terbaca bergantian, baru Dimas menjawab.",
+   "action_ids": [
+    "A101",
+    "A102",
+    "A103"
+   ],
+   "start_frame": 7700,
+   "end_frame": 7866,
+   "voice_anchor": "teks buku terbaca bergantian SEBELUM Dimas menjawab L036 (Blocker B-04: ruang sempit)"
+  },
+  {
+   "id": "V021",
+   "beat_id": "B03",
+   "scene_id": "S021",
+   "sequence_index": 20,
+   "source_text": "Dontol menatap tulisannya sendiri di buku kecil, lalu menutup buku itu dan memasukkannya ke saku kemejanya bersama pulpennya, Pak Darma dan Bu Lastri saling pandang, Dimas menutup buku catatan agennya pelan dan meletakkannya kembali di samping piringnya.",
+   "action_ids": [
+    "A104",
+    "A105",
+    "A106",
+    "A107",
+    "A108"
+   ],
+   "start_frame": 7866,
+   "end_frame": 8150,
+   "voice_anchor": "L037 narasi malam itu di atas penutupan buku"
+  },
+  {
+   "id": "V022",
+   "beat_id": "B04",
+   "scene_id": "S022",
+   "sequence_index": 21,
+   "source_text": "Transisi masuk: pindah tempat dan pindah waktu, ruang 4 detik — pagi berikutnya Dontol berjalan masuk kantor membawa buku kecilnya, melewati meja-meja kerja, lalu berhenti di samping meja Nadia yang sedang membuka laptop, pulpen Nadia tergeletak di meja di samping laptopnya, Nadia menoleh ke Dontol.",
+   "action_ids": [
+    "A109",
+    "A110",
+    "A111",
+    "A112",
+    "A113",
+    "A114"
+   ],
+   "start_frame": 8150,
+   "end_frame": 8509,
+   "voice_anchor": "transisi ruang 4 detik gap sebelum L038 + L038 narasi Nadia; berhenti di meja Nadia sebelum L039"
+  },
+  {
+   "id": "V023",
+   "beat_id": "B04",
+   "scene_id": "S023",
+   "sequence_index": 22,
+   "source_text": "Nadia mengangkat alis, memutar kursinya menghadap Dontol, tangan berhenti di atas keyboard.",
+   "action_ids": [
+    "A115",
+    "A116",
+    "A117"
+   ],
+   "start_frame": 8766,
+   "end_frame": 8920,
+   "voice_anchor": "dialog Nadia L040 di atas reaksi ini"
+  },
+  {
+   "id": "V024",
+   "beat_id": "B04",
+   "scene_id": "S024",
+   "sequence_index": 23,
+   "source_text": "Nadia mengetik di laptopnya, Dontol berdiri di samping mejanya memegang buku kecil di satu tangan. Kamera mendekat ke layar laptop sampai dua baris terbaca jelas: baris atas \"Agen Sukamaju - AGN-SKM-01, September-2 November, 430 paket\", baris bawah \"Agen Sukamaju - AGN-SKM-02, 3 November-30 November, 380 paket\", Nadia berhenti mengetik dan menatap layar.",
+   "action_ids": [
+    "A118",
+    "A119",
+    "A120",
+    "A121"
+   ],
+   "start_frame": 9042,
+   "end_frame": 9200,
+   "voice_anchor": "visual-only; dua baris terbaca sebelum Nadia menyebutnya L042"
+  },
+  {
+   "id": "V025",
+   "beat_id": "B04",
+   "scene_id": "S025",
+   "sequence_index": 24,
+   "source_text": "Nadia mengambil pulpen yang sejak tadi tergeletak di meja di samping laptopnya, lalu menunjuk baris \"AGN-SKM-02, 380 paket\" di layar dengan ujung pulpen itu, lalu menunjuk baris \"AGN-SKM-01, 430 paket\" di atasnya.",
+   "action_ids": [
+    "A122",
+    "A123",
+    "A124"
+   ],
+   "start_frame": 9463,
+   "end_frame": 9673,
+   "voice_anchor": "dialog Nadia L044 menjelaskan sambil menunjuk"
+  },
+  {
+   "id": "V026",
+   "beat_id": "B04",
+   "scene_id": "S026",
+   "sequence_index": 25,
+   "source_text": "Dontol diam menatap dua baris di layar laptop Nadia, napasnya tertahan, tangannya menggenggam buku kecilnya lebih erat sampai sampul cokelatnya menekuk sedikit, bahunya terangkat tegang.",
+   "action_ids": [
+    "A125",
+    "A126",
+    "A127",
+    "A128"
+   ],
+   "start_frame": 9674,
+   "end_frame": 9916,
+   "voice_anchor": "L045 narasi jantung berisik di atas reaksi Dontol"
+  },
+  {
+   "id": "V027",
+   "beat_id": "B04",
+   "scene_id": "S027",
+   "sequence_index": 26,
+   "source_text": "Nadia meletakkan pulpennya kembali di meja di samping laptopnya, tetap duduk di kursinya dan kembali menghadap laptopnya yang masih terbuka di depannya, Dontol mengangguk sambil tetap memegang buku kecilnya di satu tangan, keduanya belum berangkat karena rencana mencocokkan buku Dimas baru sore nanti.",
+   "action_ids": [
+    "A129",
+    "A130",
+    "A131",
+    "A132"
+   ],
+   "start_frame": 9916,
+   "end_frame": 10079,
+   "voice_anchor": "dialog Nadia L046 rencana sore; keduanya belum berangkat"
+  },
+  {
+   "id": "V028",
+   "beat_id": "B04",
+   "scene_id": "S028",
+   "sequence_index": 27,
+   "source_text": "Ponsel Dontol bergetar di saku kemejanya, ia mengeluarkannya dengan tangan yang bebas sementara buku kecilnya tetap tergenggam di tangan satunya, kamera mendekat ke layar ponsel sampai pesan grup kantor dari Raka yang ditujukan ke Dontol terbaca jelas, Nadia mencondongkan badan dari kursinya ikut membaca dari samping Dontol, wajah Dontol berubah tegang.",
+   "action_ids": [
+    "A133",
+    "A134",
+    "A135",
+    "A136",
+    "A137"
+   ],
+   "start_frame": 10080,
+   "end_frame": 10309,
+   "voice_anchor": "pesan Raka L047 terdengar/terbaca; teks ponsel terbaca sebelum reaksi penuh"
+  },
+  {
+   "id": "V029",
+   "beat_id": "B04",
+   "scene_id": "S029",
+   "sequence_index": 28,
+   "source_text": "Dontol menatap layar ponselnya lama, jempolnya berhenti di atas kolom balasan tanpa mengetik apa-apa, Nadia menatap Dontol menunggu.",
+   "action_ids": [
+    "A138",
+    "A139",
+    "A140"
+   ],
+   "start_frame": 10309,
+   "end_frame": 10741,
+   "voice_anchor": "L048 narasi mau membalas di atas tatapan ponsel"
+  },
+  {
+   "id": "V030",
+   "beat_id": "B04",
+   "scene_id": "S030",
+   "sequence_index": 29,
+   "source_text": "Dontol mengangguk, memasukkan ponselnya kembali ke saku, buku kecilnya tetap tergenggam di tangan satunya, lalu berjalan kembali ke mejanya sendiri, sementara Nadia tetap duduk bekerja di mejanya dengan laptop yang masih terbuka sampai waktu berangkat ke agen sore nanti.",
+   "action_ids": [
+    "A141",
+    "A142",
+    "A143",
+    "A144"
+   ],
+   "start_frame": 10741,
+   "end_frame": 10875,
+   "voice_anchor": "dialog Nadia L049; jalan kembali harus selesai sebelum transisi V031 (Blocker B-03)"
+  },
+  {
+   "id": "V031",
+   "beat_id": "B05",
+   "scene_id": "S031",
+   "sequence_index": 30,
+   "source_text": "Transisi masuk: pindah tempat dan pindah waktu, ruang 4 detik — sore hari di agen pengiriman sebelah balai desa, Dimas berdiri di belakang meja agen, buku tulis besar catatan agennya yang pagi tadi ia bawa kembali dari rumah tergeletak di belakang meja di samping tumpukan paket, tumpukan label kosong tergeletak di meja di dekat rak paket, paket-paket bertumpuk di sisi meja, warga antre di depan meja sebagai extra kelompok: warga paling depan meletakkan karung beras kecil di atas meja di depan Dimas, warga berikutnya memegang baju anak terlipat di atas paketnya yang belum ditutup, warga berikutnya lagi berdiri di samping papan tarif ongkir di dinding samping meja sambil menunjuk papan itu ke arah Dimas lalu berbalik pulang tanpa membawa paket. Dontol masuk dari pintu memegang buku kecilnya dan Nadia masuk membawa laptopnya, keduanya berhenti di sisi meja yang kosong, Nadia membuka laptopnya di ujung meja.",
+   "action_ids": [
+    "A145",
+    "A146",
+    "A147",
+    "A148",
+    "A149",
+    "A150",
+    "A151",
+    "A152",
+    "A153",
+    "A154",
+    "A155",
+    "A156"
+   ],
+   "start_frame": 10875,
+   "end_frame": 11306,
+   "voice_anchor": "transisi ruang 4 detik gap sebelum L050 + L050 narasi antrean; masuk agen selesai sebelum L051"
+  },
+  {
+   "id": "V032",
+   "beat_id": "B05",
+   "scene_id": "S032",
+   "sequence_index": 31,
+   "source_text": "Dimas mengangguk ke Nadia dari belakang meja agen, lalu warga berikutnya yang memegang baju anak terlipat di atas paketnya yang belum ditutup menoleh ke Dimas sambil mengangkat paket bajunya sedikit.",
+   "action_ids": [
+    "A157",
+    "A158"
+   ],
+   "start_frame": 11429,
+   "end_frame": 11537,
+   "voice_anchor": "visual-only; warga bicara L052 sesudah mengangkat paket"
+  },
+  {
+   "id": "V033",
+   "beat_id": "B05",
+   "scene_id": "S033",
+   "sequence_index": 32,
+   "source_text": "Dimas mengangguk ke warga pemilik paket baju itu, mengambil satu label dari tumpukan label kosong yang tergeletak di meja di dekat rak paket, lalu menempel label itu ke paket bajunya, lalu Dimas menggeser karung beras warga paling depan ke sisi meja dekat rak paket, sesudah itu Dimas menggeser buku catatan agennya dari belakang meja di samping tumpukan paket ke tengah meja menghadap Nadia dan Dontol.",
+   "action_ids": [
+    "A159",
+    "A160",
+    "A161",
+    "A162",
+    "A163"
+   ],
+   "start_frame": 11538,
+   "end_frame": 11939,
+   "voice_anchor": "L053 narasi Dimas mengenal warga di atas pelayanan; buku di tengah sebelum L054"
+  },
+  {
+   "id": "V034",
+   "beat_id": "B05",
+   "scene_id": "S034",
+   "sequence_index": 33,
+   "source_text": "Nadia membalik halaman buku catatan agen pelan-pelan sambil mencocokkan dengan layar laptopnya, kamera mendekat sampai tulisan di buku itu terbaca bergantian dengan angka yang sama di layar laptop: halaman depan \"Agen Sukamaju - AGN-SKM-01, September-2 November, total 430 paket\", halaman berikutnya \"Agen Sukamaju - AGN-SKM-02, 3 November-30 November, total 380 paket\", dan catatan \"Pindah ke sebelah balai desa, 3 November\", Dontol mengeluarkan pulpennya dari saku kemejanya dan mencatat dengan pulpen itu di buku kecilnya di samping Nadia, Dimas melayani warga berikutnya di ujung meja.",
+   "action_ids": [
+    "A164",
+    "A165",
+    "A166",
+    "A167"
+   ],
+   "start_frame": 12094,
+   "end_frame": 12667,
+   "voice_anchor": "teks buku/laptop terbaca bergantian sebelum kesimpulan L055-L056"
+  },
+  {
+   "id": "V035",
+   "beat_id": "B05",
+   "scene_id": "S035",
+   "sequence_index": 34,
+   "source_text": "Antrean warga mulai berkurang, Dimas menumpuk paket terakhir ke rak, Dontol memasukkan pulpennya kembali ke saku kemejanya, menutup buku kecilnya dan menatap Nadia dengan ragu.",
+   "action_ids": [
+    "A168",
+    "A169",
+    "A170",
+    "A171"
+   ],
+   "start_frame": 12668,
+   "end_frame": 12949,
+   "voice_anchor": "visual-only sebelum dialog Dontol L058"
+  },
+  {
+   "id": "V036",
+   "beat_id": "B05",
+   "scene_id": "S036",
+   "sequence_index": 35,
+   "source_text": "Transisi masuk: pindah tempat dan pindah waktu, ruang 3 detik — malam harinya di teras rumah orang tua, Dontol duduk sendiri membaca buku kecilnya yang sudah ia keluarkan dari saku kemejanya berulang-ulang, Bu Lastri keluar dari pintu membawa segelas teh dan meletakkannya di meja kecil di samping Dontol.",
+   "action_ids": [
+    "A172",
+    "A173",
+    "A174",
+    "A175"
+   ],
+   "start_frame": 12950,
+   "end_frame": 13447,
+   "voice_anchor": "transisi ruang 3 detik gap sebelum L060 + L060 narasi membaca berulang"
+  },
+  {
+   "id": "V037",
+   "beat_id": "B05",
+   "scene_id": "S037",
+   "sequence_index": 36,
+   "source_text": "Bu Lastri duduk di bangku sebelah Dontol, menatap anaknya yang masih memegang buku kecil itu dengan dua tangan.",
+   "action_ids": [
+    "A176",
+    "A177",
+    "A178"
+   ],
+   "start_frame": 13447,
+   "end_frame": 13609,
+   "voice_anchor": "dialog Bu Lastri L061 di atas duduk di samping"
+  },
+  {
+   "id": "V038",
+   "beat_id": "B06",
+   "scene_id": "S038",
+   "sequence_index": 37,
+   "source_text": "Transisi masuk: pindah tempat dan pindah waktu, ruang 3 detik — Rabu pagi di ruang rapat yang sama, Bu Sari duduk di kepala meja, Raka duduk di sisi kiri meja dengan laptopnya yang masih tertutup tergeletak di meja depannya, Nadia duduk di sebelah Dontol dengan laptop terbuka, rekan-rekan kantor duduk mengelilingi meja sebagai extra kelompok, layar presentasi masih kosong, Dontol duduk memegang buku kecilnya di pangkuan.",
+   "action_ids": [
+    "A179",
+    "A180",
+    "A181",
+    "A182",
+    "A183",
+    "A184",
+    "A185",
+    "A186"
+   ],
+   "start_frame": 13609,
+   "end_frame": 13863,
+   "voice_anchor": "transisi ruang 3 detik gap sebelum L062 + L062 narasi; semua duduk sebelum L063"
+  },
+  {
+   "id": "V039",
+   "beat_id": "B06",
+   "scene_id": "S039",
+   "sequence_index": 38,
+   "source_text": "Dontol berdiri pelan, buku kecilnya gemetar sedikit di tangannya, ia membuka halaman catatannya dan menatap Bu Sari, Nadia siap dengan laptopnya, Raka melipat tangan.",
+   "action_ids": [
+    "A187",
+    "A188",
+    "A189",
+    "A190",
+    "A191",
+    "A192"
+   ],
+   "start_frame": 13966,
+   "end_frame": 14257,
+   "voice_anchor": "visual-only; Dontol bicara L064 sesudah berdiri/menatap Bu Sari"
+  },
+  {
+   "id": "V040",
+   "beat_id": "B06",
+   "scene_id": "S040",
+   "sequence_index": 39,
+   "source_text": "Dontol menoleh ke Raka, menarik napas, lalu kembali menatap Bu Sari tanpa duduk lagi.",
+   "action_ids": [
+    "A193",
+    "A194",
+    "A195"
+   ],
+   "start_frame": 14258,
+   "end_frame": 14420,
+   "voice_anchor": "visual-only di antara interupsi Raka L065 dan jawaban Dontol L066"
+  },
+  {
+   "id": "V041",
+   "beat_id": "B06",
+   "scene_id": "S041",
+   "sequence_index": 40,
+   "source_text": "Nadia menekan tombol di laptopnya, layar presentasi menampilkan grafik gabungan dengan tulisan terbaca jelas: judul \"Agen Sukamaju, September-November\", dua bagian batang \"AGN-SKM-01: 430 paket\" dan \"AGN-SKM-02: 380 paket\", total \"810 paket\" yang melewati garis \"batas sewa 750 paket\", kamera menahan tulisan-tulisan itu sampai terbaca jelas, Bu Sari mencondongkan badan membaca layar, Raka terdiam menatap grafik itu.",
+   "action_ids": [
+    "A196",
+    "A197",
+    "A198",
+    "A199",
+    "A200"
+   ],
+   "start_frame": 14501,
+   "end_frame": 14680,
+   "voice_anchor": "grafik gabungan terbaca sebelum Nadia menjelaskan L067"
+  },
+  {
+   "id": "V042",
+   "beat_id": "B06",
+   "scene_id": "S042",
+   "sequence_index": 41,
+   "source_text": "Bu Sari membaca layar sekali lagi, lalu menoleh ke Raka, rekan-rekan kantor saling pandang tanpa bicara.",
+   "action_ids": [
+    "A201",
+    "A202",
+    "A203"
+   ],
+   "start_frame": 14740,
+   "end_frame": 14916,
+   "voice_anchor": "dialog Bu Sari L068 di atas pembacaan ulang/ menoleh Raka"
+  },
+  {
+   "id": "V043",
+   "beat_id": "B06",
+   "scene_id": "S043",
+   "sequence_index": 42,
+   "source_text": "Raka membuka laptopnya yang sejak awal rapat tergeletak tertutup di meja depannya, melihat layar sebentar, lalu menutupnya lagi dan menatap Bu Sari dengan canggung.",
+   "action_ids": [
+    "A204",
+    "A205",
+    "A206",
+    "A207"
+   ],
+   "start_frame": 14916,
+   "end_frame": 15051,
+   "voice_anchor": "dialog Raka L069 sesudah menutup laptop lagi/menatap Bu Sari canggung"
+  },
+  {
+   "id": "V044",
+   "beat_id": "B06",
+   "scene_id": "S044",
+   "sequence_index": 43,
+   "source_text": "Bu Sari mengangguk pelan, menatap Dontol yang masih berdiri memegang buku kecilnya, lalu menatap Raka dan Nadia bergantian.",
+   "action_ids": [
+    "A208",
+    "A209",
+    "A210"
+   ],
+   "start_frame": 15052,
+   "end_frame": 15340,
+   "voice_anchor": "visual-only sebelum keputusan Bu Sari L070"
+  },
+  {
+   "id": "V045",
+   "beat_id": "B06",
+   "scene_id": "S045",
+   "sequence_index": 44,
+   "source_text": "Dontol dan Raka saling pandang kaget, Nadia menahan senyum di sebelah Dontol.",
+   "action_ids": [
+    "A211",
+    "A212"
+   ],
+   "start_frame": 15541,
+   "end_frame": 15890,
+   "voice_anchor": "L072 narasi agen selamat di atas reaksi kaget"
+  },
+  {
+   "id": "V046",
+   "beat_id": "B06",
+   "scene_id": "S046",
+   "sequence_index": 45,
+   "source_text": "Dontol duduk lagi pelan-pelan, meletakkan buku kecilnya di meja, tangannya masih gemetar sedikit, Nadia tersenyum kecil di sebelahnya.",
+   "action_ids": [
+    "A213",
+    "A214",
+    "A215",
+    "A216"
+   ],
+   "start_frame": 15891,
+   "end_frame": 16131,
+   "voice_anchor": "L073 narasi duduk lagi di atas aksi duduk"
+  },
+  {
+   "id": "V047",
+   "beat_id": "B06",
+   "scene_id": "S047",
+   "sequence_index": 46,
+   "source_text": "Raka berdiri, berjalan memutari ujung meja dan berhenti di samping kursi Dontol, menepuk bahu Dontol sekali dengan canggung, Dontol menoleh ke Raka.",
+   "action_ids": [
+    "A217",
+    "A218",
+    "A219",
+    "A220",
+    "A221"
+   ],
+   "start_frame": 16132,
+   "end_frame": 16417,
+   "voice_anchor": "visual-only; Raka minta maaf L074 sesudah menepuk bahu/berhenti di samping Dontol"
+  },
+  {
+   "id": "V048",
+   "beat_id": "B06",
+   "scene_id": "S048",
+   "sequence_index": 47,
+   "source_text": "Raka tertawa kecil dan kembali ke kursinya, rekan-rekan kantor mulai berdiri dan keluar ruangan, Dontol menutup buku tulis kecil sampul cokelatnya dan memasukkannya ke saku kemeja, Nadia menutup laptopnya di sebelahnya.",
+   "action_ids": [
+    "A222",
+    "A223",
+    "A224",
+    "A225",
+    "A226",
+    "A227"
+   ],
+   "start_frame": 16418,
+   "end_frame": 16636,
+   "voice_anchor": "L076 narasi Raka cepat/Dontol menulis di atas pembubaran rapat"
+  },
+  {
+   "id": "V049",
+   "beat_id": "B07",
+   "scene_id": "S049",
+   "sequence_index": 48,
+   "source_text": "Transisi masuk: pindah waktu, ruang 3 detik — sebulan kemudian di ruang rapat yang sama, Bu Sari duduk di kepala meja, Raka dan Nadia duduk di sisi meja, rekan-rekan kantor duduk mengelilingi meja sebagai extra kelompok, Dontol berdiri di depan ruangan memegang buku tulis kecil sampul cokelatnya, semua menoleh ke Dontol dan menunggu tanpa bicara.",
+   "action_ids": [
+    "A228",
+    "A229",
+    "A230",
+    "A231",
+    "A232",
+    "A233"
+   ],
+   "start_frame": 16636,
+   "end_frame": 16933,
+   "voice_anchor": "transisi ruang 3 detik gap sebelum L077 + L077 narasi sebulan kemudian; semua menunggu sebelum L078"
+  },
+  {
+   "id": "V050",
+   "beat_id": "B07",
+   "scene_id": "S050",
+   "sequence_index": 49,
+   "source_text": "Dontol membuka buku kecilnya, menulis sebentar, lalu mengangkat kepala dan menatap Bu Sari. Raka diam menunggu di kursinya, tidak menyela, dan rekan-rekan kantor ikut diam mendengarkan.",
+   "action_ids": [
+    "A234",
+    "A235",
+    "A236",
+    "A237",
+    "A238"
+   ],
+   "start_frame": 17038,
+   "end_frame": 17399,
+   "voice_anchor": "visual-only; Dontol menjawab L079 sesudah menulis/mengangkat kepala"
+  },
+  {
+   "id": "V051",
+   "beat_id": "B07",
+   "scene_id": "S051",
+   "sequence_index": 50,
+   "source_text": "Bu Sari mengangguk, Raka menoleh ke Dontol dan mengangguk sekali, Dontol menutup buku kecilnya pelan-pelan dan tersenyum lega.",
+   "action_ids": [
+    "A239",
+    "A240",
+    "A241",
+    "A242"
+   ],
+   "start_frame": 17400,
+   "end_frame": 17943,
+   "voice_anchor": "L081-L083 narasi menunggu + pepatah \"Tong kosong nyaring bunyinya\" di atas reaksi lega"
+  },
+  {
+   "id": "V052",
+   "beat_id": "B07",
+   "scene_id": "S052",
+   "sequence_index": 51,
+   "source_text": "Rapat selesai, rekan-rekan kantor berdiri dan keluar ruangan satu-satu, Nadia menutup laptopnya, Bu Sari mengumpulkan berkas di depannya, Raka berjalan ke samping Dontol dan menepuk bahunya sekali, Dontol tersenyum, menutup buku tulis kecil sampul cokelatnya, lalu memasukkan buku itu ke saku kemejanya sambil tetap berjalan keluar ruangan bareng Raka dan Nadia, tokoh-tokoh tetap beraksi kontinu selama narasi penutup.",
+   "action_ids": [
+    "A243",
+    "A244",
+    "A245",
+    "A246",
+    "A247",
+    "A248",
+    "A249",
+    "A250"
+   ],
+   "start_frame": 17943,
+   "end_frame": 19999,
+   "voice_anchor": "L084-L089 narasi penutup+CTA; tokoh beraksi kontinu selama narasi penutup (Blocker B-05: rentang 68,07 detik)"
+  }
+ ],
+ "holds": []
 }
