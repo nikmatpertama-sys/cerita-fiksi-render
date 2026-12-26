@@ -118,7 +118,7 @@ ffprobe -v error -show_entries format=duration,size \
   -show_entries stream=codec_name,width,height,r_frame_rate \
   -of default=noprint_wrappers=1 "$OUTPUT"
 if [ "$MERGE_MODE" = "animatic" ]; then
-  DIMS="$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 "$OUTPUT")"
+  DIMS="$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 "$OUTPUT" | sed 's/x$//')"
   AUDIO="$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_type -of csv=p=0 "$OUTPUT" 2>/dev/null || true)"
   [ "$DIMS" = "640x360" ] || { echo "animatic dimensions $DIMS, expected 640x360" >&2; exit 1; }
   [ -z "$AUDIO" ] || { echo "animatic must be silent" >&2; exit 1; }

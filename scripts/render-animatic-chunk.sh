@@ -56,7 +56,7 @@ for try in 1 2 3; do
     "${BROWSER_FLAG[@]}" --chromium-flags='{"disable-dev-shm-usage":true}' || true
   GOT="$(count_frames "$OUT")"
   DIMS="$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height \
-    -of csv=s=x:p=0 "$OUT" 2>/dev/null || true)"
+    -of csv=s=x:p=0 "$OUT" 2>/dev/null | sed 's/x$//' || true)"
   AUDIO="$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_type \
     -of csv=p=0 "$OUT" 2>/dev/null || true)"
   FPS="$(ffprobe -v error -select_streams v:0 -show_entries stream=avg_frame_rate \
